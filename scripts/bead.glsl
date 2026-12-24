@@ -38,7 +38,7 @@ float map(vec3 p){
   else if(uShape==3){ vec2 e=vec2(abs(q.x)-.20,length(q.yz)-.66); d=length(max(e,0.))-.16+min(max(e.x,e.y),0.); }
   else if(uShape==4){ float a=atan(q.z,q.y); d=length(q*vec3(1.05,1.,1.))-R*.86; float t=sin(a*4.+q.x*9.)*sin(a*4.-q.x*9.); d-=.075*t+.02*sin((a*9.+q.x*30.)); return d*.5; }
   else if(uShape==5){ vec3 s=q; s.yz*=1.+.38*(s.x+.1); d=length(s*vec3(.93,1.10,1.10))-R; d=d*.8; }
-  else if(uShape==6){ float l=length(q.yz); float prof=.76*sqrt(max(0.,1.-pow(abs(q.x)/.80,2.5)))+.006*sin(q.x*46.)+.03*(fbm(q*3.+uSeed*11.)-.5); d=(l-prof)*.6; d=max(d,abs(q.x)-.70); }
+  else if(uShape==6){ float l=length(q.yz); float prof=.77*sqrt(max(0.,1.-pow(abs(q.x)/.79,2.15)))+.006*sin(q.x*46.)+.03*(fbm(q*3.+uSeed*11.)-.5); d=(l-prof)*.6; d=max(d,abs(q.x)-.72); }
   else if(uShape==7){ d=length(q)-R; vec3 u=normalize(q); float m=-1.; 
     for(int i=0;i<4;i++){ float fi=float(i); float la=-.95+fi*.633; for(int j=0;j<8;j++){ float an=(float(j)+.5*mod(fi,2.))*.7854; vec3 n=normalize(vec3(sin(la),cos(la)*cos(an),cos(la)*sin(an))); m=max(m,dot(q,n)); } } d=max(d,m-.755); }
   else d=length(q)-R;
@@ -87,7 +87,7 @@ void main(){
       col=a*(.30+.55*back+caus*vec3(1.2,1.1,.95)+.30*smoothstep(.45,.75,in1)); col*=mix(.55,1.,ao); gl=1.;
       col*=1.-.45*pow(1.-max(dot(n,v),0.),2.5);
     } else if(uSurf==3){ vec3 ir=.5+.5*cos(6.283*(dot(n,v)*1.1+vec3(0.,.33,.67))); col=a*(amb+vec3(1.55,1.4,1.25)*wrap)+a*ir*.10; }
-    else if(uSurf==5){ col=a*env(r)*1.1+a*.25; fr=0.; }
+    else if(uSurf==5){ col=a*(env(r)*1.15+.16)*mix(.32,1.,smoothstep(-.55,.25,r.y))+a*vec3(.5,.36,.2)*smoothstep(-.6,-1.,r.y); fr=0.; }
     else if(uSurf==7){ col=a*(amb*1.3*ao+vec3(1.9,1.7,1.45)*wrap*sh)+a*.25*pow(1.-max(dot(n,v),0.),2.); }
     else col+=a*vec3(.55,.32,.18)*max(wrap-nl,0.);
     col+=env(r)*fr*gl*ao; col+=gl*vec3(1.5,1.35,1.15)*pow(max(dot(n,H),0.),mix(18.,240.,gl))*sh;

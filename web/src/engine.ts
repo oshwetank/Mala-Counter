@@ -2,7 +2,7 @@
 export interface Practice {
   id: string; d: string[];          // deities this japa is offered to
   t: string; la?: string;           // mantra text, romanisation
-  ph?: number;                      // 1 = follows the deity's ordered phases (tasbih, rosary)
+  ph?: number;                      // k+1 = follows the ordered phases of the deity's k-th prayer (tasbih, rosary); 0 = one mantra throughout
   ml: string; n: number;            // bead material, beads per round
   f: string;                        // folder id, '' = none
   g: number;                        // daily goal in rounds, 0 = none

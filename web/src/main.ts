@@ -19,7 +19,7 @@ const INDIC = 'hi sa mr ne bn as gu pa or ta te kn ml';
 /** Mantras are kept in their own script; Devanagari ones are shown in the reader's script. */
 function script(s: string): string { const l = lang(); return INDIC.indexOf(l) >= 0 && /[\u0900-\u097f]/.test(s) ? translit(s, l) : s; }
 const pname = (p: Practice) => p.nm || p.d.map(i => nameOf(ent(i))).join(' · ') || t('own');
-const phases = (p: Practice): Phase[] | null => (p.ph && ent(p.d[0]).P) || null;
+const phases = (p: Practice): Phase[] | null => { const m = p.ph ? ent(p.d[0]).m[p.ph - 1] : null; return (m && m[4]) || null; };
 const tr = (p: Practice) => trad(ent(p.d[0]).T);
 const ground = (p: Practice | null) => p ? ent(p.d[0]).c : '#5a2413';
 const dir = (p: Practice) => (tr(p).rev && p.r % 2 ? -1 : 1);
@@ -157,9 +157,9 @@ function results(): string {
 const ownTile = () => adding ? '' : '<button class="tile sm" data-a="deity:"><span class="arch add">' + IC.photo + '</span><span>' + t('own') + '</span></button>';
 
 function draft(id: string): Practice {
-  const e = ent(id), T = trad(id ? e.T : st.S.trad || 'hindu'), m = e.m[0] || ['', '', T.n];
-  const n = e.P ? e.P.reduce((a, x) => a + x.n, 0) : T.ns.indexOf(m[2]) >= 0 || m[2] >= 27 ? m[2] : T.n;
-  return { id: st.newId(), d: [id], t: m[0], la: m[1], ph: e.P ? 1 : 0, ml: e.b[0] || T.b, n, f: fold.length > 1 ? fold : '', g: 1, v: 0, p: 0, r: 0, c: 0, u: Date.now() };
+  const e = ent(id), T = trad(id ? e.T : st.S.trad || 'hindu'), mine = e.m.filter(x => x[3] === lang())[0], m = (e.T !== 'hindu' && mine) || e.m[0] || ['', '', T.n], ph = m[4];
+  const n = ph ? m[2] : T.ns.indexOf(m[2]) >= 0 || m[2] >= 27 ? m[2] : T.n;
+  return { id: st.newId(), d: [id], t: m[0], la: m[1], ph: ph ? e.m.indexOf(m as any) + 1 : 0, ml: e.b[0] || T.b, n, f: fold.length > 1 ? fold : '', g: 1, v: 0, p: 0, r: 0, c: 0, u: Date.now() };
 }
 const chips = (a: number[], v: number, act: string, f?: (n: number) => string) => a.map(n => '<button class="chip' + (n === v ? ' on' : '') + '" data-a="' + act + ':' + n + '">' + (f ? f(n) : num(n)) + '</button>').join('');
 function vEdit(): string {
@@ -170,8 +170,7 @@ function vEdit(): string {
   return top(esc(pname(p)), isNew ? '' : '<button class="tb" data-a="del" aria-label="' + t('del') + '">' + IC.bin + '</button>') +
     '<div class="who">' + p.d.map((d, i) => '<button data-a="' + (i ? 'drop:' + i : 'photo') + '">' + arch(d, i ? '' : p.im, true) + (i ? '' : '<em>' + IC.photo + '</em>') + '</button>').join('') + (p.d[0] && p.d.length < 4 ? '<button data-a="adddeity" aria-label="' + t('deity') + ' +"><span class="arch add">' + IC.plus + '</span></button>' : '') + '</div>' +
     '<label class="fld">' + t('name') + '<input id="nm" maxlength="40" value="' + esc(p.nm || '') + '" placeholder="' + esc(pname(p)) + '"></label>' +
-    '<h2>' + t('mantra') + '</h2><div class="ms">' + (e.P ? '<button class="m' + (p.ph ? ' on' : '') + '" data-a="phase">' + e.P.filter((x, i, a) => i < 3 && a[i]).map(x => esc(script(x.t).slice(0, 28)) + ' <i>' + num(x.n) + '</i>').join(' · ') + (e.P.length > 3 ? ' …' : '') + '</button>' : '') +
-    e.m.map((m, i) => m[0] && !(e.P && m[0].indexOf('•') > 0) ? '<button class="m' + (!p.ph && m[0] === p.t ? ' on' : '') + (/[\u0600-\u06ff]/.test(m[0]) ? ' ar' : '') + '" data-a="mantra:' + i + '">' + esc(script(m[0])) + (lang() === 'en' || !/[\u0900-\u097f]/.test(m[0]) ? '<small dir="ltr">' + esc(m[1] || '') + '</small>' : '') + '</button>' : '').join('') +
+    '<h2>' + t('mantra') + '</h2><div class="ms">' + e.m.map((m, i) => m[0] ? '<button class="m' + (p.ph ? (p.ph === i + 1 ? ' on' : '') : !m[4] && m[0] === p.t ? ' on' : '') + (/[\u0600-\u06ff]/.test(m[0]) ? ' ar' : '') + '" data-a="mantra:' + i + '">' + (m[4] ? m[4].filter((x, j, a) => !a.slice(0, j).some(y => y.t === x.t)).map(x => esc(script(x.t).slice(0, 34)) + ' <i>' + num(m[4]!.reduce((s, y) => s + (y.t === x.t ? y.n : 0), 0)) + '</i>').join('<br>') : esc(script(m[0]))) + (lang() === 'en' || !/[\u0900-\u097f]/.test(m[0]) ? '<small dir="ltr">' + esc(m[1] || '') + '</small>' : '') + '</button>' : '').join('') +
     '<textarea id="own" class="m' + (own ? ' on' : '') + '" rows="2" maxlength="600" placeholder="' + t('own') + ' ✎">' + (own ? esc(p.t) : '') + '</textarea></div>' +
     '<h2>' + t('bead') + '</h2><div class="sc">' + ids.map(b => '<button class="bd' + (b === p.ml ? ' on' : '') + '" data-a="ml:' + b + '"><span style="background-image:url(beads/' + b + '.webp)"></span>' + esc(nameOf(bead(b))) + '</button>').join('') + '</div>' +
     (p.ph ? '' : '<h2>' + t('beads') + '</h2><div class="row">' + chips(sizes, p.n, 'n') + '<input class="chip" id="cn" type="number" inputmode="numeric" min="1" max="1008" placeholder="…"></div>') +
@@ -261,8 +260,7 @@ const ACT: { [k: string]: (a: string) => void } = {
   adddeity: () => { keepFields(); adding = true; pickT = ent(E!.d[0]).T; go('pick'); },
   drop: a => { keepFields(); E!.d.splice(+a, 1); render(true); },
   photo: () => { keepFields(); ($('file') as HTMLInputElement).click(); },
-  phase: () => { keepFields(); const P = ent(E!.d[0]).P!; E!.ph = 1; E!.t = P[0].t; setN(P.reduce((a, x) => a + x.n, 0)); ($('own') as HTMLTextAreaElement).value = ''; render(true); },
-  mantra: a => { const m = ent(E!.d[0]).m[+a]; keepFields(); E!.ph = 0; E!.t = m[0]; E!.la = m[1]; ($('own') as HTMLTextAreaElement).value = ''; render(true); },
+  mantra: a => { const m = ent(E!.d[0]).m[+a]; keepFields(); E!.ph = m[4] ? +a + 1 : 0; E!.t = m[0]; E!.la = m[1]; if (m[4]) setN(m[2]); ($('own') as HTMLTextAreaElement).value = ''; render(true); },
   ml: a => { keepFields(); E!.ml = a; const sc = document.querySelector('.sc') as HTMLElement, x = sc ? sc.scrollLeft : 0; render(true); const s2 = document.querySelector('.sc') as HTMLElement; if (s2) s2.scrollLeft = x; },
   n: a => { keepFields(); setN(+a); render(true); }, g: a => { keepFields(); E!.g = +a; render(true); }, v: a => { keepFields(); E!.v = +a; render(true); }, f: a => { keepFields(); E!.f = a; render(true); },
   save: () => {

@@ -1,5 +1,5 @@
 name: ci
-on: { push: { branches: ['**'], paths-ignore: ['docs/**', '**.md'] }, workflow_dispatch: {} }
+on: { workflow_dispatch: {} }   # change to [push] once GitHub Actions billing is active
 concurrency: { group: 'ci-${{ github.ref }}', cancel-in-progress: true }
 permissions: { contents: read }
 jobs:

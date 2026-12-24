@@ -83,3 +83,4 @@ input::-webkit-input-placeholder,textarea::-webkit-input-placeholder{color:rgba(
 .petals i{position:absolute;top:-30px;width:15px;height:20px;border-radius:70% 0 70% 30%;opacity:.95;-webkit-animation:fall 3.4s ease-in both;animation:fall 3.4s ease-in both;pointer-events:none}
 @-webkit-keyframes fall{to{-webkit-transform:translate(26px,110vh) rotate(520deg)}}@keyframes fall{to{transform:translate(26px,110vh) rotate(520deg)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-height:480px){#art.plain b{display:none}#art.plain svg{opacity:.5}#num{font-size:44px}#txt{bottom:27%;left:18%;right:18%}#mantra.md,#mantra.lg{font-size:15px}#mantra.sm,#mantra.xs{font-size:12px;line-height:1.35;max-height:4.1em}.top{min-height:44px}#hint{display:none}.cb{width:48px;height:48px}}

@@ -1,7 +1,7 @@
 // Filled in by scripts/build.mjs from data/*.json (see data/SCHEMA.md).
 import { Phase } from './engine';
 import { Named } from './i18n';
-export interface Entity extends Named { i: string; T: string; a: string; k: number; g: string; c: string; b: string[]; A?: 1; m: [string, string, number, string?][]; P?: Phase[]; art?: [number, number]; mean?: string }
+export interface Entity extends Named { i: string; T: string; a: string; k: number; g: string; c: string; b: string[]; A?: 1; m: [string, string, number, string?, Phase[]?][]; art?: [number, number]; mean?: string }
 export interface Trad extends Named { i: string; y: string; c: string; w: { [l: string]: string }; b: string; n: number; ns: number[]; A?: 1; rev: number }
 export interface Bead extends Named { i: string; th: string }
 declare const __DATA__: { E: Entity[]; T: Trad[]; B: Bead[] };

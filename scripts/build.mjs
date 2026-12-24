@@ -9,9 +9,9 @@ const T = read('data/traditions.json'), E = [], ids = new Set(), art = JSON.pars
 for (const tr of T) for (const e of read(`data/deities/${tr.id}.json`)) {
   if (ids.has(e.id)) throw Error('duplicate id ' + e.id); ids.add(e.id);
   for (const b of e.malas || []) if (!MAT[b]) throw Error(e.id + ': unknown bead ' + b);
-  const o = { i: e.id, T: tr.id, s: e.sa, e: e.en, u: e.ur, a: e.alt || '', k: e.rank, g: e.group || '', c: e.color, b: e.malas || [], m: (e.mantras || []).filter(m => m.note !== 'diksha').map(m => [m.t, m.la || '', m.n || 108]) };
+  const o = { i: e.id, T: tr.id, s: e.sa, e: e.en, u: e.ur, a: e.alt || '', k: e.rank, g: e.group || '', c: e.color, b: e.malas || [], m: (e.mantras || []).filter(m => m.note !== 'diksha').map(m => [m.t, m.la || '', m.n || 108, m.lang || '', ...(m.phases ? [m.phases.map(p => ({ t: p.t, la: p.la || '', n: p.n }))] : [])]) };
   if (e.names && Object.keys(e.names).length) o.N = e.names; if (e.aniconic || tr.aniconic) o.A = 1; if (e.mean) o.mean = e.mean;
-  if (e.phases) o.P = e.phases.map(p => ({ t: p.t, la: p.la || '', n: p.n }));
+  for (const m of o.m) if (m[4] && m[4].reduce((a, p) => a + p.n, 0) !== m[2]) throw Error(e.id + ': phases do not add up');
   if (fs.existsSync(at('assets/deity', e.id + '.jpg'))) { o.art = (credits[e.id] && credits[e.id].focus) || [.5, .3]; }
   E.push(o);
 }
