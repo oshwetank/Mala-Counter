@@ -28,9 +28,9 @@ const cp = (a, b) => fs.existsSync(at(a)) && fs.cpSync(at(a), at(b), { recursive
 cp('web/beads', 'dist/beads'); cp('web/fonts', 'dist/fonts'); cp('web/audio', 'dist/audio');
 for (const e of E) if (e.art) { cp(`assets/deity/${e.i}.jpg`, `dist/deity/${e.i}.jpg`); cp(`assets/deity/s/${e.i}.jpg`, `dist/deity/s/${e.i}.jpg`); }
 for (const f of ['icon-192.png', 'icon-512.png', 'manifest.webmanifest']) cp('web/' + f, 'dist/' + f);
-// ---- offline copy: everything is cached on first visit
+// ---- offline copy: everything is cached on first visit, except the large pictures, which are kept once seen
 const files = []; (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); fs.statSync(p).isDirectory() ? walk(p) : files.push(path.relative(dist, p)); } })(dist);
 const h = crypto.createHash('sha1'); files.sort().forEach(f => h.update(f).update(fs.readFileSync(path.join(dist, f))));
-fs.writeFileSync(at('dist/sw.js'), fs.readFileSync(at('web/sw.js'), 'utf8').replace('__V__', h.digest('hex').slice(0, 10)).replace('__F__', JSON.stringify(['./', ...files])));
+fs.writeFileSync(at('dist/sw.js'), fs.readFileSync(at('web/sw.js'), 'utf8').replace('__V__', h.digest('hex').slice(0, 10)).replace('__F__', JSON.stringify(['./', ...files.filter(f => !/^deity\/[^\/]+\.jpg$/.test(f))])));
 const kb = n => (n / 1024).toFixed(0) + ' KB', size = f => fs.statSync(path.join(dist, f)).size;
 console.log(E.length, 'entities,', E.filter(e => e.art).length, 'with art | app.js', kb(size('app.js')), '| data.js', kb(size('data.js')), '| total', kb(files.reduce((a, f) => a + size(f), 0)));

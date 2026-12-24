@@ -16,7 +16,11 @@ def tap(p): shell('input tap %d %d' % p)
 def shot(n): open(f'shot-{n}.png', 'wb').write(subprocess.run(['adb', 'exec-out', 'screencap', '-p'], capture_output=True).stdout)
 def find_keys():
     """The kernel device that carries the volume keys. Writing to it is what the real button does; needs a rooted (google_apis) emulator image."""
-    print('root:', sh('root').strip()); time.sleep(4); sh('wait-for-device'); dev = None
+    dev = None
+    for _ in range(6):
+        print('root:', sh('root').strip()); time.sleep(5); subprocess.run(['adb', 'wait-for-device'], timeout=90)
+        if 'uid=0' in shell('id'): break
+    else: raise SystemExit('no root on this image')
     for line in shell('getevent -lp').splitlines():
         m = re.search(r'add device \d+: (\S+)', line)
         if m: dev = m.group(1)
@@ -31,7 +35,7 @@ def journal(): return re.sub(r'.*\|', '', ''.join(re.findall(r'name="j">([^<]*)<
 def number():
     shell('uiautomator dump /sdcard/u.xml'); x = shell('cat /sdcard/u.xml'); m = re.search(r'(\d+) / 108"', x); return int(m.group(1)) if m else None
 DEV = find_keys(); sdk = shell('getprop ro.build.version.sdk').strip(); print('keys on', DEV); print('SDK', sdk, shell('dumpsys package com.google.android.webview | grep versionName').strip()[:60])
-shell('settings put global heads_up_notifications_enabled 0'); shell('am start -n app.mala/.MainActivity'); time.sleep(8)
+shell('settings put global heads_up_notifications_enabled 0'); shell('settings put global hide_error_dialogs 1'); shell('am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS'); shell('am start -n app.mala/.MainActivity'); time.sleep(8)
 tap(find('हिन्दी')); time.sleep(2); shot('pick'); tap(find('शिव')); time.sleep(3)
 w, h = map(int, re.search(r'(\d+)x(\d+)', shell('wm size')).groups())
 for _ in range(5): tap((w // 2, int(h * .45))); time.sleep(.3)

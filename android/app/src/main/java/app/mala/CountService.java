@@ -85,9 +85,12 @@ public class CountService extends Service {
         foreground();
         if (PLUS.equals(a)) count(1); else if (MINUS.equals(a)) count(-1); else if (AMBIENT.equals(a)) ambient(MainActivity.ambient);
         else if (OFF.equals(a) || (counter == null && ambient == null)) { stopSelf(); return START_NOT_STICKY; }
+        // A slow phone may turn the screen off before this service exists and hears about it, so look as well as listen.
+        if (ON.equals(a)) { if (!listening) wake.acquire(10_000); look.run(); for (long t : new long[]{400, 1200, 3000, 6000}) h.postDelayed(look, t); }
         h.removeCallbacks(idle); h.postDelayed(idle, IDLE_MS);
         return START_NOT_STICKY;
     }
+    private final Runnable look = () -> { if (!((PowerManager) getSystemService(POWER_SERVICE)).isInteractive()) listen(true); };
 
     void listen(boolean on) {
         if (on == listening || (on && counter == null)) return; listening = on;

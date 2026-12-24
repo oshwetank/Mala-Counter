@@ -23,4 +23,12 @@ public class ServiceTest {
         c.get().listen(true); assertEquals(max - 1, audio.getStreamVolume(AudioManager.STREAM_MUSIC)); c.get().listen(false); assertEquals(max, audio.getStreamVolume(AudioManager.STREAM_MUSIC));
     }
     @Test @Config(sdk = {23, 30, 36}) public void startsAndStopsCleanlyOnRemoteRoute() { up(); app.sendBroadcast(new Intent(Intent.ACTION_SCREEN_OFF)); idle(); assertTrue(c.get().isListening()); }
+    /** Android 16 did this: the screen-off broadcast had already gone by when the service came up. */
+    @Test @Config(sdk = {23, 34, 36}) public void screenAlreadyOffWhenServiceStarts() {
+        Shadows.shadowOf((android.os.PowerManager) RuntimeEnvironment.getApplication().getSystemService(Context.POWER_SERVICE)).turnScreenOn(false); up(); idle(); assertTrue(c.get().isListening());
+    }
+    @Test @Config(sdk = {23, 34, 36}) public void screenGoesOffUnannounced() {
+        up(); idle(); assertFalse(c.get().isListening());
+        Shadows.shadowOf((android.os.PowerManager) app.getSystemService(Context.POWER_SERVICE)).turnScreenOn(false); Shadows.shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(2)); assertTrue(c.get().isListening());
+    }
 }
