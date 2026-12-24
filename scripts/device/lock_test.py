@@ -1,5 +1,5 @@
 """Real-device check: open the app, count by touch, lock the phone, press the hardware volume keys, unlock, compare.
-Keys go through the emulator's own hardware (adb emu event), the same path a finger takes."""
+Keys are written to the phone's own input device, below Android, so they take the same path as a finger on the button."""
 import re, subprocess, sys, time
 def sh(*a, ok=True): r = subprocess.run(['adb', *a], capture_output=True, text=True); return r.stdout + r.stderr
 def shell(c): return sh('shell', c)
@@ -11,14 +11,26 @@ def find(text, tries=20):
                 a, b, c, d = map(int, re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', n).groups())
                 if c > a and d > b: return (a + c) // 2, (b + d) // 2
         time.sleep(2)
-    shot('missing'); raise SystemExit('not on screen: ' + text)
+    print('emulator:', sh('get-state')); shot('missing'); raise SystemExit('not on screen: ' + text)
 def tap(p): shell('input tap %d %d' % p)
 def shot(n): open(f'shot-{n}.png', 'wb').write(subprocess.run(['adb', 'exec-out', 'screencap', '-p'], capture_output=True).stdout)
-def key(name): sh('emu', 'event', 'send', f'EV_KEY:KEY_{name}:1', 'EV_SYN:0:0'); time.sleep(.06); sh('emu', 'event', 'send', f'EV_KEY:KEY_{name}:0', 'EV_SYN:0:0'); time.sleep(.45)
+def find_keys():
+    """The kernel device that carries the volume keys. Writing to it is what the real button does; needs a rooted (google_apis) emulator image."""
+    print('root:', sh('root').strip()); time.sleep(4); sh('wait-for-device'); dev = None
+    for line in shell('getevent -lp').splitlines():
+        m = re.search(r'add device \d+: (\S+)', line)
+        if m: dev = m.group(1)
+        if 'KEY_VOLUMEUP' in line: return dev
+    raise SystemExit('no volume keys found: ' + shell('getevent -lp')[:1500])
+CODE = {'VOLUMEUP': 115, 'VOLUMEDOWN': 114}
+def key(name):
+    c = CODE[name]; e = shell(f'sendevent {DEV} 1 {c} 1; sendevent {DEV} 0 0 0; sleep 0.06; sendevent {DEV} 1 {c} 0; sendevent {DEV} 0 0 0').strip()
+    if e: raise SystemExit('key press refused: ' + e)
+    time.sleep(.35)
 def journal(): return re.sub(r'.*\|', '', ''.join(re.findall(r'name="j">([^<]*)<', shell('run-as app.mala cat shared_prefs/count.xml'))))
 def number():
     shell('uiautomator dump /sdcard/u.xml'); x = shell('cat /sdcard/u.xml'); m = re.search(r'(\d+) / 108"', x); return int(m.group(1)) if m else None
-sdk = shell('getprop ro.build.version.sdk').strip(); print('SDK', sdk, shell('dumpsys package com.google.android.webview | grep versionName').strip()[:60])
+DEV = find_keys(); sdk = shell('getprop ro.build.version.sdk').strip(); print('keys on', DEV); print('SDK', sdk, shell('dumpsys package com.google.android.webview | grep versionName').strip()[:60])
 shell('settings put global heads_up_notifications_enabled 0'); shell('am start -n app.mala/.MainActivity'); time.sleep(8)
 tap(find('हिन्दी')); time.sleep(2); shot('pick'); tap(find('शिव')); time.sleep(3)
 w, h = map(int, re.search(r'(\d+)x(\d+)', shell('wm size')).groups())

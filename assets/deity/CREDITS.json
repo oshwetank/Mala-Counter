@@ -1,4 +1,95 @@
 {
+ "ganesha": {
+  "title": "Ganesh himself has two wives, Riddhi and Siddhi, as in this domestic pose from the Ravi Varma Press, c.1910",
+  "artist": "Ravi Varma Press",
+  "date": "1910",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3AGanesh_himself_has_two_wives%2C_Riddhi_and_Siddhi%2C_as_in_this_domestic_pose_from_the_Ravi_Varma_Press%2C_c.1910.jpg",
+  "license": "Public domain",
+  "why_pd": "Ravi Varma Press lithograph, published c.1910 (US: before 1931; India: publication+60 / Ravi Varma d.1906)",
+  "focus": [
+   0.5,
+   0.34
+  ],
+  "tint": "#572d1a"
+ },
+ "shiva": {
+  "title": "Shankar (Shiva with Parvati, Ganesha and Nandi)",
+  "artist": "ravi varma press",
+  "date": "c. 1910s",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3AA_version_from_the_Ravi_Varma_press-_%22Shankar%2C%22_c.1910%27s.jpg",
+  "license": "Public domain",
+  "why_pd": "Ravi Varma Press lithograph, published c.1910 (US: before 1931; India: publication+60 / Ravi Varma d.1906)",
+  "focus": [
+   0.5,
+   0.25
+  ],
+  "tint": "#57371a"
+ },
+ "rama": {
+  "title": "Ramapanchayatan (Rama with Sita, Lakshmana, brothers and Hanuman)",
+  "artist": "Raja Ravi Varma",
+  "date": "before 1906",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3ARamapanchayan%2C_Raja_Ravi_Varma_%28Lithograph%29.jpg",
+  "license": "Public domain",
+  "why_pd": "Raja Ravi Varma died 1906 (India: life+60 expired 1966; US: published before 1931)",
+  "focus": [
+   0.5,
+   0.23
+  ],
+  "tint": "#57252d"
+ },
+ "hanuman": {
+  "title": "Hanuman showing Rama and Sita in his heart",
+  "artist": "Ravi Varma Press",
+  "date": "1910",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3ARavivarmapress.jpg",
+  "license": "Public domain",
+  "why_pd": "Ravi Varma Press lithograph, published c.1910 (US: before 1931; India: publication+60 / Ravi Varma d.1906)",
+  "focus": [
+   0.5,
+   0.19
+  ],
+  "tint": "#314b57"
+ },
+ "durga": {
+  "title": "Durga by Raja Ravi Varma",
+  "artist": "Raja Ravi Varma",
+  "date": "before 1906",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3ADurga_by_Raja_Ravi_Varma.jpg",
+  "license": "Public domain",
+  "why_pd": "Raja Ravi Varma died 1906 (India: life+60 expired 1966; US: published before 1931)",
+  "focus": [
+   0.5,
+   0.16
+  ],
+  "tint": "#573127"
+ },
+ "lakshmi": {
+  "title": "Raja Ravi Varma, Goddess Lakshmi, 1896",
+  "artist": "Raja Ravi Varma",
+  "date": "1896",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3ARaja_Ravi_Varma%2C_Goddess_Lakshmi%2C_1896.jpg",
+  "license": "Public domain",
+  "why_pd": "Raja Ravi Varma died 1906 (India: life+60 expired 1966; US: published before 1931)",
+  "focus": [
+   0.49,
+   0.16
+  ],
+  "tint": "#573630"
+ },
+ "saraswati": {
+  "title": "Saraswati by Raja Ravi Varma",
+  "artist": "Raja Ravi Varma",
+  "date": "1894",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3ASaraswati_by_Raja_Ravi_Varma.jpg",
+  "license": "Public domain",
+  "why_pd": "Raja Ravi Varma died 1906 (India: life+60 expired 1966; US: published before 1931)",
+  "focus": [
+   0.42,
+   0.27
+  ],
+  "tint": "#322e20"
+ },
  "green-tara": {
   "title": "Green Tara",
   "artist": "Central Tibet",
@@ -77,6 +168,32 @@
   ],
   "tint": "#57472d"
  },
+ "jesus": {
+  "title": "Jesus Christ - Hofmann",
+  "artist": "Heinrich Hofmann",
+  "date": "1884",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3AJesus_Christ_-_Hofmann.jpg",
+  "license": "Public domain",
+  "why_pd": "Heinrich Hofmann died 1911; painting 1884",
+  "focus": [
+   0.43,
+   0.27
+  ],
+  "tint": "#574737"
+ },
+ "virgin-mary": {
+  "title": "The Virgin in Prayer",
+  "artist": "Giovanni Battista Salvi da Sassoferrato",
+  "date": "1640-50",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3ASASSOFERRATO_-_Virgen_rezando_%28National_Gallery%2C_Londres%2C_1640-50%29.jpg",
+  "license": "Public domain",
+  "why_pd": "Sassoferrato died 1685; National Gallery London painting",
+  "focus": [
+   0.5,
+   0.31
+  ],
+  "tint": "#2e1f16"
+ },
  "medicine-buddha": {
   "title": "The Medicine Buddha Bhaishajyaguru With His Mandala Retinue",
   "artist": "Central Tibet",
@@ -141,5 +258,18 @@
    0.24
   ],
   "tint": "#1e262e"
+ },
+ "krishna": {
+  "title": "Krishna playing the flute (crop from Krishna and Radha)",
+  "artist": "Anonymous (British Museum popular print album 2003,1022,0.68)",
+  "date": "c. 1895",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3APopular_print%2C_album_%28BM_2003%2C1022%2C0.68%29.jpg",
+  "license": "Public domain",
+  "why_pd": "Anonymous Indian chromolithograph c.1895, published over 60 years ago (India) and before 1931 (US)",
+  "focus": [
+   0.54,
+   0.26
+  ],
+  "tint": "#455729"
  }
 }
