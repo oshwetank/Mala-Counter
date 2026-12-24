@@ -12,6 +12,7 @@ Pictures: `assets/deity/<id>.jpg`, 480x640, progressive JPEG, at most 45 KB each
 
 ## Missing: no good free picture found
 vitthal, venkateswara, ayyappa, gayatri, chhinnamasta, chamunda, khandoba, sita (alone), infant-jesus, parashurama, vamana, ik-onkar, `allah` calligraphy.
+- vitthal: one lead, [Panduranga.jpg](https://commons.wikimedia.org/wiki/File:Panduranga.jpg), painted in Tiruchirappalli 1820-25, public domain. The Commons file is only 311 px wide and the server refused the download. It needs a larger scan, or a photographer's permission for the Pandharpur image.
 - venkateswara: only a c.1910 print where the deity is about 300 px wide.
 - khandoba, gayatri: only small scans, undated or dated loosely.
 - parashurama, vamana: free Ravi Varma prints exist (`Parashurama with axe.jpg`, `Vamana — Raja Ravi Varma.jpg`) but are about 460 px wide and were not downloaded because of the rate limit.
@@ -28,6 +29,7 @@ vitthal, venkateswara, ayyappa, gayatri, chhinnamasta, chamunda, khandoba, sita 
 - lakshmi-narayan is Vishnu resting on Shesha, with Lakshmi beside him and Brahma above.
 - krishna is cropped from a Radha-Krishna print; Radha's arm shows at the right edge.
 - kali, tara and hanuman include severed heads or blood, as their iconography requires.
+- tripura-bhairavi has a few small black specks from the original print.
 - manjushri is the four-armed form with bow and arrow; the title is the museum's.
 - mahavira is a manuscript page with old losses at the top.
 - surya is small and dark red in a mandala of 1379.
