@@ -12,7 +12,7 @@ for (const tr of T) for (const e of read(`data/deities/${tr.id}.json`)) {
   const o = { i: e.id, T: tr.id, s: e.sa, e: e.en, u: e.ur, a: e.alt || '', k: e.rank, g: e.group || '', c: e.color, b: e.malas || [], m: (e.mantras || []).filter(m => m.note !== 'diksha').map(m => [m.t, m.la || '', m.n || 108, m.lang || '', ...(m.phases ? [m.phases.map(p => ({ t: p.t, la: p.la || '', n: p.n }))] : [])]) };
   if (e.names && Object.keys(e.names).length) o.N = e.names; if (e.aniconic || tr.aniconic) o.A = 1; if (e.mean) o.mean = e.mean;
   for (const m of o.m) if (m[4] && m[4].reduce((a, p) => a + p.n, 0) !== m[2]) throw Error(e.id + ': phases do not add up');
-  if (fs.existsSync(at('assets/deity', e.id + '.jpg'))) { o.art = (credits[e.id] && credits[e.id].focus) || [.5, .3]; }
+  if (fs.existsSync(at('assets/deity', e.id + '.jpg'))) { const c = credits[e.id]; if (c && c.license && c.source_url && fs.existsSync(at('assets/deity/s', e.id + '.jpg'))) o.art = c.focus || [.5, .3]; else console.warn('left out, no licence record or thumbnail:', e.id); }
   E.push(o);
 }
 const trads = T.map(t => ({ i: t.id, s: t.sa, e: t.en, u: t.ur, N: t.names, y: t.symbol, c: t.color, w: t.terms.count, b: t.defaultMala, n: t.defaultBeads, ns: t.counts, rev: t.rounds === 'reverse' ? 1 : 0, ...(t.aniconic ? { A: 1 } : {}) }));
