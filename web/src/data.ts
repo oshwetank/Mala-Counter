@@ -1,0 +1,15 @@
+// Filled in by scripts/build.mjs from data/*.json (see data/SCHEMA.md).
+import { Phase } from './engine';
+import { Named } from './i18n';
+export interface Entity extends Named { i: string; T: string; a: string; k: number; g: string; c: string; b: string[]; A?: 1; m: [string, string, number, string?][]; P?: Phase[]; art?: [number, number]; mean?: string }
+export interface Trad extends Named { i: string; y: string; c: string; w: { [l: string]: string }; b: string; n: number; ns: number[]; A?: 1; rev: number }
+export interface Bead extends Named { i: string; th: string }
+declare const __DATA__: { E: Entity[]; T: Trad[]; B: Bead[] };
+const X = __DATA__;
+export const ENT = X.E, TRAD = X.T, BEADS = X.B;
+const ix: { [id: string]: Entity } = {}, tx: { [id: string]: Trad } = {}, bx: { [id: string]: Bead } = {};
+ENT.forEach(e => { ix[e.i] = e; }); TRAD.forEach(e => { tx[e.i] = e; }); BEADS.forEach(e => { bx[e.i] = e; });
+const NONE: Entity = { i: '', T: 'other', s: 'माला', e: 'Mala', u: 'تسبیح', a: '', k: 9, g: '', c: '#37423a', b: ['chandan'], m: [['', '', 108]] };
+export const ent = (id: string): Entity => ix[id] || NONE;
+export const trad = (id: string): Trad => tx[id] || tx.other;
+export const bead = (id: string): Bead => bx[id] || BEADS[0];

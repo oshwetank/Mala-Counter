@@ -1,0 +1,36 @@
+// web/ + data/ + assets/ -> dist/ : ES5 script, one page, no framework, no network needed after install.
+import { build } from 'esbuild'; import ts from 'typescript'; import fs from 'fs'; import path from 'path'; import crypto from 'crypto'; import { fileURLToPath } from 'url';
+import MAT from './materials.mjs';
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), at = (...a) => path.join(root, ...a), read = f => JSON.parse(fs.readFileSync(at(f), 'utf8'));
+const dist = at('dist'); fs.rmSync(dist, { recursive: true, force: true }); fs.mkdirSync(at('dist/deity/s'), { recursive: true });
+const credits = fs.existsSync(at('assets/deity/CREDITS.json')) ? read('assets/deity/CREDITS.json') : {};
+// ---- data
+const T = read('data/traditions.json'), E = [], ids = new Set(), art = JSON.parse(fs.existsSync(at('data/art-map.json')) ? fs.readFileSync(at('data/art-map.json')) : '{}');
+for (const tr of T) for (const e of read(`data/deities/${tr.id}.json`)) {
+  if (ids.has(e.id)) throw Error('duplicate id ' + e.id); ids.add(e.id);
+  for (const b of e.malas || []) if (!MAT[b]) throw Error(e.id + ': unknown bead ' + b);
+  const o = { i: e.id, T: tr.id, s: e.sa, e: e.en, u: e.ur, a: e.alt || '', k: e.rank, g: e.group || '', c: e.color, b: e.malas || [], m: (e.mantras || []).filter(m => m.note !== 'diksha').map(m => [m.t, m.la || '', m.n || 108]) };
+  if (e.names && Object.keys(e.names).length) o.N = e.names; if (e.aniconic || tr.aniconic) o.A = 1; if (e.mean) o.mean = e.mean;
+  if (e.phases) o.P = e.phases.map(p => ({ t: p.t, la: p.la || '', n: p.n }));
+  if (fs.existsSync(at('assets/deity', e.id + '.jpg'))) { o.art = (credits[e.id] && credits[e.id].focus) || [.5, .3]; }
+  E.push(o);
+}
+const trads = T.map(t => ({ i: t.id, s: t.sa, e: t.en, u: t.ur, N: t.names, y: t.symbol, c: t.color, w: t.terms.count, b: t.defaultMala, n: t.defaultBeads, ns: t.counts, rev: t.rounds === 'reverse' ? 1 : 0, ...(t.aniconic ? { A: 1 } : {}) }));
+const beads = read('data/malas.json').filter(b => MAT[b.id]).map(b => ({ i: b.id, s: b.sa, e: b.en, u: b.ur, N: b.names || {}, th: MAT[b.id].thread }));
+fs.writeFileSync(at('dist/data.js'), 'var __DATA__=' + JSON.stringify({ E, T: trads, B: beads }) + ';');
+// ---- script: TypeScript lowers to ES5 for the WebViews of 2015, esbuild bundles and minifies
+await build({ entryPoints: [at('web/src/main.ts')], bundle: true, minify: true, target: 'es5', charset: 'utf8', outfile: at('dist/app.js'), legalComments: 'none',
+  plugins: [{ name: 'es5', setup(b) { b.onLoad({ filter: /\.ts$/ }, a => ({ loader: 'js', contents: ts.transpileModule(fs.readFileSync(a.path, 'utf8'), { compilerOptions: { target: 'ES5', module: 'ESNext' } }).outputText.replace('__VERSION__', read('package.json').version) })); } }] });
+const css = await build({ entryPoints: [at('web/app.css')], minify: true, write: false });
+fs.writeFileSync(at('dist/index.html'), fs.readFileSync(at('web/index.html'), 'utf8').replace('/*CSS*/', () => css.outputFiles[0].text.trim()));
+// ---- pictures
+const cp = (a, b) => fs.existsSync(at(a)) && fs.cpSync(at(a), at(b), { recursive: true, filter: f => !/\.(json|md)$/.test(f) });
+cp('web/beads', 'dist/beads'); cp('web/fonts', 'dist/fonts'); cp('web/audio', 'dist/audio');
+for (const e of E) if (e.art) { cp(`assets/deity/${e.i}.jpg`, `dist/deity/${e.i}.jpg`); cp(`assets/deity/s/${e.i}.jpg`, `dist/deity/s/${e.i}.jpg`); }
+for (const f of ['icon-192.png', 'icon-512.png', 'manifest.webmanifest']) cp('web/' + f, 'dist/' + f);
+// ---- offline copy: everything is cached on first visit
+const files = []; (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); fs.statSync(p).isDirectory() ? walk(p) : files.push(path.relative(dist, p)); } })(dist);
+const h = crypto.createHash('sha1'); files.sort().forEach(f => h.update(f).update(fs.readFileSync(path.join(dist, f))));
+fs.writeFileSync(at('dist/sw.js'), fs.readFileSync(at('web/sw.js'), 'utf8').replace('__V__', h.digest('hex').slice(0, 10)).replace('__F__', JSON.stringify(['./', ...files])));
+const kb = n => (n / 1024).toFixed(0) + ' KB', size = f => fs.statSync(path.join(dist, f)).size;
+console.log(E.length, 'entities,', E.filter(e => e.art).length, 'with art | app.js', kb(size('app.js')), '| data.js', kb(size('data.js')), '| total', kb(files.reduce((a, f) => a + size(f), 0)));

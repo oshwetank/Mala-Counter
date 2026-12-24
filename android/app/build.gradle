@@ -1,0 +1,21 @@
+plugins { id 'com.android.application' }
+// No libraries at all: only the Android framework. That keeps the APK small and the code auditable.
+android {
+    namespace 'app.mala'
+    compileSdk 36
+    defaultConfig { applicationId 'app.mala'; minSdk 21; targetSdk 36; versionCode 1; versionName '0.1.0' }
+    signingConfigs {
+        release {
+            def ks = System.getenv('MALA_KEYSTORE')
+            if (ks) { storeFile file(ks); storePassword System.getenv('MALA_KEYSTORE_PASS'); keyAlias System.getenv('MALA_KEY_ALIAS') ?: 'mala'; keyPassword System.getenv('MALA_KEYSTORE_PASS') }
+        }
+    }
+    buildTypes { release { minifyEnabled true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'rules.pro'; signingConfig System.getenv('MALA_KEYSTORE') ? signingConfigs.release : signingConfigs.debug } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    lint { abortOnError true; disable 'GoogleAppIndexingWarning', 'SetJavaScriptEnabled', 'OldTargetApi', 'GradleDependency', 'AndroidGradlePluginVersion' }
+    testOptions { unitTests.returnDefaultValues = true }
+}
+dependencies { testImplementation 'junit:junit:4.13.2'; testImplementation 'org.robolectric:robolectric:4.16' }
+tasks.register('web', Copy) { from '../../dist'; into 'src/main/assets/www'; exclude 'sw.js', 'icon-*', 'manifest.webmanifest'
+    doFirst { if (!file('../../dist/index.html').exists()) throw new GradleException('Run "npm run build" first') } }
+preBuild.dependsOn 'web'

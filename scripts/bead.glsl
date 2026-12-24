@@ -4,8 +4,8 @@ uniform float uSeed;
 uniform int uShape;      // 0 sphere 1 rudraksha 2 seed 3 disc 4 knot 5 teardrop 6 turned(tulsi) 7 facet
 uniform int uSurf;       // 0 polished stone 1 wood 2 glass/crystal 3 pearl 4 rudraksha 5 metal 6 matte root 7 wool 8 porous lava 9 seed-spots
 uniform vec3 uA, uB, uC;
-uniform float uGloss;
-uniform vec2 uRes;
+uniform float uGloss, uVein, uAlpha;
+uniform vec2 uRes; uniform float uGrain;
 
 float h1(vec3 p){ p=fract(p*.3183099+vec3(.1,.17,.13)); p*=17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
 float ns(vec3 x){ vec3 i=floor(x),f=fract(x); f=f*f*(3.-2.*f);
@@ -26,10 +26,10 @@ float map(vec3 p){
   if(uShape==1){
     float r=length(q*vec3(1.07,1.,1.)); d=r-R*.94;
     vec3 u=q/max(r,.001);
-    vec2 c=cell(u*4.3+uSeed*13.); float ridge=smoothstep(.02,.42,c.y-c.x);
+    vec2 c=cell(u*3.1+.35*vec3(fbm(u*6.),fbm(u*6.+9.),fbm(u*6.+4.))+uSeed*13.); float ridge=smoothstep(.0,.62,c.y-c.x); ridge=ridge*ridge*(3.-2.*ridge);
     float w=fbm(u*7.+uSeed*5.);
     float g=groove(q); float gg=smoothstep(.0,.13,g);
-    d-= .085*ridge*gg + .05*(w-.5);
+    d-= .115*ridge*gg + .07*(w-.5) + .018*(fbm(u*22.)-.5);
     d+= .075*(1.-smoothstep(.0,.055,g));
     float hole=length(q.yz); d=max(d,.10-hole-.02*w); d+= .10*smoothstep(.34,.05,hole);
     return d*.55;
@@ -38,7 +38,7 @@ float map(vec3 p){
   else if(uShape==3){ vec2 e=vec2(abs(q.x)-.20,length(q.yz)-.66); d=length(max(e,0.))-.16+min(max(e.x,e.y),0.); }
   else if(uShape==4){ float a=atan(q.z,q.y); d=length(q*vec3(1.05,1.,1.))-R*.86; float t=sin(a*4.+q.x*9.)*sin(a*4.-q.x*9.); d-=.075*t+.02*sin((a*9.+q.x*30.)); return d*.5; }
   else if(uShape==5){ vec3 s=q; s.yz*=1.+.38*(s.x+.1); d=length(s*vec3(.93,1.10,1.10))-R; d=d*.8; }
-  else if(uShape==6){ float l=length(q.yz); float prof=.74*sqrt(max(0.,1.-pow(abs(q.x)/.80,3.2)))+.012*sin(q.x*46.)+.03*(fbm(q*3.+uSeed*11.)-.5); d=(l-prof)*.6; d=max(d,abs(q.x)-.70); }
+  else if(uShape==6){ float l=length(q.yz); float prof=.76*sqrt(max(0.,1.-pow(abs(q.x)/.80,2.5)))+.006*sin(q.x*46.)+.03*(fbm(q*3.+uSeed*11.)-.5); d=(l-prof)*.6; d=max(d,abs(q.x)-.70); }
   else if(uShape==7){ d=length(q)-R; vec3 u=normalize(q); float m=-1.; 
     for(int i=0;i<4;i++){ float fi=float(i); float la=-.95+fi*.633; for(int j=0;j<8;j++){ float an=(float(j)+.5*mod(fi,2.))*.7854; vec3 n=normalize(vec3(sin(la),cos(la)*cos(an),cos(la)*sin(an))); m=max(m,dot(q,n)); } } d=max(d,m-.755); }
   else d=length(q)-R;
@@ -55,15 +55,15 @@ vec3 env(vec3 d){ float up=d.y*.5+.5; vec3 c=mix(vec3(.10,.075,.06),vec3(.34,.35
   float s=smoothstep(.90,.99,dot(d,normalize(vec3(.85,.25,.35)))); c+=s*vec3(.5,.62,.8); 
   c+=vec3(.42,.25,.12)*smoothstep(.1,-.9,d.y); return c; }
 vec3 albedo(vec3 q,vec3 p){
-  if(uSurf==4){ vec3 u=normalize(q); vec2 c=cell(u*4.3+uSeed*13.); float ridge=smoothstep(.02,.42,c.y-c.x); float g=groove(q);
+  if(uSurf==4){ vec3 u=normalize(q); vec2 c=cell(u*3.1+.35*vec3(fbm(u*6.),fbm(u*6.+9.),fbm(u*6.+4.))+uSeed*13.); float ridge=smoothstep(.0,.62,c.y-c.x); float g=groove(q);
      vec3 a=mix(uB,uA,ridge*.8+.2*fbm(u*9.)); a=mix(uB*.45,a,smoothstep(.0,.08,g)); return mix(a,uC,.35*ridge*smoothstep(.5,.8,fbm(u*4.+uSeed))); }
-  if(uSurf==1){ float g=fbm(vec3(q.x*1.6+uSeed*9.,length(q.yz+vec2(.45,.2))*11.,uSeed*7.)+.8*fbm(q*2.)); float f=fbm(q*vec3(5.,38.,38.)); return mix(mix(uB,uA,smoothstep(.25,.75,g)),uC,.35*smoothstep(.55,.8,f)); }
+  if(uSurf==1){ float g=fbm(vec3(q.x*1.6+uSeed*9.,length(q.yz+vec2(.9,.4))*uGrain,uSeed*7.)+.8*fbm(q*2.)); float f=fbm(q*vec3(5.,38.,38.)); return mix(mix(uB,uA,smoothstep(.25,.75,g)),uC,.35*smoothstep(.55,.8,f)); }
   if(uSurf==9){ float s=0.; vec2 c=cell(q*7.+uSeed*8.); s=1.-smoothstep(.10,.24,c.x); vec3 b=mix(uA,uB,fbm(q*3.+uSeed)*.7); return mix(b,uC,s*.85); }
   if(uSurf==7){ return mix(uB,uA,fbm(q*18.)); }
   if(uSurf==8) return mix(uB,uA,fbm(q*6.));
   if(uSurf==6) return mix(uB,uA,smoothstep(.3,.7,fbm(q*5.+uSeed*3.)))*(.85+.3*fbm(q*24.));
   float v=fbm(q*2.2+uSeed*9.+1.6*fbm(q*2.+uSeed)); vec3 a=mix(uB,uA,smoothstep(.3,.68,v));
-  float vein=smoothstep(.035,.0,abs(fbm(q*3.+uSeed*5.)-.5)); return mix(a,uC,vein*.65);
+  float vein=smoothstep(.035,.0,abs(fbm(q*3.+uSeed*5.)-.5)); return mix(a,uC,vein*uVein);
 }
 void main(){
   vec4 sum=vec4(0.);
@@ -84,7 +84,7 @@ void main(){
     if(uSurf==2){ // light crosses the bead and pools on the far side; background shows inverted
       vec3 rf=refract(rd,n,1./1.54); vec3 q2=p+rf*1.35; float in1=fbm(obj(q2)*2.+uSeed*8.);
       float caus=pow(max(dot(normalize(q2),-L),0.),3.)*2.4; vec3 back=env(-refract(rf,-normalize(q2),1.2)+vec3(0,.001,0));
-      col=a*(.30+.55*back+caus*vec3(1.2,1.1,.95)+.35*smoothstep(.45,.7,in1)); col*=mix(.55,1.,ao); gl=1.;
+      col=a*(.30+.55*back+caus*vec3(1.2,1.1,.95)+.30*smoothstep(.45,.75,in1)); col*=mix(.55,1.,ao); gl=1.;
       col*=1.-.45*pow(1.-max(dot(n,v),0.),2.5);
     } else if(uSurf==3){ vec3 ir=.5+.5*cos(6.283*(dot(n,v)*1.1+vec3(0.,.33,.67))); col=a*(amb+vec3(1.55,1.4,1.25)*wrap)+a*ir*.10; }
     else if(uSurf==5){ col=a*env(r)*1.1+a*.25; fr=0.; }
@@ -94,7 +94,7 @@ void main(){
     if(gl<.5) col+=gl*.35*vec3(1.,.9,.8)*pow(max(dot(n,H),0.),14.)*sh;
     float hole=length(q.yz); if(uShape!=1) col*=mix(.12,1.,smoothstep(.05,.13,hole)); else col*=mix(.2,1.,smoothstep(.10,.20,hole));
     col=col*(1.+col*.12)/(1.+col*.62); col=pow(max(col,0.),vec3(1./2.2));
-    sum+=vec4(col,1.);
+    float al=mix(1.,uAlpha,pow(max(dot(n,v),0.),.6)*(1.-clamp(dot(col,vec3(.33))-.35,0.,1.))); sum+=vec4(col*al,al);
   }
   gl_FragColor=vec4(sum.rgb/4.,sum.a/4.); // premultiplied
 }

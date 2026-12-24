@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>माला</title>
+<meta name="description" content="माला · Mala · তসবিহ · تسبیح">
+<meta name="theme-color" content="#5a2413">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="माला">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>/*CSS*/</style><style id="theme"></style></head>
+<body>
+<div id="app">
+  <div id="count">
+    <div class="top"><button class="tb" id="amb" aria-label="♪"></button><h1 id="title"></h1><button class="tb" id="edit" data-a="edit:"></button></div>
+    <div id="stage" role="button" tabindex="0">
+      <div id="art"></div><div id="fade"></div>
+      <div id="txt"><div id="num" aria-live="off"></div><div id="mantra"></div><div id="rounds"></div></div>
+      <canvas id="beads"></canvas>
+      <div id="hint"></div>
+      <button class="cb" id="undo" data-a="undo"></button><button class="cb" id="pocket" data-a="dark"></button>
+    </div>
+  </div>
+  <div id="view"></div>
+  <div id="nav"></div>
+</div>
+<div id="dark"><div id="dnum"></div><div id="dhint"></div></div>
+<div id="dlg"></div><div id="toast" role="status"></div>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>

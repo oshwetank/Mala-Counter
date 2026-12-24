@@ -15,7 +15,7 @@ fs.mkdirSync(path.join(root, 'web/beads'), { recursive: true });
 const out = {};
 await Promise.all([0, 1, 2, 3].map(async w => {
   const p = await b.newPage(); await p.setContent('<canvas id=c></canvas>');
-  p.on('console', m => console.log(m.text()));
+  p.on('console', m => /GL Driver/.test(m.text()) || console.log(m.text()));
   for (const id of ids.filter((_, i) => i % 4 === w)) {
     const url = await p.evaluate(({ frag, m, SIZE, FRAMES, id }) => {
       const c = document.createElement('canvas'); c.width = c.height = SIZE;
@@ -31,7 +31,7 @@ await Promise.all([0, 1, 2, 3].map(async w => {
         g.viewport(0, 0, SIZE, SIZE); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT);
         g.uniform1f(U('uRot'), f / FRAMES * Math.PI * 2); g.uniform1f(U('uSeed'), .37); g.uniform1i(U('uShape'), m.shape); g.uniform1i(U('uSurf'), m.surf);
         const a = id === 'navaratna' ? nava[f][0] : m.a, bb = id === 'navaratna' ? nava[f][1] : m.b;
-        g.uniform3fv(U('uA'), hex(a)); g.uniform3fv(U('uB'), hex(bb)); g.uniform3fv(U('uC'), hex(m.c)); g.uniform1f(U('uGloss'), m.gloss); g.uniform2f(U('uRes'), SIZE, SIZE);
+        g.uniform3fv(U('uA'), hex(a)); g.uniform3fv(U('uB'), hex(bb)); g.uniform3fv(U('uC'), hex(m.c)); g.uniform1f(U('uGloss'), m.gloss); g.uniform1f(U('uVein'), m.vein); g.uniform1f(U('uAlpha'), m.alpha); g.uniform1f(U('uGrain'), m.grain); g.uniform2f(U('uRes'), SIZE, SIZE);
         g.drawArrays(g.TRIANGLES, 0, 3); x.drawImage(c, f * SIZE, 0);
       }
       return strip.toDataURL('image/webp', .82);
