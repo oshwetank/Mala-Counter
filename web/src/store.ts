@@ -39,12 +39,24 @@ export function takeJournal(id: string, journal: string): number {
   return n;
 }
 export function exportAll(): string { const o: any = { app: 'mala', v: 1 }; const l = ls()!; keys('').forEach(k => { o[k] = l.getItem('m.' + k); }); return JSON.stringify(o); }
+const WORD = /^[\w-]{0,60}$/, KEY = /^m\.(s|p\.[\w-]{1,60}|l\.\d{6}|i\.[\w-]{1,60})$/;
+/** A backup is a file from outside: anything that is not exactly our own shape is refused, because parts of it end up in the page. */
+function sound(k: string, v: any): boolean {
+  if (typeof v !== 'string') return false;
+  if (k.charAt(0) === 'i') return /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(v);
+  const o = JSON.parse(v); if (!o || typeof o !== 'object') return false;
+  const words = (a: any[]) => a.every(x => x === undefined || (typeof x === 'string' && WORD.test(x))), nums = (a: any[]) => a.every(x => x === undefined || (typeof x === 'number' && isFinite(x)));
+  if (k === 's') return words([o.lang, o.trad, o.amb, o.cur]) && nums([o.dig, o.snd, o.vib, o.vol, o.swap, o.lock, o.jr, o.seen]) && (!o.fs || (Array.isArray(o.fs) && o.fs.every((f: any) => words([f.id]) && nums([f.ic]) && typeof f.nm === 'string')));
+  if (k.charAt(0) === 'p') return 'p.' + o.id === k && Array.isArray(o.d) && words(o.d.concat([o.ml, o.f, o.im])) && nums([o.n, o.g, o.v, o.p, o.r, o.c, o.u, o.x, o.ph]) && o.n > 0 && typeof o.t === 'string' && (!o.la || typeof o.la === 'string') && (!o.nm || typeof o.nm === 'string');
+  for (const d in o) { if (!/^\d{8}$/.test(d)) return false; for (const id in o[d]) if (!WORD.test(id) || !Array.isArray(o[d][id]) || !nums(o[d][id])) return false; }
+  return true;
+}
+/** All or nothing: if the phone refuses a write half-way, the old data comes back. */
 export function importAll(text: string): boolean {
-  try {
-    const o = JSON.parse(text); if (o.app !== 'mala' || !o.s) return false;
-    for (const k in o) if (/^(s$|[pli]\.)/.test(k) && typeof o[k] === 'string') { if (!/^i\./.test(k)) JSON.parse(o[k]); }
-    const l = ls()!; keys('').forEach(k => l.removeItem('m.' + k));
-    for (const k in o) if (/^(s$|[pli]\.)/.test(k) && typeof o[k] === 'string') l.setItem('m.' + k, o[k]);
-    load(); return true;
-  } catch (e) { return false; }
+  let o: any; const l = ls(); if (!l) return false;
+  try { o = JSON.parse(text); if (o.app !== 'mala' || !o.s) return false; for (const k in o) if (k !== 'app' && k !== 'v' && (!KEY.test('m.' + k) || !sound(k, o[k]))) return false; } catch (e) { return false; }
+  const old: { [k: string]: string } = {}, wipe = () => keys('').forEach(k => l.removeItem('m.' + k)); keys('').forEach(k => { old[k] = l.getItem('m.' + k)!; });
+  let ok = true;
+  try { wipe(); for (const k in o) if (k !== 'app' && k !== 'v') l.setItem('m.' + k, o[k]); } catch (e) { ok = false; wipe(); for (const k in old) l.setItem('m.' + k, old[k]); }
+  load(); return ok;
 }

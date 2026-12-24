@@ -13,7 +13,7 @@ android {
     buildTypes { release { minifyEnabled true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'rules.pro'; signingConfig System.getenv('MALA_KEYSTORE') ? signingConfigs.release : signingConfigs.debug } }
     compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
     lint { abortOnError true; disable 'GoogleAppIndexingWarning', 'SetJavaScriptEnabled', 'OldTargetApi', 'GradleDependency', 'AndroidGradlePluginVersion' }
-    testOptions { unitTests.all { systemProperty 'robolectric.dependency.repo.url', 'https://maven-central.storage-download.googleapis.com/maven2/' } }
+    testOptions { unitTests.includeAndroidResources = true; unitTests.all { systemProperty 'robolectric.dependency.repo.url', 'https://maven-central.storage-download.googleapis.com/maven2/' } }
 }
 dependencies { testImplementation 'junit:junit:4.13.2'; testImplementation 'org.robolectric:robolectric:4.16' }
 tasks.register('web', Copy) { from '../../dist'; into 'src/main/assets/www'; exclude 'sw.js', 'icon-*', 'manifest.webmanifest'

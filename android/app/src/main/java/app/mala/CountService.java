@@ -109,14 +109,16 @@ public class CountService extends Service {
 
     /* ---- Android 12-15: read each volume step, then put it back ---- */
     private int restoreTo;
-    @SuppressLint("UnspecifiedRegisterReceiverFlag") private void watchVolume() {
+    @android.annotation.TargetApi(31) @SuppressLint("UnspecifiedRegisterReceiverFlag") private void watchVolume() {
         int max = audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC); restoreTo = audio.getStreamVolume(AudioManager.STREAM_MUSIC);
         base = Math.max(1, Math.min(max - 1, restoreTo)); if (base != restoreTo) setVolume(base);   // room to move both ways
         int rate = 8000, frames = rate;
+        try {   // a phone that refuses the silent track must not lose the count
         silence = new AudioTrack.Builder().setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
             .setAudioFormat(new AudioFormat.Builder().setSampleRate(rate).setEncoding(AudioFormat.ENCODING_PCM_16BIT).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
             .setTransferMode(AudioTrack.MODE_STATIC).setBufferSizeInBytes(frames * 2).build();
         silence.write(new short[frames], 0, frames); silence.setLoopPoints(0, frames, -1); silence.play();
+        } catch (RuntimeException e) { android.util.Log.w("mala", "no silent track", e); }
         // The broadcast arrives per step; the matching settings entry is written half a second late and would merge quick presses.
         volumeWatch = new BroadcastReceiver() { @Override public void onReceive(Context c, Intent i) {
             if (i.getIntExtra("android.media.EXTRA_VOLUME_STREAM_TYPE", -1) != AudioManager.STREAM_MUSIC) return;
