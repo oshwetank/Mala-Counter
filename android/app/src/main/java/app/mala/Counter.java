@@ -30,8 +30,8 @@ final class Counter {
         return BEAD;
     }
 
-    /** Reads a media-volume change as a key press: only steps away from the resting level are presses, steps towards it are our own reset. */
-    static int volumeStep(int prev, int now, int base) { return Math.abs(now - base) > Math.abs(prev - base) ? (now > prev ? 1 : -1) : 0; }
+    /** The media volume moved by `moved` steps since it was read `gap` ms ago: how many separate presses can that be? A held key moves it faster than fingers do. */
+    static int presses(int moved, long gap) { int most = (int) Math.max(1, gap / BOUNCE_MS); return Math.max(-most, Math.min(most, moved)); }
 
     /** Android 12L-15 hand volume keys to a "remote" session only if it owns a routing session (AOSP MediaSessionRecord.canHandleVolumeKey). Some Android 12 builds already do. */
     static boolean remoteVolumeWorks(int sdk) { return sdk < 31 || sdk >= 36; }

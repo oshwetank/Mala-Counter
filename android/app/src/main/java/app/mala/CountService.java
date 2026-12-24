@@ -29,6 +29,7 @@ import android.os.HandlerThread;
 import android.os.IBinder;
 import android.os.Looper;
 import android.os.PowerManager;
+import android.os.SystemClock;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 
@@ -50,12 +51,12 @@ public class CountService extends Service {
     final HandlerThread keys = new HandlerThread("keys");
     private MediaSession session; private AudioManager audio; private PowerManager.WakeLock wake;
     private AudioTrack silence; private MediaPlayer ambient; private String ambientName = "";
-    private BroadcastReceiver volumeWatch; private volatile int base; private boolean listening;
+    private Handler timer; private volatile boolean watching; private volatile int base, seen; private volatile long readAt; private boolean listening;
     private final Runnable idle = this::stopSelf;
 
     private final BroadcastReceiver screen = new BroadcastReceiver() {
         @Override public void onReceive(Context c, Intent i) {
-            if (Intent.ACTION_SCREEN_OFF.equals(i.getAction())) { if (MainActivity.lastSeen + 3000 > android.os.SystemClock.elapsedRealtime() || MainActivity.visible || listening) listen(true); }
+            if (Intent.ACTION_SCREEN_OFF.equals(i.getAction())) { if (MainActivity.lastSeen + 3000 > SystemClock.elapsedRealtime() || MainActivity.visible || listening) listen(true); }
             else if (Intent.ACTION_USER_PRESENT.equals(i.getAction())) h.postDelayed(() -> { if (!MainActivity.visible) { if (ambient == null) stopSelf(); else listen(false); } }, 1500);
         }
     };
@@ -69,7 +70,7 @@ public class CountService extends Service {
 
     @SuppressLint("UnspecifiedRegisterReceiverFlag") // both are protected system broadcasts
     @Override public void onCreate() {
-        running = true; keys.start(); audio = (AudioManager) getSystemService(AUDIO_SERVICE);
+        running = true; keys.start(); timer = new Handler(keys.getLooper()); audio = (AudioManager) getSystemService(AUDIO_SERVICE);
         wake = ((PowerManager) getSystemService(POWER_SERVICE)).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "mala:count"); wake.setReferenceCounted(false);
         session = new MediaSession(this, "mala");
         session.setFlags(MediaSession.FLAG_HANDLES_MEDIA_BUTTONS | MediaSession.FLAG_HANDLES_TRANSPORT_CONTROLS);
@@ -79,7 +80,7 @@ public class CountService extends Service {
             @Override public void onPlay() { h.post(() -> count(1)); }
             @Override public void onPause() { h.post(() -> count(1)); }
             @Override public void onStop() { stopSelf(); }
-        }, new Handler(keys.getLooper()));
+        }, timer);
         IntentFilter f = new IntentFilter(Intent.ACTION_SCREEN_OFF); f.addAction(Intent.ACTION_USER_PRESENT); registerReceiver(screen, f);
     }
 
@@ -108,14 +109,15 @@ public class CountService extends Service {
 
     private void release() {
         session.setActive(false);
-        if (volumeWatch != null) { unregisterReceiver(volumeWatch); volumeWatch = null; setVolume(restoreTo); }
+        if (watching) { watching = false; timer.removeCallbacks(read); setVolume(restoreTo); }
         if (silence != null) { try { silence.stop(); } catch (IllegalStateException e) { /* never started */ } silence.release(); silence = null; }
         if (wake.isHeld()) wake.release();
     }
 
     /* ---- Android 12-15: read each volume step, then put it back ---- */
     private int restoreTo;
-    @android.annotation.TargetApi(31) @SuppressLint("UnspecifiedRegisterReceiverFlag") private void watchVolume() {
+    @android.annotation.TargetApi(31) private void watchVolume() {
+        watching = true;
         int max = audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC); restoreTo = audio.getStreamVolume(AudioManager.STREAM_MUSIC);
         base = Math.max(1, Math.min(max - 1, restoreTo)); if (base != restoreTo) setVolume(base);   // room to move both ways
         int rate = 8000, frames = rate;
@@ -125,14 +127,20 @@ public class CountService extends Service {
             .setTransferMode(AudioTrack.MODE_STATIC).setBufferSizeInBytes(frames * 2).build();
         silence.write(new short[frames], 0, frames); silence.setLoopPoints(0, frames, -1); silence.play();
         } catch (RuntimeException e) { android.util.Log.w("mala", "no silent track", e); }
-        // The broadcast arrives per step; the matching settings entry is written half a second late and would merge quick presses.
-        volumeWatch = new BroadcastReceiver() { @Override public void onReceive(Context c, Intent i) {
-            if (i.getIntExtra("android.media.EXTRA_VOLUME_STREAM_TYPE", -1) != AudioManager.STREAM_MUSIC) return;
-            int d = Counter.volumeStep(i.getIntExtra("android.media.EXTRA_PREV_VOLUME_STREAM_VALUE", base), i.getIntExtra("android.media.EXTRA_VOLUME_STREAM_VALUE", base), base);
-            long t = System.currentTimeMillis(); if (d != 0) { setVolume(base); h.post(() -> key(d, t)); }
-        } };
-        registerReceiver(volumeWatch, new IntentFilter("android.media.VOLUME_CHANGED_ACTION"), null, new Handler(keys.getLooper()));
+        seen = audio.getStreamVolume(AudioManager.STREAM_MUSIC); readAt = SystemClock.elapsedRealtime(); timer.postDelayed(read, READ_MS);
     }
+    /**
+     * Android 14+ merges and postpones its "volume changed" broadcast for apps in the background (AudioService: MOST_RECENT, UNTIL_ACTIVE), so presses
+     * would vanish. The volume itself is always true, so it is read ten times a second for as long as the phone is locked.
+     */
+    private static final long READ_MS = 100;
+    private final Runnable read = new Runnable() { @Override public void run() {
+        if (!watching) return;
+        long now = SystemClock.elapsedRealtime(), t = System.currentTimeMillis(); int v = audio.getStreamVolume(AudioManager.STREAM_MUSIC), d = Counter.presses(v - seen, now - readAt); readAt = now;
+        if (v != seen) { setVolume(base); seen = audio.getStreamVolume(AudioManager.STREAM_MUSIC); }   // `seen` and not `base`: a phone that refuses the reset must not count for ever
+        for (int k = Math.abs(d); k > 0; k--) { final long at = t - (k - 1) * Counter.BOUNCE_MS; h.post(() -> key(Integer.signum(d), at)); }
+        timer.postDelayed(this, READ_MS);
+    } };
     private void setVolume(int v) { try { audio.setStreamVolume(AudioManager.STREAM_MUSIC, v, 0); } catch (SecurityException e) { /* do-not-disturb owns the volume */ } }
 
     private void key(int d, long t) { if (d != 0 && counter != null && listening) after(counter.press(d, t)); }

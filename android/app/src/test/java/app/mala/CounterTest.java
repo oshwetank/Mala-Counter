@@ -12,5 +12,5 @@ public class CounterTest {
     @Test public void heldKeyCountsOnce() { Counter c = c(108, 0, 0, false); long t = 1000; for (int i = 0; i < 40; i++) c.press(1, t += 50); assertEquals(1, c.today); }
     @Test public void swapAndMarks() { Counter c = c(100, 32, 32, true, 33, 66); assertEquals(Counter.MARK, c.press(-1, 1000)); assertEquals(33, c.pos); }
     @Test public void clockGoingBackKeepsOrder() { Counter c = c(9, 0, 0, false); c.count(1, 5000); c.count(1, 4000); assertEquals("5000:+,5001:+", c.journal.toString()); }
-    @Test public void volumeSteps() { assertEquals(1, Counter.volumeStep(7, 8, 7)); assertEquals(0, Counter.volumeStep(8, 7, 7)); assertEquals(1, Counter.volumeStep(8, 9, 7)); assertEquals(-1, Counter.volumeStep(7, 6, 7)); assertEquals(0, Counter.volumeStep(5, 7, 7)); }
+    @Test public void volumeSteps() { assertEquals(1, Counter.presses(1, 100)); assertEquals(-1, Counter.presses(-1, 100)); assertEquals("held key", 1, Counter.presses(3, 100)); assertEquals("phone was stuck for a second", 3, Counter.presses(3, 1000)); assertEquals(0, Counter.presses(0, 1000)); }
 }

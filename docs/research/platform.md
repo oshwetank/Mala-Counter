@@ -9,7 +9,7 @@ A locked phone does not deliver key events to apps. Volume keys go to the system
 | Android | What happens to a volume press when our session is "remote" | What this app does |
 |---|---|---|
 | 5 – 11 (API 21–30) | The press is handed straight to the session's `VolumeProvider` | Remote session. The phone's volume never moves |
-| 12 – 15 (API 31–35) | From 12L the system only does so if the session belongs to a media route (`MediaSessionRecord.canHandleVolumeKey`) | Local session plus a silent track. The press moves the media volume, we read each step and put the volume back |
+| 12 – 15 (API 31–35) | From 12L the system only does so if the session belongs to a media route (`MediaSessionRecord.canHandleVolumeKey`) | Local session plus a silent track. The press moves the media volume; we read the volume ten times a second and put it back. (Not the "volume changed" broadcast: since Android 14 the system merges and delays it for background apps) |
 | 16+ (API 36) | The restriction was relaxed again | Remote session |
 
 - Read in the Android source, [frameworks/base](https://android.googlesource.com/platform/frameworks/base/+/refs/heads). API: [MediaSession](https://developer.android.com/reference/android/media/session/MediaSession), [VolumeProvider](https://developer.android.com/reference/android/media/VolumeProvider).

@@ -29,24 +29,28 @@ jobs:
   locked-phone:
     needs: android
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, matrix: { include: [{ api: 29 }, { api: 33 }, { api: 34, gpu: '-feature -Vulkan' }, { api: 35, gpu: '-feature -Vulkan' }, { api: 36, gpu: '-feature -Vulkan' }] } }
+    strategy: { fail-fast: false, matrix: { include: [{ api: 29, image: google_apis }, { api: 33, image: google_apis }, { api: 34, image: google_apis }, { api: 34, image: default }, { api: 35, image: default }, { api: 36, image: default }] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { name: apk, path: apk }
       - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-      # Emulator pinned: 37.3.10 crashes in its own graphics code. A second try happens only if the emulator program died, never for a wrong count.
+      # Emulator pinned: 37.3.10 crashes in its own graphics code. Another try happens only if the emulator program died, never for a wrong count.
       - uses: reactivecircus/android-emulator-runner@v2
         continue-on-error: true
-        with: { api-level: '${{ matrix.api }}', arch: x86_64, target: google_apis, profile: pixel_4, ram-size: 3072M, disk-size: 4096M, emulator-build: 13701740, emulator-options: '-no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect ${{ matrix.gpu }}', disable-animations: true, script: 'adb install -r apk/release/app-release.apk && python3 scripts/device/lock_test.py' }
+        with: { api-level: '${{ matrix.api }}', arch: x86_64, target: '${{ matrix.image }}', profile: pixel_4, ram-size: 3072M, disk-size: 4096M, emulator-build: 13701740, emulator-options: '-no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect', disable-animations: true, script: 'rm -f emulator-died; adb install -r apk/release/app-release.apk && python3 scripts/device/lock_test.py' }
       - uses: reactivecircus/android-emulator-runner@v2
         if: hashFiles('emulator-died') != ''
         continue-on-error: true
-        with: { api-level: '${{ matrix.api }}', arch: x86_64, target: google_apis, profile: pixel_4, ram-size: 3072M, disk-size: 4096M, emulator-build: 13701740, emulator-options: '-no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect ${{ matrix.gpu }}', disable-animations: true, script: 'adb install -r apk/release/app-release.apk && python3 scripts/device/lock_test.py' }
+        with: { api-level: '${{ matrix.api }}', arch: x86_64, target: '${{ matrix.image }}', profile: pixel_4, ram-size: 3072M, disk-size: 4096M, emulator-build: 13701740, emulator-options: '-no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect', disable-animations: true, script: 'rm -f emulator-died; adb install -r apk/release/app-release.apk && python3 scripts/device/lock_test.py' }
+      - uses: reactivecircus/android-emulator-runner@v2
+        if: hashFiles('emulator-died') != '' && hashFiles('lock-passed') == ''
+        continue-on-error: true
+        with: { api-level: '${{ matrix.api }}', arch: x86_64, target: '${{ matrix.image }}', profile: pixel_4, ram-size: 3072M, disk-size: 4096M, emulator-build: 13701740, emulator-options: '-no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect', disable-animations: true, script: 'rm -f emulator-died; adb install -r apk/release/app-release.apk && python3 scripts/device/lock_test.py' }
       - run: test -f lock-passed
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: 'shots-${{ matrix.api }}', path: 'shot-*.png' }
+        with: { name: 'shots-${{ matrix.api }}-${{ matrix.image }}', path: 'shot-*.png' }
   ios:
     needs: web
     runs-on: macos-15

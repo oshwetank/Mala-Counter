@@ -52,7 +52,7 @@ vol0 = shell('cmd media_session volume --stream 3 --get'); shell('input keyevent
 print('awake?', re.findall(r'mWakefulness=\w+', shell('dumpsys power'))[:1])
 for k in ['VOLUMEUP'] * 12 + ['VOLUMEDOWN'] * 2: key(k)
 time.sleep(1); j = journal(); print('locked: 12 up, 2 down -> journal', j)
-sh('logcat', '-d', '-s', 'MediaSessionRecord'); up, dn = j.count('+'), j.count('-')
+print('volume while locked:', shell('cmd media_session volume --stream 3 --get').strip()[-40:]); print(shell('logcat -d -s mala AndroidRuntime')[-1500:]); up, dn = j.count('+'), j.count('-')
 print(shell('dumpsys media_session | grep -A12 "app.mala" | head -30'))
 shell('input keyevent KEYCODE_WAKEUP'); shell('wm dismiss-keyguard'); time.sleep(5); n = number(); shot('after'); print('after unlock ->', n)
 print('volume before/after:', vol0.strip()[-40:], '|', shell('cmd media_session volume --stream 3 --get').strip()[-40:])
