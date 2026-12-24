@@ -1,0 +1,145 @@
+{
+ "green-tara": {
+  "title": "Green Tara",
+  "artist": "Central Tibet",
+  "date": "c. 1260s",
+  "source_url": "https://clevelandart.org/art/1970.156",
+  "license": "CC0",
+  "why_pd": "Work centuries old; Cleveland Museum of Art releases both work and photograph as CC0 (Open Access)",
+  "focus": [
+   0.5,
+   0.36
+  ],
+  "tint": "#571d1a"
+ },
+ "shakyamuni": {
+  "title": "Votive initiation card (tsakali) with preaching Buddha Shakyamuni",
+  "artist": "Western Tibet, Tholing Monastery",
+  "date": "1000s",
+  "source_url": "https://clevelandart.org/art/2000.67",
+  "license": "CC0",
+  "why_pd": "Work centuries old; Cleveland Museum of Art releases both work and photograph as CC0 (Open Access)",
+  "focus": [
+   0.5,
+   0.33
+  ],
+  "tint": "#57291b"
+ },
+ "avalokiteshvara": {
+  "title": "Eleven-Headed, Thousand-Armed Bodhisattva of Compassion (Avalokiteshvara)",
+  "artist": "Western Tibet",
+  "date": "c. 1500",
+  "source_url": "https://clevelandart.org/art/1982.147",
+  "license": "CC0",
+  "why_pd": "Work centuries old; Cleveland Museum of Art releases both work and photograph as CC0 (Open Access)",
+  "focus": [
+   0.5,
+   0.37
+  ],
+  "tint": "#572a1a"
+ },
+ "brahma": {
+  "title": "Brahma",
+  "artist": "Eastern India, Bengal, Kolkata, Kalighat",
+  "date": "c. 1890",
+  "source_url": "https://clevelandart.org/art/2003.148",
+  "license": "CC0",
+  "why_pd": "Anonymous Kalighat painting c.1890, copyright expired; Cleveland Museum of Art image is CC0 (Open Access)",
+  "focus": [
+   0.5,
+   0.31
+  ],
+  "tint": "#573731"
+ },
+ "rishabhanatha": {
+  "title": "Seated Jina Rishabha Enshrined, from a Jain Manuscript: Kalpa-Sutra",
+  "artist": "Western India, Gujarat",
+  "date": "c. 1500",
+  "source_url": "https://clevelandart.org/art/1983.1047",
+  "license": "CC0",
+  "why_pd": "Work centuries old; Cleveland Museum of Art releases both work and photograph as CC0 (Open Access)",
+  "focus": [
+   0.5,
+   0.37
+  ],
+  "tint": "#573b2d"
+ },
+ "manjushri": {
+  "title": "Bodhisattva of Wisdom (Manjushri)",
+  "artist": "Nepal",
+  "date": "1400s",
+  "source_url": "https://clevelandart.org/art/1964.370",
+  "license": "CC0",
+  "why_pd": "Work centuries old; Cleveland Museum of Art releases both work and photograph as CC0 (Open Access)",
+  "focus": [
+   0.5,
+   0.42
+  ],
+  "tint": "#57472d"
+ },
+ "medicine-buddha": {
+  "title": "The Medicine Buddha Bhaishajyaguru With His Mandala Retinue",
+  "artist": "Central Tibet",
+  "date": "14th century",
+  "source_url": "https://www.artic.edu/artworks/144397",
+  "license": "CC0",
+  "why_pd": "Work centuries old, copyright expired; Art Institute of Chicago image is CC0 (public domain open access)",
+  "focus": [
+   0.47,
+   0.27
+  ],
+  "tint": "#57261a"
+ },
+ "maitreya": {
+  "title": "Bodhisattva Maitreya Surrounded By His Retinue",
+  "artist": "Tibet",
+  "date": "16th century",
+  "source_url": "https://www.artic.edu/artworks/144918",
+  "license": "CC0",
+  "why_pd": "Work centuries old, copyright expired; Art Institute of Chicago image is CC0 (public domain open access)",
+  "focus": [
+   0.5,
+   0.25
+  ],
+  "tint": "#573928"
+ },
+ "padmasambhava": {
+  "title": "Guru Rinpoche (Padmasambhava) in Multiple Forms, with Peaceful and Wrathful Meditational Deities and Protectors",
+  "artist": "Tibet",
+  "date": "18th century",
+  "source_url": "https://www.artic.edu/artworks/34310",
+  "license": "CC0",
+  "why_pd": "Work centuries old, copyright expired; Art Institute of Chicago image is CC0 (public domain open access)",
+  "focus": [
+   0.5,
+   0.25
+  ],
+  "tint": "#572c1a"
+ },
+ "amitabha": {
+  "title": "Seated Amitabha with Attendants",
+  "artist": "India, Western Himalayas, Lahul and Spiti, Tabo Monastery",
+  "date": "c. 1100s",
+  "source_url": "https://clevelandart.org/art/2000.68",
+  "license": "CC0",
+  "why_pd": "Work centuries old; Cleveland Museum of Art releases both work and photograph as CC0 (Open Access)",
+  "focus": [
+   0.5,
+   0.29
+  ],
+  "tint": "#572d1a"
+ },
+ "narasimha": {
+  "title": "Yoga Narasimha, Vishnu in his Man-Lion Avatar (Chola bronze)",
+  "artist": "South India, late Chola period (900–1200s)",
+  "date": "c. 1250",
+  "source_url": "https://clevelandart.org/art/1973.187",
+  "license": "CC0",
+  "why_pd": "Work centuries old; Cleveland Museum of Art releases both work and photograph as CC0 (Open Access)",
+  "focus": [
+   0.48,
+   0.24
+  ],
+  "tint": "#1e262e"
+ }
+}
