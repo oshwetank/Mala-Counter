@@ -37,7 +37,7 @@ def key(name):
     c = CODE[name]; e = shell(f'sendevent {DEV} 1 {c} 1; sendevent {DEV} 0 0 0; sleep 0.06; sendevent {DEV} 1 {c} 0; sendevent {DEV} 0 0 0').strip()
     if e: gone(e); raise SystemExit('key press refused: ' + e)
     time.sleep(.35)
-def journal(): return re.sub(r'.*\|', '', ''.join(re.findall(r'name="j">([^<]*)<', shell('run-as app.mala cat shared_prefs/count.xml'))))
+def journal(): return re.sub(r'.*\|', '', ''.join(re.findall(r'name="j">([^<]*)<', shell('cat /data/data/app.mala/shared_prefs/count.xml'))))
 def number():
     shell('uiautomator dump /sdcard/u.xml'); x = shell('cat /sdcard/u.xml'); m = re.search(r'(\d+) / 108"', x); return int(m.group(1)) if m else None
 DEV = find_keys(); sdk = shell('getprop ro.build.version.sdk').strip(); print('keys on', DEV); print('SDK', sdk, shell('dumpsys package com.google.android.webview | grep versionName').strip()[:60])

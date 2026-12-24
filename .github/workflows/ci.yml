@@ -38,11 +38,11 @@ jobs:
       # Emulator pinned: 37.3.10 crashes in its own graphics code. A second try happens only if the emulator program died, never for a wrong count.
       - uses: reactivecircus/android-emulator-runner@v2
         continue-on-error: true
-        with: { api-level: '${{ matrix.api }}', arch: x86_64, target: google_apis, profile: pixel_4, ram-size: 3072M, disk-size: 4096M, emulator-build: 13701740, emulator-options: '-no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect', disable-animations: true, script: 'adb install -r apk/debug/app-debug.apk && python3 scripts/device/lock_test.py' }
+        with: { api-level: '${{ matrix.api }}', arch: x86_64, target: google_apis, profile: pixel_4, ram-size: 3072M, disk-size: 4096M, emulator-build: 13701740, emulator-options: '-no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect', disable-animations: true, script: 'adb install -r apk/release/app-release.apk && python3 scripts/device/lock_test.py' }
       - uses: reactivecircus/android-emulator-runner@v2
         if: hashFiles('emulator-died') != ''
         continue-on-error: true
-        with: { api-level: '${{ matrix.api }}', arch: x86_64, target: google_apis, profile: pixel_4, ram-size: 3072M, disk-size: 4096M, emulator-build: 13701740, emulator-options: '-no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect', disable-animations: true, script: 'adb install -r apk/debug/app-debug.apk && python3 scripts/device/lock_test.py' }
+        with: { api-level: '${{ matrix.api }}', arch: x86_64, target: google_apis, profile: pixel_4, ram-size: 3072M, disk-size: 4096M, emulator-build: 13701740, emulator-options: '-no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect', disable-animations: true, script: 'adb install -r apk/release/app-release.apk && python3 scripts/device/lock_test.py' }
       - run: test -f lock-passed
       - uses: actions/upload-artifact@v4
         if: always()

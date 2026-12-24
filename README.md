@@ -52,7 +52,7 @@ iPhone (needs a Mac with Xcode and `xcodegen`), after the web build:
 cp -R dist ios/www && cd ios && xcodegen && open Mala.xcodeproj
 ```
 
-Locked-phone test, with an Android emulator running and the debug APK installed:
+Locked-phone test, with an Android emulator running and the release APK installed:
 
 ```bash
 python3 scripts/device/lock_test.py
