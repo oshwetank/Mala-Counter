@@ -44,7 +44,7 @@ function showCount(): void {
   if (key !== gkey) {
     gkey = key; theme(c);
     const src = p.im ? st.pic(p.im) : e.art ? 'deity/' + e.i + '.jpg' : '', a = $('art');
-    a.className = src ? '' : 'plain'; a.style.backgroundImage = src ? 'url(' + src + ')' : 'none';
+    a.className = src ? '' : 'plain'; a.style.backgroundImage = src ? 'url(' + src + ')' + (p.im ? '' : ',url(deity/s/' + e.i + '.jpg)') : 'none';   // the small one stands in until the large one arrives
     a.style.backgroundPosition = e.art && !p.im ? '50% ' + Math.round(e.art[1] * 100) + '%' : '50% 30%';
     a.innerHTML = src ? '' : seat(e, c);
     $('fade').style.background = src ? 'linear-gradient(' + rgba(c, .5) + ' 0,' + rgba(c, 0) + ' 16%,' + rgba(c, 0) + ' 46%,' + rgba(c, .82) + ' 60%,' + rgba(c, 1) + ' 72%)' : 'none';

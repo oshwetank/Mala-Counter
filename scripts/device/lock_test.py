@@ -1,6 +1,12 @@
 """Real-device check: open the app, count by touch, lock the phone, press the hardware volume keys, unlock, compare.
 Keys are written to the phone's own input device, below Android, so they take the same path as a finger on the button."""
 import re, subprocess, sys, time
+def gone(why=''):
+    """Exit code 3 = the emulator program itself died. Only that may be tried again; a wrong count never is."""
+    r = subprocess.run(['adb', 'get-state'], capture_output=True, text=True)
+    if r.stdout.strip() != 'device': print('EMULATOR DIED', why, r.stderr.strip()); sys.stdout.flush(); open('emulator-died', 'w').close(); import os; os._exit(3)
+def hook(t, v, tb): gone(str(v)); sys.__excepthook__(t, v, tb)
+sys.excepthook = hook
 def sh(*a, ok=True): r = subprocess.run(['adb', *a], capture_output=True, text=True); return r.stdout + r.stderr
 def shell(c): return sh('shell', c)
 def find(text, tries=20):
@@ -11,7 +17,7 @@ def find(text, tries=20):
                 a, b, c, d = map(int, re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', n).groups())
                 if c > a and d > b: return (a + c) // 2, (b + d) // 2
         time.sleep(2)
-    print('emulator:', sh('get-state')); shot('missing'); raise SystemExit('not on screen: ' + text)
+    print('emulator:', sh('get-state')); shot('missing'); gone(); raise SystemExit('not on screen: ' + text)
 def tap(p): shell('input tap %d %d' % p)
 def shot(n): open(f'shot-{n}.png', 'wb').write(subprocess.run(['adb', 'exec-out', 'screencap', '-p'], capture_output=True).stdout)
 def find_keys():
@@ -29,7 +35,7 @@ def find_keys():
 CODE = {'VOLUMEUP': 115, 'VOLUMEDOWN': 114}
 def key(name):
     c = CODE[name]; e = shell(f'sendevent {DEV} 1 {c} 1; sendevent {DEV} 0 0 0; sleep 0.06; sendevent {DEV} 1 {c} 0; sendevent {DEV} 0 0 0').strip()
-    if e: raise SystemExit('key press refused: ' + e)
+    if e: gone(e); raise SystemExit('key press refused: ' + e)
     time.sleep(.35)
 def journal(): return re.sub(r'.*\|', '', ''.join(re.findall(r'name="j">([^<]*)<', shell('run-as app.mala cat shared_prefs/count.xml'))))
 def number():
@@ -52,4 +58,4 @@ shell('input keyevent KEYCODE_WAKEUP'); shell('wm dismiss-keyguard'); time.sleep
 print('volume before/after:', vol0.strip()[-40:], '|', shell('cmd media_session volume --stream 3 --get').strip()[-40:])
 assert (up, dn) == (12, 2), (up, dn); assert n == 17, n; assert journal() == '', 'journal not handed over'
 shell('input keyevent KEYCODE_HOME'); time.sleep(3); assert 'CountService' not in shell('dumpsys activity services app.mala | grep ServiceRecord'), 'must let go of the keys in other apps'
-print('PASS')
+print('PASS'); open('lock-passed', 'w').close()

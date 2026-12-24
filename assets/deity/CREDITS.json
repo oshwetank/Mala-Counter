@@ -7,8 +7,8 @@
   "license": "Public domain",
   "why_pd": "Ravi Varma Press lithograph, published c.1910 (US: before 1931; India: publication+60 / Ravi Varma d.1906)",
   "focus": [
-   0.5,
-   0.25
+   0.43,
+   0.29
   ],
   "tint": "#574c1a"
  },
@@ -267,8 +267,8 @@
   "license": "Public domain",
   "why_pd": "Raja Ravi Varma died 1906 (India: life+60 expired 1966; US: published before 1931)",
   "focus": [
-   0.39,
-   0.12
+   0.36,
+   0.16
   ],
   "tint": "#574636"
  },
@@ -631,10 +631,10 @@
   "license": "Public domain",
   "why_pd": "Raja Ravi Varma died 1906 (India: life+60 expired 1966; US: published before 1931)",
   "focus": [
-   0.39,
-   0.19
+   0.45,
+   0.32
   ],
-  "tint": "#4b571a"
+  "tint": "#57441a"
  },
  "sheetala": {
   "title": "Sheetaladevi",
@@ -735,8 +735,8 @@
   "license": "Public domain",
   "why_pd": "Ravi Udaya Vijaya Press print c.1930: publication+60 expired in India by about 1991, so no US copyright was restored in 1996",
   "focus": [
-   0.35,
-   0.27
+   0.52,
+   0.3
   ],
   "tint": "#385754"
  },
