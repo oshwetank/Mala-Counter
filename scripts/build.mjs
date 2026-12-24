@@ -21,7 +21,7 @@ fs.writeFileSync(at('dist/data.js'), 'var __DATA__=' + JSON.stringify({ E, T: tr
 // ---- script: TypeScript lowers to ES5 for the WebViews of 2015, esbuild bundles and minifies
 await build({ entryPoints: [at('web/src/main.ts')], bundle: true, minify: true, target: 'es5', charset: 'utf8', outfile: at('dist/app.js'), legalComments: 'none',
   plugins: [{ name: 'es5', setup(b) { b.onLoad({ filter: /\.ts$/ }, a => ({ loader: 'js', contents: ts.transpileModule(fs.readFileSync(a.path, 'utf8'), { compilerOptions: { target: 'ES5', module: 'ESNext' } }).outputText.replace('__VERSION__', read('package.json').version) })); } }] });
-const css = await build({ entryPoints: [at('web/app.css')], minify: true, write: false });
+const css = await build({ entryPoints: [at('web/app.css')], minify: true, write: false, target: ['chrome37', 'safari11'] });
 fs.writeFileSync(at('dist/index.html'), fs.readFileSync(at('web/index.html'), 'utf8').replace('/*CSS*/', () => css.outputFiles[0].text.trim()));
 // ---- pictures
 const cp = (a, b) => fs.existsSync(at(a)) && fs.cpSync(at(a), at(b), { recursive: true, filter: f => !/\.(json|md)$/.test(f) });

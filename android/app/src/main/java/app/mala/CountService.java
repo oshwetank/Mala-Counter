@@ -13,7 +13,6 @@ import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.content.pm.ServiceInfo;
 import android.content.res.AssetFileDescriptor;
-import android.database.ContentObserver;
 import android.graphics.drawable.Icon;
 import android.media.AudioAttributes;
 import android.media.AudioFormat;
@@ -31,8 +30,6 @@ import android.os.Looper;
 import android.os.PowerManager;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
-import android.provider.Settings;
-import android.view.KeyEvent;
 
 /**
  * Keeps counting on the volume keys while the phone is locked.
@@ -40,7 +37,7 @@ import android.view.KeyEvent;
  * It listens ONLY while the screen is off or the lock screen is up. In any other app the volume keys belong to the user.
  * Two routes, because Android changed its mind twice (see docs/research/platform.md):
  *  - Android 5-11 and 16+: a media session with "remote" volume receives each key press directly.
- *  - Android 12-15: the session plays silence, so the keys move the media volume; each step is read as a bead and put back.
+ *  - Android 12-15: the session plays silence, so the keys move the media volume; each step is read as a bead and then put back.
  */
 public class CountService extends Service {
     static final String PREF = "count", ON = "on", OFF = "off", PLUS = "plus", MINUS = "minus", AMBIENT = "amb";
@@ -50,7 +47,7 @@ public class CountService extends Service {
     private final Handler h = new Handler(Looper.getMainLooper());
     private MediaSession session; private AudioManager audio; private PowerManager.WakeLock wake;
     private AudioTrack silence; private MediaPlayer ambient; private String ambientName = "";
-    private ContentObserver volumeWatch; private int base; private boolean listening;
+    private BroadcastReceiver volumeWatch; private int base; private boolean listening;
     private final Runnable idle = this::stopSelf;
 
     private final BroadcastReceiver screen = new BroadcastReceiver() {
@@ -105,14 +102,14 @@ public class CountService extends Service {
 
     private void release() {
         session.setActive(false);
-        if (volumeWatch != null) { getContentResolver().unregisterContentObserver(volumeWatch); volumeWatch = null; setVolume(restoreTo); }
+        if (volumeWatch != null) { unregisterReceiver(volumeWatch); volumeWatch = null; setVolume(restoreTo); }
         if (silence != null) { try { silence.stop(); } catch (IllegalStateException e) { /* never started */ } silence.release(); silence = null; }
         if (wake.isHeld()) wake.release();
     }
 
     /* ---- Android 12-15: read each volume step, then put it back ---- */
     private int restoreTo;
-    private void watchVolume() {
+    @SuppressLint("UnspecifiedRegisterReceiverFlag") private void watchVolume() {
         int max = audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC); restoreTo = audio.getStreamVolume(AudioManager.STREAM_MUSIC);
         base = Math.max(1, Math.min(max - 1, restoreTo)); if (base != restoreTo) setVolume(base);   // room to move both ways
         int rate = 8000, frames = rate;
@@ -120,11 +117,13 @@ public class CountService extends Service {
             .setAudioFormat(new AudioFormat.Builder().setSampleRate(rate).setEncoding(AudioFormat.ENCODING_PCM_16BIT).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
             .setTransferMode(AudioTrack.MODE_STATIC).setBufferSizeInBytes(frames * 2).build();
         silence.write(new short[frames], 0, frames); silence.setLoopPoints(0, frames, -1); silence.play();
-        volumeWatch = new ContentObserver(h) { @Override public void onChange(boolean self) {
-            int v = audio.getStreamVolume(AudioManager.STREAM_MUSIC); if (v == base) return;
-            int d = v > base ? 1 : -1; setVolume(base); key(d);
+        // The broadcast arrives per step; the matching settings entry is written half a second late and would merge quick presses.
+        volumeWatch = new BroadcastReceiver() { @Override public void onReceive(Context c, Intent i) {
+            if (i.getIntExtra("android.media.EXTRA_VOLUME_STREAM_TYPE", -1) != AudioManager.STREAM_MUSIC) return;
+            int d = Counter.volumeStep(i.getIntExtra("android.media.EXTRA_PREV_VOLUME_STREAM_VALUE", base), i.getIntExtra("android.media.EXTRA_VOLUME_STREAM_VALUE", base), base);
+            if (d != 0) { setVolume(base); key(d); }
         } };
-        getContentResolver().registerContentObserver(Settings.System.CONTENT_URI, true, volumeWatch);
+        registerReceiver(volumeWatch, new IntentFilter("android.media.VOLUME_CHANGED_ACTION"));
     }
     private void setVolume(int v) { try { audio.setStreamVolume(AudioManager.STREAM_MUSIC, v, 0); } catch (SecurityException e) { /* do-not-disturb owns the volume */ } }
 
@@ -185,7 +184,5 @@ public class CountService extends Service {
         running = false; h.removeCallbacksAndMessages(null); unregisterReceiver(screen); if (listening) { listening = false; release(); }
         ambient(""); session.release(); if (wake.isHeld()) wake.release();
     }
-    /** Dispatches a system key event the way the lock screen would; used by tests. */
     boolean isListening() { return listening; }
-    void testKey(int code) { key(code == KeyEvent.KEYCODE_VOLUME_UP ? 1 : -1); }
 }

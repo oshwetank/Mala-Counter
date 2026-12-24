@@ -1,0 +1,59 @@
+import AVFoundation
+import MediaPlayer
+import UIKit
+
+/// Volume keys, lock-screen controls and the background sound.
+/// iOS has no key event for volume: each press moves the output volume, which is read as a bead and then put back.
+/// App Review may object to this (guidelines 2.5.4 and 2.5.9; see docs/research/platform.md). `countWhenLocked` turns the locked part off for a store build.
+final class Keys: NSObject {
+    static let countWhenLocked = true
+    var onKey: ((Int) -> Void)?
+    private let session = AVAudioSession.sharedInstance()
+    private let volumeView = MPVolumeView(frame: CGRect(x: -2000, y: -2000, width: 1, height: 1))
+    private var watch: NSKeyValueObservation?, base: Float = 0.5, seen: Float = 0.5, original: Float?
+    private var player: AVAudioPlayer?, playing = ""
+    private(set) var on = false
+
+    func attach(to v: UIView) { v.addSubview(volumeView) }
+
+    func start() {
+        guard !on else { return }; on = true
+        do { try session.setCategory(.playback, options: [.mixWithOthers]); try session.setActive(true) } catch { on = false; return }
+        original = session.outputVolume; base = min(0.9375, max(0.0625, session.outputVolume)); seen = session.outputVolume; put(base)
+        watch = session.observe(\.outputVolume, options: [.new]) { [weak self] _, c in DispatchQueue.main.async { if let v = c.newValue { self?.changed(v) } } }
+    }
+    func stop() {
+        guard on else { return }; on = false; watch = nil; if let o = original { put(o) }; original = nil
+        if player == nil { try? session.setActive(false, options: .notifyOthersOnDeactivation) }
+    }
+    private func changed(_ v: Float) {
+        let prev = seen; seen = v
+        guard abs(v - base) > abs(prev - base) + 0.001 else { return }        // a step towards the resting level is our own reset
+        onKey?(v > prev ? 1 : -1); put(base)
+    }
+    private func put(_ v: Float) { DispatchQueue.main.async { if let s = self.volumeView.subviews.compactMap({ $0 as? UISlider }).first { s.setValue(v, animated: false); s.sendActions(for: .valueChanged) } } }
+
+    func ambient(_ name: String) {
+        guard name != playing else { return }; playing = name; player?.stop(); player = nil
+        guard !name.isEmpty else { return }; play(name, volume: 0.5)
+    }
+    /// iOS suspends an app that makes no sound, so a locked phone needs something playing. Uses the chosen sound, or silence.
+    func keepAwake(_ yes: Bool) {
+        if yes { if player == nil { play("rain", volume: 0) } } else if playing.isEmpty { player?.stop(); player = nil }
+    }
+    private func play(_ name: String, volume: Float) {
+        guard let u = Bundle.main.url(forResource: name, withExtension: "mp3", subdirectory: "www/audio") else { return }
+        try? session.setCategory(.playback, options: volume == 0 ? [.mixWithOthers] : []); try? session.setActive(true)
+        player = try? AVAudioPlayer(contentsOf: u); player?.numberOfLoops = -1; player?.volume = volume; player?.play()
+    }
+    /// Earphone and lock-screen buttons: an approved way to count without looking.
+    func remote(_ go: @escaping (Int) -> Void) {
+        let c = MPRemoteCommandCenter.shared()
+        c.nextTrackCommand.addTarget { _ in go(1); return .success }; c.previousTrackCommand.addTarget { _ in go(-1); return .success }
+        c.togglePlayPauseCommand.addTarget { _ in go(1); return .success }
+    }
+    func show(_ c: Counter?) {
+        guard let c = c else { MPNowPlayingInfoCenter.default().nowPlayingInfo = nil; return }
+        MPNowPlayingInfoCenter.default().nowPlayingInfo = [MPMediaItemPropertyTitle: "\(c.pos) / \(c.n)", MPMediaItemPropertyArtist: c.name]
+    }
+}

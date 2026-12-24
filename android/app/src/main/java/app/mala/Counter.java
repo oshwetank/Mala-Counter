@@ -8,7 +8,7 @@ final class Counter {
 
     final String id, name, sub;
     final int n, swap; final int[] marks; final boolean vibrate;
-    int pos, today; long last;
+    int pos, today; long last; private long heard;
     final StringBuilder journal = new StringBuilder();
 
     Counter(String id, String name, String sub, int n, int pos, int today, int[] marks, boolean swap, boolean vibrate) {
@@ -16,7 +16,7 @@ final class Counter {
     }
 
     /** @param dir +1 volume up, -1 volume down, as pressed. */
-    int press(int dir, long now) { return now - last < BOUNCE_MS ? NONE : count(dir * swap, now); }
+    int press(int dir, long now) { long gap = now - heard; heard = now; return gap >= 0 && gap < BOUNCE_MS ? NONE : count(dir * swap, now); } // a held key keeps "bouncing", so it counts once
 
     int count(int d, long now) {
         if (d == 0 || (d < 0 && today <= 0)) return NONE;
@@ -29,6 +29,9 @@ final class Counter {
         for (int m : marks) if (m == pos) return MARK;
         return BEAD;
     }
+
+    /** Reads a media-volume change as a key press: only steps away from the resting level are presses, steps towards it are our own reset. */
+    static int volumeStep(int prev, int now, int base) { return Math.abs(now - base) > Math.abs(prev - base) ? (now > prev ? 1 : -1) : 0; }
 
     /** Android 12L-15 hand volume keys to a "remote" session only if it owns a routing session (AOSP MediaSessionRecord.canHandleVolumeKey). Some Android 12 builds already do. */
     static boolean remoteVolumeWorks(int sdk) { return sdk < 31 || sdk >= 36; }

@@ -1,0 +1,26 @@
+package app.mala;
+import static org.junit.Assert.*;
+import android.content.Context; import android.content.Intent; import android.media.AudioManager; import android.os.Looper;
+import org.junit.*; import org.junit.runner.RunWith; import org.robolectric.*; import org.robolectric.android.controller.ServiceController; import org.robolectric.annotation.Config;
+@RunWith(RobolectricTestRunner.class)
+public class ServiceTest {
+    Context app; ServiceController<CountService> c; AudioManager audio;
+    void up() { app = RuntimeEnvironment.getApplication(); audio = (AudioManager) app.getSystemService(Context.AUDIO_SERVICE); CountService.counter = new Counter("p1", "शिव", "", 108, 0, 0, new int[0], false, false); MainActivity.visible = true; c = Robolectric.buildService(CountService.class, new Intent(CountService.ON)).create().startCommand(0, 1); }
+    void idle() { Shadows.shadowOf(Looper.getMainLooper()).idle(); }
+    String journal() { return CountService.prefs(app).getString("j", ""); }
+    void step(int prev, int now) { app.sendBroadcast(new Intent("android.media.VOLUME_CHANGED_ACTION").putExtra("android.media.EXTRA_VOLUME_STREAM_TYPE", AudioManager.STREAM_MUSIC).putExtra("android.media.EXTRA_PREV_VOLUME_STREAM_VALUE", prev).putExtra("android.media.EXTRA_VOLUME_STREAM_VALUE", now)); idle(); }
+    @After public void down() { c.destroy(); assertFalse(CountService.running); CountService.counter = null; }
+
+    @Test @Config(sdk = 34) public void silentRouteCountsAndRestoresVolume() throws Exception {
+        up(); audio.setStreamVolume(AudioManager.STREAM_MUSIC, 7, 0); assertFalse(c.get().isListening());
+        app.sendBroadcast(new Intent(Intent.ACTION_SCREEN_OFF)); idle(); assertTrue(c.get().isListening());
+        step(7, 8); assertEquals(1, CountService.counter.today); assertEquals(7, audio.getStreamVolume(AudioManager.STREAM_MUSIC));
+        step(8, 7); assertEquals("our own reset is not a press", 1, CountService.counter.today);
+        Thread.sleep(200); step(7, 6); assertEquals(0, CountService.counter.today); assertTrue(journal().matches("p1\\|\\d+:\\+,\\d+:-"));
+    }
+    @Test @Config(sdk = 34) public void fullVolumeStillLeavesRoomAndComesBack() {
+        up(); int max = audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC); audio.setStreamVolume(AudioManager.STREAM_MUSIC, max, 0);
+        c.get().listen(true); assertEquals(max - 1, audio.getStreamVolume(AudioManager.STREAM_MUSIC)); c.get().listen(false); assertEquals(max, audio.getStreamVolume(AudioManager.STREAM_MUSIC));
+    }
+    @Test @Config(sdk = {23, 30, 36}) public void startsAndStopsCleanlyOnRemoteRoute() { up(); app.sendBroadcast(new Intent(Intent.ACTION_SCREEN_OFF)); idle(); assertTrue(c.get().isListening()); }
+}

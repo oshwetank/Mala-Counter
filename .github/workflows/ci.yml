@@ -1,0 +1,58 @@
+name: ci
+on: { push: { branches: ['**'], paths-ignore: ['docs/**', '**.md'] }, workflow_dispatch: {} }
+concurrency: { group: 'ci-${{ github.ref }}', cancel-in-progress: true }
+permissions: { contents: read }
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci && npm run check && npm test && npm run build
+      - uses: actions/upload-artifact@v4
+        with: { name: web, path: dist }
+  android:
+    needs: web
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: web, path: dist }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: 8.14.3 }
+      - run: cd android && gradle testDebugUnitTest lintRelease assembleDebug assembleRelease
+      - uses: actions/upload-artifact@v4
+        with: { name: apk, path: 'android/app/build/outputs/apk/**/*.apk' }
+  locked-phone:
+    needs: android
+    runs-on: ubuntu-latest
+    strategy: { fail-fast: false, matrix: { include: [{ api: 29 }, { api: 33 }, { api: 34 }, { api: 35 }, { api: 36 }] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apk, path: apk }
+      - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with: { api-level: '${{ matrix.api }}', arch: x86_64, target: google_apis, profile: pixel_4, disable-animations: true, script: 'adb install -r apk/debug/app-debug.apk && python3 scripts/device/lock_test.py' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'shots-${{ matrix.api }}', path: 'shot-*.png' }
+  ios:
+    needs: web
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: web, path: ios/www }
+      - run: brew install xcodegen
+      - run: |
+          cd ios && xcodegen && D=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone 1[56][^(]*\([0-9A-F-]{36}\)' | grep -oE '[0-9A-F-]{36}')
+          xcrun simctl boot $D || true
+          xcodebuild test -project Mala.xcodeproj -scheme Mala -destination "id=$D" -derivedDataPath out CODE_SIGNING_ALLOWED=NO -quiet
+          xcrun simctl install $D out/Build/Products/Debug-iphonesimulator/Mala.app && xcrun simctl launch $D app.mala && sleep 12 && xcrun simctl io $D screenshot ../ios.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: ios-shot, path: ios.png }

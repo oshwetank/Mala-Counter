@@ -1,0 +1,27 @@
+# Xcode project definition. On a Mac: npm run build && cp -R dist ios/www && cd ios && xcodegen && open Mala.xcodeproj
+name: Mala
+options: { bundleIdPrefix: app.mala, deploymentTarget: { iOS: "14.0" } }
+settings: { base: { SWIFT_VERSION: "5.0", MARKETING_VERSION: "0.1.0", CURRENT_PROJECT_VERSION: "1", TARGETED_DEVICE_FAMILY: "1,2", CODE_SIGN_STYLE: Automatic } }
+targets:
+  Mala:
+    type: application
+    platform: iOS
+    sources: [App, { path: www, type: folder, buildPhase: resources }]
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: माला
+        CFBundleDevelopmentRegion: hi
+        UILaunchScreen: { UIColorName: Ground }
+        UIBackgroundModes: [audio]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight, UIInterfaceOrientationPortraitUpsideDown]
+        ITSAppUsesNonExemptEncryption: false
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: app.mala, ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon } }
+  MalaTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies: [{ target: Mala }]
+    settings: { base: { GENERATE_INFOPLIST_FILE: YES } }
+schemes: { Mala: { build: { targets: { Mala: all, MalaTests: [test] } }, test: { targets: [MalaTests] } } }

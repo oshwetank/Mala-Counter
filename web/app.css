@@ -38,6 +38,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,#stage:focus-vis
 #nav button{-webkit-flex:1;flex:1;font-size:13px;line-height:1.3;opacity:.66;overflow:hidden}#nav button.on{opacity:1;color:#ffcb57}#nav span:last-child{display:block;white-space:nowrap}
 .busy #nav,.busy .cb,.busy #count .tb{opacity:.28}
 #view{display:none;position:absolute;left:0;right:0;top:0;bottom:62px;bottom:calc(62px + env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch}
+#view::-webkit-scrollbar{width:0}
 .inview #view{display:block}.nonav #view{bottom:0}
 .in{padding:0 14px 28px}.in .top{position:-webkit-sticky;position:sticky;top:0;margin:0 -14px;z-index:5}
 .in h2{font:600 15px/1.4 inherit;font-size:15px;margin:22px 0 8px;opacity:.78}

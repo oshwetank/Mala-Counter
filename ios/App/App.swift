@@ -1,0 +1,92 @@
+import AudioToolbox
+import UIKit
+import WebKit
+
+@main final class AppDelegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+    func application(_ a: UIApplication, didFinishLaunchingWithOptions o: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        window = UIWindow(frame: UIScreen.main.bounds); window?.rootViewController = Page(); window?.makeKeyAndVisible(); return true
+    }
+}
+
+/// One full-screen page served from inside the app. Everything visible lives in web/; this class only lends it hardware.
+final class Page: UIViewController, WKScriptMessageHandler, WKURLSchemeHandler, WKNavigationDelegate {
+    private var web: WKWebView!, keys = Keys(), counter: Counter?, wantVolume = false, wantLock = false, loaded = false, back = false
+    private let light = UIImpactFeedbackGenerator(style: .medium), done = UINotificationFeedbackGenerator()
+    private let ground = UIColor(red: 0.353, green: 0.141, blue: 0.075, alpha: 1)
+
+    override func loadView() {
+        let c = WKWebViewConfiguration(); c.setURLSchemeHandler(self, forURLScheme: "mala"); c.userContentController.add(self, name: "mala")
+        c.allowsInlineMediaPlayback = true; c.mediaTypesRequiringUserActionForPlayback = []
+        web = WKWebView(frame: .zero, configuration: c); web.isOpaque = false; web.backgroundColor = ground; web.navigationDelegate = self
+        web.scrollView.bounces = false; web.scrollView.contentInsetAdjustmentBehavior = .never; web.allowsBackForwardNavigationGestures = true; view = web
+    }
+    override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
+    override func viewDidLoad() {
+        super.viewDidLoad(); keys.attach(to: web)
+        keys.onKey = { [weak self] d in self?.key(d) }
+        keys.remote { [weak self] d in self?.direct(d) }
+        let n = NotificationCenter.default
+        n.addObserver(self, selector: #selector(front), name: UIApplication.didBecomeActiveNotification, object: nil)
+        n.addObserver(self, selector: #selector(gone), name: UIApplication.didEnterBackgroundNotification, object: nil)
+        n.addObserver(self, selector: #selector(locked), name: UIApplication.protectedDataWillBecomeUnavailableNotification, object: nil)
+        n.addObserver(self, selector: #selector(unlocked), name: UIApplication.protectedDataDidBecomeAvailableNotification, object: nil)
+        web.load(URLRequest(url: URL(string: "mala://app/index.html")!))
+    }
+
+    // MARK: life cycle. The volume keys are borrowed only while this app is on screen or the phone is locked.
+    @objc private func front() { back = false; keys.keepAwake(false); keys.show(nil); if wantVolume && counter != nil { keys.start() }; hand() }
+    @objc private func gone() {
+        back = true; let screenOff = UIScreen.main.brightness == 0 || !UIApplication.shared.isProtectedDataAvailable
+        guard Keys.countWhenLocked && wantLock && wantVolume && counter != nil else { keys.stop(); return }
+        if screenOff { locked() } else { keys.stop(); let t = UIApplication.shared.beginBackgroundTask(); DispatchQueue.main.asyncAfter(deadline: .now() + 14) { UIApplication.shared.endBackgroundTask(t) } } // time to learn that it was a lock
+    }
+    @objc private func locked() { guard Keys.countWhenLocked && wantLock && wantVolume && counter != nil && back else { return }; keys.keepAwake(true); keys.start(); keys.show(counter) }
+    @objc private func unlocked() { DispatchQueue.main.asyncAfter(deadline: .now() + 2) { if self.back { self.keys.stop(); self.keys.keepAwake(false) } } }
+
+    // MARK: counting
+    private var now: Int64 { Int64(Date().timeIntervalSince1970 * 1000) }
+    private func key(_ d: Int) { if back { if let c = counter { after(c.press(d, at: now)) } } else { js("MalaKey(\(d))") } }
+    private func direct(_ d: Int) { if back { if let c = counter { after(c.count(d, at: now)) } } else { js("MalaKey(\(d * (counter?.swap ?? 1)))") } }
+    private func after(_ r: Counter.Result) {
+        guard r != .none, let c = counter else { return }
+        UserDefaults.standard.set(c.id + "|" + c.journal.joined(separator: ","), forKey: "j")          // stored before the buzz
+        if c.vibrate { switch r { case .round: AudioServicesPlaySystemSound(kSystemSoundID_Vibrate); case .mark, .back: AudioServicesPlaySystemSound(1521); default: AudioServicesPlaySystemSound(1519) } }
+        keys.show(c)
+    }
+    private func hand() {
+        guard loaded, let j = UserDefaults.standard.string(forKey: "j"), let i = j.firstIndex(of: "|") else { return }
+        web.evaluateJavaScript("MalaJournal(\(quote(String(j[..<i]))),\(quote(String(j[j.index(after: i)...]))))") { r, _ in if r as? Bool == true, UserDefaults.standard.string(forKey: "j") == j { UserDefaults.standard.removeObject(forKey: "j") } }
+    }
+    private func quote(_ s: String) -> String { let d = (try? JSONSerialization.data(withJSONObject: [s])) ?? Data("[\"\"]".utf8); return String(String(decoding: d, as: UTF8.self).dropFirst().dropLast()) }
+    private func js(_ s: String) { web.evaluateJavaScript(s, completionHandler: nil) }
+
+    // MARK: messages from the page
+    func userContentController(_ u: WKUserContentController, didReceive m: WKScriptMessage) {
+        guard let b = m.body as? [String: Any], let fn = b["fn"] as? String else { return }; let a = b["a"] as? [Any] ?? []; let s = a.first as? String ?? ""
+        switch fn {
+        case "ready": loaded = true; hand()
+        case "session":
+            if back { return }
+            counter = Counter(json: s); let o = s.data(using: .utf8).flatMap { try? JSONSerialization.jsonObject(with: $0) } as? [String: Any]
+            wantVolume = o?["vol"] as? Int == 1; wantLock = o?["lock"] as? Int == 1; if wantVolume && counter != nil { keys.start() } else { keys.stop() }
+        case "buzz": let p = s.split(separator: ",").compactMap { Int($0) }; if (p.first ?? 0) > 200 { done.notificationOccurred(.success) } else if p.count > 1 { done.notificationOccurred(.warning) } else { light.impactOccurred() }
+        case "ambient": keys.ambient(s)
+        case "save":
+            guard a.count > 1, let t = a[1] as? String else { return }; let f = FileManager.default.temporaryDirectory.appendingPathComponent((s as NSString).lastPathComponent)
+            guard (try? t.write(to: f, atomically: true, encoding: .utf8)) != nil else { return }
+            let v = UIActivityViewController(activityItems: [f], applicationActivities: nil); v.popoverPresentationController?.sourceView = view; v.popoverPresentationController?.sourceRect = CGRect(x: view.bounds.midX, y: view.bounds.midY, width: 1, height: 1); present(v, animated: true)
+        default: break
+        }
+    }
+
+    // MARK: files
+    func webView(_ w: WKWebView, start t: WKURLSchemeTask) {
+        guard let u = t.request.url else { return }; let types = ["html": "text/html", "js": "text/javascript", "webp": "image/webp", "jpg": "image/jpeg", "woff2": "font/woff2", "mp3": "audio/mpeg"]
+        let root = Bundle.main.resourceURL!.appendingPathComponent("www").standardizedFileURL, f = root.appendingPathComponent(u.path).standardizedFileURL
+        guard f.path.hasPrefix(root.path + "/"), let d = try? Data(contentsOf: f) else { t.didFailWithError(URLError(.fileDoesNotExist)); return }
+        t.didReceive(HTTPURLResponse(url: u, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: ["Content-Type": types[f.pathExtension] ?? "application/octet-stream", "Content-Length": "\(d.count)"])!); t.didReceive(d); t.didFinish()
+    }
+    func webView(_ w: WKWebView, stop t: WKURLSchemeTask) {}
+    func webView(_ w: WKWebView, decidePolicyFor n: WKNavigationAction, decisionHandler d: @escaping (WKNavigationActionPolicy) -> Void) { d(["mala", "about", "blob"].contains(n.request.url?.scheme ?? "") ? .allow : .cancel) }
+}

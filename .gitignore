@@ -9,3 +9,4 @@ ios/www/
 ios/*.xcodeproj/
 *.keystore
 .DS_Store
+ios/App/Info.plist
