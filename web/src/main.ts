@@ -19,6 +19,7 @@ const INDIC = 'hi sa mr ne bn as gu pa or ta te kn ml';
 /** Mantras are kept in their own script; Devanagari ones are shown in the reader's script. */
 function script(s: string): string { const l = lang(); return INDIC.indexOf(l) >= 0 && /[\u0900-\u097f]/.test(s) ? translit(s, l) : s; }
 const pname = (p: Practice) => p.nm || p.d.map(i => nameOf(ent(i))).join(' · ') || t('own');
+const clip = (s: string): string => s.length < 34 ? s : s.slice(0, 32).replace(/[\s,،…]+\S*$/, '') + '…';
 const phases = (p: Practice): Phase[] | null => { const m = p.ph ? ent(p.d[0]).m[p.ph - 1] : null; return (m && m[4]) || null; };
 const tr = (p: Practice) => trad(ent(p.d[0]).T);
 const ground = (p: Practice | null) => p ? ent(p.d[0]).c : '#5a2413';
@@ -170,7 +171,7 @@ function vEdit(): string {
   return top(esc(pname(p)), isNew ? '' : '<button class="tb" data-a="del" aria-label="' + t('del') + '">' + IC.bin + '</button>') +
     '<div class="who">' + p.d.map((d, i) => '<button data-a="' + (i ? 'drop:' + i : 'photo') + '">' + arch(d, i ? '' : p.im, true) + (i ? '' : '<em>' + IC.photo + '</em>') + '</button>').join('') + (p.d[0] && p.d.length < 4 ? '<button data-a="adddeity" aria-label="' + t('deity') + ' +"><span class="arch add">' + IC.plus + '</span></button>' : '') + '</div>' +
     '<label class="fld">' + t('name') + '<input id="nm" maxlength="40" value="' + esc(p.nm || '') + '" placeholder="' + esc(pname(p)) + '"></label>' +
-    '<h2>' + t('mantra') + '</h2><div class="ms">' + e.m.map((m, i) => m[0] ? '<button class="m' + (p.ph ? (p.ph === i + 1 ? ' on' : '') : !m[4] && m[0] === p.t ? ' on' : '') + (/[\u0600-\u06ff]/.test(m[0]) ? ' ar' : '') + '" data-a="mantra:' + i + '">' + (m[4] ? m[4].filter((x, j, a) => !a.slice(0, j).some(y => y.t === x.t)).map(x => esc(script(x.t).slice(0, 34)) + ' <i>' + num(m[4]!.reduce((s, y) => s + (y.t === x.t ? y.n : 0), 0)) + '</i>').join('<br>') : esc(script(m[0]))) + (lang() === 'en' || !/[\u0900-\u097f]/.test(m[0]) ? '<small dir="ltr">' + esc(m[1] || '') + '</small>' : '') + '</button>' : '').join('') +
+    '<h2>' + t('mantra') + '</h2><div class="ms">' + e.m.map((m, i) => m[0] ? '<button class="m' + (p.ph ? (p.ph === i + 1 ? ' on' : '') : !m[4] && m[0] === p.t ? ' on' : '') + (/[\u0600-\u06ff]/.test(m[0]) ? ' ar' : '') + '" data-a="mantra:' + i + '">' + (m[4] ? m[4].filter((x, j, a) => !a.slice(0, j).some(y => y.t === x.t)).map(x => esc(clip(script(x.t))) + ' <i>' + num(m[4]!.reduce((s, y) => s + (y.t === x.t ? y.n : 0), 0)) + '</i>').join('<br>') : esc(script(m[0]))) + (lang() === 'en' || !/[\u0900-\u097f]/.test(m[0]) ? '<small dir="ltr">' + esc(m[1] || '') + '</small>' : '') + '</button>' : '').join('') +
     '<textarea id="own" class="m' + (own ? ' on' : '') + '" rows="2" maxlength="600" placeholder="' + t('own') + ' ✎">' + (own ? esc(p.t) : '') + '</textarea></div>' +
     '<h2>' + t('bead') + '</h2><div class="sc">' + ids.map(b => '<button class="bd' + (b === p.ml ? ' on' : '') + '" data-a="ml:' + b + '"><span style="background-image:url(beads/' + b + '.webp)"></span>' + esc(nameOf(bead(b))) + '</button>').join('') + '</div>' +
     (p.ph ? '' : '<h2>' + t('beads') + '</h2><div class="row">' + chips(sizes, p.n, 'n') + '<input class="chip" id="cn" type="number" inputmode="numeric" min="1" max="1008" placeholder="…"></div>') +

@@ -8,8 +8,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,#stage:focus-vis
 #stage,button{outline:none;-webkit-user-select:none;user-select:none}
 .ic{width:26px;height:26px;display:inline-block;vertical-align:middle;-webkit-flex:none;flex:none}
 .tx{font:22px/26px Tiro,serif;text-align:center;width:auto;min-width:26px}
-#app{position:absolute;left:50%;top:0;bottom:0;width:100%;max-width:62vh;-webkit-transform:translateX(-50%);transform:translateX(-50%)}
-@media (max-aspect-ratio:7/10){#app{max-width:none}}
+#app{position:absolute;left:50%;top:0;bottom:0;width:100%;max-width:62vh;min-width:300px;-webkit-transform:translateX(-50%);transform:translateX(-50%)}
+@media (max-aspect-ratio:7/10),(max-width:480px){#app{max-width:none;min-width:0}}
 #count{position:absolute;left:0;right:0;top:0;bottom:62px;bottom:calc(62px + env(safe-area-inset-bottom));display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
 .inview #count{visibility:hidden}
 .top{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;min-height:52px;padding-top:env(safe-area-inset-top);-webkit-flex:none;flex:none;z-index:3;position:relative}
@@ -83,4 +83,4 @@ input::-webkit-input-placeholder,textarea::-webkit-input-placeholder{color:rgba(
 .petals i{position:absolute;top:-30px;width:15px;height:20px;border-radius:70% 0 70% 30%;opacity:.95;-webkit-animation:fall 3.4s ease-in both;animation:fall 3.4s ease-in both;pointer-events:none}
 @-webkit-keyframes fall{to{-webkit-transform:translate(26px,110vh) rotate(520deg)}}@keyframes fall{to{transform:translate(26px,110vh) rotate(520deg)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-@media (max-height:480px){#art.plain b{display:none}#art.plain svg{opacity:.5}#num{font-size:44px}#txt{bottom:27%;left:18%;right:18%}#mantra.md,#mantra.lg{font-size:15px}#mantra.sm,#mantra.xs{font-size:12px;line-height:1.35;max-height:4.1em}.top{min-height:44px}#hint{display:none}.cb{width:48px;height:48px}}
+@media (max-height:480px){#art:not(.plain)+#fade{box-shadow:inset 0 0 0 999px rgba(0,0,0,.3)}#art.plain b{display:none}#art.plain svg{opacity:.5}#num{font-size:44px}#txt{bottom:27%;left:18%;right:18%}#mantra.md,#mantra.lg{font-size:15px}#mantra.sm,#mantra.xs{font-size:12px;line-height:1.35;max-height:4.1em}.top{min-height:44px}#hint{display:none}.cb{width:48px;height:48px}}
