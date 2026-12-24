@@ -25,6 +25,7 @@ import android.media.session.MediaSession;
 import android.media.session.PlaybackState;
 import android.os.Build;
 import android.os.Handler;
+import android.os.HandlerThread;
 import android.os.IBinder;
 import android.os.Looper;
 import android.os.PowerManager;
@@ -45,9 +46,11 @@ public class CountService extends Service {
     static Counter counter; static boolean running;
 
     private final Handler h = new Handler(Looper.getMainLooper());
+    // Presses are timed on their own thread: when the main thread is busy, two real presses must not look like one bouncing key.
+    final HandlerThread keys = new HandlerThread("keys");
     private MediaSession session; private AudioManager audio; private PowerManager.WakeLock wake;
     private AudioTrack silence; private MediaPlayer ambient; private String ambientName = "";
-    private BroadcastReceiver volumeWatch; private int base; private boolean listening;
+    private BroadcastReceiver volumeWatch; private volatile int base; private boolean listening;
     private final Runnable idle = this::stopSelf;
 
     private final BroadcastReceiver screen = new BroadcastReceiver() {
@@ -66,17 +69,17 @@ public class CountService extends Service {
 
     @SuppressLint("UnspecifiedRegisterReceiverFlag") // both are protected system broadcasts
     @Override public void onCreate() {
-        running = true; audio = (AudioManager) getSystemService(AUDIO_SERVICE);
+        running = true; keys.start(); audio = (AudioManager) getSystemService(AUDIO_SERVICE);
         wake = ((PowerManager) getSystemService(POWER_SERVICE)).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "mala:count"); wake.setReferenceCounted(false);
         session = new MediaSession(this, "mala");
         session.setFlags(MediaSession.FLAG_HANDLES_MEDIA_BUTTONS | MediaSession.FLAG_HANDLES_TRANSPORT_CONTROLS);
         session.setCallback(new MediaSession.Callback() {                   // earphone buttons and zikr rings
-            @Override public void onSkipToNext() { count(1); }
-            @Override public void onSkipToPrevious() { count(-1); }
-            @Override public void onPlay() { count(1); }
-            @Override public void onPause() { count(1); }
+            @Override public void onSkipToNext() { h.post(() -> count(1)); }
+            @Override public void onSkipToPrevious() { h.post(() -> count(-1)); }
+            @Override public void onPlay() { h.post(() -> count(1)); }
+            @Override public void onPause() { h.post(() -> count(1)); }
             @Override public void onStop() { stopSelf(); }
-        }, h);
+        }, new Handler(keys.getLooper()));
         IntentFilter f = new IntentFilter(Intent.ACTION_SCREEN_OFF); f.addAction(Intent.ACTION_USER_PRESENT); registerReceiver(screen, f);
     }
 
@@ -98,7 +101,7 @@ public class CountService extends Service {
         wake.acquire(IDLE_MS);                                                // volume keys do not wake a sleeping processor
         session.setPlaybackState(new PlaybackState.Builder().setActions(PlaybackState.ACTION_SKIP_TO_NEXT | PlaybackState.ACTION_SKIP_TO_PREVIOUS | PlaybackState.ACTION_PLAY_PAUSE | PlaybackState.ACTION_STOP).setState(PlaybackState.STATE_PLAYING, 0, 0f).build());
         if (Counter.remoteVolumeWorks(Build.VERSION.SDK_INT)) {
-            session.setPlaybackToRemote(new VolumeProvider(VolumeProvider.VOLUME_CONTROL_RELATIVE, 100, 50) { @Override public void onAdjustVolume(int d) { h.post(() -> key(d)); } });
+            session.setPlaybackToRemote(new VolumeProvider(VolumeProvider.VOLUME_CONTROL_RELATIVE, 100, 50) { @Override public void onAdjustVolume(int d) { long t = System.currentTimeMillis(); h.post(() -> key(d, t)); } });
         } else watchVolume();
         session.setActive(true); foreground();
     }
@@ -126,13 +129,13 @@ public class CountService extends Service {
         volumeWatch = new BroadcastReceiver() { @Override public void onReceive(Context c, Intent i) {
             if (i.getIntExtra("android.media.EXTRA_VOLUME_STREAM_TYPE", -1) != AudioManager.STREAM_MUSIC) return;
             int d = Counter.volumeStep(i.getIntExtra("android.media.EXTRA_PREV_VOLUME_STREAM_VALUE", base), i.getIntExtra("android.media.EXTRA_VOLUME_STREAM_VALUE", base), base);
-            if (d != 0) { setVolume(base); key(d); }
+            long t = System.currentTimeMillis(); if (d != 0) { setVolume(base); h.post(() -> key(d, t)); }
         } };
-        registerReceiver(volumeWatch, new IntentFilter("android.media.VOLUME_CHANGED_ACTION"));
+        registerReceiver(volumeWatch, new IntentFilter("android.media.VOLUME_CHANGED_ACTION"), null, new Handler(keys.getLooper()));
     }
     private void setVolume(int v) { try { audio.setStreamVolume(AudioManager.STREAM_MUSIC, v, 0); } catch (SecurityException e) { /* do-not-disturb owns the volume */ } }
 
-    private void key(int d) { if (d != 0 && counter != null && listening) after(counter.press(d, System.currentTimeMillis())); }
+    private void key(int d, long t) { if (d != 0 && counter != null && listening) after(counter.press(d, t)); }
     private void count(int d) { if (counter != null) { if (MainActivity.visible) MainActivity.key(d * counter.swap); else after(counter.count(d, System.currentTimeMillis())); } }
 
     private void after(int r) {
@@ -187,7 +190,7 @@ public class CountService extends Service {
     @Override public void onTaskRemoved(Intent i) { stopSelf(); }
     @Override public void onDestroy() {
         running = false; h.removeCallbacksAndMessages(null); unregisterReceiver(screen); if (listening) { listening = false; release(); }
-        ambient(""); session.release(); if (wake.isHeld()) wake.release();
+        ambient(""); session.release(); keys.quit(); if (wake.isHeld()) wake.release();
     }
     boolean isListening() { return listening; }
 }

@@ -7,7 +7,9 @@ import UIKit
 /// App Review may object to this (guidelines 2.5.4 and 2.5.9; see docs/research/platform.md). `countWhenLocked` turns the locked part off for a store build.
 final class Keys: NSObject {
     static let countWhenLocked = true
-    var onKey: ((Int) -> Void)?
+    /// Direction and the moment of the press in ms. The moment is taken before waiting for the main thread, so that a busy phone does not mistake two presses for one.
+    var onKey: ((Int, Int64) -> Void)?
+    static var now: Int64 { Int64(Date().timeIntervalSince1970 * 1000) }
     private let session = AVAudioSession.sharedInstance()
     private let volumeView = MPVolumeView(frame: CGRect(x: -2000, y: -2000, width: 1, height: 1))
     private var watch: NSKeyValueObservation?, base: Float = 0.5, seen: Float = 0.5, original: Float?
@@ -20,16 +22,16 @@ final class Keys: NSObject {
         guard !on else { return }; on = true
         do { try session.setCategory(.playback, options: [.mixWithOthers]); try session.setActive(true) } catch { on = false; return }
         original = session.outputVolume; base = min(0.9375, max(0.0625, session.outputVolume)); seen = session.outputVolume; put(base)
-        watch = session.observe(\.outputVolume, options: [.new]) { [weak self] _, c in DispatchQueue.main.async { if let v = c.newValue { self?.changed(v) } } }
+        watch = session.observe(\.outputVolume, options: [.new]) { [weak self] _, c in let t = Keys.now; DispatchQueue.main.async { if let v = c.newValue { self?.changed(v, t) } } }
     }
     func stop() {
         guard on else { return }; on = false; watch = nil; if let o = original { put(o) }; original = nil
         if player == nil { try? session.setActive(false, options: .notifyOthersOnDeactivation) }
     }
-    private func changed(_ v: Float) {
+    private func changed(_ v: Float, _ t: Int64) {
         let prev = seen; seen = v
         guard abs(v - base) > abs(prev - base) + 0.001 else { return }        // a step towards the resting level is our own reset
-        onKey?(v > prev ? 1 : -1); put(base)
+        onKey?(v > prev ? 1 : -1, t); put(base)
     }
     private func put(_ v: Float) { DispatchQueue.main.async { if let s = self.volumeView.subviews.compactMap({ $0 as? UISlider }).first { s.setValue(v, animated: false); s.sendActions(for: .valueChanged) } } }
 

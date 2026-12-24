@@ -93,9 +93,10 @@ function session(): void {
   nat.session({ id: p.id, name: pname(p), sub: script(p.t).slice(0, 80), n: p.n, p: p.p, today: d[0], marks, vol: st.S.vol, swap: st.S.swap, lock: st.S.lock, vib: st.S.vib });
 }
 let lastTap = 0;
-function count(d: number): void {
+/** `at` = when the finger touched, by the event's own clock. A slow phone handles several real taps at once, so the time of handling says nothing. */
+function count(d: number, at?: number): void {
   const p = st.cur(); if (!p || view) return;
-  const now = Date.now(); if (now - lastTap < 45) return; lastTap = now;       // a bouncing contact is not two beads
+  const now = Date.now(); if (at) { const gap = at - lastTap; lastTap = at; if (gap >= 0 && gap < 45) return; }       // a bouncing contact is not two beads
   const was = p.p, ph = phases(p), a = ph ? phaseAt(ph, was).i : 0, res = step(p, st.LOG, d, now);
   if (!res) { if (st.S.vib) nat.buzz([12, 40, 12]); mala.go(p.p); return; }
   st.saveCount(p, dayKey(now)); session();
@@ -318,16 +319,16 @@ function pad(el: HTMLElement, isDark: boolean): void {
   const move = (x: number, y: number) => {
     if (!live) return; const dx = (x - x0) * mala.flip(), w = isDark ? 90 : mala.beadWidth() * .8;
     if (Math.abs(x - x0) + Math.abs(y - y0) > 14) { moved = true; clearTimeout(holdT); }
-    if (Math.abs(dx) >= w) { x0 = x; mala.pull(0); count(dx > 0 ? 1 : -1); lastTap = 0; } else if (moved && !isDark) mala.pull(dx / w * .8);
+    if (Math.abs(dx) >= w) { x0 = x; mala.pull(0); count(dx > 0 ? 1 : -1); } else if (moved && !isDark) mala.pull(dx / w * .8);
   };
-  const up = () => { clearTimeout(holdT); if (!live) return; live = false; if (!moved) count(1); else { const p = st.cur(); if (p && !isDark) { mala.pull(0); mala.go(p.p); } } };
+  const up = (at: number) => { clearTimeout(holdT); if (!live) return; live = false; if (!moved) count(1, at); else { const p = st.cur(); if (p && !isDark) { mala.pull(0); mala.go(p.p); } } };
   el.addEventListener('touchstart', e => { touch = Date.now(); if (btn(e.target)) return; if (e.touches.length > 1) { live = false; clearTimeout(holdT); return; } down(e.touches[0].clientX, e.touches[0].clientY); });
   el.addEventListener('touchmove', e => { if (live) { e.preventDefault(); move(e.touches[0].clientX, e.touches[0].clientY); } }, { passive: false } as any);
-  el.addEventListener('touchend', e => { touch = Date.now(); if (live) { e.preventDefault(); up(); } });
+  el.addEventListener('touchend', e => { touch = Date.now(); if (live) { e.preventDefault(); up(e.timeStamp); } });
   el.addEventListener('touchcancel', () => { live = false; clearTimeout(holdT); });
   el.addEventListener('mousedown', e => { if (Date.now() - touch > 800 && !btn(e.target) && e.button === 0) down(e.clientX, e.clientY); });
   el.addEventListener('mousemove', e => { if (Date.now() - touch > 800) move(e.clientX, e.clientY); });
-  el.addEventListener('mouseup', () => { if (Date.now() - touch > 800) up(); });
+  el.addEventListener('mouseup', e => { if (Date.now() - touch > 800) up(e.timeStamp); });
 }
 pad($('stage'), false); pad($('dark'), true);
 document.addEventListener('keydown', e => {
@@ -335,7 +336,7 @@ document.addEventListener('keydown', e => {
   let d = 0; if (k === 'AudioVolumeUp' || k === 'VolumeUp' || c === 183) d = s; else if (k === 'AudioVolumeDown' || k === 'VolumeDown' || c === 182) d = -s;
   else if (!view && (c === 38 || c === 39 || c === 34 || c === 107 || c === 187 || ((c === 32 || c === 13) && (e.target as HTMLElement).tagName !== 'BUTTON'))) d = 1; else if (!view && (c === 40 || c === 37 || c === 33 || c === 109 || c === 189 || c === 8)) d = -1;
   if (c === 27) { if (dark) setDark(false); else if ($('dlg').style.display === 'block') ACT.dno(''); else if (view) ACT.back(''); return; }
-  if (d && !view) { e.preventDefault(); count(d); }
+  if (d && !view) { e.preventDefault(); count(d, e.timeStamp); }
 });
 window.addEventListener('hashchange', () => { $('dlg').style.display = 'none'; render(); });
 let rz = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = window.setTimeout(() => { unit(); if (!view) mala.resize(); }, 80); });

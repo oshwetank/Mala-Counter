@@ -6,7 +6,7 @@ import org.junit.*; import org.junit.runner.RunWith; import org.robolectric.*; i
 public class ServiceTest {
     Context app; ServiceController<CountService> c; AudioManager audio;
     void up() { app = RuntimeEnvironment.getApplication(); audio = (AudioManager) app.getSystemService(Context.AUDIO_SERVICE); CountService.counter = new Counter("p1", "शिव", "", 108, 0, 0, new int[0], false, false); MainActivity.visible = true; c = Robolectric.buildService(CountService.class, new Intent(CountService.ON)).create().startCommand(0, 1); }
-    void idle() { Shadows.shadowOf(Looper.getMainLooper()).idle(); }
+    void idle() { Shadows.shadowOf(Looper.getMainLooper()).idle(); if (c != null) Shadows.shadowOf(c.get().keys.getLooper()).idle(); Shadows.shadowOf(Looper.getMainLooper()).idle(); }
     String journal() { return CountService.prefs(app).getString("j", ""); }
     void step(int prev, int now) { app.sendBroadcast(new Intent("android.media.VOLUME_CHANGED_ACTION").putExtra("android.media.EXTRA_VOLUME_STREAM_TYPE", AudioManager.STREAM_MUSIC).putExtra("android.media.EXTRA_PREV_VOLUME_STREAM_VALUE", prev).putExtra("android.media.EXTRA_VOLUME_STREAM_VALUE", now)); idle(); }
     @After public void down() { c.destroy(); assertFalse(CountService.running); CountService.counter = null; }
@@ -30,5 +30,11 @@ public class ServiceTest {
     @Test @Config(sdk = {23, 34, 36}) public void screenGoesOffUnannounced() {
         up(); idle(); assertFalse(c.get().isListening());
         Shadows.shadowOf((android.os.PowerManager) app.getSystemService(Context.POWER_SERVICE)).turnScreenOn(false); Shadows.shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(2)); assertTrue(c.get().isListening());
+    }
+    /** Presses made while the main thread was stuck are handled together; each must still count. */
+    @Test @Config(sdk = 34) public void busyMainThreadLosesNothing() throws Exception {
+        up(); audio.setStreamVolume(AudioManager.STREAM_MUSIC, 7, 0); app.sendBroadcast(new Intent(Intent.ACTION_SCREEN_OFF)); idle();
+        for (int i = 0; i < 5; i++) { app.sendBroadcast(new Intent("android.media.VOLUME_CHANGED_ACTION").putExtra("android.media.EXTRA_VOLUME_STREAM_TYPE", AudioManager.STREAM_MUSIC).putExtra("android.media.EXTRA_PREV_VOLUME_STREAM_VALUE", 7).putExtra("android.media.EXTRA_VOLUME_STREAM_VALUE", 8)); Shadows.shadowOf(c.get().keys.getLooper()).idle(); Thread.sleep(200); }
+        assertEquals(0, CountService.counter.today); idle(); assertEquals(5, CountService.counter.today);
     }
 }

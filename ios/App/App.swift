@@ -24,7 +24,7 @@ final class Page: UIViewController, WKScriptMessageHandler, WKURLSchemeHandler, 
     override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
     override func viewDidLoad() {
         super.viewDidLoad(); keys.attach(to: web)
-        keys.onKey = { [weak self] d in self?.key(d) }
+        keys.onKey = { [weak self] d, t in self?.key(d, t) }
         keys.remote { [weak self] d in self?.direct(d) }
         let n = NotificationCenter.default
         n.addObserver(self, selector: #selector(front), name: UIApplication.didBecomeActiveNotification, object: nil)
@@ -45,8 +45,12 @@ final class Page: UIViewController, WKScriptMessageHandler, WKURLSchemeHandler, 
     @objc private func unlocked() { DispatchQueue.main.asyncAfter(deadline: .now() + 2) { if self.back { self.keys.stop(); self.keys.keepAwake(false) } } }
 
     // MARK: counting
-    private var now: Int64 { Int64(Date().timeIntervalSince1970 * 1000) }
-    private func key(_ d: Int) { if back { if let c = counter { after(c.press(d, at: now)) } } else { js("MalaKey(\(d))") } }
+    private var now: Int64 { Keys.now }
+    private var heard: Int64 = 0
+    private func key(_ d: Int, _ t: Int64) {
+        if back { if let c = counter { after(c.press(d, at: t)) }; return }
+        let gap = t - heard; heard = t; if gap < 0 || gap >= Counter.bounce { js("MalaKey(\(d))") }          // a held key counts once
+    }
     private func direct(_ d: Int) { if back { if let c = counter { after(c.count(d, at: now)) } } else { js("MalaKey(\(d * (counter?.swap ?? 1)))") } }
     private func after(_ r: Counter.Result) {
         guard r != .none, let c = counter else { return }
