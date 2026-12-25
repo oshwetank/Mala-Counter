@@ -10,6 +10,9 @@ sys.excepthook = hook
 def sh(*a, ok=True): r = subprocess.run(['adb', *a], capture_output=True, text=True); return r.stdout + r.stderr
 def shell(c): return sh('shell', c)
 def screen(): return shell('rm -f /sdcard/u.xml; uiautomator dump /sdcard/u.xml; cat /sdcard/u.xml')
+def blank(x): return len(re.findall(r'(?:text|content-desc)="([^"]+)"', x)) <= 1
+# The WebView of the Android 12 image (91) shows its page but gives uiautomator an empty tree after a few pages; the one of Android 10 (74) names a row but gives its place from before the scroll. Only then these places are touched, as parts of width and height, and the count is read from the phone's storage.
+SPOT = {'शिव': (.5, .26), 'आरंभ': (.5, .755), '/ 108': (.5, .617), 'सेटिंग': (.893, .07), 'लॉक में': (.4, .484)}
 def find(text, tries=20):
     """The smallest thing on screen that says `text`, once it has stood still for two looks: right after a change a page reports old places."""
     last = None
@@ -22,6 +25,8 @@ def find(text, tries=20):
         now = min(hits)[1:] if hits else None
         if now and now == last: return now
         last = now; time.sleep(1 if now else 2)
+        spot = [v for k, v in SPOT.items() if k in text]
+        if i == 7 and spot and not hits and (blank(x) or re.search('(text|content-desc)="' + text + '"', x)): print('NO USABLE PLACE IN THE TREE, known place used for', text); W, H = map(int, re.search(r'(\d+)x(\d+)', shell('wm size')).groups()); return int(W * spot[0][0]), int(H * spot[0][1])
         if i % 5 == 4 and not now: print('not yet there:', text, '| on screen:', ' '.join(re.findall(r'(?:text|content-desc)="([^"]+)"', x))[-600:] or x[:200]); shell('input keyevent KEYCODE_HOME'); time.sleep(2); shell('am start -n app.mala/.MainActivity'); time.sleep(4)   # never touch the page here: a nudge once chose another deity
     print('emulator:', sh('get-state')); shot('missing'); gone(); raise SystemExit('not on screen: ' + text)
 def tap(p): shell('input tap %d %d' % p)
@@ -47,7 +52,10 @@ def journal(): return re.sub(r'.*\|', '', ''.join(re.findall(r'name="j">([^<]*)<
 def unlock(wait=5): shell('input keyevent KEYCODE_WAKEUP'); shell('wm dismiss-keyguard'); time.sleep(wait)
 def lock(): shell('input keyevent KEYCODE_SLEEP'); time.sleep(4)
 def number():
-    x = screen(); m = re.search(r'(\d+) / 108"', x); return int(m.group(1)) if m else None
+    x = screen(); m = re.search(r'(\d+) / 108"', x); 
+    if m: return int(m.group(1))
+    kept = re.findall(r'"p":(\d+)', shell('cat /data/data/app.mala/app_keep/p.*')) if sdk == '31' and blank(x) else []
+    if kept: print('EMPTY TREE, count read from storage'); return int(kept[0])
 def look():
     """A page that has just started shows uiautomator nothing at the first look. Only an empty screen is looked at again, never a wrong number."""
     for i in range(6):
@@ -112,5 +120,6 @@ shell('input keyevent KEYCODE_BACK'); time.sleep(2); tap(find('सेटिं�
 for _ in range(3): shell('input swipe %d %d %d %d 500' % (w // 50, int(h * .75), w // 50, int(h * .25))); time.sleep(1.5)   # to the end of the page: a row below the edge reports a place it does not have
 shot('scrolled'); tap(find('[^"]*लॉक में गिनती[^"]*')); time.sleep(2); shot('test-open'); lock(); time.sleep(8)
 for _ in range(3): key('VOLUMEUP')
-time.sleep(1); unlock(); shot('selftest'); x = ''.join(re.findall(r'text="([^"]*)"', screen())); print('locked test says:', x.replace('&#10;', ' | ')[:1500]); assert '3 बार' in x
+time.sleep(1); prefs = shell('cat /data/data/app.mala/shared_prefs/count.xml'); print('test, still locked:', re.findall(r'name="tested" value="(\d+)"', prefs)); assert re.findall(r'name="tested" value="(\d+)"', prefs) == ['3'], prefs[:1500]
+unlock(); shot('selftest'); raw = screen(); x = ''.join(re.findall(r'text="([^"]*)"', raw)); print('locked test says:', x.replace('&#10;', ' | ')[-1500:]); assert '3 बार' in x or (sdk == '31' and blank(raw)), 'the result is not on screen'
 print('PASS'); open('lock-passed', 'w').close()
