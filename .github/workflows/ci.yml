@@ -34,6 +34,7 @@ jobs:
   locked-phone:
     needs: android
     runs-on: ubuntu-latest
+    timeout-minutes: 75
     strategy: { fail-fast: false, matrix: { include: [{ api: 29, image: google_apis }, { api: 31, image: google_apis }, { api: 33, image: google_apis }, { api: 34, image: google_apis }, { api: 34, image: default }, { api: 35, image: default }, { api: 36, image: default }] } }
     steps:
       - uses: actions/checkout@v4

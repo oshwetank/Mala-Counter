@@ -1,13 +1,20 @@
 """Real-device check: open the app, count by touch, lock the phone, press the hardware volume keys, unlock, compare.
 Keys are written to the phone's own input device, below Android, so they take the same path as a finger on the button."""
-import re, subprocess, sys, time
+import os, re, subprocess, sys, time
+sys.stdout.reconfigure(line_buffering=True)   # a run that is stopped still shows how far it came
 def gone(why=''):
     """Exit code 3 = the emulator program itself died. Only that may be tried again; a wrong count never is."""
-    r = subprocess.run(['adb', 'get-state'], capture_output=True, text=True)
-    if r.stdout.strip() != 'device': print('EMULATOR DIED', why, r.stderr.strip()); sys.stdout.flush(); open('emulator-died', 'w').close(); import os; os._exit(3)
+    r = adb(['get-state'], text=True)
+    if r.stdout.strip() != 'device': print('EMULATOR DIED', why, r.stderr.strip()); sys.stdout.flush(); open('emulator-died', 'w').close(); os._exit(3)
 def hook(t, v, tb): gone(str(v)); sys.__excepthook__(t, v, tb)
 sys.excepthook = hook
-def sh(*a, ok=True): r = subprocess.run(['adb', *a], capture_output=True, text=True); return r.stdout + r.stderr
+def stuck(a):
+    """adb once waited an hour for an answer that never came (Android 10, before the phone was even locked). No answer in 3 minutes = the emulator hangs: the same as a dead one, and said in the log."""
+    print('EMULATOR DIED: no answer in 180 s to', a); sys.stdout.flush(); open('emulator-died', 'w').close(); os._exit(3)
+def adb(a, **k):
+    try: return subprocess.run(['adb', *a], capture_output=True, timeout=180, **k)
+    except subprocess.TimeoutExpired: stuck(a)
+def sh(*a, ok=True): r = adb(a, text=True); return r.stdout + r.stderr
 def shell(c): return sh('shell', c)
 def screen(): return shell('rm -f /sdcard/u.xml; uiautomator dump /sdcard/u.xml; cat /sdcard/u.xml')
 def blank(x): return len(re.findall(r'(?:text|content-desc)="([^"]+)"', x)) <= 1
@@ -30,7 +37,7 @@ def find(text, tries=20):
         if i % 5 == 4 and not now: print('not yet there:', text, '| on screen:', ' '.join(re.findall(r'(?:text|content-desc)="([^"]+)"', x))[-600:] or x[:200]); shell('input keyevent KEYCODE_HOME'); time.sleep(2); shell('am start -n app.mala/.MainActivity'); time.sleep(4)   # never touch the page here: a nudge once chose another deity
     print('emulator:', sh('get-state')); shot('missing'); gone(); raise SystemExit('not on screen: ' + text)
 def tap(p): shell('input tap %d %d' % p)
-def shot(n): open(f'shot-{n}.png', 'wb').write(subprocess.run(['adb', 'exec-out', 'screencap', '-p'], capture_output=True).stdout)
+def shot(n): open(f'shot-{n}.png', 'wb').write(adb(['exec-out', 'screencap', '-p']).stdout)
 def find_keys():
     """The kernel device that carries the volume keys. Writing to it is what the real button does; needs a rooted (google_apis) emulator image."""
     dev = None
