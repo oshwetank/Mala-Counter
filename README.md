@@ -44,7 +44,7 @@ Android (needs JDK 21, Gradle 8.14, Android SDK 36), after the web build:
 cd android && gradle testDebugUnitTest lintRelease assembleRelease
 ```
 
-For Google Play, set `MALA_KEYSTORE`, `MALA_KEYSTORE_PASS` and `MALA_KEY_ALIAS` first. Without them the APK carries a debug key: fine for your own phone, not for the store.
+For Google Play, set `MALA_KEYSTORE`, `MALA_KEYSTORE_PASS` and `MALA_KEY_ALIAS` first. Without them the APK carries a debug key: fine for your own phone, not for the store. [Signing](docs/signing.md) explains how to make one permanent key, so that updates keep the counts.
 
 iPhone (needs a Mac with Xcode and `xcodegen`), after the web build:
 

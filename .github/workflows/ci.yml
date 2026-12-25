@@ -23,7 +23,9 @@ jobs:
         with: { distribution: temurin, java-version: 21 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: 8.14.3 }
-      - run: cd android && gradle testDebugUnitTest lintRelease assembleDebug assembleRelease
+      # The owner's permanent key, if the repository secrets hold one (docs/signing.md). Without it: a throw-away debug key, new on every run.
+      - run: sh scripts/ci-sign.sh gradle testDebugUnitTest lintRelease assembleDebug assembleRelease
+        env: { MALA_KEYSTORE_B64: '${{ secrets.MALA_KEYSTORE_B64 }}', MALA_KEYSTORE_PASS: '${{ secrets.MALA_KEYSTORE_PASS }}', MALA_KEY_ALIAS: '${{ secrets.MALA_KEY_ALIAS }}' }
       - uses: actions/upload-artifact@v4
         with: { name: apk, path: 'android/app/build/outputs/apk/**/*.apk' }
   locked-phone:

@@ -32,14 +32,14 @@ Multi-faith japa / tasbih / rosary counter. `README.md` = what it is and how to 
 | Android, locked volume keys, final release APK | Pass on API 29, 34, 35, 36. API 33: passed on an earlier version; the emulator crashed on every try with the final one. Others untested |
 | Real phones | NOT tested by us. Waiting for the owner's own test (10 presses while locked) |
 | iPhone | Builds, unit tests pass, opens in the simulator. Locked counting NOT tested; needs a Mac, a device and an Apple Developer account |
-| Data | 411 entries, 59 pictures, 25 beads |
+| Data | 411 entries, 61 pictures, 25 beads |
 
 CI runs on every push (`[skip ci]` in the message skips it; a new push cancels a running one). The red marks on `locked-phone (33)` and `(34, default)` were the emulator program dying ("EMULATOR DIED"), not wrong counts. A wrong count is never retried.
 
 ## Open work
 1. Owner's real-phone result; then fixes for makers that kill background apps (Xiaomi, Vivo, Oppo, Samsung).
-2. Signing: every CI build has a different debug key, so a new APK will not install over an old one, and uninstalling erases counts (save a backup first). Needs one permanent key held by the owner: `MALA_KEYSTORE`, `MALA_KEYSTORE_PASS`, `MALA_KEY_ALIAS`.
-3. Pictures missing: vitthal, venkateswara, ayyappa, gayatri, khandoba, sita and others; doubts about some prints are in `docs/research/art.md`. Owner has been asked about Hanuman (blood) and Durga (four arms); no answer yet.
+2. Signing: every CI build has a different debug key, so a new APK will not install over an old one, and uninstalling erases counts (save a backup first). CI is ready for one permanent key (`scripts/ci-sign.sh`); the owner must make it and add the repository secrets: `docs/signing.md`.
+3. Pictures missing: vitthal, venkateswara, ayyappa, gayatri, khandoba and others; doubts about some prints are in `docs/research/art.md`. Owner has been asked about Hanuman (blood) and Durga (four arms); no answer yet.
 4. Native readers must check names, translations and mantras, Urdu first. 93 lesser-known Hindu mantras have no source (`docs/research/hindu.md`).
 5. Public web address: not chosen. GitHub Pages or any host can serve `dist/`; ask the owner first.
 6. Stores: Play developer account and declaration of the media-playback service; Apple review risk in `docs/research/platform.md`.
@@ -50,6 +50,6 @@ CI runs on every push (`[skip ci]` in the message skips it; a new push cancels a
 - The screen may go off before the service exists (seen on Android 16), so the service also checks for itself.
 - `adb emu event` key presses never reached the phone; the test writes to the kernel input device as root.
 - Emulator 37.3.10 crashes often, so CI pins build 13701740. Cloud sessions have no KVM: emulators there are too slow, use CI.
-- Maven Central may answer 429; `settings.gradle` uses Google's mirror first.
+- Maven Central may answer 429; `settings.gradle` uses Google's mirror first, for build plugins as well as test libraries.
 - `node --test test/` fails on Node 22; use the glob in `package.json`.
-- The branch `claude/trusting-davinci-ulvjs1` is the only one and is GitHub's default. There is no `main`, so pull requests need one created first.
+- There is no `main`: GitHub's default branch is `claude/trusting-davinci-ulvjs1`, and pull requests go into it.
