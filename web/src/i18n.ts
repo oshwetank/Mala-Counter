@@ -31,6 +31,8 @@ export function setLang(l: string, dig?: number): void {
 }
 export const lang = () => cur;
 export const hasDigits = () => !!DIG[cur];
+/** 12 in the reader's own numerals, whatever is switched on. */
+export const twelve = () => { const z = DIG[cur] ? DIG[cur][0] : 48; return String.fromCharCode(z + 1, z + 2); };
 export const digitsOn = () => native;
 export const t = (k: string): string => tab[k] || (WORD[k] ? nameOf(WORD[k]) : k);
 /** A string with its {0} and {1} filled in. */

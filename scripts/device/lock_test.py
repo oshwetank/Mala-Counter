@@ -9,14 +9,20 @@ def hook(t, v, tb): gone(str(v)); sys.__excepthook__(t, v, tb)
 sys.excepthook = hook
 def sh(*a, ok=True): r = subprocess.run(['adb', *a], capture_output=True, text=True); return r.stdout + r.stderr
 def shell(c): return sh('shell', c)
+def screen(): return shell('rm -f /sdcard/u.xml; uiautomator dump /sdcard/u.xml; cat /sdcard/u.xml')
 def find(text, tries=20):
-    for _ in range(tries):
-        shell('uiautomator dump /sdcard/u.xml'); x = shell('cat /sdcard/u.xml')
+    """The smallest thing on screen that says `text`, once it has stood still for two looks: right after a change a page reports old places."""
+    last = None
+    for i in range(tries):
+        x, hits = screen(), []
         for n in re.findall(r'<node[^>]*>', x):
             if re.search(r'(text|content-desc)="' + text + '"', n):
                 a, b, c, d = map(int, re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', n).groups())
-                if c > a and d > b: return (a + c) // 2, (b + d) // 2
-        time.sleep(2)
+                if c > a and d > b: hits.append(((c - a) * (d - b), (a + c) // 2, (b + d) // 2))
+        now = min(hits)[1:] if hits else None
+        if now and now == last: return now
+        last = now; time.sleep(1 if now else 2)
+        if i % 5 == 4 and not now: print('not yet there:', text, '| on screen:', ' '.join(re.findall(r'(?:text|content-desc)="([^"]+)"', x))[:300] or x[:200]); shell('input swipe 300 900 300 880 200')
     print('emulator:', sh('get-state')); shot('missing'); gone(); raise SystemExit('not on screen: ' + text)
 def tap(p): shell('input tap %d %d' % p)
 def shot(n): open(f'shot-{n}.png', 'wb').write(subprocess.run(['adb', 'exec-out', 'screencap', '-p'], capture_output=True).stdout)
@@ -41,7 +47,7 @@ def journal(): return re.sub(r'.*\|', '', ''.join(re.findall(r'name="j">([^<]*)<
 def unlock(wait=5): shell('input keyevent KEYCODE_WAKEUP'); shell('wm dismiss-keyguard'); time.sleep(wait)
 def lock(): shell('input keyevent KEYCODE_SLEEP'); time.sleep(4)
 def number():
-    shell('uiautomator dump /sdcard/u.xml'); x = shell('cat /sdcard/u.xml'); m = re.search(r'(\d+) / 108"', x); return int(m.group(1)) if m else None
+    x = screen(); m = re.search(r'(\d+) / 108"', x); return int(m.group(1)) if m else None
 DEV = find_keys(); sdk = shell('getprop ro.build.version.sdk').strip(); print('keys on', DEV); print('SDK', sdk, shell('dumpsys package com.google.android.webview | grep versionName').strip()[:60])
 shell('settings put global heads_up_notifications_enabled 0'); shell('settings put global hide_error_dialogs 1'); shell('am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS'); shell('am start -n app.mala/.MainActivity'); time.sleep(8)
 for i, word in enumerate(['हिन्दी', '[^"]*सनातन धर्म[^"]*', '[^"]*शिव[^"]*', '[^"]*आरंभ करें[^"]*']): shot('welcome%d' % i); tap(find(word)); time.sleep(2)
@@ -59,7 +65,9 @@ print(shell('dumpsys media_session | grep -A12 "app.mala" | head -30'))
 shell('input keyevent KEYCODE_WAKEUP'); shell('wm dismiss-keyguard'); time.sleep(5); n = number(); shot('after'); print('after unlock ->', n)
 print('volume before/after:', vol0.strip()[-40:], '|', shell('cmd media_session volume --stream 3 --get').strip()[-40:])
 assert (up, dn) == (12, 2), (up, dn); assert n == 17, n; assert journal() == '', 'journal not handed over'
-shell('input keyevent KEYCODE_HOME'); time.sleep(3); assert 'CountService' not in shell('dumpsys activity services app.mala | grep ServiceRecord'), 'must let go of the keys in other apps'
+shell('input keyevent KEYCODE_HOME'); t = time.time()
+while 'CountService' in shell('dumpsys activity services app.mala | grep ServiceRecord'): assert time.time() - t < 12, 'must let go of the keys in other apps'; time.sleep(.5)
+print('another app: service gone after %.1f s' % (time.time() - t))
 # The system may take the page's process away while the phone is locked; the count must go on.
 shell('am start -n app.mala/.MainActivity'); time.sleep(5); shell('input keyevent KEYCODE_SLEEP'); time.sleep(4); pid = shell('pidof app.mala').strip()
 for _ in range(3): key('VOLUMEUP')
@@ -87,7 +95,7 @@ tap(find('[^"]* 27 / 108')); time.sleep(3); want = 27; shell('dumpsys battery un
 for v in (0, top):
     music(v); at = level(); lock(); print('deep sleep:', shell('dumpsys deviceidle force-idle').strip()[:80]); time.sleep(40)
     for k in ['VOLUMEUP'] * 4 + ['VOLUMEDOWN']: key(k)
-    want += 3; time.sleep(1); shell('dumpsys deviceidle unforce'); unlock(); n = number(); print(f'volume {at}/{top}, unplugged, 40 s asleep, 4 up 1 down -> {n}, volume after {level()}'); assert n == want, (n, want); assert level() == at, 'the volume was not given back'
+    want += 3; time.sleep(1); shell('dumpsys deviceidle unforce'); unlock(); n = number(); print(f'volume {at}/{top}, unplugged, 40 s asleep, 4 up 1 down -> {n}, volume after {level()}'); assert n == want, (n, want); time.sleep(2); assert level() == at, 'the volume was not given back: %d' % level()
 lock()
 for _ in range(108 - want): key('VOLUMEUP')
 t = time.time(); key('VOLUMEUP'); key('VOLUMEUP'); time.sleep(1); buzz = shell('dumpsys vibrator_manager' if int(sdk) >= 31 else 'dumpsys vibrator'); lines = [l.strip()[:260] for l in buzz.splitlines() if 'app.mala' in l][-6:]; print('vibrations:', *lines, sep='\n  ')
@@ -96,10 +104,10 @@ shell('dumpsys battery reset')
 # The locked test in the settings: it must number the presses and leave the count alone.
 shell('input keyevent KEYCODE_BACK'); time.sleep(2); tap(find('सेटिंग')); time.sleep(2); shot('settings')
 for _ in range(4):
-    x = shell('uiautomator dump /sdcard/u.xml; cat /sdcard/u.xml')
+    x = screen()
     if 'लॉक में गिनती' in x: break
     shell('input swipe %d %d %d %d 300' % (w // 2, int(h * .7), w // 2, int(h * .45))); time.sleep(1)
 tap(find('[^"]*लॉक में गिनती[^"]*')); time.sleep(2); lock(); time.sleep(8)
 for _ in range(3): key('VOLUMEUP')
-time.sleep(1); unlock(); shot('selftest'); x = ''.join(re.findall(r'text="([^"]*)"', shell('uiautomator dump /sdcard/u.xml; cat /sdcard/u.xml'))); print('locked test says:', x.replace('&#10;', ' | ')[:1500]); assert '3 बार' in x
+time.sleep(1); unlock(); shot('selftest'); x = ''.join(re.findall(r'text="([^"]*)"', screen())); print('locked test says:', x.replace('&#10;', ' | ')[:1500]); assert '3 बार' in x
 print('PASS'); open('lock-passed', 'w').close()

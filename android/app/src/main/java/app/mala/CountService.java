@@ -108,7 +108,7 @@ public class CountService extends Service {
         // A slow phone may turn the screen off before this service exists and hears about it, so look as well as listen.
         if (ON.equals(a)) { if (!listening) wake.acquire(10_000); look.run(); for (long t : new long[]{400, 1200, 3000, 6000}) h.postDelayed(look, t); }
         // The page is gone. Some phones still call the screen on for a moment after the power button, so the question is asked again a little later.
-        if (AWAY.equals(a)) h.postDelayed(() -> { if (MainActivity.visible) return; if (dark()) listen(true); else if (ambient == null) stopSelf(); }, 1500);
+        if (AWAY.equals(a)) h.postDelayed(() -> { if (MainActivity.visible) return; if (dark()) listen(true); else if (ambient == null) stopSelf(); }, 800);
         h.removeCallbacks(idle); h.postDelayed(idle, IDLE_MS);
         return START_NOT_STICKY;
     }
@@ -130,7 +130,7 @@ public class CountService extends Service {
 
     private void release() {
         remote.setActive(false); session.setActive(false);
-        if (watching) { watching = false; timer.removeCallbacks(read); setVolume(restoreTo); }
+        if (watching) { watching = false; timer.removeCallbacks(read); final int back = restoreTo; timer.post(() -> { if (!watching) setVolume(back); }); }   // on the reader's own thread: a reading in progress would take the old level for a press and undo it
         hush();
         if (wake.isHeld()) wake.release();
     }
@@ -253,7 +253,7 @@ public class CountService extends Service {
     @Override public void onTaskRemoved(Intent i) { stopSelf(); }
     @Override public void onDestroy() {
         running = false; asked = false; h.removeCallbacksAndMessages(null); unregisterReceiver(screen); if (listening) { listening = false; release(); }
-        note(); ambient(""); remote.release(); session.release(); keys.quit(); if (wake.isHeld()) wake.release();
+        note(); ambient(""); remote.release(); session.release(); keys.quitSafely(); if (wake.isHeld()) wake.release();
     }
     boolean isListening() { return listening; }
 }

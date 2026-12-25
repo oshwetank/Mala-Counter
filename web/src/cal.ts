@@ -1,20 +1,22 @@
 // The day as each faith counts it: its date, its observances, and what custom connects with it. Rules and sources: docs/research/calendars.md and practice.md
 import * as sky from './sky';
-import { Named } from './i18n';
+import { Named, lang } from './i18n';
 import { dayKey } from './engine';
-import { TITHI, MASA, HIJRI, NANAK, CITY, City } from './names';
+import { TITHI, MASA, HIJRI, NANAK, CITY, City, SOLAR } from './names';
 import { FEST, Lunar, GREG, HFEST, NFEST, WEEK, EASTER } from './days';
 import { S } from './store';
 
 const hit: { [k: string]: any } = {}; let hits = 0;
 /** Everything here is computed again and again while scrolling; a day never changes. */
 function memo<T>(k: string, f: () => T): T { if (hit[k] === undefined) { if (++hits > 900) { for (const x in hit) delete hit[x]; hits = 0; } hit[k] = f(); } return hit[k]; }
+/** Until a city is chosen, an Indian clock and the language say where the day is most likely reckoned. */
+const HOME: { [l: string]: string } = { mr: 'mumbai', gu: 'ahmedabad', bn: 'kolkata', ta: 'chennai', te: 'hyderabad', kn: 'bengaluru', ml: 'kochi', or: 'bhubaneswar', as: 'guwahati', pa: 'amritsar' };
 export function city(): City {
   for (let i = 0; i < CITY.length; i++) if (CITY[i].i === S.city) return CITY[i];
-  const z = -new Date(new Date().getFullYear(), 0, 1).getTimezoneOffset() / 60; for (let i = 0; i < CITY.length; i++) if (CITY[i].z === z) return CITY[i];
+  const home = HOME[lang()], z = -new Date(new Date().getFullYear(), 0, 1).getTimezoneOffset() / 60; for (let i = 0; i < CITY.length; i++) if (CITY[i].z === z && (z !== 5.5 || !home || CITY[i].i === home)) return CITY[i];
   return { i: '', s: '', e: '', la: 28.61, lo: z * 15, z };
 }
-const tag = (noon: number) => dayKey(noon) + S.city;
+const tag = (noon: number) => dayKey(noon) + city().i;
 export const pan = (noon: number): sky.Panchang => memo('p' + tag(noon), () => sky.panchang(noon, city()));
 export interface Fest extends Named { d: string; big: number }
 
@@ -88,6 +90,20 @@ export function nanak(noon: number): HDate {
   const p = pan(noon), q = sky.solar(p.next), x = new Date(q[1]); let d1 = sky.noonOf(x.getFullYear(), x.getMonth(), x.getDate()); if (pan(d1).rise > q[1]) d1 = plus(d1, -1);
   const m = (q[0] + 1) % 12, y = new Date(noon).getFullYear(); return { d: Math.round((noon - d1) / DAY) + 1, m, y: y - 1468 - (new Date(noon).getMonth() < 3 && m > 0 && m > 8 ? 1 : 0) };
 }
+/** First civil day of the solar month opened by a sankranti, as each region counts it. */
+function opens(l: string, at: number): number {
+  const x = new Date(at), d = sky.noonOf(x.getFullYear(), x.getMonth(), x.getDate()), p = pan(d);
+  if (l === 'or') return p.rise > at ? plus(d, -1) : d; if (l === 'ta') return at < p.set ? d : plus(d, 1); if (l === 'ml') return at < p.rise + (p.set - p.rise) * .6 ? d : plus(d, 1); return plus(d, 1);
+}
+/** The date by the Sun, where people date by it: Tamil, Malayalam, Bengali, Assamese, Odia. Year 0 = the region counts by names or not at all. */
+export function region(l: string, noon: number): { d: number; n: string; y: number; m: number } | null {
+  const names = SOLAR[l]; if (!names) return null;
+  return memo('r' + l + tag(noon), () => {
+    let q = sky.solar(noon + 1.5 * DAY), a = opens(l, q[1]); if (a > noon + 1000) { q = sky.solar(q[1] - 5 * DAY); a = opens(l, q[1]); }
+    const m = q[0], x = new Date(noon), Y = x.getFullYear(), early = x.getMonth() < 4 && m > 7;
+    return { d: Math.round((noon - a) / DAY) + 1, n: names.split(',')[m], m, y: l === 'bn' ? Y - 593 - (early ? 1 : 0) : l === 'ml' ? Y - 824 - (early || m < 4 ? 1 : 0) : 0 };
+  });
+}
 /** Easter Sunday of the western churches (Meeus, Jones, Butcher). */
 export function easter(y: number): number {
   const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = b >> 2, e = b % 4, g = Math.floor((8 * b + 13) / 25), h = (19 * a + b - d - g + 15) % 30, i = c >> 2, k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 19 * l) / 433), q = Math.floor((h + l - 7 * m + 90) / 25);
@@ -112,9 +128,9 @@ export function fests(T: string, noon: number): Fest[] {
     return o.sort((a, b) => b.big - a.big);
   });
 }
-/** The next few observances after this day. */
+/** The next few observances after this day; one that returns every fortnight is named once. */
 export function ahead(T: string, noon: number, want: number, big: number): { in: number; f: Fest; noon: number }[] {
-  const o: { in: number; f: Fest; noon: number }[] = []; for (let i = 1; i < 60 && o.length < want; i++) { const x = new Date(noon), n = sky.noonOf(x.getFullYear(), x.getMonth(), x.getDate() + i), f = fests(T, n)[0]; if (f && f.big >= big) o.push({ in: i, f, noon: n }); } return o;
+  const o: { in: number; f: Fest; noon: number }[] = []; for (let i = 1; i < 60 && o.length < want; i++) { const x = new Date(noon), n = sky.noonOf(x.getFullYear(), x.getMonth(), x.getDate() + i), f = fests(T, n)[0]; if (f && f.big >= big && !o.some(z => z.f.e === f.e)) o.push({ in: i, f, noon: n }); } return o;
 }
 /** Tithi number as people say it: 1..15 in each half. */
 export const tithiName = (i: number): Named => TITHI[i === 29 ? 15 : i % 15];

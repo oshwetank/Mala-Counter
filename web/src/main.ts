@@ -1,4 +1,4 @@
-import { t, f, num, setLang, lang, LANGS, guess, nameOf, hasDigits, digitsOn, Named } from './i18n';
+import { t, f, num, setLang, lang, LANGS, guess, nameOf, hasDigits, digitsOn, twelve, Named } from './i18n';
 import { translit, latin } from './translit';
 import { ENT, TRAD, BEADS, Entity, ent, trad, bead } from './data';
 import { Practice, step, dayKey, phaseAt, sum, Phase } from './engine';
@@ -170,7 +170,7 @@ function own(x: string, noon: number): Own {
   if (x === 'christian') return { big: g, small: nameOf(three(SEASON[cal.season(noon)])) };
   if (x === 'other') return { big: g, small: num(new Date(noon).getFullYear(), true) };
   const p = cal.pan(noon), i = p.tithi[0].i, m = nameOf(cal.monthName(p, lang())), l = lang();
-  const yr = x === 'jain' ? t('vns') + ' ' + num(p.vsg + 470, true) : x === 'buddhist' ? '' : 'mr te kn'.indexOf(l) >= 0 ? t('shaka') + ' ' + num(p.saka, true) : t('vik') + ' ' + num(l === 'gu' ? p.vsg : p.vs, true);
+  const so = x === 'hindu' ? cal.region(l, noon) : null, yr = so ? num(so.d) + ' ' + so.n + (so.y ? ' ' + num(so.y, true) : '') : x === 'jain' ? t('vns') + ' ' + num(p.vsg + 470, true) : x === 'buddhist' ? '' : 'mr te kn'.indexOf(l) >= 0 ? t('shaka') + ' ' + num(p.saka, true) : t('vik') + ' ' + num(l === 'gu' ? p.vsg : p.vs, true);
   return { big: nameOf(cal.tithiName(i)), small: (p.adhik ? t('adh') + ' ' : '') + m + (i % 15 === 14 ? '' : ' ' + paksha(i)) + (yr ? ' · ' + yr : '') };
 }
 const topDate = (ms: number) => date(ms, T() === 'christian' || T() === 'other' ? { weekday: 'long' } : { weekday: 'long', day: 'numeric', month: 'long' });
@@ -288,7 +288,7 @@ function vCal(): string {
   const up = cal.ahead(x, csel, 4, 2);
   return top(t('cal'), btn('city', 'tb cityb', IC.pin + ' ' + esc(cal.city().i ? nameOf(cal.city()) : ''), t('city')), true) + '<div class="card cal0"><div class="mon">' + btn('cmon:-1', 'tb flip', IC.back, '-') + '<div><b>' + date(cmon, { month: 'long', year: 'numeric' }) + '</b><small>' + esc(span.join(' – ')) + '</small></div>' + btn('cmon:1', 'tb flip', IC.next, '+') + '</div><div class="cal">' + g + '</div></div>' + dayCard(csel) +
     (up.length ? '<h2 class="hd">' + t('soon') + '</h2><div class="card">' + up.map(u => btn('cday:' + u.noon, 'li up', '<span class="dt"><b>' + num(new Date(u.noon).getDate()) + '</b><small>' + date(u.noon, { month: 'short' }) + '</small></span><span>' + esc(nameOf(u.f)) + '</span><small>' + (u.in === 1 ? t('tom') : f('ind', num(u.in))) + '</small>')).join('') + '</div>' : '') +
-    (x === 'islam' ? '<div class="card pad"><div class="seg">' + [-2, -1, 0, 1, 2].map(k => btn('hij:' + k, st.S.hij === k ? 'on' : '', (k > 0 ? '+' : k < 0 ? '−' : '') + num(Math.abs(k)))).join('') + '</div></div>' : '') + (x === 'other' ? '' : '<p class="note">' + t('est') + '</p>');
+    (x === 'islam' ? '<div class="card pad"><div class="seg">' + [-2, -1, 0, 1, 2].map(k => btn('hij:' + k, st.S.hij === k ? 'on' : '', (k > 0 ? '+' : k < 0 ? '−' : '') + num(Math.abs(k)))).join('') + '</div></div>' : '') + (x === 'other' ? '' : '<p class="note">' + (x === 'islam' ? t('moonv') + ' · ' : '') + t('est') + '</p>');
 }
 function dayCard(noon: number): string {
   const x = T(), o = own(x, noon), fs = cal.fests(x, noon), p = cal.pan(noon), ph = sky.elong(p.set), R = (l: string, v: string) => '<div class="kv"><span>' + l + '</span><b>' + v + '</b></div>', span = (a: [number, number]) => clock(a[0]) + ' – ' + clock(a[1]);
@@ -326,7 +326,7 @@ function vJourney(): string {
 function vSet(): string {
   const S = st.S, sw = (k: string, ic: string, l: string, on: any) => '<button class="set" role="switch" aria-checked="' + !!on + '" data-a="tog:' + k + '">' + IC[ic] + '<span>' + l + '</span><i class="sw' + (on ? ' on' : '') + '"></i></button>', go1 = (a: string, ic: string, l: string, v?: string) => btn(a, 'set', ic + '<span>' + l + '</span>' + (v ? '<b>' + v + '</b>' : ''));
   const native = nat.shell !== 'web', C = cal.city();
-  return top(t('settings')) + '<div class="card">' + go1('go:path', MARK[T()], t('path0'), esc(nameOf(trad(T())))) + go1('go:lang', IC.lang, t('lang'), LANGS.filter(l => l[0] === lang())[0][1]) + go1('city', IC.pin, t('city'), esc(C.i ? nameOf(C) : '')) + (hasDigits() ? sw('dig', 'dig', t('dig'), digitsOn()).replace('१२', script('१२')) : '') + '</div>' +
+  return top(t('settings')) + '<div class="card">' + go1('go:path', MARK[T()], t('path0'), esc(nameOf(trad(T())))) + go1('go:lang', IC.lang, t('lang'), LANGS.filter(l => l[0] === lang())[0][1]) + go1('city', IC.pin, t('city'), esc(C.i ? nameOf(C) : '')) + (hasDigits() ? sw('dig', 'dig', t('dig'), digitsOn()).replace('१२', twelve()) : '') + '</div>' +
     '<div class="card">' + sw('vib', 'vib', t('vib'), S.vib) + (S.vib ? go1('tryv', IC.mala, t('tryv')) : '') + sw('snd', 'sound', t('sound'), S.snd) + '<div class="set nb">' + IC.f2 + '<span>' + ['', 'tanpura', 'rain'].map(a => btn('amb:' + a, 'chip' + (S.amb === a ? ' on' : ''), a ? t(a) : t('silent'))).join('') + '</span></div></div>' +
     (native ? '<h2 class="hd">' + t('locked') + '</h2><div class="card">' + sw('vol', 'vol', t('vol'), S.vol) + (S.vol ? sw('swap', 'swap', t('swap'), S.swap) + sw('lock', 'lock', t('lock'), S.lock) + (S.lock ? go1('test', IC.check, t('test')) + (nat.shell === 'android' ? go1('bg', IC.gear, t('bg')) : '') : '') : '') + '</div>' : '<p class="note">' + t('webl') + '</p>') +
     '<div class="card">' + go1('how', IC.f5, t('how')) + go1('export', IC.up, t('backup')) + go1('import', IC.down, t('restore')) + '</div><input id="file" type="file" accept=".json,application/json,text/plain" hidden><p class="note">' + '__VERSION__' + '</p>';

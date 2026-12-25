@@ -23,7 +23,7 @@ public class ServiceTest {
     }
     @Test @Config(sdk = 34) public void fullVolumeStillLeavesRoomAndComesBack() {
         up(); int max = audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC); audio.setStreamVolume(AudioManager.STREAM_MUSIC, max, 0);
-        c.get().listen(true); assertEquals(max - 1, audio.getStreamVolume(AudioManager.STREAM_MUSIC)); c.get().listen(false); assertEquals(max, audio.getStreamVolume(AudioManager.STREAM_MUSIC));
+        c.get().listen(true); assertEquals(max - 1, audio.getStreamVolume(AudioManager.STREAM_MUSIC)); c.get().listen(false); idle(); assertEquals(max, audio.getStreamVolume(AudioManager.STREAM_MUSIC));
     }
     @Test @Config(sdk = {23, 30, 36}) public void startsAndStopsCleanlyOnEveryVersion() { up(); app.sendBroadcast(new Intent(Intent.ACTION_SCREEN_OFF)); idle(); assertTrue(c.get().isListening()); }
     /** Android 16 did this: the screen-off broadcast had already gone by when the service came up. */
@@ -53,6 +53,10 @@ public class ServiceTest {
     @Test @Config(sdk = {23, 34, 36}) public void awayEndsItAwayLockedKeepsIt() {
         up(); idle(); MainActivity.visible = false; c.get().onStartCommand(new Intent(CountService.AWAY), 0, 2); Shadows.shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(2)); assertTrue(Shadows.shadowOf(c.get()).isStoppedBySelf()); down(); up(); idle(); MainActivity.visible = false;
         Shadows.shadowOf((android.app.KeyguardManager) app.getSystemService(Context.KEYGUARD_SERVICE)).setKeyguardLocked(true); c.get().onStartCommand(new Intent(CountService.AWAY), 0, 2); Shadows.shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(2)); assertTrue(c.get().isListening()); assertFalse(Shadows.shadowOf(c.get()).isStoppedBySelf());
+    }
+    /** The level of the user comes back although the reader is just then at work. */
+    @Test @Config(sdk = 33) public void volumeZeroComesBack() {
+        up(); audio.setStreamVolume(AudioManager.STREAM_MUSIC, 0, 0); c.get().listen(true); assertEquals(1, vol()); press(1); look(); idle(); assertEquals(1, CountService.counter.today); assertEquals(1, vol()); c.get().listen(false); idle(); look(); assertEquals(0, vol());
     }
     /** The next bead must not cut the long buzz of a finished mala short. */
     @Test @Config(sdk = 34) public void roundBuzzIsNotCutShort() {

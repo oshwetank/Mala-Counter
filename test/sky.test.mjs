@@ -50,3 +50,9 @@ test('qibla from four cities; no direction and no lucky day for Sikhs', () => {
   for (const [c, deg] of [['delhi', 266.6], ['mumbai', 280.1], ['kolkata', 278.2], ['chennai', 287.9]]) { const p = CITY.find(x => x.i === c), g = guide.facing('islam', Date.now(), p, at('2026-12-25')); assert.ok(Math.abs(g.deg - deg) < .4, c + ' ' + g.deg); }
   for (let n = at('2026-01-01'), i = 0; i < 365; i++, n += 864e5) { const g = guide.guide('sikh', n); assert.ok(!g.color && !g.who && !g.do.length && !g.no.length); } assert.equal(guide.facing('sikh', Date.now(), CITY[0], at('2026-12-25')), null);
 });
+test('solar months of Tamil Nadu, Kerala, Bengal and Odisha as the government almanac prints them', () => {
+  const bad = []; let n = 0; for (const y of ['2024-25', '2026-27']) for (const [k, l] of [['tamil', 'ta'], ['kerala', 'ml'], ['bengal_assam', 'bn'], ['bengal_assam', 'as'], ['odisha_punjab', 'or']]) F.solarMonths[y][k].forEach((d, i) => { n++; const r = cal.region(l, at(d)); if (r.d !== 1 || r.m !== i) bad.push(l + ' ' + d); });
+  // The two printed days that break the book's own rule; docs/research/calendars.md.
+  assert.equal(n, 120); assert.deepEqual(bad, ['ml 2024-04-13', 'bn 2026-12-16', 'as 2026-12-16']);
+  assert.equal(cal.region('bn', at('2026-04-15')).y, 1433); assert.equal(cal.region('bn', at('2027-03-20')).y, 1433); assert.equal(cal.region('ml', at('2026-08-17')).y, 1202); assert.equal(cal.region('ml', at('2027-05-01')).y, 1202); assert.equal(cal.region('ml', at('2026-08-16')).y, 1201);
+});
