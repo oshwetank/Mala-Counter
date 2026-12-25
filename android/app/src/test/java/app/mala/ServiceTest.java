@@ -58,6 +58,46 @@ public class ServiceTest {
     @Test @Config(sdk = 33) public void volumeZeroComesBack() {
         up(); audio.setStreamVolume(AudioManager.STREAM_MUSIC, 0, 0); c.get().listen(true); assertEquals(1, vol()); press(1); look(); idle(); assertEquals(1, CountService.counter.today); assertEquals(1, vol()); c.get().listen(false); idle(); look(); assertEquals(0, vol());
     }
+    /** A silent track that takes its time to start, as on a phone under load: `meanwhile` happens in between. */
+    @org.robolectric.annotation.Implements(android.media.AudioTrack.class) public static class SlowTrack extends org.robolectric.shadows.ShadowAudioTrack {
+        static Runnable meanwhile; static int started; private boolean on;
+        @org.robolectric.annotation.Implementation protected void play() { started++; Runnable r = meanwhile; meanwhile = null; if (r != null) r.run(); on = true; }
+        @org.robolectric.annotation.Implementation protected int getPlayState() { return on ? android.media.AudioTrack.PLAYSTATE_PLAYING : android.media.AudioTrack.PLAYSTATE_STOPPED; }
+    }
+    /** The first press right after locking, while the sound is still starting: the session already has the keys, and a moved volume is a bead and not the new resting place. */
+    @Test @Config(sdk = {30, 33, 36}, shadows = SlowTrack.class) public void pressWhileTheSoundStartsIsCounted() {
+        up(); audio.setStreamVolume(AudioManager.STREAM_MUSIC, 7, 0); boolean[] keys = new boolean[2];
+        SlowTrack.meanwhile = () -> { keys[0] = true; keys[1] = c.get().hasKeys(); press(1); };
+        app.sendBroadcast(new Intent(Intent.ACTION_SCREEN_OFF)); idle(); look(); idle();
+        assertTrue("the track was started", keys[0]); assertTrue("the keys come first", keys[1]); assertEquals(1, CountService.counter.today); assertEquals(7, vol());
+    }
+    /** Android drops the keys of a locked phone when it believes that nothing plays, whatever our own track says. */
+    @Test @Config(sdk = {30, 33, 36}, shadows = SlowTrack.class) public void soundComesBackWhenTheSystemHearsNothing() {
+        up(); org.robolectric.shadows.ShadowAudioManager heard = Shadows.shadowOf((AudioManager) c.get().getSystemService(Context.AUDIO_SERVICE)); heard.setIsMusicActive(true); app.sendBroadcast(new Intent(Intent.ACTION_SCREEN_OFF)); idle(); SlowTrack.started = 0;
+        for (int i = 0; i < 40; i++) look(); assertEquals("left alone while it is heard", 0, SlowTrack.started);
+        heard.setIsMusicActive(false); for (int i = 0; i < 3; i++) look(); assertEquals("started again within half a second", 1, SlowTrack.started);
+        for (int i = 0; i < 10; i++) look(); assertEquals("but not over and over", 1, SlowTrack.started); heard.setIsMusicActive(true); for (int i = 0; i < 40; i++) look(); assertEquals(1, SlowTrack.started);
+    }
+    /** While a message alert sounds, Android turns the ringer instead of the music (seen on Android 13: volume_changed [2,5,6,7]). */
+    @Test @Config(sdk = {23, 30, 33, 34, 36}) public void pressDuringAnAlertIsCounted() throws Exception {
+        up(); int ring = AudioManager.STREAM_RING; audio.setStreamVolume(ring, 5, 0); audio.setStreamVolume(AudioManager.STREAM_MUSIC, 7, 0); app.sendBroadcast(new Intent(Intent.ACTION_SCREEN_OFF)); idle();
+        audio.setStreamVolume(ring, 6, 0); look(); idle(); assertEquals(1, CountService.counter.today); assertEquals("the ringer is as loud as before", 5, audio.getStreamVolume(ring)); assertEquals(7, vol());
+        look(); idle(); assertEquals("our own reset is not a press", 1, CountService.counter.today);
+        Thread.sleep(200); audio.setStreamVolume(ring, 4, 0); look(); idle(); assertEquals(0, CountService.counter.today); assertEquals(5, audio.getStreamVolume(ring));
+        Thread.sleep(200); audio.setStreamVolume(ring, 1, 0); look(); idle(); assertEquals("a silent hour is no press", 0, CountService.counter.today); assertEquals("and is left alone", 1, audio.getStreamVolume(ring));
+    }
+    /** The ringer is at its highest and the alert ends in the same tenth of a second as the press. */
+    @Test @Config(sdk = {30, 33, 34, 36}) public void pressAtTheEndOfAnAlertIsCounted() throws Exception {
+        up(); int ring = AudioManager.STREAM_NOTIFICATION, max = audio.getStreamMaxVolume(ring); audio.setStreamVolume(ring, max, 0); app.sendBroadcast(new Intent(Intent.ACTION_SCREEN_OFF)); idle();
+        java.lang.reflect.Method room = CountService.class.getDeclaredMethod("room", boolean.class); room.setAccessible(true);
+        room.invoke(c.get(), true); assertEquals("room for a press", max - 1, audio.getStreamVolume(ring));
+        audio.setStreamVolume(ring, max, 0); room.invoke(c.get(), false); idle(); assertEquals(1, CountService.counter.today); assertEquals("as loud as before", max, audio.getStreamVolume(ring));
+        look(); idle(); assertEquals(1, CountService.counter.today);
+    }
+    /** Unlocked and locked again at once: the level to give back is still the user's own. */
+    @Test @Config(sdk = 33) public void quickRelockKeepsTheUsersVolume() {
+        up(); audio.setStreamVolume(AudioManager.STREAM_MUSIC, 0, 0); c.get().listen(true); idle(); c.get().listen(false); c.get().listen(true); idle(); look(); assertEquals(1, vol()); c.get().listen(false); idle(); assertEquals(0, vol()); assertEquals(0, CountService.counter.today);
+    }
     /** The next bead must not cut the long buzz of a finished mala short. */
     @Test @Config(sdk = 34) public void roundBuzzIsNotCutShort() {
         up(); android.os.Vibrator v = (android.os.Vibrator) app.getSystemService(Context.VIBRATOR_SERVICE); long[] all = {0, 600, 150, 600, 150, 900};

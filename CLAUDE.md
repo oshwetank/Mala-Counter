@@ -32,7 +32,7 @@ Multi-faith japa / tasbih / rosary counter. `README.md` = what it is and how to 
 - `ios/App/Keys.swift` volume keys; `Keys.countWhenLocked` switches the locked part off if App Review objects.
 - `scripts/`: `build.mjs`, `bake-beads.mjs [ids]` (renders beads from `bead.glsl`), `device/lock_test.py`, `icons.mjs` (all icon files from the mark in `icons.ts`), `dev/shots.mjs` (screenshots), `dev/ci-phones.sh <run>` (phone results), `dev/artifact-page.sh` (private preview page).
 
-## State, 25 Dec 2026 (version 0.3.0, the rebuild)
+## State, 25 Dec 2026 (version 0.3.1: the rebuild, and a lost locked press fixed)
 | Part | State |
 |---|---|
 | Web | Works. Seen in current Chromium and in real Chromium 38 (2014) |
@@ -57,6 +57,8 @@ CI runs on every push (`[skip ci]` in the message skips it; a new push cancels a
 - The system may take the WebView's own process while the phone is locked. Without `onRenderProcessGone` that kills the whole app and the counting with it.
 - The editor works on a copy of the mala: `save` must take the counts from the live one.
 - Where a locked volume key goes differs by version and maker. Every road is open at once: a remote session on top, a playing session under it, a silent track, and the volume read ten times a second. Do NOT choose by version again, and do NOT go back to the `VOLUME_CHANGED` broadcast: since Android 14 it is merged and delayed for background apps (3 of 14 presses arrived).
+- While a message alert sounds, Android turns the RINGER with the volume key, not the music (`volume_changed: [2,...]`; `AudioService.getActiveStreamType`). One press in twelve was lost on fresh Android 13 emulators until `CountService.alerts` watched that level too. The music level alone is never enough.
+- A locked phone drops volume keys when the SYSTEM hears no music, and our own track keeps saying "playing" after the system lost it: ask `isMusicActive`, not the track. `lock_test.py` kills the sound server to check this.
 - Android 16 does not call `onBackPressed` for apps that target it: the back action is registered as a callback too (`MainActivity.back`).
 - `stopService` right after `startForegroundService` crashes the app: the service is told to end (`CountService.tell`).
 - A new vibration cuts off the running one: beads after a finished mala are counted but do not tick for 2.4 s.
