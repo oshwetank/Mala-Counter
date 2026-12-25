@@ -1,4 +1,17 @@
 {
+ "agni": {
+  "title": "Agni, God of Fire",
+  "artist": "India, Uttar Pradesh",
+  "date": "c. 1000",
+  "source_url": "https://clevelandart.org/art/1955.51",
+  "license": "CC0",
+  "why_pd": "Work centuries old; Cleveland Museum of Art releases both work and photograph as CC0 (Open Access)",
+  "focus": [
+   0.5,
+   0.38
+  ],
+  "tint": "#574939"
+ },
  "ambika": {
   "title": "Ambika from Ravi Varma press",
   "artist": "Ravi Varma",
@@ -64,6 +77,32 @@
   ],
   "tint": "#572a1a"
  },
+ "ayyanar": {
+  "title": "Aiyanar (metal); Valuvur (fig. 141)",
+  "artist": "H. Krishna Sastri (d. 1928), South-Indian Images of Gods and Goddesses, Madras Government Press",
+  "date": "1916",
+  "source_url": "https://archive.org/details/southindianimage00krisuoft/page/n251",
+  "license": "Public domain",
+  "why_pd": "Published 1916 (US: before 1931); author died 1928 and publication over 60 years ago (India)",
+  "focus": [
+   0.42,
+   0.19
+  ],
+  "tint": "#575739"
+ },
+ "ayyappa": {
+  "title": "Shasta; bronze; Shastankottai (plate CXXXIX, fig. 1)",
+  "artist": "T. A. Gopinatha Rao (d. 1919), Elements of Hindu Iconography, vol. II part 2, Law Printing House, Madras",
+  "date": "1916",
+  "source_url": "https://archive.org/details/b29002023_0004/page/n194",
+  "license": "Public domain",
+  "why_pd": "Published 1916 (US: before 1931); author died 1919 and publication over 60 years ago (India)",
+  "focus": [
+   0.5,
+   0.35
+  ],
+  "tint": "#575439"
+ },
  "bagalamukhi": {
   "title": "Bagalamukhi, the eighth Mahavidya, from a Dashamahavidya series",
   "artist": "Northwestern India, Rajasthan, Rajput Kingdom of Sirohi; or Northern Deccan, Aurangabad",
@@ -76,6 +115,32 @@
    0.33
   ],
   "tint": "#574938"
+ },
+ "balarama": {
+  "title": "Standing Balarama",
+  "artist": "India (Kolkata), Kalighat",
+  "date": "19th century",
+  "source_url": "https://collections.artsmia.org/art/70727",
+  "license": "Public domain",
+  "why_pd": "Anonymous Kalighat painting of the 1800s, copyright expired; Minneapolis Institute of Art lists the image as Public Domain",
+  "focus": [
+   0.57,
+   0.215
+  ],
+  "tint": "#574b39"
+ },
+ "bhadrakali": {
+  "title": "Standing figure of Bhadrakali; bronze; Tiruppalatturai (plate CVI)",
+  "artist": "T. A. Gopinatha Rao (d. 1919), Elements of Hindu Iconography, vol. I part 2, Law Printing House, Madras",
+  "date": "1914",
+  "source_url": "https://archive.org/details/b29002023_0003/page/n109",
+  "license": "Public domain",
+  "why_pd": "Published 1914 (US: before 1931); author died 1919 and publication over 60 years ago (India)",
+  "focus": [
+   0.5,
+   0.31
+  ],
+  "tint": "#515739"
  },
  "bhuvaneshwari": {
   "title": "Bhuvanesvari (left half of Bhuvanesvari and Bagala)",
@@ -102,6 +167,97 @@
    0.31
   ],
   "tint": "#573731"
+ },
+ "brihaspati": {
+  "title": "Broopasputy (Brihaspati, Jupiter), plate 20 (E. A. Rodrigues, The Complete Hindoo Pantheon)",
+  "artist": "E. A. Rodrigues, Oriental Lithographic Press, Madras",
+  "date": "1842",
+  "source_url": "https://archive.org/details/completehindoop00rodrgoog/page/n88",
+  "license": "Public domain",
+  "why_pd": "Published in Madras in 1842, copyright long expired; Internet Archive marks the scan NOT_IN_COPYRIGHT",
+  "focus": [
+   0.5,
+   0.28
+  ],
+  "tint": "#573939"
+ },
+ "budha": {
+  "title": "Mercury (Budha), from a Mandi Astrology Series",
+  "artist": "Northern India, Pahari kingdoms",
+  "date": "c. 1810",
+  "source_url": "https://clevelandart.org/art/2020.433",
+  "license": "CC0",
+  "why_pd": "Work centuries old; Cleveland Museum of Art releases both work and photograph as CC0 (Open Access)",
+  "focus": [
+   0.51,
+   0.325
+  ],
+  "tint": "#395748"
+ },
+ "chaitanya": {
+  "title": "Krishna (Shri Shri Guranga Avatara)",
+  "artist": "Chore Bagan Art Studio",
+  "date": "1895",
+  "source_url": "https://www.metmuseum.org/art/collection/search/688471",
+  "license": "CC0",
+  "why_pd": "19th/early 20th-century print, published over 60 years ago (India) and before 1931 (US); Metropolitan Museum of Art image is CC0 (Open Access, isPublicDomain)",
+  "focus": [
+   0.58,
+   0.22
+  ],
+  "tint": "#572d24"
+ },
+ "chandra": {
+  "title": "Mandala of Chandra, God of the Moon",
+  "artist": "Nepal, Kathmandu Valley",
+  "date": "late 14th-early 15th century",
+  "source_url": "https://www.metmuseum.org/art/collection/search/38344",
+  "license": "CC0",
+  "why_pd": "Work centuries old; Metropolitan Museum of Art image is CC0 (Open Access, isPublicDomain)",
+  "focus": [
+   0.5,
+   0.2
+  ],
+  "tint": "#572a1a"
+ },
+ "chandraprabha": {
+  "title": "Jaina Tirthankara Chandraprabha Standing in Meditation (Kayotsarga)",
+  "artist": "India, Karnataka",
+  "date": "12th century",
+  "source_url": "https://www.artic.edu/artworks/132110",
+  "license": "CC0",
+  "why_pd": "Work centuries old; Art Institute of Chicago image is CC0 (is_public_domain)",
+  "focus": [
+   0.5,
+   0.28
+  ],
+  "tint": "#574939"
+ },
+ "chitragupta": {
+  "title": "Chandragupta (?) (inscribed Chethragooptha = Chitragupta)",
+  "artist": "Anonymous Indian artist",
+  "date": "1800s",
+  "source_url": "https://wellcomecollection.org/works/spncs4nz",
+  "license": "Public domain",
+  "why_pd": "Anonymous painting of the 1800s, copyright long expired; Wellcome Collection marks the image Public Domain Mark",
+  "focus": [
+   0.49,
+   0.26
+  ],
+  "tint": "#574539"
+ },
+ "dakshinamurti": {
+  "title": "God Shiva as the Supreme Teacher (Dakshinamurti)",
+  "artist": "India, Tamil Nadu, Kodumbalur",
+  "date": "10th century",
+  "source_url": "https://www.artic.edu/artworks/23640",
+  "license": "CC0",
+  "why_pd": "Work centuries old; Art Institute of Chicago image is CC0 (is_public_domain)",
+  "focus": [
+   0.58,
+   0.24
+  ],
+  "tint": "#573939"
  },
  "dattatreya": {
   "title": "Raja Ravi Varma - Dattatreya",
@@ -168,6 +324,45 @@
   ],
   "tint": "#57231a"
  },
+ "ganga": {
+  "title": "River Goddess Ganga on Her Croccodile Mount (Makara)",
+  "artist": "India, West Bengal, Kolkata",
+  "date": "c. 1875",
+  "source_url": "https://www.artic.edu/artworks/73390",
+  "license": "CC0",
+  "why_pd": "Anonymous painting c.1875, copyright expired; Art Institute of Chicago image is CC0 (is_public_domain)",
+  "focus": [
+   0.51,
+   0.165
+  ],
+  "tint": "#574935"
+ },
+ "garuda": {
+  "title": "Garuda, Vishnu's vehicle, holding a pot of amrita in his hand",
+  "artist": "Anonymous Indian artist",
+  "date": "1800s",
+  "source_url": "https://wellcomecollection.org/works/dhf34r8g",
+  "license": "Public domain",
+  "why_pd": "Anonymous painting of the 1800s, copyright long expired; Wellcome Collection marks the image Public Domain Mark",
+  "focus": [
+   0.48,
+   0.2
+  ],
+  "tint": "#393f57"
+ },
+ "gayatri": {
+  "title": "Gods to be Worshipped in the Evening (detail: Gayatri of the morning)",
+  "artist": "Calcutta Art Studio",
+  "date": "1880-90",
+  "source_url": "https://www.metmuseum.org/art/collection/search/78256",
+  "license": "CC0",
+  "why_pd": "19th/early 20th-century print, published over 60 years ago (India) and before 1931 (US); Metropolitan Museum of Art image is CC0 (Open Access, isPublicDomain)",
+  "focus": [
+   0.5,
+   0.2
+  ],
+  "tint": "#415739"
+ },
  "green-tara": {
   "title": "Green Tara",
   "artist": "Central Tibet",
@@ -193,6 +388,45 @@
    0.24
   ],
   "tint": "#314b57"
+ },
+ "hayagriva": {
+  "title": "Hayagriva; stone; Nuggehalli (plate LXXVII)",
+  "artist": "T. A. Gopinatha Rao (d. 1919), Elements of Hindu Iconography, vol. I part 1, Law Printing House, Madras",
+  "date": "1914",
+  "source_url": "https://archive.org/details/b29002023_0001/page/n513",
+  "license": "Public domain",
+  "why_pd": "Published 1914 (US: before 1931); author died 1919 and publication over 60 years ago (India)",
+  "focus": [
+   0.52,
+   0.41
+  ],
+  "tint": "#573948"
+ },
+ "holy-rosary": {
+  "title": "Virgin of the Rosary with Dominican Saints and Donor",
+  "artist": "Unknown painter",
+  "date": "late 18th-early 19th century",
+  "source_url": "https://www.metmuseum.org/art/collection/search/232207",
+  "license": "CC0",
+  "why_pd": "Work centuries old; Metropolitan Museum of Art image is CC0 (Open Access, isPublicDomain)",
+  "focus": [
+   0.46,
+   0.33
+  ],
+  "tint": "#574a39"
+ },
+ "indra": {
+  "title": "Indra, the god of thunder and lightning, riding on a white elephant",
+  "artist": "Anonymous Indian artist",
+  "date": "1800s",
+  "source_url": "https://wellcomecollection.org/works/dn7akptn",
+  "license": "Public domain",
+  "why_pd": "Anonymous painting of the 1800s, copyright long expired; Wellcome Collection marks the image Public Domain Mark",
+  "focus": [
+   0.6,
+   0.2
+  ],
+  "tint": "#395754"
  },
  "jagaddhatri": {
   "title": "Goddess Jagadhatri",
@@ -298,6 +532,58 @@
   ],
   "tint": "#223522"
  },
+ "kashi-vishwanath": {
+  "title": "Shiva as Lord of the Universe in Benares (Kashi Vishvanatha)",
+  "artist": "India, Kolkata",
+  "date": "ca. 1880-1900",
+  "source_url": "https://www.metmuseum.org/art/collection/search/722761",
+  "license": "CC0",
+  "why_pd": "19th/early 20th-century print, published over 60 years ago (India) and before 1931 (US); Metropolitan Museum of Art image is CC0 (Open Access, isPublicDomain)",
+  "focus": [
+   0.55,
+   0.36
+  ],
+  "tint": "#574330"
+ },
+ "ketu": {
+  "title": "Kathoo (Ketu), plate 24 (E. A. Rodrigues, The Complete Hindoo Pantheon)",
+  "artist": "E. A. Rodrigues, Oriental Lithographic Press, Madras",
+  "date": "1842",
+  "source_url": "https://archive.org/details/completehindoop00rodrgoog/page/n102",
+  "license": "Public domain",
+  "why_pd": "Published in Madras in 1842, copyright long expired; Internet Archive marks the scan NOT_IN_COPYRIGHT",
+  "focus": [
+   0.565,
+   0.2
+  ],
+  "tint": "#573939"
+ },
+ "khandoba": {
+  "title": "Khandoba, riding on a white horse, holding the trident and his consort, Mhalsa",
+  "artist": "Anonymous Indian artist",
+  "date": "1800s",
+  "source_url": "https://wellcomecollection.org/works/j3jx9w8m",
+  "license": "Public domain",
+  "why_pd": "Anonymous painting of the 1800s, copyright long expired; Wellcome Collection marks the image Public Domain Mark",
+  "focus": [
+   0.57,
+   0.24
+  ],
+  "tint": "#574a39"
+ },
+ "kolhapur-mahalakshmi": {
+  "title": "Kollapura Mahalakshmi; stone; Kolhapur (plate CXII)",
+  "artist": "T. A. Gopinatha Rao (d. 1919), Elements of Hindu Iconography, vol. I part 2, Law Printing House, Madras",
+  "date": "1914",
+  "source_url": "https://archive.org/details/b29002023_0003/page/n137",
+  "license": "Public domain",
+  "why_pd": "Published 1914 (US: before 1931); author died 1919 and publication over 60 years ago (India)",
+  "focus": [
+   0.51,
+   0.5
+  ],
+  "tint": "#573939"
+ },
  "krishna": {
   "title": "Krishna playing the flute (crop from Krishna and Radha)",
   "artist": "Anonymous (British Museum popular print album 2003,1022,0.68)",
@@ -323,6 +609,19 @@
    0.28
   ],
   "tint": "#574631"
+ },
+ "kubera": {
+  "title": "Seated Kubera",
+  "artist": "Nepal, Kathmandu Valley",
+  "date": "12th century (?)",
+  "source_url": "https://www.metmuseum.org/art/collection/search/39232",
+  "license": "CC0",
+  "why_pd": "Work centuries old; Metropolitan Museum of Art image is CC0 (Open Access, isPublicDomain)",
+  "focus": [
+   0.5,
+   0.36
+  ],
+  "tint": "#573939"
  },
  "kurma": {
   "title": "Kurma Avatar by Raja Ravi Varma",
@@ -389,6 +688,19 @@
   ],
   "tint": "#573928"
  },
+ "mangal": {
+  "title": "Ungaraka (Angaraka, Mars), plate 18 (E. A. Rodrigues, The Complete Hindoo Pantheon)",
+  "artist": "E. A. Rodrigues, Oriental Lithographic Press, Madras",
+  "date": "1842",
+  "source_url": "https://archive.org/details/completehindoop00rodrgoog/page/n82",
+  "license": "Public domain",
+  "why_pd": "Published in Madras in 1842, copyright long expired; Internet Archive marks the scan NOT_IN_COPYRIGHT",
+  "focus": [
+   0.53,
+   0.24
+  ],
+  "tint": "#573939"
+ },
  "manjushri": {
   "title": "Bodhisattva of Wisdom (Manjushri)",
   "artist": "Nepal",
@@ -454,6 +766,19 @@
   ],
   "tint": "#2e1f16"
  },
+ "nandi": {
+  "title": "Nandi; bronze; Panchanadikkulam, Tanjore District (plate CXXXII)",
+  "artist": "T. A. Gopinatha Rao (d. 1919), Elements of Hindu Iconography, vol. II part 2, Law Printing House, Madras",
+  "date": "1916",
+  "source_url": "https://archive.org/details/b29002023_0004/page/n150",
+  "license": "Public domain",
+  "why_pd": "Published 1916 (US: before 1931); author died 1919 and publication over 60 years ago (India)",
+  "focus": [
+   0.68,
+   0.2
+  ],
+  "tint": "#575439"
+ },
  "narasimha": {
   "title": "Yoga Narasimha, Vishnu in his Man-Lion Avatar (Chola bronze)",
   "artist": "South India, late Chola period (900–1200s)",
@@ -480,6 +805,19 @@
   ],
   "tint": "#573838"
  },
+ "neminatha": {
+  "title": "Nemi Enthroned, Folio 54 (verso), from a Kalpa-sutra",
+  "artist": "Western India, Gujarat",
+  "date": "c. 1475-1500",
+  "source_url": "https://clevelandart.org/art/1932.119.54.b",
+  "license": "CC0",
+  "why_pd": "Work centuries old; Cleveland Museum of Art releases both work and photograph as CC0 (Open Access)",
+  "focus": [
+   0.5,
+   0.355
+  ],
+  "tint": "#572b24"
+ },
  "padmasambhava": {
   "title": "Guru Rinpoche (Padmasambhava) in Multiple Forms, with Peaceful and Wrathful Meditational Deities and Protectors",
   "artist": "Tibet",
@@ -492,6 +830,19 @@
    0.25
   ],
   "tint": "#572c1a"
+ },
+ "parashurama": {
+  "title": "Vishnu's sixth avatar Parashu Rama",
+  "artist": "Raja Ravi Varma, Ravi Varma Press, Karli",
+  "date": "c. 1900-1910s",
+  "source_url": "https://wellcomecollection.org/works/n3gp8b3t",
+  "license": "Public domain",
+  "why_pd": "Raja Ravi Varma died 1906; 19th/early 20th-century print, published over 60 years ago (India) and before 1931 (US); Wellcome Collection marks the image Public Domain Mark",
+  "focus": [
+   0.5,
+   0.265
+  ],
+  "tint": "#573f27"
  },
  "parshvanatha": {
   "title": "Jaina Tirthankara Parshvanatha Seated in Meditation (Dhyanamudra) under a Snake Hood",
@@ -558,6 +909,19 @@
   ],
   "tint": "#484a30"
  },
+ "rahu": {
+  "title": "Rauhoo (Rahu), plate 23 (E. A. Rodrigues, The Complete Hindoo Pantheon)",
+  "artist": "E. A. Rodrigues, Oriental Lithographic Press, Madras",
+  "date": "1842",
+  "source_url": "https://archive.org/details/completehindoop00rodrgoog/page/n99",
+  "license": "Public domain",
+  "why_pd": "Published in Madras in 1842, copyright long expired; Internet Archive marks the scan NOT_IN_COPYRIGHT",
+  "focus": [
+   0.48,
+   0.275
+  ],
+  "tint": "#573939"
+ },
  "rama": {
   "title": "Ramapanchayatan (Rama with Sita, Lakshmana, brothers and Hanuman)",
   "artist": "Raja Ravi Varma",
@@ -571,6 +935,19 @@
   ],
   "tint": "#57252d"
  },
+ "ramakrishna": {
+  "title": "Photograph of Ramakrishna seated at Dakshineswar",
+  "artist": "Photograph credited to Abinash Chandra Dna (Dan)",
+  "date": "c. 1883-1885",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Ramakrishna.jpg",
+  "license": "Public domain",
+  "why_pd": "Taken before Ramakrishna died in 1886, so over 60 years old (India); the same portrait was printed in the USA in 1912 (frontispiece of The Gospel of Sri Ramakrishna, San Francisco, https://archive.org/details/gospelofsrirama00rama/page/n7)",
+  "focus": [
+   0.51,
+   0.17
+  ],
+  "tint": "#573939"
+ },
  "rishabhanatha": {
   "title": "Seated Jina Rishabha Enshrined, from a Jain Manuscript: Kalpa-Sutra",
   "artist": "Western India, Gujarat",
@@ -583,6 +960,19 @@
    0.37
   ],
   "tint": "#573b2d"
+ },
+ "rukmini": {
+  "title": "Krishna and Rukmini; bronze; Shermadevi (plate LIX, detail: Rukmini)",
+  "artist": "T. A. Gopinatha Rao (d. 1919), Elements of Hindu Iconography, vol. I part 1, Law Printing House, Madras",
+  "date": "1914",
+  "source_url": "https://archive.org/details/b29002023_0001/page/n421",
+  "license": "Public domain",
+  "why_pd": "Published 1914 (US: before 1931); author died 1919 and publication over 60 years ago (India)",
+  "focus": [
+   0.527,
+   0.31
+  ],
+  "tint": "#574d39"
  },
  "sacred-heart": {
   "title": "Sacred Heart of Jesus",
@@ -609,6 +999,19 @@
    0.25
   ],
   "tint": "#322e20"
+ },
+ "satyanarayan": {
+  "title": "Double picture: Vishnu as Satyanarayan with worshipper, Lakshmi as Satya Lakshmi (left half)",
+  "artist": "Chitra Priya Prakash press, Bombay",
+  "date": "1890",
+  "source_url": "https://wellcomecollection.org/works/xyck8anc",
+  "license": "Public domain",
+  "why_pd": "19th/early 20th-century print, published over 60 years ago (India) and before 1931 (US); Wellcome Collection marks the image Public Domain Mark",
+  "focus": [
+   0.485,
+   0.38
+  ],
+  "tint": "#574939"
  },
  "shakyamuni": {
   "title": "Votive initiation card (tsakali) with preaching Buddha Shakyamuni",
@@ -649,6 +1052,19 @@
   ],
   "tint": "#4a5738"
  },
+ "shesha": {
+  "title": "Ananta, plate 15 (E. A. Rodrigues, The Complete Hindoo Pantheon)",
+  "artist": "E. A. Rodrigues, Oriental Lithographic Press, Madras",
+  "date": "1842",
+  "source_url": "https://archive.org/details/completehindoop00rodrgoog/page/n71",
+  "license": "Public domain",
+  "why_pd": "Published in Madras in 1842, copyright long expired; Internet Archive marks the scan NOT_IN_COPYRIGHT",
+  "focus": [
+   0.47,
+   0.2
+  ],
+  "tint": "#573939"
+ },
  "shiva": {
   "title": "Shankar (Shiva with Parvati, Ganesha and Nandi)",
   "artist": "ravi varma press",
@@ -675,6 +1091,19 @@
   ],
   "tint": "#4b3e31"
  },
+ "shukra": {
+  "title": "Sookra (Shukra, Venus), plate 21 (E. A. Rodrigues, The Complete Hindoo Pantheon)",
+  "artist": "E. A. Rodrigues, Oriental Lithographic Press, Madras",
+  "date": "1842",
+  "source_url": "https://archive.org/details/completehindoop00rodrgoog/page/n94",
+  "license": "Public domain",
+  "why_pd": "Published in Madras in 1842, copyright long expired; Internet Archive marks the scan NOT_IN_COPYRIGHT",
+  "focus": [
+   0.5,
+   0.285
+  ],
+  "tint": "#573939"
+ },
  "sita": {
   "title": "Rama and Sita enthroned with Lakshmana and Hanuman attending, from a Kalighat album (detail: Sita)",
   "artist": "Eastern India, Bengal, Kolkata, Kalighat",
@@ -700,6 +1129,45 @@
    0.29
   ],
   "tint": "#57461d"
+ },
+ "st-anthony": {
+  "title": "Saint Anthony of Padua",
+  "artist": "Maso di Banco",
+  "date": "ca. 1340",
+  "source_url": "https://www.metmuseum.org/art/collection/search/436982",
+  "license": "CC0",
+  "why_pd": "Work centuries old; Metropolitan Museum of Art image is CC0 (Open Access, isPublicDomain)",
+  "focus": [
+   0.46,
+   0.27
+  ],
+  "tint": "#574327"
+ },
+ "subhadra": {
+  "title": "Jagannath, Subhadra and Balarama in an Arch (verso)",
+  "artist": "Southern India, Andhra Pradesh, possibly Tirupati",
+  "date": "1700s",
+  "source_url": "https://clevelandart.org/art/1973.102.b",
+  "license": "CC0",
+  "why_pd": "Work centuries old; Cleveland Museum of Art releases both work and photograph as CC0 (Open Access)",
+  "focus": [
+   0.5,
+   0.47
+  ],
+  "tint": "#574739"
+ },
+ "sudarshana": {
+  "title": "Sudarsana; Tirupati (fig. 43)",
+  "artist": "H. Krishna Sastri (d. 1928), South-Indian Images of Gods and Goddesses, Madras Government Press",
+  "date": "1916",
+  "source_url": "https://archive.org/details/southindianimage00krisuoft/page/n86",
+  "license": "Public domain",
+  "why_pd": "Published 1916 (US: before 1931); author died 1928 and publication over 60 years ago (India)",
+  "focus": [
+   0.51,
+   0.4
+  ],
+  "tint": "#575539"
  },
  "surya": {
   "title": "Mandala of the Sun God Surya",
@@ -740,6 +1208,32 @@
   ],
   "tint": "#283f41"
  },
+ "tripura-sundari": {
+  "title": "A form of Parvati seated on top of a recumbent Shiva (inscribed Shri Vidya Devi)",
+  "artist": "Anonymous Indian artist",
+  "date": "1800s",
+  "source_url": "https://wellcomecollection.org/works/phgfjwju",
+  "license": "Public domain",
+  "why_pd": "Anonymous painting of the 1800s, copyright long expired; Wellcome Collection marks the image Public Domain Mark",
+  "focus": [
+   0.42,
+   0.53
+  ],
+  "tint": "#394c57"
+ },
+ "vajrapani": {
+  "title": "Bodhisattva Vajrapani",
+  "artist": "Nepal",
+  "date": "700s",
+  "source_url": "https://clevelandart.org/art/1982.52",
+  "license": "CC0",
+  "why_pd": "Work centuries old; Cleveland Museum of Art releases both work and photograph as CC0 (Open Access)",
+  "focus": [
+   0.418,
+   0.206
+  ],
+  "tint": "#574d39"
+ },
  "vajrasattva": {
   "title": "The Bodhisattva Vajrasattva [Brass with silver in]",
   "artist": "India, Kashmir",
@@ -752,6 +1246,19 @@
    0.25
   ],
   "tint": "#574838"
+ },
+ "vamana": {
+  "title": "Vishnu as Vamana defeating King Mahabali",
+  "artist": "India (Kolkata), Kalighat",
+  "date": "19th century",
+  "source_url": "https://collections.artsmia.org/art/18765",
+  "license": "Public domain",
+  "why_pd": "Anonymous Kalighat painting of the 1800s, copyright expired; Minneapolis Institute of Art lists the image as Public Domain",
+  "focus": [
+   0.5,
+   0.22
+  ],
+  "tint": "#574c39"
  },
  "varaha": {
   "title": "Varaha Raja Ravi Varma",
@@ -766,6 +1273,58 @@
   ],
   "tint": "#385754"
  },
+ "varuna": {
+  "title": "Varoona, the God of Water, plate 10 (E. A. Rodrigues, The Complete Hindoo Pantheon)",
+  "artist": "E. A. Rodrigues, Oriental Lithographic Press, Madras",
+  "date": "1842",
+  "source_url": "https://archive.org/details/completehindoop00rodrgoog/page/n51",
+  "license": "Public domain",
+  "why_pd": "Published in Madras in 1842, copyright long expired; Internet Archive marks the scan NOT_IN_COPYRIGHT",
+  "focus": [
+   0.455,
+   0.365
+  ],
+  "tint": "#573939"
+ },
+ "vayu": {
+  "title": "Vayoova (Vayu), the God of Wind, plate 11 (E. A. Rodrigues, The Complete Hindoo Pantheon)",
+  "artist": "E. A. Rodrigues, Oriental Lithographic Press, Madras",
+  "date": "1842",
+  "source_url": "https://archive.org/details/completehindoop00rodrgoog/page/n54",
+  "license": "Public domain",
+  "why_pd": "Published in Madras in 1842, copyright long expired; Internet Archive marks the scan NOT_IN_COPYRIGHT",
+  "focus": [
+   0.52,
+   0.32
+  ],
+  "tint": "#573939"
+ },
+ "venkateswara": {
+  "title": "Vishnu Venkateshvara, Lord of Tirupati",
+  "artist": "South India, Andhra Pradesh, Tirupati",
+  "date": "late 18th century",
+  "source_url": "https://www.metmuseum.org/art/collection/search/858236",
+  "license": "CC0",
+  "why_pd": "Work centuries old; Metropolitan Museum of Art image is CC0 (Open Access, isPublicDomain)",
+  "focus": [
+   0.5,
+   0.285
+  ],
+  "tint": "#57291e"
+ },
+ "virabhadra": {
+  "title": "Virabhadra with six arms, killing a snake with a trishul (trident)",
+  "artist": "Anonymous Indian artist",
+  "date": "1800s",
+  "source_url": "https://wellcomecollection.org/works/n4qycr8c",
+  "license": "Public domain",
+  "why_pd": "Anonymous painting of the 1800s, copyright long expired; Wellcome Collection marks the image Public Domain Mark",
+  "focus": [
+   0.47,
+   0.33
+  ],
+  "tint": "#574939"
+ },
  "vishnu": {
   "title": "Vishnu and the divine serpent (Shesh Narayana)",
   "artist": "Ravi Varma Press, Karla-Lonavala",
@@ -778,6 +1337,19 @@
    0.34
   ],
   "tint": "#572f1a"
+ },
+ "vitthal": {
+  "title": "Vithoba of Pandharpur (frontispiece; inscribed Shri Vitthal, Pandharpur)",
+  "artist": "Anonymous devotional print, reproduced in Nicol Macnicol (d. 1952), Psalms of Maratha Saints, Association Press, Calcutta",
+  "date": "1919",
+  "source_url": "https://archive.org/details/psalmsofmarathas00macn/page/n9",
+  "license": "Public domain",
+  "why_pd": "Published 1919 (US: before 1931); over 60 years after publication and after the death of the author in 1952 (India)",
+  "focus": [
+   0.485,
+   0.3
+  ],
+  "tint": "#574239"
  },
  "white-tara": {
   "title": "White Tara, folio from an Ashtasahasrika Prajnaparamita",
