@@ -171,6 +171,7 @@ public class CountService extends Service {
     private final Runnable read = new Runnable() { @Override public void run() {
         if (!watching) return;
         long now = SystemClock.elapsedRealtime(), t = System.currentTimeMillis(); int v = audio.getStreamVolume(AudioManager.STREAM_MUSIC), d = Counter.presses(v - seen, step, now - readAt);
+        if (v != seen) log("level " + seen + " -> " + v + " after " + (now - readAt) + " ms, " + d + " pressed");
         if (now - readAt > gap) { gap = now - readAt; Facts.put("longest sleep", gap + " ms"); } readAt = now;
         if (v != seen) { setVolume(base); seen = audio.getStreamVolume(AudioManager.STREAM_MUSIC); if (seen != base) { nudge(); Facts.add("volume not put back", 1); } }   // `seen` and not `base`: a phone that refuses the reset must not count for ever
         for (int k = Math.abs(d); k > 0; k--) { final long at = t - (k - 1) * Counter.BOUNCE_MS; h.post(() -> key(Integer.signum(d), at, "volume")); }

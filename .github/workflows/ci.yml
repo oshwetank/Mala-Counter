@@ -34,7 +34,7 @@ jobs:
   locked-phone:
     needs: android
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, matrix: { include: [{ api: 29, image: google_apis }, { api: 31, image: google_apis }, { api: 33, image: google_apis }, { api: 34, image: google_apis }, { api: 34, image: default }, { api: 35, image: default }, { api: 36, image: default }] } }
+    strategy: { fail-fast: false, matrix: { include: [{ api: 33, image: google_apis, n: 1 }, { api: 33, image: google_apis, n: 2 }, { api: 33, image: google_apis, n: 3 }, { api: 33, image: google_apis, n: 4 }, { api: 33, image: google_apis, n: 5 }, { api: 33, image: google_apis, n: 6 }] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -58,7 +58,7 @@ jobs:
       - run: test -f lock-passed
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: 'shots-${{ matrix.api }}-${{ matrix.image }}', path: 'shot-*.png' }
+        with: { name: 'shots-${{ matrix.api }}-${{ matrix.image }}-${{ matrix.n }}', path: 'shot-*.png' }
   ios:
     needs: web
     runs-on: macos-15

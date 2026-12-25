@@ -76,6 +76,8 @@ print('awake?', re.findall(r'mWakefulness=\w+', shell('dumpsys power'))[:1])
 for k in ['VOLUMEUP'] * 12 + ['VOLUMEDOWN'] * 2: key(k)
 time.sleep(1); j = journal(); print('locked: 12 up, 2 down -> journal', j)
 print('volume while locked:', shell('cmd media_session volume --stream 3 --get').strip()[-40:]); print(shell('logcat -d -s mala:V AndroidRuntime:E')[-5000:]); print('made:', MADE[-14:]); up, dn = j.count('+'), j.count('-')
+if (up, dn) != (12, 2):   # where did it go? The system keeps its own dated list of every change of the volume
+    d = shell('dumpsys audio'); i = d.find('Events log: volume'); print(d[i:i + 7000] if i >= 0 else re.findall(r'Events log.*', d)); t = int(MADE[-14]) / 1000; print('\n'.join(l[:260] for l in shell('logcat -b all -d -v epoch').split('\n') if re.match(r'\s*\d+\.\d+', l) and t - .3 < float(l.split()[0]) < t + 1.2)[:9000])
 print(shell('dumpsys media_session | grep -A12 "app.mala" | head -30'))
 shell('input keyevent KEYCODE_WAKEUP'); shell('wm dismiss-keyguard'); time.sleep(5); n = number(); shot('after'); print('after unlock ->', n)
 print('volume before/after:', vol0.strip()[-40:], '|', shell('cmd media_session volume --stream 3 --get').strip()[-40:])
