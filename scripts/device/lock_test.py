@@ -58,4 +58,14 @@ shell('input keyevent KEYCODE_WAKEUP'); shell('wm dismiss-keyguard'); time.sleep
 print('volume before/after:', vol0.strip()[-40:], '|', shell('cmd media_session volume --stream 3 --get').strip()[-40:])
 assert (up, dn) == (12, 2), (up, dn); assert n == 17, n; assert journal() == '', 'journal not handed over'
 shell('input keyevent KEYCODE_HOME'); time.sleep(3); assert 'CountService' not in shell('dumpsys activity services app.mala | grep ServiceRecord'), 'must let go of the keys in other apps'
+# The system may take the page's process away while the phone is locked; the count must go on.
+shell('am start -n app.mala/.MainActivity'); time.sleep(5); shell('input keyevent KEYCODE_SLEEP'); time.sleep(4); pid = shell('pidof app.mala').strip()
+for _ in range(3): key('VOLUMEUP')
+page = [l.split()[1] for l in shell('ps -A').splitlines() if 'sandboxed_process' in l and 'webview' in l]; print('page process', page, shell('kill -9 ' + ' '.join(page)) if page else 'not separate here'); time.sleep(2)
+for _ in range(3): key('VOLUMEUP')
+time.sleep(1); print('app process', pid, '->', shell('pidof app.mala').strip()); assert shell('pidof app.mala').strip() == pid, 'the app died with its page'
+shell('input keyevent KEYCODE_WAKEUP'); shell('wm dismiss-keyguard'); time.sleep(10); n = number(); shot('page-lost'); print('page lost while locked, 6 up ->', n); assert n == 23, n
+# The whole app is killed right after a tap, as some makers do.
+for _ in range(4): tap((w // 2, int(h * .45))); time.sleep(.3)
+shell('kill -9 ' + pid); time.sleep(2); shell('am start -n app.mala/.MainActivity'); time.sleep(10); n = number(); print('4 taps, app killed ->', n); assert n == 27, n
 print('PASS'); open('lock-passed', 'w').close()

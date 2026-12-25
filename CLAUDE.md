@@ -18,13 +18,14 @@ Multi-faith japa / tasbih / rosary counter. `README.md` = what it is and how to 
 - The repo is public: no names, e-mails or keys.
 
 ## Map
-- `web/src/main.ts` screens and input · `engine.ts` counting · `mala.ts` bead drawing · `store.ts` saving and backup · `native.ts` bridge to the shells · `i18n.ts` 15 languages x 47 strings.
+- `web/src/main.ts` screens and input · `engine.ts` counting · `mala.ts` bead drawing · `store.ts` saving and backup · `native.ts` bridge to the shells · `i18n.ts` 15 languages x 48 strings.
 - Ordered prayers (tasbih 33/33/34, rosary) are `mantras[i].phases`; a practice stores `ph` = i+1.
 - `android/.../CountService.java` counts while locked, `MainActivity.java` hosts the page. Counts made while locked go to a journal, handed to the page on return; repeats are harmless.
+- Every write goes to two places: localStorage and `keep()` in `native.ts` (files on Android, IndexedDB on the web). At start the newer one wins (`recover` in `store.ts`). iPhone has only the first.
 - `ios/App/Keys.swift` volume keys; `Keys.countWhenLocked` switches the locked part off if App Review objects.
 - `scripts/`: `build.mjs`, `bake-beads.mjs [ids]` (renders beads from `bead.glsl`), `device/lock_test.py`, `dev/shots.mjs` (screenshots), `dev/ci-phones.sh <run>` (phone results), `dev/artifact-page.sh` (private preview page).
 
-## State, 25 Dec 2026 (version 0.1.0, app code at commit 4fdc1e6)
+## State, 25 Dec 2026 (version 0.2.0)
 | Part | State |
 |---|---|
 | Web | Works. Seen in current Chromium and in real Chromium 38 and 42 |
@@ -37,7 +38,7 @@ Multi-faith japa / tasbih / rosary counter. `README.md` = what it is and how to 
 CI runs on every push (`[skip ci]` in the message skips it; a new push cancels a running one). The red marks on `locked-phone (33)` and `(34, default)` were the emulator program dying ("EMULATOR DIED"), not wrong counts. A wrong count is never retried.
 
 ## Open work
-1. Owner's real-phone result; then fixes for makers that kill background apps (Xiaomi, Vivo, Oppo, Samsung).
+1. Owner's real-phone result; then fixes for makers that kill background apps (Xiaomi, Vivo, Oppo, Samsung). Already there: settings has a row that opens the phone's page for the app, where makers keep their background switches.
 2. Signing: every CI build has a different debug key, so a new APK will not install over an old one, and uninstalling erases counts (save a backup first). CI is ready for one permanent key (`scripts/ci-sign.sh`); the owner must make it and add the repository secrets: `docs/signing.md`.
 3. Pictures missing: vitthal, venkateswara, ayyappa, gayatri, khandoba and others; doubts about some prints are in `docs/research/art.md`. Owner has been asked about Hanuman (blood) and Durga (four arms); no answer yet.
 4. Native readers must check names, translations and mantras, Urdu first. 93 lesser-known Hindu mantras have no source (`docs/research/hindu.md`).
@@ -46,6 +47,9 @@ CI runs on every push (`[skip ci]` in the message skips it; a new push cancels a
 7. No licence file: the owner has not decided.
 
 ## Traps already paid for
+- Chromium writes localStorage to disk up to a minute late: 30 beads, then a kill, left 0. `scripts/crash_test.mjs` guards this; never write counts with localStorage alone.
+- The system may take the WebView's own process while the phone is locked. Without `onRenderProcessGone` that kills the whole app and the counting with it.
+- The editor works on a copy of the mala: `save` must take the counts from the live one.
 - Android 12L-15 give volume keys to a "remote" session only with a routing session, so a silent track is played and the volume is read ten times a second. Do NOT go back to the `VOLUME_CHANGED` broadcast: since Android 14 it is merged and delayed for background apps (3 of 14 presses arrived).
 - The screen may go off before the service exists (seen on Android 16), so the service also checks for itself.
 - `adb emu event` key presses never reached the phone; the test writes to the kernel input device as root.

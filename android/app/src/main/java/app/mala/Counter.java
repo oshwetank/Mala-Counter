@@ -9,18 +9,26 @@ final class Counter {
     final String id, name, sub;
     final int n, swap; final int[] marks; final boolean vibrate;
     int pos, today; long last; private long heard;
-    final StringBuilder journal = new StringBuilder();
+    final StringBuilder journal = new StringBuilder(); private long day = -1;
+    /** Beads of earlier locks that the page has not confirmed yet: "id|journal", joined with ';'. Written out again with every press, so that they cannot be overwritten. */
+    String carry = "";
 
     Counter(String id, String name, String sub, int n, int pos, int today, int[] marks, boolean swap, boolean vibrate) {
         this.id = id; this.name = name; this.sub = sub; this.n = Math.max(1, n); this.pos = pos; this.today = today; this.marks = marks; this.swap = swap ? -1 : 1; this.vibrate = vibrate;
     }
 
+    /** @param stamp the newest press the page knows: ours must be later even if the clock was set back, or the page takes them for repeats. @param at when `today` was true. */
+    Counter since(long stamp, long at) { last = stamp; day = dayOf(at); return this; }
+    private static long dayOf(long ms) { return (ms + java.util.TimeZone.getDefault().getOffset(ms)) / 86400000L; }
+    String all() { return (carry.isEmpty() ? "" : carry + ";") + id + "|" + journal; }
+
     /** @param dir +1 volume up, -1 volume down, as pressed. */
     int press(int dir, long now) { long gap = now - heard; heard = now; return gap >= 0 && gap < BOUNCE_MS ? NONE : count(dir * swap, now); } // a held key keeps "bouncing", so it counts once
 
     int count(int d, long now) {
-        if (d == 0 || (d < 0 && today <= 0)) return NONE;
         now = Math.max(now, last + 1);                 // strictly increasing: the page uses the stamp to ignore repeats
+        if (day >= 0 && dayOf(now) != day) { day = dayOf(now); today = 0; }   // past midnight; undo never reaches into yesterday
+        if (d == 0 || (d < 0 && today <= 0)) return NONE;
         last = now; today += d;
         if (journal.length() > 0) journal.append(',');
         journal.append(now).append(d > 0 ? ":+" : ":-");

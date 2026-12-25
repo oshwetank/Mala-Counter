@@ -11,7 +11,7 @@ import WebKit
 
 /// One full-screen page served from inside the app. Everything visible lives in web/; this class only lends it hardware.
 final class Page: UIViewController, WKScriptMessageHandler, WKURLSchemeHandler, WKNavigationDelegate {
-    private var web: WKWebView!, keys = Keys(), counter: Counter?, wantVolume = false, wantLock = false, loaded = false, back = false
+    private var web: WKWebView!, keys = Keys(), counter: Counter?, wantVolume = false, wantLock = false, here = false, loaded = false, back = false
     private let light = UIImpactFeedbackGenerator(style: .medium), done = UINotificationFeedbackGenerator()
     private let ground = UIColor(red: 0.353, green: 0.141, blue: 0.075, alpha: 1)
 
@@ -35,7 +35,7 @@ final class Page: UIViewController, WKScriptMessageHandler, WKURLSchemeHandler, 
     }
 
     // MARK: life cycle. The volume keys are borrowed only while this app is on screen or the phone is locked.
-    @objc private func front() { back = false; keys.keepAwake(false); keys.show(nil); if wantVolume && counter != nil { keys.start() }; hand() }
+    @objc private func front() { back = false; keys.keepAwake(false); keys.show(nil); if wantVolume && here && counter != nil { keys.start() } else { keys.stop() }; hand() }
     @objc private func gone() {
         back = true; let screenOff = UIScreen.main.brightness == 0 || !UIApplication.shared.isProtectedDataAvailable
         guard Keys.countWhenLocked && wantLock && wantVolume && counter != nil else { keys.stop(); return }
@@ -54,13 +54,18 @@ final class Page: UIViewController, WKScriptMessageHandler, WKURLSchemeHandler, 
     private func direct(_ d: Int) { if back { if let c = counter { after(c.count(d, at: now)) } } else { js("MalaKey(\(d * (counter?.swap ?? 1)))") } }
     private func after(_ r: Counter.Result) {
         guard r != .none, let c = counter else { return }
-        UserDefaults.standard.set(c.id + "|" + c.journal.joined(separator: ","), forKey: "j")          // stored before the buzz
+        UserDefaults.standard.set(c.all, forKey: "j")          // stored before the buzz
         if c.vibrate { switch r { case .round: AudioServicesPlaySystemSound(kSystemSoundID_Vibrate); case .mark, .back: AudioServicesPlaySystemSound(1521); default: AudioServicesPlaySystemSound(1519) } }
         keys.show(c)
     }
     private func hand() {
-        guard loaded, let j = UserDefaults.standard.string(forKey: "j"), let i = j.firstIndex(of: "|") else { return }
-        web.evaluateJavaScript("MalaJournal(\(quote(String(j[..<i]))),\(quote(String(j[j.index(after: i)...]))))") { r, _ in if r as? Bool == true, UserDefaults.standard.string(forKey: "j") == j { UserDefaults.standard.removeObject(forKey: "j") } }
+        guard loaded, let j = UserDefaults.standard.string(forKey: "j") else { return }
+        let calls = j.split(separator: ";").compactMap { s -> String? in guard let i = s.firstIndex(of: "|") else { return nil }; return "MalaJournal(\(quote(String(s[..<i]))),\(quote(String(s[s.index(after: i)...]))))" }
+        guard !calls.isEmpty else { return }
+        web.evaluateJavaScript(calls.joined(separator: "&&")) { r, _ in
+            // Forgotten only after the page's own store has had time to reach the disk; a repeat is harmless.
+            if r as? Bool == true { DispatchQueue.main.asyncAfter(deadline: .now() + 10) { if UserDefaults.standard.string(forKey: "j") == j { UserDefaults.standard.removeObject(forKey: "j"); self.counter?.carry = "" } } }
+        }
     }
     private func quote(_ s: String) -> String { let d = (try? JSONSerialization.data(withJSONObject: [s])) ?? Data("[\"\"]".utf8); return String(String(decoding: d, as: UTF8.self).dropFirst().dropLast()) }
     private func js(_ s: String) { web.evaluateJavaScript(s, completionHandler: nil) }
@@ -72,10 +77,11 @@ final class Page: UIViewController, WKScriptMessageHandler, WKURLSchemeHandler, 
         case "ready": loaded = true; hand()
         case "session":
             if back { return }
-            counter = Counter(json: s); let o = s.data(using: .utf8).flatMap { try? JSONSerialization.jsonObject(with: $0) } as? [String: Any]
-            wantVolume = o?["vol"] as? Int == 1; wantLock = o?["lock"] as? Int == 1; if wantVolume && counter != nil { keys.start() } else { keys.stop() }
+            counter = Counter(json: s); counter?.carry = UserDefaults.standard.string(forKey: "j") ?? ""; let o = s.data(using: .utf8).flatMap { try? JSONSerialization.jsonObject(with: $0) } as? [String: Any]
+            wantVolume = o?["vol"] as? Int == 1; wantLock = o?["lock"] as? Int == 1; here = o?["here"] as? Int == 1; if wantVolume && here && counter != nil { keys.start() } else { keys.stop() }
         case "buzz": let p = s.split(separator: ",").compactMap { Int($0) }; if (p.first ?? 0) > 200 { done.notificationOccurred(.success) } else if p.count > 1 { done.notificationOccurred(.warning) } else { light.impactOccurred() }
         case "ambient": keys.ambient(s)
+        case "awake": UIApplication.shared.isIdleTimerDisabled = !s.isEmpty
         case "save":
             guard a.count > 1, let t = a[1] as? String else { return }; let f = FileManager.default.temporaryDirectory.appendingPathComponent((s as NSString).lastPathComponent)
             guard (try? t.write(to: f, atomically: true, encoding: .utf8)) != nil else { return }
@@ -83,6 +89,9 @@ final class Page: UIViewController, WKScriptMessageHandler, WKURLSchemeHandler, 
         default: break
         }
     }
+
+    /// iOS may take the page's process away to free memory; without this the screen stays empty.
+    func webViewWebContentProcessDidTerminate(_ w: WKWebView) { loaded = false; w.load(URLRequest(url: URL(string: "mala://app/index.html")!)) }
 
     // MARK: files
     func webView(_ w: WKWebView, start t: WKURLSchemeTask) {

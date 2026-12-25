@@ -33,7 +33,7 @@ public class MainActivity extends Activity {
     static final String HOST = "mala.invalid";                                // reserved name: can never reach a real server
     static boolean visible; static long lastSeen; static String ambient = "";
     private static MainActivity self;
-    private WebView web; private ValueCallback<Uri[]> picker; private String saving; private boolean volume, lock, loaded;
+    private WebView web; private ValueCallback<Uri[]> picker; private String saving; private boolean volume, lock, loaded, here;
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override protected void onCreate(Bundle b) {
@@ -44,6 +44,11 @@ public class MainActivity extends Activity {
         web.addJavascriptInterface(new Bridge(), "MalaNative");
         web.setWebViewClient(new WebViewClient() {
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) { return serve(r.getUrl()); }
+            /** The system may take the page's process away to free memory, most likely while the phone is locked. Unanswered, that would kill the count as well. */
+            @android.annotation.TargetApi(26) @Override public boolean onRenderProcessGone(WebView v, android.webkit.RenderProcessGoneDetail d) {
+                if (v != web) return true; web = null; loaded = false; android.view.ViewGroup g = (android.view.ViewGroup) v.getParent(); if (g != null) g.removeView(v); v.destroy();
+                if (visible) recreate(); return true;                          // otherwise onResume builds a new page
+            }
             @Override public boolean shouldOverrideUrlLoading(WebView v, String u) { return !HOST.equals(Uri.parse(u).getHost()); }
         });
         web.setWebChromeClient(new WebChromeClient() {
@@ -63,26 +68,26 @@ public class MainActivity extends Activity {
         return new WebResourceResponse("text/plain", "utf-8", 404, "Not found", Collections.<String, String>emptyMap(), new ByteArrayInputStream(new byte[0]));
     }
 
-    private void js(String code) { web.evaluateJavascript(code, null); }
+    private void js(String code) { if (web != null) web.evaluateJavascript(code, null); }
     /** Sends a hardware press to the page (which owns the count whenever it is on screen). */
     static void key(int d) { if (self != null) self.runOnUiThread(() -> self.js("MalaKey(" + d + ")")); }
 
     @Override public boolean dispatchKeyEvent(KeyEvent e) {
         int k = e.getKeyCode(); boolean up = k == KeyEvent.KEYCODE_VOLUME_UP;
-        if ((up || k == KeyEvent.KEYCODE_VOLUME_DOWN) && volume && loaded) { if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) key(up ? 1 : -1); return true; }
+        if ((up || k == KeyEvent.KEYCODE_VOLUME_DOWN) && volume && loaded && here) { if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) key(up ? 1 : -1); return true; }
         return super.dispatchKeyEvent(e);
     }
-    @SuppressLint("GestureBackNavigation") @SuppressWarnings("deprecation") @Override public void onBackPressed() { web.evaluateJavascript("MalaBack()", r -> { if (!"true".equals(r)) moveTaskToBack(true); }); }
+    @SuppressLint("GestureBackNavigation") @SuppressWarnings("deprecation") @Override public void onBackPressed() { if (web == null) moveTaskToBack(true); else web.evaluateJavascript("MalaBack()", r -> { if (!"true".equals(r)) moveTaskToBack(true); }); }
 
     @Override protected void onResume() {
-        super.onResume(); visible = true; web.onResume();
-        if (CountService.running) { Intent i = new Intent(this, CountService.class); if (ambient.isEmpty()) stopService(i); else CountService.start(this, CountService.AMBIENT); }
+        super.onResume(); visible = true; if (web == null) { web = new WebView(this); recreate(); return; } web.onResume();
+        if (CountService.running || !ambient.isEmpty()) { Intent i = new Intent(this, CountService.class); if (ambient.isEmpty()) stopService(i); else CountService.start(this, CountService.AMBIENT); }
         hand();
     }
     @Override protected void onPause() {
         lastSeen = SystemClock.elapsedRealtime();
         // Must start while we still count as visible (Android 12+). The service listens only once the screen is really off.
-        if (lock && volume && CountService.counter != null) CountService.start(this, CountService.ON);
+        if (lock && volume && CountService.counter != null && !isChangingConfigurations()) CountService.start(this, CountService.ON);
         super.onPause();
     }
     @Override protected void onStop() {
@@ -90,12 +95,13 @@ public class MainActivity extends Activity {
         if (lit && ambient.isEmpty()) stopService(new Intent(this, CountService.class));   // the user went to another app
         super.onStop();
     }
-    @Override protected void onDestroy() { if (self == this) self = null; web.destroy(); super.onDestroy(); }
+    @Override protected void onDestroy() { if (self == this) self = null; if (web != null) web.destroy(); super.onDestroy(); }
 
     /** Gives the page what was counted in the dark; it is forgotten here only after the page confirms. */
     private void hand() {
-        if (!loaded) return; final String j = CountService.prefs(this).getString("j", ""); int i = j.indexOf('|'); if (i < 0) return;
-        web.evaluateJavascript("MalaJournal(" + JSONObject.quote(j.substring(0, i)) + "," + JSONObject.quote(j.substring(i + 1)) + ")", r -> { if ("true".equals(r)) { if (j.equals(CountService.prefs(this).getString("j", ""))) CountService.prefs(this).edit().remove("j").commit(); } });
+        if (!loaded || web == null) return; final String j = CountService.prefs(this).getString("j", ""); StringBuilder c = new StringBuilder();
+        for (String one : j.split(";")) { int i = one.indexOf('|'); if (i > 0) c.append(c.length() > 0 ? "&&" : "").append("MalaJournal(").append(JSONObject.quote(one.substring(0, i))).append(',').append(JSONObject.quote(one.substring(i + 1))).append(')'); }
+        if (c.length() > 0) web.evaluateJavascript(c.toString(), r -> { if ("true".equals(r) && j.equals(CountService.prefs(this).getString("j", ""))) { CountService.prefs(this).edit().remove("j").commit(); if (CountService.counter != null) CountService.counter.carry = ""; } });
     }
 
     @Override protected void onActivityResult(int code, int res, Intent d) {
@@ -107,15 +113,32 @@ public class MainActivity extends Activity {
     private final class Bridge {
         @JavascriptInterface public void ready() { runOnUiThread(() -> { loaded = true; hand(); }); }
         @JavascriptInterface public void session(String s) {
-            Counter c = null; boolean v = false, l = false;
+            Counter c = null; boolean v = false, l = false, k = false;
             if (!s.isEmpty()) try {
                 JSONObject o = new JSONObject(s); JSONArray m = o.getJSONArray("marks"); int[] marks = new int[m.length()]; for (int i = 0; i < marks.length; i++) marks[i] = m.getInt(i);
-                c = new Counter(o.getString("id"), o.getString("name"), o.getString("sub"), o.getInt("n"), o.getInt("p"), o.getInt("today"), marks, o.getInt("swap") == 1, o.getInt("vib") == 1); v = o.getInt("vol") == 1; l = o.getInt("lock") == 1;
+                c = new Counter(o.getString("id"), o.getString("name"), o.getString("sub"), o.getInt("n"), o.getInt("p"), o.getInt("today"), marks, o.getInt("swap") == 1, o.getInt("vib") == 1); v = o.getInt("vol") == 1; l = o.getInt("lock") == 1; k = o.getInt("here") == 1; c.since(o.getLong("jr"), o.getLong("at")); c.carry = CountService.prefs(MainActivity.this).getString("j", "");
             } catch (JSONException e) { c = null; }
-            final Counter fc = c; final boolean fv = v, fl = l; runOnUiThread(() -> { if (visible) CountService.counter = fc; volume = fv; lock = fl; });
+            final Counter fc = c; final boolean fv = v, fl = l, fk = k; runOnUiThread(() -> { if (visible) CountService.counter = fc; volume = fv; lock = fl; here = fk; });
         }
         @JavascriptInterface public void buzz(String p) { String[] a = p.split(","); long[] w = new long[a.length]; for (int i = 0; i < w.length; i++) w[i] = Math.min(1000, Long.parseLong(a[i])); CountService.buzz(MainActivity.this, w); }
         @JavascriptInterface public void ambient(String n) { runOnUiThread(() -> { ambient = n.matches("[a-z]*") ? n : ""; if (!ambient.isEmpty() || CountService.running) CountService.start(MainActivity.this, CountService.AMBIENT); }); }
+        /* The page's own store reaches the disk up to a minute late. These files are there as soon as the call returns, whatever happens to the process. */
+        private java.io.File file(String k) { if (!k.matches("[\\w.-]{1,70}") || k.startsWith("..")) throw new IllegalArgumentException(); return new java.io.File(getDir("keep", MODE_PRIVATE), k); }
+        @JavascriptInterface public void keep(String k, String v, String seq) {
+            java.io.File f = file(k), n = new java.io.File(f.getPath() + "~");
+            try (OutputStream o = new java.io.FileOutputStream(n)) { o.write((seq + "\n" + v).getBytes("UTF-8")); } catch (IOException e) { n.delete(); return; }
+            if (!n.renameTo(f)) n.delete();
+        }
+        @JavascriptInterface public void drop(String k) { file(k).delete(); }
+        @JavascriptInterface public String kept() {
+            JSONObject all = new JSONObject(); java.io.File[] fs = getDir("keep", MODE_PRIVATE).listFiles();
+            if (fs != null) for (java.io.File f : fs) if (!f.getName().endsWith("~")) try (java.io.DataInputStream in = new java.io.DataInputStream(new java.io.FileInputStream(f))) {
+                byte[] b = new byte[(int) f.length()]; in.readFully(b); String s = new String(b, "UTF-8"); int i = s.indexOf('\n'); all.put(f.getName(), new JSONArray().put(Long.parseLong(s.substring(0, i))).put(s.substring(i + 1)));
+            } catch (IOException | JSONException | RuntimeException e) { /* a damaged file is left out; the page has its own copy */ }
+            return all.toString();
+        }
+        @JavascriptInterface public void awake(String on) { runOnUiThread(() -> { int f = android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON; if (on.isEmpty()) getWindow().clearFlags(f); else getWindow().addFlags(f); }); }
+        @JavascriptInterface public void background() { runOnUiThread(() -> { try { startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName()))); } catch (RuntimeException e) { /* no such page */ } }); }
         @JavascriptInterface public void save(String name, String text) { runOnUiThread(() -> { saving = text; try { startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/json").putExtra(Intent.EXTRA_TITLE, name), 2); } catch (RuntimeException e) { saving = null; } }); }
     }
 }
