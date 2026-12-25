@@ -67,5 +67,12 @@ time.sleep(1); print('app process', pid, '->', shell('pidof app.mala').strip());
 shell('input keyevent KEYCODE_WAKEUP'); shell('wm dismiss-keyguard'); time.sleep(10); n = number(); shot('page-lost'); print('page lost while locked, 6 up ->', n); assert n == 23, n
 # The whole app is killed right after a tap, as some makers do.
 for _ in range(4): tap((w // 2, int(h * .45))); time.sleep(.3)
-shell('kill -9 ' + pid); time.sleep(2); shell('am start -n app.mala/.MainActivity'); time.sleep(10); n = number(); print('4 taps, app killed ->', n); assert n == 27, n
+shell('kill -9 ' + pid); time.sleep(2); kept = shell('cat /data/data/app.mala/app_keep/p.*'); shell('am start -n app.mala/.MainActivity'); time.sleep(8); n = None
+for i in range(6):                                     # a new process shows its page to uiautomator only from the second look on
+    n = number(); print('look', i, '->', n)
+    if n is not None: break
+    time.sleep(3)
+shot('app-killed'); print('4 taps, app killed ->', n, '| on disk at the kill:', re.findall(r'"[pc]":\d+', kept))
+if n is None: print(shell('cat /sdcard/u.xml')[:3000]); print(shell('logcat -d | grep -iE "chromium|app.mala|FATAL"')[-3000:])
+assert n == 27, n
 print('PASS'); open('lock-passed', 'w').close()
