@@ -46,7 +46,7 @@ CI runs on every push (`[skip ci]` in the message skips it; a new push cancels a
 ## Open work
 1. Owner's real-phone result with 0.3.0: the locked test in the settings. If a maker freezes the app, the row "allow in background" opens that maker's page; pocket mode (moon button) works on every phone.
 2. Signing: every CI build has a different debug key, so a new APK will not install over an old one, and uninstalling erases counts (save a backup first). CI is ready for one permanent key (`scripts/ci-sign.sh`); the owner must make it and add the repository secrets: `docs/signing.md`.
-3. Pictures: about 300 entries still show a lettered tile. What was searched, leads and doubts are in `docs/research/art.md`. Owner has been asked about Hanuman (blood) and Durga (four arms); no answer yet. Left out on purpose: chhinnamasta (severed head, not for a family app), yamuna (stone too worn).
+3. Pictures: about 300 entries still show a lettered tile. What was searched, leads and doubts are in `docs/research/art.md`. Owner has been asked about Durga (four arms); no answer yet. Owner's decisions: Hanuman without blood (done); chhinnamasta stays without a picture, do not add one, yamuna (stone too worn).
 4. Native readers must check names, translations and mantras, Urdu first; a scholar of each faith should check `docs/research/practice.md`. Nepali readers get the lunar date but not Bikram Sambat day numbers (no simple rule). 93 lesser-known Hindu mantras have no source (`docs/research/hindu.md`).
 5. Public web address: not chosen. GitHub Pages or any host can serve `dist/`; ask the owner first.
 6. Stores: Play developer account and declaration of the media-playback service; Apple review risk in `docs/research/platform.md`.
