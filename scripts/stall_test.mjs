@@ -1,4 +1,4 @@
-// Five real taps while the phone is stuck must be five beads; a bouncing contact must be one. Needs Playwright and "npm run serve" on port 8099.
+// Five real taps while the phone is stuck must be five beads; a bouncing contact must be one. Needs Playwright and "npm run serve -- 8099" running.
 import { createRequire } from 'module'; import { execSync } from 'child_process';
 const { chromium } = createRequire(execSync('npm root -g').toString().trim() + '/')('playwright'); const b = await chromium.launch(), x = await b.newContext({ hasTouch: true, viewport: { width: 360, height: 720 }, serviceWorkers: 'block' }), p = await x.newPage();
 await p.goto('http://localhost:8099/'); await p.click('text=हिन्दी'); await p.click('[data-a="deity:shiva"]'); await p.waitForTimeout(500);
