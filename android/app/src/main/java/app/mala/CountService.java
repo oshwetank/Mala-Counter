@@ -60,7 +60,7 @@ public class CountService extends Service {
 
     private final BroadcastReceiver screen = new BroadcastReceiver() {
         @Override public void onReceive(Context c, Intent i) {
-            if (Intent.ACTION_SCREEN_OFF.equals(i.getAction())) { if (MainActivity.lastSeen + 3000 > SystemClock.elapsedRealtime() || MainActivity.visible || listening) listen(true); }
+            if (Intent.ACTION_SCREEN_OFF.equals(i.getAction())) { log("heard: screen off"); if (MainActivity.lastSeen + 3000 > SystemClock.elapsedRealtime() || MainActivity.visible || listening) listen(true); }
             else if (Intent.ACTION_USER_PRESENT.equals(i.getAction())) h.postDelayed(() -> { if (!MainActivity.visible) { if (ambient == null) stopSelf(); else listen(false); } }, 1500);
         }
     };
@@ -77,6 +77,9 @@ public class CountService extends Service {
         if (!running && !asked) return; Intent i = new Intent(c, CountService.class).setAction(action);
         try { c.startService(i); } catch (RuntimeException e) { c.stopService(i); }
     }
+
+    /** Times only, for finding a lost press: adb logcat -s mala */
+    private static void log(String s) { android.util.Log.i("mala", System.currentTimeMillis() + " " + s); }
 
     @Override public IBinder onBind(Intent i) { return null; }
 
@@ -101,7 +104,7 @@ public class CountService extends Service {
     }
 
     @Override public int onStartCommand(Intent i, int flags, int id) {
-        String a = i == null ? "" : i.getAction();
+        String a = i == null ? "" : i.getAction(); log("command " + a);
         foreground();
         if (PLUS.equals(a)) count(1); else if (MINUS.equals(a)) count(-1); else if (AMBIENT.equals(a)) { ambient(MainActivity.ambient); if (ambient == null && MainActivity.visible) { stopSelf(); return START_NOT_STICKY; } }
         else if (OFF.equals(a) || (!wanted() && ambient == null)) { stopSelf(); return START_NOT_STICKY; }
@@ -117,7 +120,7 @@ public class CountService extends Service {
     private final Runnable look = () -> { if (off()) listen(true); };
 
     void listen(boolean on) {
-        if (on == listening || (on && !wanted())) return; listening = on;
+        if (on == listening || (on && !wanted())) return; listening = on; log(on ? "listen" : "stop listening");
         if (!on) { release(); return; }
         Facts.put("locked", "heard"); gap = 0;
         wake.acquire(IDLE_MS);                                                // volume keys do not wake a sleeping processor
@@ -125,6 +128,7 @@ public class CountService extends Service {
         watchVolume();
         session.setPlaybackState(playing); session.setActive(true);
         remote.setPlaybackState(playing); remote.setActive(true);             // the last one lies on top
+        log("has the keys");
         foreground();
     }
 
@@ -142,7 +146,7 @@ public class CountService extends Service {
         int max = audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC); restoreTo = audio.getStreamVolume(AudioManager.STREAM_MUSIC);
         step = max > 100 ? 10 : 1;                                            // phones with 150 fine levels move several at one press
         base = Math.max(step, Math.min(max - step, restoreTo)); if (base != restoreTo) setVolume(base);   // room to move both ways
-        sound();
+        log("sound"); sound(); log("sound done");
         seen = audio.getStreamVolume(AudioManager.STREAM_MUSIC); readAt = SystemClock.elapsedRealtime(); timer.postDelayed(read, READ_MS);
         Facts.put("volume at start", restoreTo + "/" + max + ", rests at " + seen);
     }
@@ -183,7 +187,7 @@ public class CountService extends Service {
 
     private long testAt;
     private void key(int d, long t, String road) {
-        if (d == 0 || !listening) return; Facts.add("keys " + road, 1);
+        log("key " + d + " " + road + " made " + t + (listening ? "" : " NOT LISTENING")); if (d == 0 || !listening) return; Facts.add("keys " + road, 1);
         if (testing) { if (t - testAt >= Counter.BOUNCE_MS) { tested++; buzz(this, new long[]{120}); } testAt = t; note(); return; }
         if (counter != null) after(counter.press(d, t));
     }

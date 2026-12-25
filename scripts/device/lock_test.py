@@ -44,8 +44,9 @@ def find_keys():
         if 'KEY_VOLUMEUP' in line: return dev
     raise SystemExit('no volume keys found: ' + shell('getevent -lp')[:1500])
 CODE = {'VOLUMEUP': 115, 'VOLUMEDOWN': 114}
+MADE = []   # when each key went down, by the phone's clock
 def key(name):
-    c = CODE[name]; e = shell(f'sendevent {DEV} 1 {c} 1; sendevent {DEV} 0 0 0; sleep 0.06; sendevent {DEV} 1 {c} 0; sendevent {DEV} 0 0 0').strip()
+    c = CODE[name]; out = shell(f'date +%s%N; sendevent {DEV} 1 {c} 1; sendevent {DEV} 0 0 0; sleep 0.06; sendevent {DEV} 1 {c} 0; sendevent {DEV} 0 0 0').strip(); at, _, e = out.partition('\n'); MADE.append(at[:13])
     if e: gone(e); raise SystemExit('key press refused: ' + e)
     time.sleep(.35)
 def journal(): return re.sub(r'.*\|', '', ''.join(re.findall(r'name="j">([^<]*)<', shell('cat /data/data/app.mala/shared_prefs/count.xml'))))
@@ -74,11 +75,20 @@ vol0 = shell('cmd media_session volume --stream 3 --get'); shell('input keyevent
 print('awake?', re.findall(r'mWakefulness=\w+', shell('dumpsys power'))[:1])
 for k in ['VOLUMEUP'] * 12 + ['VOLUMEDOWN'] * 2: key(k)
 time.sleep(1); j = journal(); print('locked: 12 up, 2 down -> journal', j)
-print('volume while locked:', shell('cmd media_session volume --stream 3 --get').strip()[-40:]); print(shell('logcat -d -s mala AndroidRuntime')[-1500:]); up, dn = j.count('+'), j.count('-')
+print('volume while locked:', shell('cmd media_session volume --stream 3 --get').strip()[-40:]); print(shell('logcat -d -s mala:V AndroidRuntime:E')[-5000:]); print('made:', MADE[-14:]); up, dn = j.count('+'), j.count('-')
 print(shell('dumpsys media_session | grep -A12 "app.mala" | head -30'))
 shell('input keyevent KEYCODE_WAKEUP'); shell('wm dismiss-keyguard'); time.sleep(5); n = number(); shot('after'); print('after unlock ->', n)
 print('volume before/after:', vol0.strip()[-40:], '|', shell('cmd media_session volume --stream 3 --get').strip()[-40:])
 assert (up, dn) == (12, 2), (up, dn); assert n == 17, n; assert journal() == '', 'journal not handed over'
+# The first press after locking, again and again: the hardest moment, everything is just being set up.
+bad = []
+for wait in (4, 2, 4, 2, 4, 2, 1, 1, 4, 2):
+    before = number(); shell('logcat -c'); shell('input keyevent KEYCODE_SLEEP'); time.sleep(wait); key('VOLUMEUP'); key('VOLUMEUP'); time.sleep(1); told = shell('logcat -d -v raw -s mala:V'); unlock(3); n = look()
+    print(f'first press {wait} s after locking: {before} + 2 -> {n}')
+    if n != before + 2: bad.append((wait, before, n)); print('made', MADE[-2:]); print(told)
+    for _ in range((n or before) - 17): key('VOLUMEDOWN')
+    time.sleep(1); assert number() == 17, 'could not go back to 17'
+print('first press lost:', bad); assert not bad, bad
 shell('input keyevent KEYCODE_HOME'); t = time.time()
 while 'CountService' in shell('dumpsys activity services app.mala | grep ServiceRecord'): assert time.time() - t < 12, 'must let go of the keys in other apps'; time.sleep(.5)
 print('another app: service gone after %.1f s' % (time.time() - t))
