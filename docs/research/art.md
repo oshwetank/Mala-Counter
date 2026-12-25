@@ -49,7 +49,7 @@ The owner asked for a picture without blood. Now: the Ravi Varma Press print "Ma
 - tripura-bhairavi is titled only "Bhairavi", from a Mahavidya series.
 - lakshmi-narayan is Vishnu resting on Shesha, with Lakshmi beside him and Brahma above.
 - krishna is cropped from a Radha-Krishna print; Radha's arm shows at the right edge.
-- kali and tara include severed heads or blood, as their iconography requires.
+- kali, tara and chhinnamasta include severed heads or blood, as their iconography requires.
 - tripura-bhairavi has a few small black specks from the original print.
 - manjushri is the four-armed form with bow and arrow; the title is the museum's.
 - mahavira is a manuscript page with old losses at the top.
@@ -61,7 +61,7 @@ The owner asked for a picture without blood. Now: the Ravi Varma Press print "Ma
 - vamana shows the giant Trivikrama form, not the dwarf.
 - chaitanya is the six-armed form (Shadbhuja), not the usual dancing saint.
 - gayatri is one roundel of a print and is identified by the Sanskrit caption beneath it; it is the morning form on a swan, not the five-headed one. Part of the caption shows.
-- chhinnamasta (Wellcome w46aj5h6, public domain) was found and left out: severed head and blood, and a couple below her. The owner confirmed on 25 Dec 2026 that she stays without a picture.
+- chhinnamasta (Wellcome w46aj5h6) shows the severed head and the blood, as her form requires; the owner asked for it on 25 Dec 2026. Cropped above the couple below her.
 - yamuna (Gopinatha Rao, 1916, plate CLV) was found and left out: the stone is too worn to show a face.
 - chandraprabha is cropped to the chest from a 600 px copy, so it is slightly soft.
 - kashi-vishwanath: a human-looking bust with moustache and snakes. The identity rests on the Met's title.

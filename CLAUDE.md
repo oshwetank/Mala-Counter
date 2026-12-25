@@ -39,14 +39,14 @@ Multi-faith japa / tasbih / rosary counter. `README.md` = what it is and how to 
 | Android, emulators | 0.3.0 passed the whole locked test on API 29, 31, 33, 34 (two images), 35, 36: 14 presses, deep sleep off the charger with the volume at 0 and at full, page and app killed, a mala completed in the dark with its long buzz |
 | Real phones | The owner reported that 0.2.0 did not count while locked; model and maker unknown. 0.3.0 was changed for this but is NOT tested on a real phone. Settings has a locked test that shows the facts of the phone: ask for that screenshot |
 | iPhone | 0.3.0 builds and opens in the simulator. Locked counting NOT tested; needs a Mac, a device and an Apple Developer account |
-| Data | 411 entries, 105 pictures, 25 beads |
+| Data | 411 entries, 106 pictures, 25 beads |
 
 CI runs on every push (`[skip ci]` in the message skips it; a new push cancels a running one). On API 33 and 34 the emulator program often dies ("EMULATOR DIED") and the job passes on a later try; a red mark there may be that, so read the log. A wrong count is never retried.
 
 ## Open work
 1. Owner's real-phone result with 0.3.0: the locked test in the settings. If a maker freezes the app, the row "allow in background" opens that maker's page; pocket mode (moon button) works on every phone.
 2. Signing: every CI build has a different debug key, so a new APK will not install over an old one, and uninstalling erases counts (save a backup first). CI is ready for one permanent key (`scripts/ci-sign.sh`); the owner must make it and add the repository secrets: `docs/signing.md`.
-3. Pictures: about 300 entries still show a lettered tile. What was searched, leads and doubts are in `docs/research/art.md`. Owner has been asked about Durga (four arms); no answer yet. Owner's decisions: Hanuman without blood (done); chhinnamasta stays without a picture, do not add one, yamuna (stone too worn).
+3. Pictures: about 300 entries still show a lettered tile. What was searched, leads and doubts are in `docs/research/art.md`. Owner has been asked about Durga (four arms); no answer yet. Owner's decisions: Hanuman without blood (done); chhinnamasta with the severed head (done), without the couple below her. Left out: yamuna (stone too worn).
 4. Native readers must check names, translations and mantras, Urdu first; a scholar of each faith should check `docs/research/practice.md`. Nepali readers get the lunar date but not Bikram Sambat day numbers (no simple rule). 93 lesser-known Hindu mantras have no source (`docs/research/hindu.md`).
 5. Public web address: not chosen. GitHub Pages or any host can serve `dist/`; ask the owner first.
 6. Stores: Play developer account and declaration of the media-playback service; Apple review risk in `docs/research/platform.md`.
