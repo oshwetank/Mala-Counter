@@ -55,7 +55,7 @@ public class CountService extends Service {
     final HandlerThread keys = new HandlerThread("keys");
     private MediaSession session, remote; private AudioManager audio; private PowerManager.WakeLock wake;
     private AudioTrack silence; private MediaPlayer ambient; private String ambientName = "";
-    private Handler timer; private volatile boolean watching; private volatile int base, seen; private volatile long readAt, gap; private int tick, step = 1; private boolean listening;
+    private Handler timer; private volatile boolean watching; private volatile int base, seen; private volatile long readAt, gap; private int tick, quietFor, step = 1; private boolean listening;
     private final Runnable idle = new Runnable() { @Override public void run() { if (MainActivity.visible) h.postDelayed(this, IDLE_MS); else stopSelf(); } };   // the sound stays while the mala is on screen
 
     private final BroadcastReceiver screen = new BroadcastReceiver() {
@@ -144,7 +144,7 @@ public class CountService extends Service {
     private int restoreTo; private boolean owed; private final Object level = new Object();   // owed: the user's level is not given back yet
     private void watchVolume() {
         int max = audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
-        synchronized (level) { watching = true; tick = 0; if (!owed) restoreTo = audio.getStreamVolume(AudioManager.STREAM_MUSIC); }
+        synchronized (level) { watching = true; tick = quietFor = 0; if (!owed) restoreTo = audio.getStreamVolume(AudioManager.STREAM_MUSIC); }
         step = max > 100 ? 10 : 1;                                            // phones with 150 fine levels move several at one press
         base = seen = Math.max(step, Math.min(max - step, restoreTo));        // room to move both ways
         if (audio.getStreamVolume(AudioManager.STREAM_MUSIC) != base) { setVolume(base); seen = audio.getStreamVolume(AudioManager.STREAM_MUSIC); }
@@ -174,8 +174,11 @@ public class CountService extends Service {
         if (now - readAt > gap) { gap = now - readAt; Facts.put("longest sleep", gap + " ms"); } readAt = now;
         if (v != seen) { setVolume(base); seen = audio.getStreamVolume(AudioManager.STREAM_MUSIC); if (seen != base) { nudge(); Facts.add("volume not put back", 1); } }   // `seen` and not `base`: a phone that refuses the reset must not count for ever
         for (int k = Math.abs(d); k > 0; k--) { final long at = t - (k - 1) * Counter.BOUNCE_MS; h.post(() -> key(Integer.signum(d), at, "volume")); }
-        if (++tick % 30 == 0) {                                               // every three seconds: is the track still alive?
-            AudioTrack s = silence; if (s == null || s.getPlayState() != AudioTrack.PLAYSTATE_PLAYING) { Facts.add("track started again", 1); hush(); sound(); }
+        // A locked phone drops the key unless the SYSTEM believes that music plays (MediaSessionService: musicOnly && !isStreamActive). Our own track goes on
+        // saying "playing" after the system has lost it (another output, a restarted sound server), so the system is asked, with the same question.
+        AudioTrack s = silence; boolean plays = s != null && s.getPlayState() == AudioTrack.PLAYSTATE_PLAYING && audio.isMusicActive();
+        if (plays) quietFor = 0; else if (++quietFor == 3 || quietFor % 30 == 0) { log("the system hears nothing: sound again"); Facts.add("track started again", 1); hush(); sound(); }   // at once, then every three seconds
+        if (++tick % 30 == 0) {
             if (testing) h.post(CountService.this::note);
         }
         timer.postDelayed(this, READ_MS);

@@ -60,8 +60,9 @@ public class ServiceTest {
     }
     /** A silent track that takes its time to start, as on a phone under load: `meanwhile` happens in between. */
     @org.robolectric.annotation.Implements(android.media.AudioTrack.class) public static class SlowTrack extends org.robolectric.shadows.ShadowAudioTrack {
-        static Runnable meanwhile; @org.robolectric.annotation.RealObject android.media.AudioTrack real;
-        @org.robolectric.annotation.Implementation protected void play() { Runnable r = meanwhile; meanwhile = null; if (r != null) r.run(); org.robolectric.shadow.api.Shadow.directlyOn(real, android.media.AudioTrack.class, "play"); }
+        static Runnable meanwhile; static int started; private boolean on;
+        @org.robolectric.annotation.Implementation protected void play() { started++; Runnable r = meanwhile; meanwhile = null; if (r != null) r.run(); on = true; }
+        @org.robolectric.annotation.Implementation protected int getPlayState() { return on ? android.media.AudioTrack.PLAYSTATE_PLAYING : android.media.AudioTrack.PLAYSTATE_STOPPED; }
     }
     /** The first press right after locking, while the sound is still starting: the session already has the keys, and a moved volume is a bead and not the new resting place. */
     @Test @Config(sdk = {30, 33, 36}, shadows = SlowTrack.class) public void pressWhileTheSoundStartsIsCounted() {
@@ -69,6 +70,13 @@ public class ServiceTest {
         SlowTrack.meanwhile = () -> { keys[0] = true; keys[1] = c.get().hasKeys(); press(1); };
         app.sendBroadcast(new Intent(Intent.ACTION_SCREEN_OFF)); idle(); look(); idle();
         assertTrue("the track was started", keys[0]); assertTrue("the keys come first", keys[1]); assertEquals(1, CountService.counter.today); assertEquals(7, vol());
+    }
+    /** Android drops the keys of a locked phone when it believes that nothing plays, whatever our own track says. */
+    @Test @Config(sdk = {30, 33, 36}, shadows = SlowTrack.class) public void soundComesBackWhenTheSystemHearsNothing() {
+        up(); org.robolectric.shadows.ShadowAudioManager heard = Shadows.shadowOf((AudioManager) c.get().getSystemService(Context.AUDIO_SERVICE)); heard.setIsMusicActive(true); app.sendBroadcast(new Intent(Intent.ACTION_SCREEN_OFF)); idle(); SlowTrack.started = 0;
+        for (int i = 0; i < 40; i++) look(); assertEquals("left alone while it is heard", 0, SlowTrack.started);
+        heard.setIsMusicActive(false); for (int i = 0; i < 3; i++) look(); assertEquals("started again within half a second", 1, SlowTrack.started);
+        for (int i = 0; i < 10; i++) look(); assertEquals("but not over and over", 1, SlowTrack.started); heard.setIsMusicActive(true); for (int i = 0; i < 40; i++) look(); assertEquals(1, SlowTrack.started);
     }
     /** Unlocked and locked again at once: the level to give back is still the user's own. */
     @Test @Config(sdk = 33) public void quickRelockKeepsTheUsersVolume() {

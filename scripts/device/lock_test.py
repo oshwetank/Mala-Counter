@@ -89,6 +89,11 @@ for wait in (4, 2, 4, 2, 4, 2, 1, 1, 4, 2):
     for _ in range((n or before) - 17): key('VOLUMEDOWN')
     time.sleep(1); assert number() == 17, 'could not go back to 17'
 print('first press lost:', bad); assert not bad, bad
+# The phone's sound server dies while locked (a phone does the like when an earphone goes away): our silent track is gone, and without a playing track Android drops the keys.
+before = number(); shell('logcat -c'); shell('input keyevent KEYCODE_SLEEP'); time.sleep(4); print('sound server:', shell('pidof audioserver').strip(), end=' -> '); shell('kill -9 $(pidof audioserver)'); time.sleep(8); print(shell('pidof audioserver').strip())
+key('VOLUMEUP'); key('VOLUMEUP'); time.sleep(1); told = shell('logcat -d -v raw -s mala:V'); unlock(3); n = look(); print(f'sound server killed while locked: {before} + 2 -> {n}'); print(told[-1500:]); assert n == before + 2, n
+for _ in range(2): key('VOLUMEDOWN')
+time.sleep(1); assert number() == 17, 'could not go back to 17'
 shell('input keyevent KEYCODE_HOME'); t = time.time()
 while 'CountService' in shell('dumpsys activity services app.mala | grep ServiceRecord'): assert time.time() - t < 12, 'must let go of the keys in other apps'; time.sleep(.5)
 print('another app: service gone after %.1f s' % (time.time() - t))
