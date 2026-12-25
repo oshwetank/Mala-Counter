@@ -6,10 +6,12 @@ const P = (id, d, o) => ({ id, d: [d], t: '', la: '', ph: 0, ml: 'rudraksha', n:
 async function go(name, lang, p, o = {}) {
   const x = await b.newContext({ viewport: { width: o.w || 360, height: o.h || 720 }, hasTouch: true, serviceWorkers: 'block' }), g = await x.newPage();
   g.on('pageerror', e => { console.log('ERROR', name, e.message); process.exitCode = 1; }); await g.goto('http://localhost:8099/');
-  await g.evaluate(s => { for (const k in s) localStorage.setItem(k, JSON.stringify(s[k])); }, { 'm.s': { lang, trad: 'hindu', cur: p.id, seen: 1, dig: -1, vib: 1, vol: 1, lock: 1, fs: [] }, ['m.p.' + p.id]: p });
+  await g.evaluate(s => { for (const k in s) localStorage.setItem(k, JSON.stringify(s[k])); }, { 'm.s': { lang, trad: o.trad || 'hindu', cur: p.id, seen: 1, dig: -1, vib: 1, vol: 1, lock: 1, fs: [] }, ['m.p.' + p.id]: p });
   await g.reload(); await g.waitForTimeout(500); if (o.view) { await g.evaluate(v => { location.hash = v; }, o.view); await g.waitForTimeout(400); } await g.screenshot({ path: D + name + '.png' }); await x.close();
 }
-await Promise.all([
-  go('count-hi', 'hi', P('a', 'krishna', { t: 'हरे कृष्ण', ml: 'tulsi' })), go('count-ur', 'ur', P('b', 'tasbih-fatimah', { ph: 1, ml: 'agate', n: 100, p: 40 })), go('count-en', 'en', P('c', 'holy-rosary', { ph: 1, ml: 'olive-wood', n: 59, p: 30 })),
-  go('small-bn', 'bn', P('d', 'shiva', { t: 'ॐ नमः शिवाय', n: 27, p: 8 }), { w: 240, h: 320 }), go('pick-hi', 'hi', P('e', 'shiva', {}), { view: 'pick' }), go('days-mr', 'mr', P('f', 'ganesha', {}), { view: 'days' }), go('shelf-ta', 'ta', P('g', 'shiva', {}), { view: 'shelf' }), go('set-hi', 'hi', P('h', 'shiva', {}), { view: 'set' })]);
+const all = [['hindu', 'hi', 'krishna', 'tulsi', 'हरे कृष्ण'], ['islam', 'ur', 'tasbih-fatimah', 'agate', ''], ['christian', 'en', 'holy-rosary', 'olive-wood', ''], ['sikh', 'pa', 'waheguru', 'moti', 'ਵਾਹਿਗੁਰੂ'], ['jain', 'gu', 'navkar', 'chandan', ''], ['buddhist', 'mr', 'shakyamuni', 'bodhi', '']];
+const V = ['japa', '', 'explore', 'cal', 'journey', 'set'], jobs = [];
+for (const [trad, lang, d, ml, t] of all) for (const view of V) jobs.push(() => go([trad, lang, view || 'today'].join('-'), lang, P('a', d, { t, ml }), { view, trad }));
+jobs.push(() => go('small-bn', 'bn', P('d', 'shiva', { t: 'ॐ नमः शिवाय', n: 27, p: 8 }), { w: 240, h: 320, view: 'japa' }), () => go('small-ta', 'ta', P('d', 'shiva', { t: 'ॐ नमः शिवाय' }), { w: 320, h: 480 }));
+await Promise.all([0, 1, 2, 3].map(async () => { for (let j; (j = jobs.shift());) await j(); }));
 await b.close(); console.log(fs.readdirSync(D).join(' '));

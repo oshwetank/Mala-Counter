@@ -33,12 +33,12 @@ public class MainActivity extends Activity {
     static final String HOST = "mala.invalid";                                // reserved name: can never reach a real server
     static boolean visible; static long lastSeen; static String ambient = "";
     private static MainActivity self;
-    private WebView web; private ValueCallback<Uri[]> picker; private String saving; private boolean volume, lock, loaded, here;
+    private WebView web; private ValueCallback<Uri[]> picker; private String saving; private boolean volume, lock, loaded, here, pocket, left; private PowerManager.WakeLock near;
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b); self = this;
-        web = new WebView(this); web.setBackgroundColor(Color.rgb(0x5a, 0x24, 0x13)); web.setOverScrollMode(View.OVER_SCROLL_NEVER); setContentView(web);
+        web = new WebView(this); web.setBackgroundColor(getResources().getColor(R.color.ground)); web.setOverScrollMode(View.OVER_SCROLL_NEVER); setContentView(web);
         if (Build.VERSION.SDK_INT >= 30) web.setOnApplyWindowInsetsListener((v, in) -> { android.graphics.Insets s = in.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime()); v.setPadding(0, 0, 0, 0); android.view.ViewGroup.MarginLayoutParams p = (android.view.ViewGroup.MarginLayoutParams) v.getLayoutParams(); p.setMargins(s.left, s.top, s.right, s.bottom); v.setLayoutParams(p); return WindowInsets.CONSUMED; });
         WebSettings s = web.getSettings(); s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setAllowFileAccess(false); s.setAllowContentAccess(false); s.setTextZoom(100); s.setMediaPlaybackRequiresUserGesture(false);
         web.addJavascriptInterface(new Bridge(), "MalaNative");
@@ -81,25 +81,63 @@ public class MainActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume(); visible = true; if (web == null) { web = new WebView(this); recreate(); return; } web.onResume();
-        if (CountService.running || !ambient.isEmpty()) { Intent i = new Intent(this, CountService.class); if (ambient.isEmpty()) stopService(i); else CountService.start(this, CountService.AMBIENT); }
-        hand();
+        if (CountService.running || !ambient.isEmpty()) { if (ambient.isEmpty()) CountService.tell(this, CountService.OFF); else CountService.start(this, CountService.AMBIENT); }
+        pocket(pocket); hand(); left = false;
     }
     @Override protected void onPause() {
         lastSeen = SystemClock.elapsedRealtime();
         // Must start while we still count as visible (Android 12+). The service listens only once the screen is really off.
-        if (lock && volume && CountService.counter != null && !isChangingConfigurations()) CountService.start(this, CountService.ON);
+        if ((CountService.testing || (lock && volume && CountService.counter != null)) && !isChangingConfigurations()) CountService.start(this, CountService.ON);
+        if (near != null && near.isHeld()) near.release();
         super.onPause();
     }
     @Override protected void onStop() {
-        visible = false; lastSeen = SystemClock.elapsedRealtime(); boolean lit = ((PowerManager) getSystemService(POWER_SERVICE)).isInteractive();
-        if (lit && ambient.isEmpty()) stopService(new Intent(this, CountService.class));   // the user went to another app
+        visible = false; left = true; lastSeen = SystemClock.elapsedRealtime();
+        CountService.tell(this, CountService.AWAY);                            // locked: it listens; another app: it ends
         super.onStop();
     }
     @Override protected void onDestroy() { if (self == this) self = null; if (web != null) web.destroy(); super.onDestroy(); }
 
+    /**
+     * Pocket mode: the page stays in front, black and dim, so the keys reach it like in any open app, on every phone. In a pocket or face down the
+     * distance sensor also turns the display off; the phone itself stays awake.
+     */
+    @SuppressLint("WakelockTimeout") private void pocket(boolean on) {
+        pocket = on; android.view.WindowManager.LayoutParams a = getWindow().getAttributes(); a.screenBrightness = on ? .01f : -1f; getWindow().setAttributes(a);
+        int f = android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON; if (on) getWindow().addFlags(f); else getWindow().clearFlags(f);
+        PowerManager p = (PowerManager) getSystemService(POWER_SERVICE); int k = PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK;
+        if (on && near == null && p.isWakeLockLevelSupported(k)) { near = p.newWakeLock(k, "mala:pocket"); near.setReferenceCounted(false); }
+        if (near != null) { if (on && visible) near.acquire(); else if (near.isHeld()) near.release(); }
+    }
+
+    /** The answer of the locked test, also after the phone killed the app during it. */
+    private void answer() {
+        android.content.SharedPreferences p = CountService.prefs(this); if (!p.contains("facts") || (CountService.testing && !left)) return;
+        int n = CountService.testing ? CountService.tested : p.getInt("tested", 0); String f = CountService.testing ? Facts.text(this) : p.getString("facts", "") + "\nTHE PHONE ENDED THE APP";
+        web.evaluateJavascript("MalaTest(" + n + "," + JSONObject.quote(f) + ")", r -> { if ("true".equals(r)) { CountService.testing = false; p.edit().remove("facts").remove("tested").apply(); } });
+    }
+
+    @SuppressWarnings("deprecation") private void bars(int c) {
+        boolean light = Color.red(c) * 3 + Color.green(c) * 6 + Color.blue(c) > 1500; android.view.Window w = getWindow(); w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(c)); if (web != null) web.setBackgroundColor(c);
+        View d = w.getDecorView(); int f = d.getSystemUiVisibility(), l = Build.VERSION.SDK_INT >= 23 ? View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR : 0, n = Build.VERSION.SDK_INT >= 26 ? View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR : 0;
+        d.setSystemUiVisibility(light ? f | l | n : f & ~(l | n)); w.setStatusBarColor(light && l == 0 ? Color.DKGRAY : c); w.setNavigationBarColor(light && n == 0 ? Color.DKGRAY : c);
+    }
+
+    /** Where each maker keeps its own "may run in the background" switch. Undocumented pages, so every one may be missing. */
+    private void maker() {
+        String m = Build.MANUFACTURER.toLowerCase(java.util.Locale.ROOT), pk = getPackageName(); java.util.List<Intent> l = new java.util.ArrayList<>();
+        if (m.contains("xiaomi") || m.contains("redmi") || m.contains("poco")) { l.add(page("com.miui.powerkeeper", "com.miui.powerkeeper.ui.HiddenAppsConfigActivity").putExtra("package_name", pk).putExtra("package_label", getString(R.string.app))); l.add(page("com.miui.securitycenter", "com.miui.permcenter.autostart.AutoStartManagementActivity")); }
+        if (m.contains("vivo") || m.contains("iqoo")) { l.add(page("com.vivo.permissionmanager", "com.vivo.permissionmanager.activity.BgStartUpManagerActivity")); l.add(page("com.iqoo.secure", "com.iqoo.secure.ui.phoneoptimize.BgStartUpManager")); }
+        if (m.contains("oppo") || m.contains("realme") || m.contains("oneplus")) { l.add(page("com.coloros.safecenter", "com.coloros.safecenter.permission.startup.StartupAppListActivity")); l.add(page("com.coloros.safecenter", "com.coloros.safecenter.startupapp.StartupAppListActivity")); l.add(page("com.oneplus.security", "com.oneplus.security.chainlaunch.view.ChainLaunchAppListActivity")); }
+        if (m.contains("samsung")) l.add(new Intent("com.samsung.android.sm.ACTION_OPEN_CHECKABLE_LISTACTIVITY").setPackage("com.samsung.android.lool").putExtra("activity_type", 2));
+        l.add(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + pk)));
+        for (Intent i : l) try { startActivity(i); return; } catch (RuntimeException e) { /* not on this phone: the next one */ }
+    }
+    private static Intent page(String pk, String c) { return new Intent().setClassName(pk, c); }
+
     /** Gives the page what was counted in the dark; it is forgotten here only after the page confirms. */
     private void hand() {
-        if (!loaded || web == null) return; final String j = CountService.prefs(this).getString("j", ""); StringBuilder c = new StringBuilder();
+        if (!loaded || web == null) return; answer(); final String j = CountService.prefs(this).getString("j", ""); StringBuilder c = new StringBuilder();
         for (String one : j.split(";")) { int i = one.indexOf('|'); if (i > 0) c.append(c.length() > 0 ? "&&" : "").append("MalaJournal(").append(JSONObject.quote(one.substring(0, i))).append(',').append(JSONObject.quote(one.substring(i + 1))).append(')'); }
         if (c.length() > 0) web.evaluateJavascript(c.toString(), r -> { if ("true".equals(r) && j.equals(CountService.prefs(this).getString("j", ""))) { CountService.prefs(this).edit().remove("j").commit(); if (CountService.counter != null) CountService.counter.carry = ""; } });
     }
@@ -137,8 +175,14 @@ public class MainActivity extends Activity {
             } catch (IOException | JSONException | RuntimeException e) { /* a damaged file is left out; the page has its own copy */ }
             return all.toString();
         }
-        @JavascriptInterface public void awake(String on) { runOnUiThread(() -> { int f = android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON; if (on.isEmpty()) getWindow().clearFlags(f); else getWindow().addFlags(f); }); }
-        @JavascriptInterface public void background() { runOnUiThread(() -> { try { startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName()))); } catch (RuntimeException e) { /* no such page */ } }); }
+        /** The bars above and below take the colour of the page; dark signs on light paper. */
+        @JavascriptInterface public void bar(String hex) { runOnUiThread(() -> bars(Color.parseColor(hex))); }
+        @JavascriptInterface public void awake(String on) { runOnUiThread(() -> pocket(!on.isEmpty())); }
+        @JavascriptInterface public void background() { runOnUiThread(MainActivity.this::maker); }
+        @JavascriptInterface public void test(String on) { runOnUiThread(() -> {
+            CountService.testing = !on.isEmpty(); CountService.tested = 0; Facts.clear(); android.content.SharedPreferences.Editor e = CountService.prefs(MainActivity.this).edit().remove("tested");
+            if (on.isEmpty()) e.remove("facts"); else e.putString("facts", Facts.text(MainActivity.this)); e.commit();
+        }); }
         @JavascriptInterface public void save(String name, String text) { runOnUiThread(() -> { saving = text; try { startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/json").putExtra(Intent.EXTRA_TITLE, name), 2); } catch (RuntimeException e) { saving = null; } }); }
     }
 }

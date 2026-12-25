@@ -7,6 +7,8 @@ export interface Practice {
   f: string;                        // folder id, '' = none
   g: number;                        // daily goal in rounds, 0 = none
   v: number;                        // sankalp: lifetime target in counts, 0 = none
+  vd?: number; vs?: number; v0?: number; // sankalp: in how many days (0 = open), its first day yyyymmdd, lifetime count when it began
+  sp?: number;                      // own pace, ms for one bead
   p: number;                        // position in the current round, 0..n-1
   r: number;                        // rounds completed, lifetime (its parity gives the pulling direction)
   c: number;                        // counts, lifetime

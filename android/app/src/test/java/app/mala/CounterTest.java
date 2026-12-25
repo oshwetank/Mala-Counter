@@ -15,5 +15,6 @@ public class CounterTest {
     @Test public void stampsAlwaysPassWhatThePageKnows() { Counter c = c(9, 0, 0, false).since(9000, 9000); c.count(1, 5000); assertEquals("clock set back", "9001:+", c.journal.toString()); }
     @Test public void undoStopsAtMidnight() { Counter c = c(108, 5, 5, false); long noon = 1767600000000L; c.since(0, noon); assertEquals(Counter.BACK, c.count(-1, noon + 1000)); assertEquals(Counter.NONE, c.count(-1, noon + 86400000L)); assertEquals(Counter.BEAD, c.count(1, noon + 86400001L)); assertEquals(1, c.today); }
     @Test public void earlierLockIsNotOverwritten() { Counter c = c(9, 0, 0, false); c.carry = "a|1:+"; c.count(1, 5000); assertEquals("a|1:+;x|5000:+", c.all()); }
-    @Test public void volumeSteps() { assertEquals(1, Counter.presses(1, 100)); assertEquals(-1, Counter.presses(-1, 100)); assertEquals("held key", 1, Counter.presses(3, 100)); assertEquals("phone was stuck for a second", 3, Counter.presses(3, 1000)); assertEquals(0, Counter.presses(0, 1000)); }
+    @Test public void volumeSteps() { assertEquals(1, Counter.presses(1, 1, 100)); assertEquals(-1, Counter.presses(-1, 1, 100)); assertEquals("held key", 1, Counter.presses(3, 1, 100)); assertEquals("phone was stuck for a second", 3, Counter.presses(3, 1, 1000)); assertEquals(0, Counter.presses(0, 1, 1000)); }
+    @Test public void fineVolumeSteps() { assertEquals("one press moves ten of 150 levels", 1, Counter.presses(10, 10, 1000)); assertEquals("or only five", -1, Counter.presses(-5, 10, 1000)); assertEquals(2, Counter.presses(20, 10, 1000)); }
 }

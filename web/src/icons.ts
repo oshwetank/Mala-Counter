@@ -34,3 +34,52 @@ export const MARK: { [k: string]: string } = {
   christian: s('<path d="M12 3v18M6.500 8.500h11"/>', 'fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="square"'),
   other: s('<circle cx="12" cy="12" r="7.500"/><circle cx="12" cy="12" r="2" fill="currentColor"/>')
 };
+IC.home = s('<path d="M4 20V11a8 8 0 0 1 16 0v9zM9.500 20v-6a2.500 2.500 0 0 1 5 0v6"/>');
+IC.deity = s('<path d="M12 20c-5 0-9-3-9-7 2 0 4 .6 5 2-1-3.500.5-7.500 4-11 3.500 3.500 5 7.500 4 11 1-1.400 3-2 5-2 0 4-4 7-9 7z"/>');
+IC.path = s('<path d="M6 20c0-4 12-3 12-8S8 9 8 4"/><circle cx="6" cy="20" r="1.700" fill="currentColor"/><circle cx="8" cy="4" r="1.700" fill="currentColor"/>');
+IC.pin = s('<path d="M12 21s-7-6-7-11.500a7 7 0 0 1 14 0C19 15 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>');
+IC.chev = s('<path d="M5 9l7 7 7-7"/>');
+IC.arrow = s('<path d="M12 3l6 17-6-4-6 4z" fill="currentColor"/>');
+IC.turn = s('<path d="M7 7a7 7 0 1 1-2 5M7 3v4h4"/><circle cx="12" cy="12" r="1.800" fill="currentColor"/>');
+IC.rise = s('<path d="M2 18h20M6 18a6 6 0 0 1 12 0M12 9V3M9.500 5.500 12 3l2.500 2.500"/>');
+IC.set = s('<path d="M2 18h20M6 18a6 6 0 0 1 12 0M12 3v6M9.500 6.500 12 9l2.500-2.500"/>');
+
+/* ---- ornaments: one figure for each faith, drawn from its own art, used behind a name and on cards ---- */
+const N1 = (n: number) => Math.round(n * 10) / 10;
+const ringOf = (n: number, f: (a: number) => string) => { let o = ''; for (let i = 0; i < n; i++) o += '<g transform="rotate(' + N1(i * 360 / n) + ' 100 100)">' + f(i) + '</g>'; return o; };
+const orn = (d: string) => '<svg class="or" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.300">' + d + '</svg>';
+const petal = (r0: number, r1: number, w: number) => '<path d="M100 ' + (100 - r0) + 'C' + (100 - w) + ' ' + N1(100 - r0 - (r1 - r0) * .35) + ' ' + N1(100 - w * .8) + ' ' + N1(100 - r0 - (r1 - r0) * .75) + ' 100 ' + (100 - r1) + 'C' + N1(100 + w * .8) + ' ' + N1(100 - r0 - (r1 - r0) * .75) + ' ' + (100 + w) + ' ' + N1(100 - r0 - (r1 - r0) * .35) + ' 100 ' + (100 - r0) + 'z"/>';
+const circ = (r: number, x?: string) => '<circle cx="100" cy="100" r="' + r + '"' + (x || '') + '/>';
+const star8 = (r: number) => { const h = N1(r * .7071); return '<path d="M' + (100 - h) + ' ' + (100 - h) + 'h' + 2 * h + 'v' + 2 * h + 'h-' + 2 * h + 'z"/><path d="M100 ' + (100 - r) + 'L' + (100 + r) + ' 100 100 ' + (100 + r) + ' ' + (100 - r) + ' 100z"/>'; };
+export const ORN: { [k: string]: string } = {
+  hindu: orn(ringOf(16, () => petal(66, 94, 14)) + ringOf(8, () => petal(40, 70, 19)) + circ(38) + circ(95, ' stroke-dasharray="1 5" stroke-linecap="round" stroke-width="2.500"')),
+  islam: orn(star8(94) + star8(66) + ringOf(8, () => '<path d="M100 6 82 34l18 20 18-20z"/>') + circ(44)),
+  sikh: orn(ringOf(12, () => '<path d="M100 8q14 10 24 6-6 12 1 21"/><circle cx="100" cy="24" r="3"/>') + circ(70) + circ(66) + ringOf(24, () => '<path d="M100 36v8"/>') + circ(54)),
+  jain: orn(ringOf(8, () => petal(48, 92, 26) + '<circle cx="100" cy="30" r="5"/>') + circ(48) + circ(43) + circ(94, ' stroke-dasharray="6 4"')),
+  buddhist: orn(circ(92) + circ(84) + ringOf(8, () => '<path d="M97 52V18M103 52V18M100 16l9-6M100 16l-9-6"/>') + circ(50) + circ(44) + ringOf(16, () => '<circle cx="100" cy="12" r="1.500" fill="currentColor"/>')),
+  christian: orn(ringOf(12, () => '<path d="M100 52V26M100 26a12 12 0 0 1 12-12"/><circle cx="100" cy="17" r="8"/>') + circ(92) + circ(48) + ringOf(4, () => '<path d="M86 53a14 14 0 0 1 28 0"/>')),
+  other: orn([94, 82, 70, 58, 46].map((r, i) => circ(r, i % 2 ? ' stroke-dasharray="2 5"' : '')).join('') + ringOf(12, () => '<circle cx="100" cy="24" r="2.500" fill="currentColor"/>'))
+};
+/** The horizon of the sky card: the roofs under which each faith gathers. */
+const hill = (d: string) => '<svg class="hills" viewBox="0 0 360 70" preserveAspectRatio="xMidYMax slice"><path class="h2" d="M0 44Q60 20 130 40T270 34T360 42V70H0z"/><path class="h1" d="' + d + '"/></svg>';
+const G0 = 'M0 60Q90 50 180 58T360 56V70H0z';
+export const HILL: { [k: string]: string } = {
+  hindu: hill(G0 + 'M232 60v-9h6c0-14 5-24 11-30v-5h2v5c6 6 11 16 11 30h6v9zM270 60v-7h4c0-9 3-15 7-19 4 4 7 10 7 19h4v7zM210 60v-7h4c0-8 3-13 6-17 4 4 7 9 7 17h4v7zM250 16v-7l8 3-6 3z'),
+  islam: hill(G0 + 'M226 60V42h4c-3-10 6-17 19-25 13 8 22 15 19 25h4v18zM214 60V24l3-6 3 6v36zM278 60V24l3-6 3 6v36zM248 17v-6h2v6z'),
+  sikh: hill(G0 + 'M222 60V44h8c-3-9 6-13 18-23 12 10 21 14 18 23h8v16zM216 60V38c0-3 2-5 4-7 2 2 4 4 4 7v22zM272 60V38c0-3 2-5 4-7 2 2 4 4 4 7v22zM247 21v-8h2v8z'),
+  jain: hill(G0 + 'M236 60V48h4c0-14 4-22 10-28 6 6 10 14 10 28h4v12zM218 60v-9h3c0-8 3-14 7-18 4 4 7 10 7 18v9zM265 60v-9c0-8 3-14 7-18 4 4 7 10 7 18h3v9zM249 20v-8l9 3-7 3z'),
+  buddhist: hill(G0 + 'M216 60v-6h6c0-16 12-24 26-24s26 8 26 24h6v6zM242 31v-6h12v6zM246 25l2-15 2 15z'),
+  christian: hill(G0 + 'M230 60V36l18-13 18 13v24zM214 60V30l7-13 7 13v30zM268 60V42h16v18zM220 17v-9h2v9zM217 11h8v2h-8z'),
+  other: hill(G0 + 'M236 60c0-10 5-14 12-14s12 4 12 14zM216 60q-8-14 2-26 10 12 2 26zM276 60q-6-12 2-20 8 8 2 20z')
+};
+/** The Moon as it looks tonight. `e` = degrees ahead of the Sun: 0 new, 180 full. */
+export function moonDisc(e: number, size: number): string {
+  e = ((e % 360) + 360) % 360; const k = Math.cos(e * Math.PI / 180), rx = N1(Math.abs(k) * 46), wax = e < 180, id = 'm' + Math.round(e) + size;
+  const lit = 'M50 4A46 46 0 0 ' + (wax ? 1 : 0) + ' 50 96A' + rx + ' 46 0 0 ' + ((k > 0) === wax ? 0 : 1) + ' 50 4z';
+  if (size < 20) return '<svg class="mn" width="' + size + '" height="' + size + '" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="mo' + (e > 90 && e < 270 ? ' ful' : '') + '"/></svg>';
+  return '<svg class="mn" width="' + size + '" height="' + size + '" viewBox="0 0 100 100"><defs><radialGradient id="' + id + '" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#fffdf2"/><stop offset=".6" stop-color="#f3e6c4"/><stop offset="1" stop-color="#c9b184"/></radialGradient><clipPath id="c' + id + '"><path d="' + lit + '"/></clipPath></defs><circle cx="50" cy="50" r="46" fill="#3b4164"/><g clip-path="url(#c' + id + ')"><circle cx="50" cy="50" r="46" fill="url(#' + id + ')"/><g fill="#b79f74" opacity=".38"><circle cx="36" cy="36" r="11"/><circle cx="58" cy="28" r="7"/><circle cx="62" cy="52" r="12"/><circle cx="40" cy="64" r="8"/><circle cx="55" cy="76" r="5"/><circle cx="76" cy="40" r="4"/></g></g></svg>';
+}
+/** The mark of the app: one lit bead on its thread, the next ones waiting. No script, number or symbol of one faith. The icons are made from the same drawing by scripts/icons.mjs. */
+export const MARK_ART = '<defs><radialGradient id="lA" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#fffbe6"/><stop offset=".22" stop-color="#ffe49a"/><stop offset=".55" stop-color="#f3b43f"/><stop offset="1" stop-color="#a55c12"/></radialGradient><radialGradient id="lB" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#ffd9bd"/><stop offset=".45" stop-color="#d07a4c"/><stop offset="1" stop-color="#6f3119"/></radialGradient><radialGradient id="lC"><stop offset=".45" stop-color="#ffcf6b" stop-opacity=".75"/><stop offset="1" stop-color="#ffcf6b" stop-opacity="0"/></radialGradient><linearGradient id="lD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a3376"/><stop offset="1" stop-color="#331538"/></linearGradient></defs>';
+export const MARK_BEADS = '<path d="M-40 148 148-40" stroke="#f6d9a0" stroke-width="3.500"/><circle cx="21" cy="87" r="15" fill="url(#lB)"/><circle cx="87" cy="21" r="15" fill="url(#lB)"/><circle cx="54" cy="54" r="42" fill="url(#lC)"/><circle cx="54" cy="54" r="24" fill="url(#lA)"/><ellipse cx="46" cy="43" rx="7" ry="4.500" transform="rotate(-38 46 43)" fill="#fff" opacity=".75"/>';
+export const logo = (): string => '<svg class="lgo" viewBox="0 0 108 108">' + MARK_ART + '<clipPath id="lE"><rect width="108" height="108" rx="30"/></clipPath><g clip-path="url(#lE)"><path fill="url(#lD)" d="M0 0h108v108H0z"/>' + MARK_BEADS + '</g></svg>';

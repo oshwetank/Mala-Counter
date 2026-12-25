@@ -3,25 +3,25 @@ import { createRequire } from 'module'; import { execSync, spawnSync } from 'chi
 const { chromium } = createRequire(execSync('npm root -g').toString().trim() + '/')('playwright'), D = fs.mkdtempSync(path.join(os.tmpdir(), 'mala-crash-')); let bad = 0;
 const is = (name, got, want) => { const ok = JSON.stringify(got) === JSON.stringify(want); if (!ok) bad++; console.log(ok ? 'ok  ' : 'BAD ', name, '->', got, ok ? '' : 'wanted ' + want); };
 const total = p => p.evaluate(() => { for (const k in localStorage) if (k.startsWith('m.p.')) return JSON.parse(localStorage[k]).c; return 'none'; }), wait = ms => new Promise(r => setTimeout(r, ms));
-const first = async p => { await p.goto('http://localhost:8099/'); await p.click('text=हिन्दी'); await p.click('[data-a="deity:shiva"]'); await wait(400); }, id = p => p.evaluate(() => JSON.parse(localStorage['m.s']).cur);
+const first = async p => { await p.goto('http://localhost:8099/'); for (const a of ['lang:hi', 'trad:hindu', 'deity:shiva', 'start']) await p.click(`[data-a="${a}"]`); await wait(400); }, id = p => p.evaluate(() => JSON.parse(localStorage['m.s']).cur);
 const O = { hasTouch: true, viewport: { width: 360, height: 720 }, serviceWorkers: 'block' };
 async function killed() {
   const open = () => chromium.launchPersistentContext(D, O); let x = await open(), p = x.pages()[0]; await first(p); await wait(6000);
   for (let i = 0; i < 20; i++) { await p.evaluate(() => { MalaKey(1); }); await wait(150); } await wait(300); spawnSync('pkill', ['-9', '-f', D]); await wait(1500);
-  x = await open(); p = x.pages()[0]; await p.goto('http://localhost:8099/'); await wait(600); is('20 beads, then the browser is killed', await total(p), 20); is('and the screen shows them', (await p.textContent('#num')).split('/')[0], '20'); await x.close();
+  x = await open(); p = x.pages()[0]; await p.goto('http://localhost:8099/'); await wait(600); is('20 beads, then the browser is killed', await total(p), 20); is('and the first screen shows them', /20 \/ 108/.test(await p.innerHTML('#view')), true); await x.close();
 }
 async function rest() {
   const b = await chromium.launch(), page = async () => { const p = await (await b.newContext(O)).newPage(); p.on('pageerror', e => { bad++; console.log('BAD  page error', e.message); }); await first(p); return p; };
   await Promise.all([async () => {
-    const p = await page(), me = await id(p); await p.evaluate(() => { MalaKey(1); }); await p.click('#edit'); await wait(300); await p.fill('#nm', 'abc');
+    const p = await page(), me = await id(p); await p.evaluate(() => { MalaKey(1); }); await wait(3500); await p.click('#close'); await p.click('.pen'); await wait(300); if (!await p.isVisible('#nm')) await p.click('[data-a="extra"]'); await p.fill('#nm', 'abc');
     await p.evaluate(me => { const t = Date.now(), j = []; for (let i = 1; i <= 20; i++) j.push((t + i) + ':+'); MalaJournal(me, j.join()); }, me);
-    is('typed name survives an unlock', await p.inputValue('#nm'), 'abc'); await p.click('[data-a=save]'); await wait(200); is('beads counted behind the open editor', await total(p), 21); is('position too', (await p.textContent('#num')).split('/')[0], '21');
+    is('typed name survives an unlock', await p.inputValue('#nm'), 'abc'); await p.click('[data-a=save]'); await wait(200); is('beads counted behind the open editor', await total(p), 21); is('position too', JSON.parse(await p.evaluate(me => localStorage['m.p.' + me], me)).p, 21);
   }, async () => {
     const p = await page(), me = await id(p); await p.evaluate(me => { MalaKey(1); MalaJournal(me, (Date.now() + 5) + ':-'); }, me); is('a locked undo is on disk', await p.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith('m.l.')).map(k => localStorage[k])), ['{}']);
   }, async () => {
     const p = await page(); await p.click('#amb'); await p.reload(); await wait(500); is('after a restart the sound icon is off', await p.evaluate(() => JSON.parse(localStorage['m.s']).amb), '');
   }, async () => {
-    const p = await page(); await p.evaluate(() => { MalaKey(1); location.hash = 'days'; }); await wait(300); await p.click('[data-a^="addr:"]'); is('a mala added by hand', await total(p), 109); await p.click('[data-a=unadd]'); is('and taken back', await total(p), 1);
+    const p = await page(); await p.evaluate(() => { MalaKey(1); location.hash = 'journey'; }); await wait(300); await p.click('[data-a^="addr:"]'); is('a mala added by hand', await total(p), 109); await p.click('[data-a=unadd]'); is('and taken back', await total(p), 1);
   }, async () => {
     const p = await page(), t = await p.evaluate(() => { MalaKey(1); localStorage['m.i.old'] = 'data:image/png;base64,AA=='; const o = { app: 'mala', v: 1 }; for (const k in localStorage) if (k.startsWith('m.') && k !== 'm.i.old') o[k.slice(2)] = localStorage[k]; return JSON.stringify(o); });
     await p.evaluate(() => { MalaKey(1); location.hash = 'set'; }); await wait(300); await p.setInputFiles('#file', { name: 'b.json', mimeType: 'application/json', buffer: Buffer.from(t) }); await wait(400); is('restored backup', await total(p), 1);

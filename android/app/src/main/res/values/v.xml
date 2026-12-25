@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app">माला</string>
-    <color name="ground">#5A2413</color>
-    <style name="App" parent="@android:style/Theme.Material.NoActionBar">
+    <string name="app">Mala</string>
+    <color name="ground">#FFF6E6</color>
+    <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/ground</item>
         <item name="android:statusBarColor">@color/ground</item>
         <item name="android:navigationBarColor">@color/ground</item>

@@ -13,7 +13,8 @@ import WebKit
 final class Page: UIViewController, WKScriptMessageHandler, WKURLSchemeHandler, WKNavigationDelegate {
     private var web: WKWebView!, keys = Keys(), counter: Counter?, wantVolume = false, wantLock = false, here = false, loaded = false, back = false
     private let light = UIImpactFeedbackGenerator(style: .medium), done = UINotificationFeedbackGenerator()
-    private let ground = UIColor(red: 0.353, green: 0.141, blue: 0.075, alpha: 1)
+    private let ground = UIColor(red: 1, green: 0.965, blue: 0.902, alpha: 1)
+    private var darkBar = false, dimmed: CGFloat?, quiet: Int64 = 0, testing = false, tested = 0
 
     override func loadView() {
         let c = WKWebViewConfiguration(); c.setURLSchemeHandler(self, forURLScheme: "mala"); c.userContentController.add(self, name: "mala")
@@ -21,7 +22,7 @@ final class Page: UIViewController, WKScriptMessageHandler, WKURLSchemeHandler, 
         web = WKWebView(frame: .zero, configuration: c); web.isOpaque = false; web.backgroundColor = ground; web.navigationDelegate = self
         web.scrollView.bounces = false; web.scrollView.contentInsetAdjustmentBehavior = .never; web.allowsBackForwardNavigationGestures = true; view = web
     }
-    override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
+    override var preferredStatusBarStyle: UIStatusBarStyle { darkBar ? .lightContent : .darkContent }
     override func viewDidLoad() {
         super.viewDidLoad(); keys.attach(to: web)
         keys.onKey = { [weak self] d, t in self?.key(d, t) }
@@ -35,28 +36,44 @@ final class Page: UIViewController, WKScriptMessageHandler, WKURLSchemeHandler, 
     }
 
     // MARK: life cycle. The volume keys are borrowed only while this app is on screen or the phone is locked.
-    @objc private func front() { back = false; keys.keepAwake(false); keys.show(nil); if wantVolume && here && counter != nil { keys.start() } else { keys.stop() }; hand() }
+    @objc private func front() { back = false; keys.keepAwake(false); keys.show(nil); if wantVolume && here && counter != nil { keys.start() } else { keys.stop() }; hand(); answer() }
     @objc private func gone() {
-        back = true; let screenOff = UIScreen.main.brightness == 0 || !UIApplication.shared.isProtectedDataAvailable
-        guard Keys.countWhenLocked && wantLock && wantVolume && counter != nil else { keys.stop(); return }
+        back = true; pocket(false); let screenOff = UIScreen.main.brightness == 0 || !UIApplication.shared.isProtectedDataAvailable
+        guard Keys.countWhenLocked && (testing || (wantLock && wantVolume && counter != nil)) else { keys.stop(); return }
         if screenOff { locked() } else { keys.stop(); let t = UIApplication.shared.beginBackgroundTask(); DispatchQueue.main.asyncAfter(deadline: .now() + 14) { UIApplication.shared.endBackgroundTask(t) } } // time to learn that it was a lock
     }
-    @objc private func locked() { guard Keys.countWhenLocked && wantLock && wantVolume && counter != nil && back else { return }; keys.keepAwake(true); keys.start(); keys.show(counter) }
+    @objc private func locked() { guard Keys.countWhenLocked && (testing || (wantLock && wantVolume && counter != nil)) && back else { return }; keys.keepAwake(true); keys.start(); keys.show(counter) }
     @objc private func unlocked() { DispatchQueue.main.asyncAfter(deadline: .now() + 2) { if self.back { self.keys.stop(); self.keys.keepAwake(false) } } }
 
     // MARK: counting
     private var now: Int64 { Keys.now }
     private var heard: Int64 = 0
     private func key(_ d: Int, _ t: Int64) {
-        if back { if let c = counter { after(c.press(d, at: t)) }; return }
-        let gap = t - heard; heard = t; if gap < 0 || gap >= Counter.bounce { js("MalaKey(\(d))") }          // a held key counts once
+        if back && !testing { if let c = counter { after(c.press(d, at: t)) }; return }
+        let gap = t - heard; heard = t
+        if testing { if gap < 0 || gap >= Counter.bounce { tested += 1; AudioServicesPlaySystemSound(1520) }; return }
+        if gap < 0 || gap >= Counter.bounce { js("MalaKey(\(d))") }          // a held key counts once
     }
     private func direct(_ d: Int) { if back { if let c = counter { after(c.count(d, at: now)) } } else { js("MalaKey(\(d * (counter?.swap ?? 1)))") } }
     private func after(_ r: Counter.Result) {
         guard r != .none, let c = counter else { return }
         UserDefaults.standard.set(c.all, forKey: "j")          // stored before the buzz
-        if c.vibrate { switch r { case .round: AudioServicesPlaySystemSound(kSystemSoundID_Vibrate); case .mark, .back: AudioServicesPlaySystemSound(1521); default: AudioServicesPlaySystemSound(1519) } }
+        if c.vibrate { switch r { case .round: round(); case .mark, .back: if now > quiet { AudioServicesPlaySystemSound(1521) }; default: if now > quiet { AudioServicesPlaySystemSound(1519) } } }
         keys.show(c)
+    }
+    /// One mala done: three full vibrations, the longest an iPhone gives. The beads that follow are counted but do not cut it short.
+    private func round() {
+        quiet = now + 2400
+        for k in 0..<3 { DispatchQueue.main.asyncAfter(deadline: .now() + 0.75 * Double(k)) { AudioServicesPlaySystemSound(kSystemSoundID_Vibrate) } }
+    }
+    /// Pocket mode: the page stays in front, black and dim, so the keys work as in any open app.
+    private func pocket(_ on: Bool) {
+        UIApplication.shared.isIdleTimerDisabled = on; UIDevice.current.isProximityMonitoringEnabled = on
+        if on { if dimmed == nil { dimmed = UIScreen.main.brightness; UIScreen.main.brightness = 0.01 } } else if let b = dimmed { UIScreen.main.brightness = b; dimmed = nil }
+    }
+    private func answer() {
+        guard testing, loaded else { return }; testing = false; let d = UIDevice.current
+        js("MalaTest(\(tested),\(quote("iPhone · iOS \(d.systemVersion)")))")
     }
     private func hand() {
         guard loaded, let j = UserDefaults.standard.string(forKey: "j") else { return }
@@ -82,9 +99,14 @@ final class Page: UIViewController, WKScriptMessageHandler, WKURLSchemeHandler, 
             if back { return }
             counter = Counter(json: s); counter?.carry = UserDefaults.standard.string(forKey: "j") ?? ""; let o = s.data(using: .utf8).flatMap { try? JSONSerialization.jsonObject(with: $0) } as? [String: Any]
             wantVolume = o?["vol"] as? Int == 1; wantLock = o?["lock"] as? Int == 1; here = o?["here"] as? Int == 1; if wantVolume && here && counter != nil { keys.start() } else { keys.stop() }
-        case "buzz": let p = s.split(separator: ",").compactMap { Int($0) }; if (p.first ?? 0) > 200 { done.notificationOccurred(.success) } else if p.count > 1 { done.notificationOccurred(.warning) } else { light.impactOccurred() }
+        case "buzz": let p = s.split(separator: ",").compactMap { Int($0) }; if (p.first ?? 0) > 200 { round() } else if p.count > 1 { done.notificationOccurred(.warning) } else { light.impactOccurred() }
         case "ambient": keys.ambient(s)
-        case "awake": UIApplication.shared.isIdleTimerDisabled = !s.isEmpty
+        case "awake": pocket(!s.isEmpty)
+        case "test": testing = !s.isEmpty; tested = 0
+        case "background": if let u = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(u) }
+        case "bar":
+            guard let v = Int(s.dropFirst(), radix: 16) else { return }; let red = v >> 16 & 255, green = v >> 8 & 255, blue = v & 255
+            darkBar = red * 3 + green * 6 + blue < 1500; web.backgroundColor = UIColor(red: CGFloat(red) / 255, green: CGFloat(green) / 255, blue: CGFloat(blue) / 255, alpha: 1); setNeedsStatusBarAppearanceUpdate()
         case "save":
             guard a.count > 1, let t = a[1] as? String else { return }; let f = FileManager.default.temporaryDirectory.appendingPathComponent((s as NSString).lastPathComponent)
             guard (try? t.write(to: f, atomically: true, encoding: .utf8)) != nil else { return }
