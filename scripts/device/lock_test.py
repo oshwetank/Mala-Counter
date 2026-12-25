@@ -103,11 +103,8 @@ unlock(); n = number(); shot('round'); print('mala completed in the dark, 2 bead
 shell('dumpsys battery reset')
 # The locked test in the settings: it must number the presses and leave the count alone.
 shell('input keyevent KEYCODE_BACK'); time.sleep(2); tap(find('सेटिंग')); time.sleep(2); shot('settings')
-for _ in range(4):
-    x = screen()
-    if 'लॉक में गिनती' in x: break
-    shell('input swipe %d %d %d %d 300' % (w // 2, int(h * .7), w // 2, int(h * .45))); time.sleep(1)
-tap(find('[^"]*लॉक में गिनती[^"]*')); time.sleep(2); lock(); time.sleep(8)
+for _ in range(3): shell('input swipe %d %d %d %d 300' % (w // 2, int(h * .75), w // 2, int(h * .25))); time.sleep(1)   # to the end of the page: a row below the edge reports a place it does not have
+tap(find('[^"]*लॉक में गिनती[^"]*')); time.sleep(2); shot('test-open'); lock(); time.sleep(8)
 for _ in range(3): key('VOLUMEUP')
 time.sleep(1); unlock(); shot('selftest'); x = ''.join(re.findall(r'text="([^"]*)"', screen())); print('locked test says:', x.replace('&#10;', ' | ')[:1500]); assert '3 बार' in x
 print('PASS'); open('lock-passed', 'w').close()
