@@ -30,12 +30,12 @@ Multi-faith japa / tasbih / rosary counter. `README.md` = what it is and how to 
 |---|---|
 | Web | Works. Seen in current Chromium and in real Chromium 38 and 42 |
 | Android, app open | Works on emulators, API 29, 33, 34, 35, 36 |
-| Android, locked volume keys, final release APK | 0.2.0 passes on API 29, 33, 35, 36, also when the page or the whole app is killed in mid-count. API 34 passed on earlier versions; with 0.2.0 the emulator has crashed before the test. Others untested |
+| Android, locked volume keys, final release APK | 0.2.0 passes on API 29, 33, 34, 35, 36, also when the page or the whole app is killed in mid-count. Others untested |
 | Real phones | NOT tested by us. Waiting for the owner's own test (10 presses while locked) |
 | iPhone | Builds, unit tests pass, opens in the simulator. Locked counting NOT tested; needs a Mac, a device and an Apple Developer account |
 | Data | 411 entries, 61 pictures, 25 beads |
 
-CI runs on every push (`[skip ci]` in the message skips it; a new push cancels a running one). The red marks on `locked-phone (33)` and `(34, default)` were the emulator program dying ("EMULATOR DIED"), not wrong counts. A wrong count is never retried.
+CI runs on every push (`[skip ci]` in the message skips it; a new push cancels a running one). On API 33 and 34 the emulator program often dies ("EMULATOR DIED") and the job passes on a later try; a red mark there may be that, so read the log. A wrong count is never retried.
 
 ## Open work
 1. Owner's real-phone result; then fixes for makers that kill background apps (Xiaomi, Vivo, Oppo, Samsung). Already there: settings has a row that opens the phone's page for the app, where makers keep their background switches.
