@@ -39,6 +39,7 @@ public class MainActivity extends Activity {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b); self = this;
         web = new WebView(this); web.setBackgroundColor(getResources().getColor(R.color.ground)); web.setOverScrollMode(View.OVER_SCROLL_NEVER); setContentView(web);
+        if (Build.VERSION.SDK_INT >= 36) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::back);   // Android 16 no longer calls onBackPressed
         if (Build.VERSION.SDK_INT >= 30) web.setOnApplyWindowInsetsListener((v, in) -> { android.graphics.Insets s = in.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime()); v.setPadding(0, 0, 0, 0); android.view.ViewGroup.MarginLayoutParams p = (android.view.ViewGroup.MarginLayoutParams) v.getLayoutParams(); p.setMargins(s.left, s.top, s.right, s.bottom); v.setLayoutParams(p); return WindowInsets.CONSUMED; });
         WebSettings s = web.getSettings(); s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setAllowFileAccess(false); s.setAllowContentAccess(false); s.setTextZoom(100); s.setMediaPlaybackRequiresUserGesture(false);
         web.addJavascriptInterface(new Bridge(), "MalaNative");
@@ -77,7 +78,8 @@ public class MainActivity extends Activity {
         if ((up || k == KeyEvent.KEYCODE_VOLUME_DOWN) && volume && loaded && here) { if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) key(up ? 1 : -1); return true; }
         return super.dispatchKeyEvent(e);
     }
-    @SuppressLint("GestureBackNavigation") @SuppressWarnings("deprecation") @Override public void onBackPressed() { if (web == null) moveTaskToBack(true); else web.evaluateJavascript("MalaBack()", r -> { if (!"true".equals(r)) moveTaskToBack(true); }); }
+    @SuppressLint("GestureBackNavigation") @SuppressWarnings("deprecation") @Override public void onBackPressed() { back(); }
+    private void back() { if (web == null) moveTaskToBack(true); else web.evaluateJavascript("MalaBack()", r -> { if (!"true".equals(r)) moveTaskToBack(true); }); }
 
     @Override protected void onResume() {
         super.onResume(); visible = true; if (web == null) { web = new WebView(this); recreate(); return; } web.onResume();

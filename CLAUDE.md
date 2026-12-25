@@ -57,6 +57,7 @@ CI runs on every push (`[skip ci]` in the message skips it; a new push cancels a
 - The system may take the WebView's own process while the phone is locked. Without `onRenderProcessGone` that kills the whole app and the counting with it.
 - The editor works on a copy of the mala: `save` must take the counts from the live one.
 - Where a locked volume key goes differs by version and maker. Every road is open at once: a remote session on top, a playing session under it, a silent track, and the volume read ten times a second. Do NOT choose by version again, and do NOT go back to the `VOLUME_CHANGED` broadcast: since Android 14 it is merged and delayed for background apps (3 of 14 presses arrived).
+- Android 16 does not call `onBackPressed` for apps that target it: the back action is registered as a callback too (`MainActivity.back`).
 - `stopService` right after `startForegroundService` crashes the app: the service is told to end (`CountService.tell`).
 - A new vibration cuts off the running one: beads after a finished mala are counted but do not tick for 2.4 s.
 - Phones without month names for Punjabi, Odia, Assamese, Nepali, Urdu print "M12": `date()` in `main.ts` uses our own names there.

@@ -22,7 +22,7 @@ def find(text, tries=20):
         now = min(hits)[1:] if hits else None
         if now and now == last: return now
         last = now; time.sleep(1 if now else 2)
-        if i % 5 == 4 and not now: print('not yet there:', text, '| on screen:', ' '.join(re.findall(r'(?:text|content-desc)="([^"]+)"', x))[:300] or x[:200]); shell('input swipe 300 900 300 880 200')
+        if i % 5 == 4 and not now: print('not yet there:', text, '| on screen:', ' '.join(re.findall(r'(?:text|content-desc)="([^"]+)"', x))[-600:] or x[:200]); shell('input keyevent KEYCODE_HOME'); time.sleep(2); shell('am start -n app.mala/.MainActivity'); time.sleep(4)   # never touch the page here: a nudge once chose another deity
     print('emulator:', sh('get-state')); shot('missing'); gone(); raise SystemExit('not on screen: ' + text)
 def tap(p): shell('input tap %d %d' % p)
 def shot(n): open(f'shot-{n}.png', 'wb').write(subprocess.run(['adb', 'exec-out', 'screencap', '-p'], capture_output=True).stdout)
@@ -48,6 +48,12 @@ def unlock(wait=5): shell('input keyevent KEYCODE_WAKEUP'); shell('wm dismiss-ke
 def lock(): shell('input keyevent KEYCODE_SLEEP'); time.sleep(4)
 def number():
     x = screen(); m = re.search(r'(\d+) / 108"', x); return int(m.group(1)) if m else None
+def look():
+    """A page that has just started shows uiautomator nothing at the first look. Only an empty screen is looked at again, never a wrong number."""
+    for i in range(6):
+        n = number()
+        if n is not None: return n
+        print('nothing to read yet', i); time.sleep(3)
 DEV = find_keys(); sdk = shell('getprop ro.build.version.sdk').strip(); print('keys on', DEV); print('SDK', sdk, shell('dumpsys package com.google.android.webview | grep versionName').strip()[:60])
 shell('settings put global heads_up_notifications_enabled 0'); shell('settings put global hide_error_dialogs 1'); shell('am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS'); shell('am start -n app.mala/.MainActivity'); time.sleep(8)
 for i, word in enumerate(['हिन्दी', '[^"]*सनातन धर्म[^"]*', '[^"]*शिव[^"]*', '[^"]*आरंभ करें[^"]*']): shot('welcome%d' % i); tap(find(word)); time.sleep(2)
@@ -74,7 +80,7 @@ for _ in range(3): key('VOLUMEUP')
 page = [l.split()[1] for l in shell('ps -A').splitlines() if 'sandboxed_process' in l and 'webview' in l]; print('page process', page, shell('kill -9 ' + ' '.join(page)) if page else 'not separate here'); time.sleep(2)
 for _ in range(3): key('VOLUMEUP')
 time.sleep(1); print('app process', pid, '->', shell('pidof app.mala').strip()); assert shell('pidof app.mala').strip() == pid, 'the app died with its page'
-shell('input keyevent KEYCODE_WAKEUP'); shell('wm dismiss-keyguard'); time.sleep(10); n = number(); shot('page-lost'); print('page lost while locked, 6 up ->', n); assert n == 23, n
+shell('input keyevent KEYCODE_WAKEUP'); shell('wm dismiss-keyguard'); time.sleep(10); n = look(); shot('page-lost'); print('page lost while locked, 6 up ->', n); assert n == 23, n
 # The whole app is killed right after a tap, as some makers do. A rebuilt page opens on the first screen, so go back to the mala.
 tap(find('[^"]* 23 / 108')); time.sleep(3)
 for _ in range(4): tap((w // 2, int(h * .45))); time.sleep(.3)
@@ -103,8 +109,8 @@ unlock(); n = number(); shot('round'); print('mala completed in the dark, 2 bead
 shell('dumpsys battery reset')
 # The locked test in the settings: it must number the presses and leave the count alone.
 shell('input keyevent KEYCODE_BACK'); time.sleep(2); tap(find('सेटिंग')); time.sleep(2); shot('settings')
-for _ in range(3): shell('input swipe %d %d %d %d 300' % (w // 2, int(h * .75), w // 2, int(h * .25))); time.sleep(1)   # to the end of the page: a row below the edge reports a place it does not have
-tap(find('[^"]*लॉक में गिनती[^"]*')); time.sleep(2); shot('test-open'); lock(); time.sleep(8)
+for _ in range(3): shell('input swipe %d %d %d %d 500' % (w // 50, int(h * .75), w // 50, int(h * .25))); time.sleep(1.5)   # to the end of the page: a row below the edge reports a place it does not have
+shot('scrolled'); tap(find('[^"]*लॉक में गिनती[^"]*')); time.sleep(2); shot('test-open'); lock(); time.sleep(8)
 for _ in range(3): key('VOLUMEUP')
 time.sleep(1); unlock(); shot('selftest'); x = ''.join(re.findall(r'text="([^"]*)"', screen())); print('locked test says:', x.replace('&#10;', ' | ')[:1500]); assert '3 बार' in x
 print('PASS'); open('lock-passed', 'w').close()
