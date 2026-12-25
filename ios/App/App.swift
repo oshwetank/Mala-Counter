@@ -60,7 +60,10 @@ final class Page: UIViewController, WKScriptMessageHandler, WKURLSchemeHandler, 
     }
     private func hand() {
         guard loaded, let j = UserDefaults.standard.string(forKey: "j") else { return }
-        let calls = j.split(separator: ";").compactMap { s -> String? in guard let i = s.firstIndex(of: "|") else { return nil }; return "MalaJournal(\(quote(String(s[..<i]))),\(quote(String(s[s.index(after: i)...]))))" }
+        let calls = j.components(separatedBy: ";").compactMap { (one: String) -> String? in
+            let p = one.components(separatedBy: "|")
+            return p.count == 2 ? "MalaJournal(" + quote(p[0]) + "," + quote(p[1]) + ")" : nil
+        }
         guard !calls.isEmpty else { return }
         web.evaluateJavaScript(calls.joined(separator: "&&")) { r, _ in
             // Forgotten only after the page's own store has had time to reach the disk; a repeat is harmless.

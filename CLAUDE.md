@@ -30,7 +30,7 @@ Multi-faith japa / tasbih / rosary counter. `README.md` = what it is and how to 
 |---|---|
 | Web | Works. Seen in current Chromium and in real Chromium 38 and 42 |
 | Android, app open | Works on emulators, API 29, 33, 34, 35, 36 |
-| Android, locked volume keys, final release APK | 0.2.0 passes on API 29, 35, 36, also when the page or the whole app is killed in mid-count. API 33 and 34 passed on earlier versions; with 0.2.0 the emulator keeps crashing before the test. Others untested |
+| Android, locked volume keys, final release APK | 0.2.0 passes on API 29, 33, 35, 36, also when the page or the whole app is killed in mid-count. API 34 passed on earlier versions; with 0.2.0 the emulator has crashed before the test. Others untested |
 | Real phones | NOT tested by us. Waiting for the owner's own test (10 presses while locked) |
 | iPhone | Builds, unit tests pass, opens in the simulator. Locked counting NOT tested; needs a Mac, a device and an Apple Developer account |
 | Data | 411 entries, 61 pictures, 25 beads |
