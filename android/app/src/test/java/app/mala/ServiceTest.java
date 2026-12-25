@@ -86,6 +86,14 @@ public class ServiceTest {
         Thread.sleep(200); audio.setStreamVolume(ring, 4, 0); look(); idle(); assertEquals(0, CountService.counter.today); assertEquals(5, audio.getStreamVolume(ring));
         Thread.sleep(200); audio.setStreamVolume(ring, 1, 0); look(); idle(); assertEquals("a silent hour is no press", 0, CountService.counter.today); assertEquals("and is left alone", 1, audio.getStreamVolume(ring));
     }
+    /** The ringer is at its highest and the alert ends in the same tenth of a second as the press. */
+    @Test @Config(sdk = {30, 33, 34, 36}) public void pressAtTheEndOfAnAlertIsCounted() throws Exception {
+        up(); int ring = AudioManager.STREAM_NOTIFICATION, max = audio.getStreamMaxVolume(ring); audio.setStreamVolume(ring, max, 0); app.sendBroadcast(new Intent(Intent.ACTION_SCREEN_OFF)); idle();
+        java.lang.reflect.Method room = CountService.class.getDeclaredMethod("room", boolean.class); room.setAccessible(true);
+        room.invoke(c.get(), true); assertEquals("room for a press", max - 1, audio.getStreamVolume(ring));
+        audio.setStreamVolume(ring, max, 0); room.invoke(c.get(), false); idle(); assertEquals(1, CountService.counter.today); assertEquals("as loud as before", max, audio.getStreamVolume(ring));
+        look(); idle(); assertEquals(1, CountService.counter.today);
+    }
     /** Unlocked and locked again at once: the level to give back is still the user's own. */
     @Test @Config(sdk = 33) public void quickRelockKeepsTheUsersVolume() {
         up(); audio.setStreamVolume(AudioManager.STREAM_MUSIC, 0, 0); c.get().listen(true); idle(); c.get().listen(false); c.get().listen(true); idle(); look(); assertEquals(1, vol()); c.get().listen(false); idle(); assertEquals(0, vol()); assertEquals(0, CountService.counter.today);

@@ -91,24 +91,17 @@ for wait in (4, 2, 4, 2, 4, 2, 1, 1, 4, 2):
     for _ in range((n or before) - 17): key('VOLUMEDOWN')
     time.sleep(1); assert number() == 17, 'could not go back to 17'
 print('first press lost:', bad); assert not bad, bad
-# A message arrives while locked and its sound plays: Android then turns the ringer instead of the music. Also with the ringer at its highest.
+# While a message alert sounds, Android gives the volume key to the ringer instead of the music. A test message makes no sound on the emulators, so the shell moves the ringer by one step as Android would.
 vol = 'media volume' if int(sdk) < 31 else 'cmd media_session volume'
 def loud(stream): return int(re.search(r'volume is (\d+)', shell(f'{vol} --stream {stream} --get'))[1])
-for ring in (5, 7):
-    shell(f'{vol} --stream 2 --set {ring}'); time.sleep(1); was = loud(2), loud(5); before = number(); shell('logcat -c'); shell('input keyevent KEYCODE_SLEEP'); time.sleep(4)
-    heard = 0
-    for i in range(4):
-        shell(f"cmd notification post -t Test alert{ring}{i} Hello"); end = time.time() + 3
-        while time.time() < end:                                   # press while the system says the alert sounds, not at a guessed moment
-            if re.search(r'state:started[^\n]*usage=USAGE_NOTIFICATION', shell('dumpsys audio | grep state:started')): heard += 1; break
-        key('VOLUMEUP'); time.sleep(2.5)
-    told = shell('logcat -d -v raw -b events -s volume_changed:I') + shell('logcat -d -v raw -s mala:V'); unlock(3); n = look(); now = loud(2), loud(5)
-    print(f'four presses during alerts, ringer {was}: {before} + 4 -> {n}, ringer after {now}, pressed while an alert sounded: {heard}, went to the ringer: {len(re.findall("ringer moved", told))}')
-    if not heard: print('no alert was heard:', shell('dumpsys audio | grep -A12 "players:"')[-1500:], shell('dumpsys notification --noredact | grep -iE "shell_cmd|mZenMode=|interruption" | head -12')[-1500:])
-    if n != before + 4 or now != was: print('made', MADE[-4:]); print(told[-4000:])
-    assert n == before + 4, n; assert now == was, now
-    for _ in range(4): key('VOLUMEDOWN')
-    time.sleep(1); assert number() == 17, 'could not go back to 17'
+shell(f'{vol} --stream 2 --set 5'); time.sleep(1); was = loud(2), loud(5); before = number(); shell('logcat -c'); shell('input keyevent KEYCODE_SLEEP'); time.sleep(4); levels = []
+for way in ('raise', 'raise', 'raise', 'lower'): shell(f'{vol} --stream 5 --adj {way}'); time.sleep(1.2); levels.append((loud(2), loud(5)))
+told = shell('logcat -d -v raw -b events -s volume_changed:I') + shell('logcat -d -v raw -s mala:V'); unlock(3); n = look()
+print(f'the ringer moved while locked, 3 up 1 down: {before} -> {n}, ringer {was}, after each {levels}')
+if n != before + 2 or set(levels) != {was}: print(told[-4000:])
+assert n == before + 2, n; assert set(levels) == {was}, levels
+for _ in range(2): key('VOLUMEDOWN')
+time.sleep(1); assert number() == 17, 'could not go back to 17'
 # The phone's sound server dies while locked (a phone does the like when an earphone goes away): our silent track is gone, and without a playing track Android drops the keys.
 before = number(); shell('logcat -c'); shell('input keyevent KEYCODE_SLEEP'); time.sleep(4); print('sound server:', shell('pidof audioserver').strip(), end=' -> '); shell('kill -9 $(pidof audioserver)'); time.sleep(8); print(shell('pidof audioserver').strip())
 key('VOLUMEUP'); key('VOLUMEUP'); time.sleep(1); told = shell('logcat -d -v raw -s mala:V'); unlock(3); n = look(); print(f'sound server killed while locked: {before} + 2 -> {n}'); print(told[-1500:]); assert n == before + 2, n

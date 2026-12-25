@@ -176,7 +176,7 @@ public class CountService extends Service {
         if (v != seen) log("level " + seen + " -> " + v + " after " + (now - readAt) + " ms, " + d + " pressed");
         if (now - readAt > gap) { gap = now - readAt; Facts.put("longest sleep", gap + " ms"); } readAt = now;
         if (v != seen) { setVolume(base); seen = audio.getStreamVolume(AudioManager.STREAM_MUSIC); if (seen != base) { nudge(); Facts.add("volume not put back", 1); } }   // `seen` and not `base`: a phone that refuses the reset must not count for ever
-        int r = d == 0 ? alerts() : 0; if (r != 0) { log("ringer moved " + r); h.post(() -> key(r, t, "ringer")); }
+        if (d == 0) ringer();
         for (int k = Math.abs(d); k > 0; k--) { final long at = t - (k - 1) * Counter.BOUNCE_MS; h.post(() -> key(Integer.signum(d), at, "volume")); }
         // A locked phone drops the key unless the SYSTEM believes that music plays (MediaSessionService: musicOnly && !isStreamActive). Our own track goes on
         // saying "playing" after the system has lost it (another output, a restarted sound server), so the system is asked, with the same question.
@@ -199,8 +199,10 @@ public class CountService extends Service {
         }
         return d;
     }
+    private void ringer() { int r = alerts(); long t = System.currentTimeMillis(); if (r != 0) { log("ringer moved " + r); h.post(() -> key(r, t, "ringer")); } }
     /** A ringer at its highest level cannot show a press upwards. One step down, only for as long as the alert sounds. */
     private void room(boolean sounding) {
+        if (watching) ringer();                                                // a press since the last look, before the levels change under it
         int max = audio.getStreamMaxVolume(AudioManager.STREAM_NOTIFICATION);
         if (sounding && watching && full < 0 && rests[1] == max && max > 2) { full = max; setLevel(AudioManager.STREAM_NOTIFICATION, max - 1); }
         else if ((!sounding || !watching) && full >= 0) { if (audio.getStreamVolume(AudioManager.STREAM_NOTIFICATION) == full - 1) setLevel(AudioManager.STREAM_NOTIFICATION, full); full = -1; }
