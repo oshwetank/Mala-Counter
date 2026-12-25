@@ -96,9 +96,15 @@ vol = 'media volume' if int(sdk) < 31 else 'cmd media_session volume'
 def loud(stream): return int(re.search(r'volume is (\d+)', shell(f'{vol} --stream {stream} --get'))[1])
 for ring in (5, 7):
     shell(f'{vol} --stream 2 --set {ring}'); time.sleep(1); was = loud(2), loud(5); before = number(); shell('logcat -c'); shell('input keyevent KEYCODE_SLEEP'); time.sleep(4)
-    for i in range(4): shell(f"cmd notification post -t Test alert{ring}{i} Hello"); time.sleep(.35); key('VOLUMEUP'); time.sleep(2.5)
+    heard = 0
+    for i in range(4):
+        shell(f"cmd notification post -t Test alert{ring}{i} Hello"); end = time.time() + 3
+        while time.time() < end:                                   # press while the system says the alert sounds, not at a guessed moment
+            if re.search(r'state:started[^\n]*usage=USAGE_NOTIFICATION', shell('dumpsys audio | grep state:started')): heard += 1; break
+        key('VOLUMEUP'); time.sleep(2.5)
     told = shell('logcat -d -v raw -b events -s volume_changed:I') + shell('logcat -d -v raw -s mala:V'); unlock(3); n = look(); now = loud(2), loud(5)
-    print(f'four presses during alerts, ringer {was}: {before} + 4 -> {n}, ringer after {now}, went to the ringer: {len(re.findall("ringer moved", told))}'); 
+    print(f'four presses during alerts, ringer {was}: {before} + 4 -> {n}, ringer after {now}, pressed while an alert sounded: {heard}, went to the ringer: {len(re.findall("ringer moved", told))}')
+    if not heard: print('no alert was heard:', shell('dumpsys audio | grep -A12 "players:"')[-1500:], shell('dumpsys notification --noredact | grep -iE "shell_cmd|mZenMode=|interruption" | head -12')[-1500:])
     if n != before + 4 or now != was: print('made', MADE[-4:]); print(told[-4000:])
     assert n == before + 4, n; assert now == was, now
     for _ in range(4): key('VOLUMEDOWN')
