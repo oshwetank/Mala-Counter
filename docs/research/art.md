@@ -36,7 +36,7 @@ Pictures: `assets/deity/<id>.jpg`, 480x640, progressive JPEG, at most 45 KB each
 - allah: no calligraphy whose full reading could be verified. Such entries stay without a figure in any case.
 
 ### Hanuman
-The Ravi Varma Press print with blood stays. Calm pictures seen: Wellcome j4e7h3x9 (red, club, mountain only sketched), eaagej55 (red, club and mountain, rough folk style), q4gszhdw (green, tail raised, title has a question mark). None was clearly better, so the choice is the owner's. The first needs only a crop.
+The owner asked for a picture without blood. Now: the Ravi Varma Press print "Mahavir Hanuman" with the mountain and the mace, named on the print itself. Its date is uncertain (Commons: 1910s, a dealer: 1920s). Before it, a print of him opening his chest was used (Commons `Ravivarmapress.jpg`).
 
 ## Doubts
 - sita is a detail of a Kalighat painting of Rama's court; Rama's sleeve shows at the left edge. The Commons print called "Sita in exile" is documented as a copy of Ravi Varma's Shakuntala, so it was rejected.
@@ -49,7 +49,7 @@ The Ravi Varma Press print with blood stays. Calm pictures seen: Wellcome j4e7h3
 - tripura-bhairavi is titled only "Bhairavi", from a Mahavidya series.
 - lakshmi-narayan is Vishnu resting on Shesha, with Lakshmi beside him and Brahma above.
 - krishna is cropped from a Radha-Krishna print; Radha's arm shows at the right edge.
-- kali, tara and hanuman include severed heads or blood, as their iconography requires.
+- kali, tara and chhinnamasta include severed heads or blood, as their iconography requires.
 - tripura-bhairavi has a few small black specks from the original print.
 - manjushri is the four-armed form with bow and arrow; the title is the museum's.
 - mahavira is a manuscript page with old losses at the top.
@@ -61,7 +61,7 @@ The Ravi Varma Press print with blood stays. Calm pictures seen: Wellcome j4e7h3
 - vamana shows the giant Trivikrama form, not the dwarf.
 - chaitanya is the six-armed form (Shadbhuja), not the usual dancing saint.
 - gayatri is one roundel of a print and is identified by the Sanskrit caption beneath it; it is the morning form on a swan, not the five-headed one. Part of the caption shows.
-- chhinnamasta (Wellcome w46aj5h6, public domain) was found and left out: severed head and blood, and a couple below her. The owner may decide otherwise.
+- chhinnamasta (Wellcome w46aj5h6) shows the severed head and the blood, as her form requires; the owner asked for it on 25 Dec 2026. Cropped above the couple below her.
 - yamuna (Gopinatha Rao, 1916, plate CLV) was found and left out: the stone is too worn to show a face.
 - chandraprabha is cropped to the chest from a 600 px copy, so it is slightly soft.
 - kashi-vishwanath: a human-looking bust with moustache and snakes. The identity rests on the Met's title.
