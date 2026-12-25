@@ -1,6 +1,7 @@
 package app.mala;
 
 import android.annotation.SuppressLint;
+import android.app.KeyguardManager;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -37,21 +38,24 @@ import android.os.Vibrator;
  * Keeps counting on the volume keys while the phone is locked.
  *
  * It listens ONLY while the screen is off or the lock screen is up. In any other app the volume keys belong to the user.
- * Two routes, because Android changed its mind twice (see docs/research/platform.md):
- *  - Android 5-11 and 16+: a media session with "remote" volume receives each key press directly.
- *  - Android 12-15: the session plays silence, so the keys move the media volume; each step is read as a bead and then put back.
+ * Phones differ in where a locked key press goes (docs/research/real-phones.md), so every road is kept open at once, on every version:
+ *  - a session with "remote" volume lies on top: where the system lets it have the key, it is told directly;
+ *  - under it a plain playing session and a silent track: there the key moves the media volume, which is read ten times a second and put back.
+ * One press comes by one road. Should a phone send it by both, the second arrives within Counter.BOUNCE_MS and is dropped.
  */
 public class CountService extends Service {
-    static final String PREF = "count", ON = "on", OFF = "off", PLUS = "plus", MINUS = "minus", AMBIENT = "amb";
+    static final String PREF = "count", ON = "on", OFF = "off", PLUS = "plus", MINUS = "minus", AMBIENT = "amb", AWAY = "away";
     private static final long IDLE_MS = 20 * 60 * 1000L;
     static Counter counter; static boolean running;
+    /** The locked test of the settings screen: presses are only numbered, no practice is touched. */
+    static boolean testing; static int tested;
 
     private final Handler h = new Handler(Looper.getMainLooper());
     // Presses are timed on their own thread: when the main thread is busy, two real presses must not look like one bouncing key.
     final HandlerThread keys = new HandlerThread("keys");
-    private MediaSession session; private AudioManager audio; private PowerManager.WakeLock wake;
+    private MediaSession session, remote; private AudioManager audio; private PowerManager.WakeLock wake;
     private AudioTrack silence; private MediaPlayer ambient; private String ambientName = "";
-    private Handler timer; private volatile boolean watching; private volatile int base, seen; private volatile long readAt; private boolean listening;
+    private Handler timer; private volatile boolean watching; private volatile int base, seen; private volatile long readAt, gap; private int tick, step = 1; private boolean listening;
     private final Runnable idle = new Runnable() { @Override public void run() { if (MainActivity.visible) h.postDelayed(this, IDLE_MS); else stopSelf(); } };   // the sound stays while the mala is on screen
 
     private final BroadcastReceiver screen = new BroadcastReceiver() {
@@ -61,74 +65,98 @@ public class CountService extends Service {
         }
     };
 
+    /** Something is there to be counted once the phone is locked. */
+    static boolean wanted() { return testing || counter != null; }
+    static boolean asked;                                                     // started, but not yet alive
     static void start(Context c, String action) {
         Intent i = new Intent(c, CountService.class).setAction(action);
-        try { if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(i); else c.startService(i); } catch (RuntimeException e) { /* not allowed right now: the open screen still counts */ }
+        try { if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(i); else c.startService(i); asked = true; Facts.put("start", "asked"); } catch (RuntimeException e) { Facts.put("start", Facts.error(e)); /* not allowed right now: the open screen still counts */ }
+    }
+    /** Asks the service to end or to look again. Stopping it from outside before it has shown its notification would crash the app. */
+    static void tell(Context c, String action) {
+        if (!running && !asked) return; Intent i = new Intent(c, CountService.class).setAction(action);
+        try { c.startService(i); } catch (RuntimeException e) { c.stopService(i); }
     }
 
     @Override public IBinder onBind(Intent i) { return null; }
 
     @SuppressLint("UnspecifiedRegisterReceiverFlag") // both are protected system broadcasts
     @Override public void onCreate() {
-        running = true; keys.start(); timer = new Handler(keys.getLooper()); audio = (AudioManager) getSystemService(AUDIO_SERVICE);
+        running = true; asked = false; Facts.put("service", "running, process " + android.os.Process.myPid()); keys.start(); timer = new Handler(keys.getLooper()); audio = (AudioManager) getSystemService(AUDIO_SERVICE);
         wake = ((PowerManager) getSystemService(POWER_SERVICE)).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "mala:count"); wake.setReferenceCounted(false);
-        session = new MediaSession(this, "mala");
-        session.setFlags(MediaSession.FLAG_HANDLES_MEDIA_BUTTONS | MediaSession.FLAG_HANDLES_TRANSPORT_CONTROLS);
-        session.setCallback(new MediaSession.Callback() {                   // earphone buttons and zikr rings
-            @Override public void onSkipToNext() { h.post(() -> count(1)); }
-            @Override public void onSkipToPrevious() { h.post(() -> count(-1)); }
-            @Override public void onPlay() { h.post(() -> count(1)); }
-            @Override public void onPause() { h.post(() -> count(1)); }
+        MediaSession.Callback buttons = new MediaSession.Callback() {          // earphone buttons and zikr rings
+            @Override public void onSkipToNext() { h.post(() -> button(1)); }
+            @Override public void onSkipToPrevious() { h.post(() -> button(-1)); }
+            @Override public void onPlay() { h.post(() -> button(1)); }
+            @Override public void onPause() { h.post(() -> button(1)); }
             @Override public void onStop() { stopSelf(); }
-        }, timer);
+        };
+        session = session("mala", buttons); remote = session("mala-keys", buttons);
+        remote.setPlaybackToRemote(new VolumeProvider(VolumeProvider.VOLUME_CONTROL_RELATIVE, 100, 50) { @Override public void onAdjustVolume(int d) { long t = System.currentTimeMillis(); if (d != 0) h.post(() -> key(d, t, "direct")); } });
         IntentFilter f = new IntentFilter(Intent.ACTION_SCREEN_OFF); f.addAction(Intent.ACTION_USER_PRESENT); registerReceiver(screen, f);
+    }
+
+    private MediaSession session(String tag, MediaSession.Callback c) {
+        MediaSession m = new MediaSession(this, tag); m.setFlags(MediaSession.FLAG_HANDLES_MEDIA_BUTTONS | MediaSession.FLAG_HANDLES_TRANSPORT_CONTROLS); m.setCallback(c, timer); return m;
     }
 
     @Override public int onStartCommand(Intent i, int flags, int id) {
         String a = i == null ? "" : i.getAction();
         foreground();
         if (PLUS.equals(a)) count(1); else if (MINUS.equals(a)) count(-1); else if (AMBIENT.equals(a)) { ambient(MainActivity.ambient); if (ambient == null && MainActivity.visible) { stopSelf(); return START_NOT_STICKY; } }
-        else if (OFF.equals(a) || (counter == null && ambient == null)) { stopSelf(); return START_NOT_STICKY; }
+        else if (OFF.equals(a) || (!wanted() && ambient == null)) { stopSelf(); return START_NOT_STICKY; }
         // A slow phone may turn the screen off before this service exists and hears about it, so look as well as listen.
         if (ON.equals(a)) { if (!listening) wake.acquire(10_000); look.run(); for (long t : new long[]{400, 1200, 3000, 6000}) h.postDelayed(look, t); }
+        // The page is gone. Some phones still call the screen on for a moment after the power button, so the question is asked again a little later.
+        if (AWAY.equals(a)) h.postDelayed(() -> { if (MainActivity.visible) return; if (dark()) listen(true); else if (ambient == null) stopSelf(); }, 800);
         h.removeCallbacks(idle); h.postDelayed(idle, IDLE_MS);
         return START_NOT_STICKY;
     }
-    private final Runnable look = () -> { if (!((PowerManager) getSystemService(POWER_SERVICE)).isInteractive()) listen(true); };
+    private boolean off() { return !((PowerManager) getSystemService(POWER_SERVICE)).isInteractive(); }
+    private boolean dark() { return off() || ((KeyguardManager) getSystemService(KEYGUARD_SERVICE)).isKeyguardLocked(); }
+    private final Runnable look = () -> { if (off()) listen(true); };
 
     void listen(boolean on) {
-        if (on == listening || (on && counter == null)) return; listening = on;
+        if (on == listening || (on && !wanted())) return; listening = on;
         if (!on) { release(); return; }
+        Facts.put("locked", "heard"); gap = 0;
         wake.acquire(IDLE_MS);                                                // volume keys do not wake a sleeping processor
-        session.setPlaybackState(new PlaybackState.Builder().setActions(PlaybackState.ACTION_SKIP_TO_NEXT | PlaybackState.ACTION_SKIP_TO_PREVIOUS | PlaybackState.ACTION_PLAY_PAUSE | PlaybackState.ACTION_STOP).setState(PlaybackState.STATE_PLAYING, 0, 0f).build());
-        if (Counter.remoteVolumeWorks(Build.VERSION.SDK_INT)) {
-            session.setPlaybackToRemote(new VolumeProvider(VolumeProvider.VOLUME_CONTROL_RELATIVE, 100, 50) { @Override public void onAdjustVolume(int d) { long t = System.currentTimeMillis(); h.post(() -> key(d, t)); } });
-        } else watchVolume();
-        session.setActive(true); foreground();
+        PlaybackState playing = new PlaybackState.Builder().setActions(PlaybackState.ACTION_SKIP_TO_NEXT | PlaybackState.ACTION_SKIP_TO_PREVIOUS | PlaybackState.ACTION_PLAY_PAUSE | PlaybackState.ACTION_STOP).setState(PlaybackState.STATE_PLAYING, PlaybackState.PLAYBACK_POSITION_UNKNOWN, 1f).build();
+        watchVolume();
+        session.setPlaybackState(playing); session.setActive(true);
+        remote.setPlaybackState(playing); remote.setActive(true);             // the last one lies on top
+        foreground();
     }
 
     private void release() {
-        session.setActive(false);
-        if (watching) { watching = false; timer.removeCallbacks(read); setVolume(restoreTo); }
-        if (silence != null) { try { silence.stop(); } catch (IllegalStateException e) { /* never started */ } silence.release(); silence = null; }
+        remote.setActive(false); session.setActive(false);
+        if (watching) { watching = false; timer.removeCallbacks(read); final int back = restoreTo; timer.post(() -> { if (!watching) setVolume(back); }); }   // on the reader's own thread: a reading in progress would take the old level for a press and undo it
+        hush();
         if (wake.isHeld()) wake.release();
     }
 
-    /* ---- Android 12-15: read each volume step, then put it back ---- */
+    /* ---- the volume road: read each step, then put it back ---- */
     private int restoreTo;
-    @android.annotation.TargetApi(31) private void watchVolume() {
-        watching = true;
+    private void watchVolume() {
+        watching = true; tick = 0;
         int max = audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC); restoreTo = audio.getStreamVolume(AudioManager.STREAM_MUSIC);
-        base = Math.max(1, Math.min(max - 1, restoreTo)); if (base != restoreTo) setVolume(base);   // room to move both ways
-        int rate = 8000, frames = rate;
-        try {   // a phone that refuses the silent track must not lose the count
-        silence = new AudioTrack.Builder().setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
-            .setAudioFormat(new AudioFormat.Builder().setSampleRate(rate).setEncoding(AudioFormat.ENCODING_PCM_16BIT).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
-            .setTransferMode(AudioTrack.MODE_STATIC).setBufferSizeInBytes(frames * 2).build();
-        silence.write(new short[frames], 0, frames); silence.setLoopPoints(0, frames, -1); silence.play();
-        } catch (RuntimeException e) { android.util.Log.w("mala", "no silent track", e); }
+        step = max > 100 ? 10 : 1;                                            // phones with 150 fine levels move several at one press
+        base = Math.max(step, Math.min(max - step, restoreTo)); if (base != restoreTo) setVolume(base);   // room to move both ways
+        sound();
         seen = audio.getStreamVolume(AudioManager.STREAM_MUSIC); readAt = SystemClock.elapsedRealtime(); timer.postDelayed(read, READ_MS);
+        Facts.put("volume at start", restoreTo + "/" + max + ", rests at " + seen);
     }
+    /** Without something playing the system drops volume keys while the screen is off, and some makers freeze the app. */
+    @SuppressWarnings("deprecation") private void sound() {
+        int rate = 8000, frames = rate, out = AudioFormat.CHANNEL_OUT_MONO, pcm = AudioFormat.ENCODING_PCM_16BIT;
+        try {   // a phone that refuses the silent track must not lose the count
+            if (Build.VERSION.SDK_INT >= 23) silence = new AudioTrack.Builder().setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
+                .setAudioFormat(new AudioFormat.Builder().setSampleRate(rate).setEncoding(pcm).setChannelMask(out).build()).setTransferMode(AudioTrack.MODE_STATIC).setBufferSizeInBytes(frames * 2).build();
+            else silence = new AudioTrack(AudioManager.STREAM_MUSIC, rate, out, pcm, frames * 2, AudioTrack.MODE_STATIC);
+            silence.write(new short[frames], 0, frames); silence.setLoopPoints(0, frames, -1); silence.play(); Facts.put("silent track", silence.getPlayState() == AudioTrack.PLAYSTATE_PLAYING ? "plays" : "did not start");
+        } catch (RuntimeException e) { Facts.put("silent track", Facts.error(e)); hush(); }
+    }
+    private void hush() { AudioTrack s = silence; silence = null; if (s != null) { try { s.stop(); } catch (IllegalStateException e) { /* never started */ } s.release(); } }
     /**
      * Android 14+ merges and postpones its "volume changed" broadcast for apps in the background (AudioService: MOST_RECENT, UNTIL_ACTIVE), so presses
      * would vanish. The volume itself is always true, so it is read ten times a second for as long as the phone is locked.
@@ -136,20 +164,38 @@ public class CountService extends Service {
     private static final long READ_MS = 100;
     private final Runnable read = new Runnable() { @Override public void run() {
         if (!watching) return;
-        long now = SystemClock.elapsedRealtime(), t = System.currentTimeMillis(); int v = audio.getStreamVolume(AudioManager.STREAM_MUSIC), d = Counter.presses(v - seen, now - readAt); readAt = now;
-        if (v != seen) { setVolume(base); seen = audio.getStreamVolume(AudioManager.STREAM_MUSIC); }   // `seen` and not `base`: a phone that refuses the reset must not count for ever
-        for (int k = Math.abs(d); k > 0; k--) { final long at = t - (k - 1) * Counter.BOUNCE_MS; h.post(() -> key(Integer.signum(d), at)); }
+        long now = SystemClock.elapsedRealtime(), t = System.currentTimeMillis(); int v = audio.getStreamVolume(AudioManager.STREAM_MUSIC), d = Counter.presses(v - seen, step, now - readAt);
+        if (now - readAt > gap) { gap = now - readAt; Facts.put("longest sleep", gap + " ms"); } readAt = now;
+        if (v != seen) { setVolume(base); seen = audio.getStreamVolume(AudioManager.STREAM_MUSIC); if (seen != base) { nudge(); Facts.add("volume not put back", 1); } }   // `seen` and not `base`: a phone that refuses the reset must not count for ever
+        for (int k = Math.abs(d); k > 0; k--) { final long at = t - (k - 1) * Counter.BOUNCE_MS; h.post(() -> key(Integer.signum(d), at, "volume")); }
+        if (++tick % 30 == 0) {                                               // every three seconds: is the track still alive?
+            AudioTrack s = silence; if (s == null || s.getPlayState() != AudioTrack.PLAYSTATE_PLAYING) { Facts.add("track started again", 1); hush(); sound(); }
+            if (testing) h.post(CountService.this::note);
+        }
         timer.postDelayed(this, READ_MS);
     } };
-    private void setVolume(int v) { try { audio.setStreamVolume(AudioManager.STREAM_MUSIC, v, 0); } catch (SecurityException e) { /* do-not-disturb owns the volume */ } }
+    private void setVolume(int v) { try { audio.setStreamVolume(AudioManager.STREAM_MUSIC, v, 0); } catch (RuntimeException e) { Facts.put("volume", Facts.error(e)); /* do-not-disturb owns the volume */ } }
+    /** A few phones ignore a volume that is set but obey one that is stepped. */
+    private void nudge() {
+        try { for (int k = 0; k < 20; k++) { int v = audio.getStreamVolume(AudioManager.STREAM_MUSIC); if (Math.abs(v - base) < step) break; audio.adjustStreamVolume(AudioManager.STREAM_MUSIC, v < base ? AudioManager.ADJUST_RAISE : AudioManager.ADJUST_LOWER, 0); if (audio.getStreamVolume(AudioManager.STREAM_MUSIC) == v) break; } } catch (RuntimeException e) { /* it stays where it is */ }
+        seen = audio.getStreamVolume(AudioManager.STREAM_MUSIC);
+    }
 
-    private void key(int d, long t) { if (d != 0 && counter != null && listening) after(counter.press(d, t)); }
+    private long testAt;
+    private void key(int d, long t, String road) {
+        if (d == 0 || !listening) return; Facts.add("keys " + road, 1);
+        if (testing) { if (t - testAt >= Counter.BOUNCE_MS) { tested++; buzz(this, new long[]{120}); } testAt = t; note(); return; }
+        if (counter != null) after(counter.press(d, t));
+    }
+    private void button(int d) { Facts.add("keys earphone", 1); if (testing && listening) { tested++; buzz(this, new long[]{120}); note(); } else count(d); }
+    /** Written down at once: if the phone kills the app, the file tells what happened until then. */
+    @SuppressLint("ApplySharedPref") private void note() { if (testing) prefs(this).edit().putInt("tested", tested).putString("facts", Facts.text(this)).commit(); }
     private void count(int d) { if (counter != null) { if (MainActivity.visible) MainActivity.key(d * counter.swap); else after(counter.count(d, System.currentTimeMillis())); } }
 
     private void after(int r) {
         if (r == Counter.NONE) return;
         save(this);                                                            // on disk before the buzz
-        if (counter.vibrate) buzz(this, r == Counter.ROUND ? new long[]{260, 90, 260} : r == Counter.MARK ? new long[]{60, 60, 60} : r == Counter.BACK ? new long[]{10, 50, 10} : new long[]{26});
+        if (counter.vibrate) buzz(this, r == Counter.ROUND ? ROUND : r == Counter.MARK ? new long[]{60, 60, 60} : r == Counter.BACK ? new long[]{10, 50, 10} : new long[]{26});
         if (listening) wake.acquire(IDLE_MS);
         h.removeCallbacks(idle); h.postDelayed(idle, IDLE_MS); foreground();
     }
@@ -161,11 +207,16 @@ public class CountService extends Service {
     }
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences(PREF, MODE_PRIVATE); }
 
-    static void buzz(Context c, long[] p) {
+    /** One mala done: must be felt through a pocket. The same pattern is in web/src/native.ts. */
+    static final long[] ROUND = {600, 150, 600, 150, 900}; private static long quiet;
+    static synchronized void buzz(Context c, long[] p) {
         Vibrator v = (Vibrator) c.getSystemService(VIBRATOR_SERVICE); if (v == null) return;
-        long[] w = new long[p.length + 1]; System.arraycopy(p, 0, w, 1, p.length);
+        long all = 0, now = SystemClock.elapsedRealtime(); long[] w = new long[p.length + 1]; int[] amp = new int[w.length];
+        for (int i = 0; i < p.length; i++) { w[i + 1] = p[i]; all += p[i]; amp[i + 1] = i % 2 == 0 ? 255 : 0; }
+        if (now < quiet && all < 1000) return;                                 // a new vibration ends the running one: the next beads are counted, but must not cut the long one short
+        quiet = all >= 1000 ? now + all : 0;
         AudioAttributes a = new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).build(); // still felt in silent mode and with the screen off
-        try { if (Build.VERSION.SDK_INT >= 26) v.vibrate(VibrationEffect.createWaveform(w, -1), a); else v.vibrate(w, -1, a); } catch (RuntimeException e) { /* no motor */ }
+        try { if (Build.VERSION.SDK_INT >= 26) v.vibrate(all >= 1000 ? VibrationEffect.createWaveform(w, amp, -1) : VibrationEffect.createWaveform(w, -1), a); else v.vibrate(w, -1, a); } catch (RuntimeException e) { Facts.put("vibration", Facts.error(e)); }
     }
 
     /** A phone call or another player silences the tanpura; it comes back after a call. */
@@ -195,14 +246,14 @@ public class CountService extends Service {
         if (counter != null) { b.addAction(action(android.R.drawable.ic_media_previous, "−1", MINUS)); b.addAction(action(android.R.drawable.ic_media_next, "+1", PLUS)); shown = 2; }
         b.addAction(action(android.R.drawable.ic_menu_close_clear_cancel, "×", OFF));
         b.setStyle(new Notification.MediaStyle().setMediaSession(session.getSessionToken()).setShowActionsInCompactView(shown == 2 ? new int[]{0, 1, 2} : new int[]{0}));
-        try { if (Build.VERSION.SDK_INT >= 29) startForeground(1, b.build(), ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK); else startForeground(1, b.build()); } catch (RuntimeException e) { stopSelf(); }
+        try { if (Build.VERSION.SDK_INT >= 29) startForeground(1, b.build(), ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK); else startForeground(1, b.build()); } catch (RuntimeException e) { Facts.put("notification", Facts.error(e)); stopSelf(); }
     }
     @SuppressWarnings("deprecation") private Notification.Action action(int ic, String t, String a) { return Build.VERSION.SDK_INT >= 23 ? new Notification.Action.Builder(Icon.createWithResource(this, ic), t, act(a)).build() : new Notification.Action.Builder(ic, t, act(a)).build(); }
 
     @Override public void onTaskRemoved(Intent i) { stopSelf(); }
     @Override public void onDestroy() {
-        running = false; h.removeCallbacksAndMessages(null); unregisterReceiver(screen); if (listening) { listening = false; release(); }
-        ambient(""); session.release(); keys.quit(); if (wake.isHeld()) wake.release();
+        running = false; asked = false; h.removeCallbacksAndMessages(null); unregisterReceiver(screen); if (listening) { listening = false; release(); }
+        note(); ambient(""); remote.release(); session.release(); keys.quitSafely(); if (wake.isHeld()) wake.release();
     }
     boolean isListening() { return listening; }
 }

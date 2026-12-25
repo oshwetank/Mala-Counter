@@ -1,4 +1,6 @@
 import { translit } from './translit';
+import { K2, S2 } from './words';
+import { WORD } from './names';
 // Every string in the app, in one fixed order. Keep it short: icons and pictures carry the meaning.
 const K = 'mala|shelf|days|today|total|goal|vow|all|folder|newf|name|save|del|undo|search|own|begin|mantra|beads|sound|vib|lang|vol|swap|lock|dig|tanpura|rain|backup|restore|dark|photo|counts|settings|choose|edit|empty|month|cancel|bead|hold|tap|delq|silent|added|deity|more|bg'.split('|');
 const S: { [l: string]: string } = {
@@ -24,13 +26,17 @@ const DIG: { [l: string]: [number, number] } = { hi: [0x966, 0], sa: [0x966, 1],
 let cur = 'hi', native = false, tab: { [k: string]: string } = {};
 export function setLang(l: string, dig?: number): void {
   cur = S[l] ? l : 'en'; tab = {};
-  const a = S[cur].split('|'); for (let i = 0; i < K.length; i++) tab[K[i]] = a[i];
+  const a = S[cur].split('|'), b = S2[cur].split('|'); for (let i = 0; i < K.length; i++) tab[K[i]] = a[i]; for (let i = 0; i < K2.length; i++) tab[K2[i]] = b[i];
   native = dig === undefined || dig < 0 ? !!(DIG[cur] && DIG[cur][1]) : !!dig;
 }
 export const lang = () => cur;
 export const hasDigits = () => !!DIG[cur];
+/** 12 in the reader's own numerals, whatever is switched on. */
+export const twelve = () => { const z = DIG[cur] ? DIG[cur][0] : 48; return String.fromCharCode(z + 1, z + 2); };
 export const digitsOn = () => native;
-export const t = (k: string) => tab[k] || k;
+export const t = (k: string): string => tab[k] || (WORD[k] ? nameOf(WORD[k]) : k);
+/** A string with its {0} and {1} filled in. */
+export const f = (k: string, a: string, b?: string) => t(k).replace('{0}', a).replace('{1}', b || '');
 /** Indian grouping (12,34,567) in the reader's numerals. */
 export function num(n: number, plain?: boolean): string {
   let s = '' + Math.round(n);
@@ -38,7 +44,7 @@ export function num(n: number, plain?: boolean): string {
   const d = DIG[cur];
   return native && d ? s.replace(/\d/g, x => String.fromCharCode(d[0] + +x)) : s;
 }
-export function guess(nav: string[]): string { for (let i = 0; i < nav.length; i++) { const l = nav[i].slice(0, 2); if (S[l] && l !== 'en') return l; } return 'hi'; }
+export function guess(nav: string[]): string { for (let i = 0; i < nav.length; i++) { const l = nav[i].slice(0, 2); if (S[l] && l !== 'en') return l; } return 'en'; }
 export interface Named { s: string; e: string; u?: string; N?: { [l: string]: string } }
 export function nameOf(d: Named, l?: string): string {
   const x = l || cur;
@@ -47,5 +53,6 @@ export function nameOf(d: Named, l?: string): string {
   if (x === 'ur') return d.u || d.e;
   return translit(d.s, x);
 }
-export const COUNT_OF_STRINGS = K.length;
-export const STRINGS = S;
+export const COUNT_OF_STRINGS = K.length + K2.length;
+export const STRINGS: { [l: string]: string } = {};
+for (const l in S) STRINGS[l] = S[l] + '|' + S2[l];

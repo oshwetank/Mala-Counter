@@ -27,5 +27,6 @@ export default {
   'ivory-white':   m('sphere',    'stone', '#f5eedd', '#e9dec5', '#dccfae', .60, '#efe6cf'),
   navaratna:       m('sphere',    'glass', '#d02a3c', '#a51527', '#ffffff', 1.0, '#c9a13a'),
   silver:          m('sphere',    'metal', '#eef0f2', '#c9cdd2', '#ffffff', .9,  '#b8bcc2'),
+  'gold':          m('disc',      'metal', '#f2c35a', '#c98a1e', '#fff0c0', .9,  '#c9a13a'),                       // not a mala: the caps beside the head bead
   'knotted-wool':  m('knot',      'wool',  '#2b2a2e', '#121114', '#3a383e', .0,  '#1a191c'),
 };

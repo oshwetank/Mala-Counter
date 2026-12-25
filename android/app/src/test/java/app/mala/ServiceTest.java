@@ -12,7 +12,7 @@ public class ServiceTest {
     void look() { Shadows.shadowOf(c.get().keys.getLooper()).idleFor(java.time.Duration.ofMillis(100)); }
     /** What the system does on a key press in the silent route: it moves the media volume. */
     void press(int d) { audio.setStreamVolume(AudioManager.STREAM_MUSIC, vol() + d, 0); }
-    @After public void down() { c.destroy(); assertFalse(CountService.running); CountService.counter = null; }
+    @After public void down() { c.destroy(); assertFalse(CountService.running); CountService.counter = null; CountService.testing = false; }
 
     @Test @Config(sdk = 34) public void silentRouteCountsAndRestoresVolume() throws Exception {
         up(); audio.setStreamVolume(AudioManager.STREAM_MUSIC, 7, 0); assertFalse(c.get().isListening());
@@ -23,9 +23,9 @@ public class ServiceTest {
     }
     @Test @Config(sdk = 34) public void fullVolumeStillLeavesRoomAndComesBack() {
         up(); int max = audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC); audio.setStreamVolume(AudioManager.STREAM_MUSIC, max, 0);
-        c.get().listen(true); assertEquals(max - 1, audio.getStreamVolume(AudioManager.STREAM_MUSIC)); c.get().listen(false); assertEquals(max, audio.getStreamVolume(AudioManager.STREAM_MUSIC));
+        c.get().listen(true); assertEquals(max - 1, audio.getStreamVolume(AudioManager.STREAM_MUSIC)); c.get().listen(false); idle(); assertEquals(max, audio.getStreamVolume(AudioManager.STREAM_MUSIC));
     }
-    @Test @Config(sdk = {23, 30, 36}) public void startsAndStopsCleanlyOnRemoteRoute() { up(); app.sendBroadcast(new Intent(Intent.ACTION_SCREEN_OFF)); idle(); assertTrue(c.get().isListening()); }
+    @Test @Config(sdk = {23, 30, 36}) public void startsAndStopsCleanlyOnEveryVersion() { up(); app.sendBroadcast(new Intent(Intent.ACTION_SCREEN_OFF)); idle(); assertTrue(c.get().isListening()); }
     /** Android 16 did this: the screen-off broadcast had already gone by when the service came up. */
     @Test @Config(sdk = {23, 34, 36}) public void screenAlreadyOffWhenServiceStarts() {
         Shadows.shadowOf((android.os.PowerManager) RuntimeEnvironment.getApplication().getSystemService(Context.POWER_SERVICE)).turnScreenOn(false); up(); idle(); assertTrue(c.get().isListening());
@@ -44,5 +44,29 @@ public class ServiceTest {
         up(); audio.setStreamVolume(AudioManager.STREAM_MUSIC, 7, 0); app.sendBroadcast(new Intent(Intent.ACTION_SCREEN_OFF)); idle();
         for (int i = 0; i < 5; i++) { press(1); look(); Thread.sleep(200); }
         assertEquals(0, CountService.counter.today); idle(); assertEquals(5, CountService.counter.today);
+    }
+    /** Both roads are open on every version: the volume moves and is counted wherever the system does not hand us the key. */
+    @Test @Config(sdk = {23, 30, 34, 36}) public void volumeRoadCountsOnEveryVersion() {
+        up(); audio.setStreamVolume(AudioManager.STREAM_MUSIC, 7, 0); app.sendBroadcast(new Intent(Intent.ACTION_SCREEN_OFF)); idle(); press(1); look(); idle(); assertEquals(1, CountService.counter.today); assertEquals(7, vol());
+    }
+    /** Leaving for another app ends the service; locking the phone does not. */
+    @Test @Config(sdk = {23, 34, 36}) public void awayEndsItAwayLockedKeepsIt() {
+        up(); idle(); MainActivity.visible = false; c.get().onStartCommand(new Intent(CountService.AWAY), 0, 2); Shadows.shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(2)); assertTrue(Shadows.shadowOf(c.get()).isStoppedBySelf()); down(); up(); idle(); MainActivity.visible = false;
+        Shadows.shadowOf((android.app.KeyguardManager) app.getSystemService(Context.KEYGUARD_SERVICE)).setKeyguardLocked(true); c.get().onStartCommand(new Intent(CountService.AWAY), 0, 2); Shadows.shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(2)); assertTrue(c.get().isListening()); assertFalse(Shadows.shadowOf(c.get()).isStoppedBySelf());
+    }
+    /** The level of the user comes back although the reader is just then at work. */
+    @Test @Config(sdk = 33) public void volumeZeroComesBack() {
+        up(); audio.setStreamVolume(AudioManager.STREAM_MUSIC, 0, 0); c.get().listen(true); assertEquals(1, vol()); press(1); look(); idle(); assertEquals(1, CountService.counter.today); assertEquals(1, vol()); c.get().listen(false); idle(); look(); assertEquals(0, vol());
+    }
+    /** The next bead must not cut the long buzz of a finished mala short. */
+    @Test @Config(sdk = 34) public void roundBuzzIsNotCutShort() {
+        up(); android.os.Vibrator v = (android.os.Vibrator) app.getSystemService(Context.VIBRATOR_SERVICE); long[] all = {0, 600, 150, 600, 150, 900};
+        CountService.buzz(app, CountService.ROUND); assertArrayEquals(all, Shadows.shadowOf(v).getPattern()); CountService.buzz(app, new long[]{26}); assertArrayEquals(all, Shadows.shadowOf(v).getPattern());
+        android.os.SystemClock.setCurrentTimeMillis(android.os.SystemClock.uptimeMillis() + 2500); CountService.buzz(app, new long[]{26}); assertArrayEquals(new long[]{0, 26}, Shadows.shadowOf(v).getPattern());
+    }
+    /** The locked test numbers the presses, writes them down and leaves every practice alone. */
+    @Test @Config(sdk = 34) public void lockedTestTouchesNoPractice() {
+        up(); Facts.clear(); CountService.testing = true; CountService.tested = 0; audio.setStreamVolume(AudioManager.STREAM_MUSIC, 7, 0); app.sendBroadcast(new Intent(Intent.ACTION_SCREEN_OFF)); idle(); press(1); look(); idle();
+        assertEquals(1, CountService.tested); assertEquals(0, CountService.counter.today); assertEquals("", journal()); assertEquals(1, CountService.prefs(app).getInt("tested", 0)); assertTrue(CountService.prefs(app).getString("facts", "").contains("keys volume: 1"));
     }
 }

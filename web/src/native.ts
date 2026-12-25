@@ -11,9 +11,15 @@ export interface Session { id: string; name: string; sub: string; n: number; p: 
 export const session = (s: Session | null) => { if (shell !== 'web') send('session', [s ? JSON.stringify(s) : '']); };
 export const ready = () => { send('ready', []); };
 export function buzz(pattern: number[]): void { if (!send('buzz', [pattern.join(',')]) && (navigator as any).vibrate) try { (navigator as any).vibrate(pattern); } catch (e) { /* blocked */ } }
+/** One mala done: long enough to be felt through a pocket. The same pattern is in CountService.java and Keys.swift. */
+export const ROUND = [600, 150, 600, 150, 900], ROUND_MS = 2400;
+/** Locked-count test: on = clear and start listening, off = stop. The answer comes to MalaTest in main.ts. */
+export const test = (on: boolean) => { send('test', [on ? '1' : '']); };
 export function ambient(name: string): boolean { return send('ambient', [name]); }
 /** Keeps the display on while the dark counting screen is open. false = the shell cannot. */
 export const awake = (on: boolean): boolean => shell !== 'web' && send('awake', [on ? '1' : '']);
+/** Colour of the phone's own bars above and below the page. */
+export const bar = (hex: string) => { if (shell !== 'web') send('bar', [hex]); };
 /** Opens the phone's own page for this app, where makers hide their "run in background" switches. */
 export const background = () => { send('background', []); };
 

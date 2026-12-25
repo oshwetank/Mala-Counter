@@ -24,4 +24,14 @@ public class PageTest {
         a.onBackPressed(); MainActivity.key(1); c.restart().start().resume(); Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
         assertNotNull(web(c.get())); assertNotSame(w, web(c.get()));
     }
+    /** Leaving while the service is still on its way must not stop it from outside: that crashes the app. */
+    @Test public void awayIsASpokenWord() throws Exception {
+        ActivityController<MainActivity> c = Robolectric.buildActivity(MainActivity.class).setup(); MainActivity a = c.get(); org.robolectric.shadows.ShadowApplication s = Shadows.shadowOf(a.getApplication());
+        call(a, "test", "1"); Shadows.shadowOf(android.os.Looper.getMainLooper()).idle(); c.pause(); assertEquals(CountService.ON, s.getNextStartedService().getAction()); c.stop(); assertEquals(CountService.AWAY, s.getNextStartedService().getAction()); assertNull(s.getNextStoppedService());
+        CountService.testing = CountService.asked = false;
+    }
+    @Test public void pocketModeDimsAndWakes() throws Exception {
+        MainActivity a = Robolectric.setupActivity(MainActivity.class); call(a, "awake", "1"); Shadows.shadowOf(android.os.Looper.getMainLooper()).idle(); assertEquals(.01f, a.getWindow().getAttributes().screenBrightness, 0f);
+        call(a, "awake", ""); call(a, "bar", "#fff6e6"); Shadows.shadowOf(android.os.Looper.getMainLooper()).idle(); assertEquals(-1f, a.getWindow().getAttributes().screenBrightness, 0f); assertEquals(0xfffff6e6, a.getWindow().getStatusBarColor());
+    }
 }

@@ -1,0 +1,5 @@
+<!-- The mark in one colour for themed icons: the outer 18 units on each side may be cut off by the launcher. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:strokeColor="#FFF" android:strokeWidth="3" android:pathData="M0,108 L108,0" />
+    <path android:fillColor="#FFF" android:pathData="M54,39a15,15 0,1 0,0.01 0zM33,66a9,9 0,1 0,0.01 0zM75,24a9,9 0,1 0,0.01 0z" />
+</vector>

@@ -1,11 +1,13 @@
-# माला · Mala
+# Mala
 
-A japa, simran, zikr and rosary counter for phones. You see your deity, you hold a real-looking mala, and each tap moves one bead.
+A japa, simran, zikr and rosary counter for phones. You see your deity, you hold a real-looking mala, and each touch moves one bead.
 
-- **Count** by tapping anywhere, with the volume keys (up = forward, down = back), or with earphone buttons. On Android the volume keys also count while the phone is locked.
-- **411** deities, names and prayers in 7 traditions, **25** bead materials, **15** languages. Hindi is the default.
+- **One faith at a time.** Four short steps at the first start: language, path, deity, how it works. After that only your own tradition is shown: its names, malas, colours and calendar.
+- **Count** by tapping, by pulling one bead (one pull is always one bead), with the volume keys (up = forward, down = back), or with earphone buttons. On Android the volume keys also count while the phone is locked. A long buzz tells you that a mala is complete.
+- **Any goal.** So many malas a day, or a sankalp such as 1,50,000, cut into days and steps. A missed day is spread over the rest.
+- **The day.** Tithi, nakshatra, festivals and fasts, sunrise, the direction to face, and the customs of the day; Hijri, Nanakshahi, Jain, Buddhist and Christian calendars for the others. All worked out on the phone, without internet.
 - Follows real practice: the mala turns at the meru (guru) bead instead of crossing it; tasbih runs 33 · 33 · 34; the rosary follows its own prayers.
-- Several malas in folders, several deities on one mala, totals by day and by deity, daily goals and sankalp.
+- **411** deities, names and prayers in 7 traditions, **25** bead materials, **15** languages. The name under the icon follows the language of the phone.
 - Every bead is saved twice at once, so a crash or a closed app does not lose it (on iPhone: once).
 - No account, no ads, no internet. The Android app does not even ask for network permission.
 
@@ -67,8 +69,10 @@ python3 scripts/device/lock_test.py
 
 ## Data and respect
 
+- Calendars are calculated and checked against printed almanacs of 2024 to 2027. Local almanacs may differ by a day, and Islamic months begin when the Moon is seen.
+- Customs (direction, colours, fasts) are named as custom, never as a promise. Sikh entries have no lucky days, colours or directions.
 - Every mantra carries a source where one was found. Those without are listed in `docs/research/hindu.md`. Mantras that need initiation (diksha) are not offered.
 - Islamic entries never show a picture.
 - Names and prayers were researched, not certified. Have a native reader check each language before a public launch.
 
-Research: [Hindu](docs/research/hindu.md) · [other faiths](docs/research/faiths.md) · [malas and counting](docs/research/malas.md) · [other apps and design](docs/research/ux.md) · [platforms](docs/research/platform.md)
+Research: [Hindu](docs/research/hindu.md) · [other faiths](docs/research/faiths.md) · [malas and counting](docs/research/malas.md) · [other apps and design](docs/research/ux.md) · [platforms](docs/research/platform.md) · [real phones](docs/research/real-phones.md) · [calendars](docs/research/calendars.md) · [practice](docs/research/practice.md) · [colours and logo](docs/research/design.md)

@@ -38,9 +38,6 @@ final class Counter {
         return BEAD;
     }
 
-    /** The media volume moved by `moved` steps since it was read `gap` ms ago: how many separate presses can that be? A held key moves it faster than fingers do. */
-    static int presses(int moved, long gap) { int most = (int) Math.max(1, gap / BOUNCE_MS); return Math.max(-most, Math.min(most, moved)); }
-
-    /** Android 12L-15 hand volume keys to a "remote" session only if it owns a routing session (AOSP MediaSessionRecord.canHandleVolumeKey). Some Android 12 builds already do. */
-    static boolean remoteVolumeWorks(int sdk) { return sdk < 31 || sdk >= 36; }
+    /** The media volume moved by `moved` levels since it was read `gap` ms ago, and one press moves up to `step`: how many separate presses can that be? A held key moves it faster than fingers do. */
+    static int presses(int moved, int step, long gap) { int most = (int) Math.max(1, gap / BOUNCE_MS), k = (Math.abs(moved) + step - 1) / step; return Integer.signum(moved) * Math.min(most, k); }
 }
