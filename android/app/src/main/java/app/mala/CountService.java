@@ -40,7 +40,8 @@ import android.os.Vibrator;
  * It listens ONLY while the screen is off or the lock screen is up. In any other app the volume keys belong to the user.
  * Phones differ in where a locked key press goes (docs/research/real-phones.md), so every road is kept open at once, on every version:
  *  - a session with "remote" volume lies on top: where the system lets it have the key, it is told directly;
- *  - under it a plain playing session and a silent track: there the key moves the media volume, which is read ten times a second and put back.
+ *  - under it a plain playing session and a silent track: there the key moves the media volume, which is read ten times a second and put back;
+ *  - while a message alert sounds, Android gives the key to the ringer instead (AudioService.getActiveStreamType), so that level is watched too.
  * One press comes by one road. Should a phone send it by both, the second arrives within Counter.BOUNCE_MS and is dropped.
  */
 public class CountService extends Service {
@@ -136,7 +137,7 @@ public class CountService extends Service {
     private void release() {
         remote.setActive(false); session.setActive(false);
         // On the reader's own thread: a reading in progress would take the old level for a press and undo it, and the sound may still be starting.
-        if (watching) { watching = false; owed = true; timer.removeCallbacks(read); timer.post(() -> { synchronized (level) { if (watching) return; setVolume(restoreTo); owed = false; } hush(); }); }
+        if (watching) { watching = false; owed = true; hear(false); timer.removeCallbacks(read); timer.post(() -> { room(false); synchronized (level) { if (watching) return; setVolume(restoreTo); owed = false; } hush(); }); }
         if (wake.isHeld()) wake.release();
     }
 
@@ -148,7 +149,8 @@ public class CountService extends Service {
         step = max > 100 ? 10 : 1;                                            // phones with 150 fine levels move several at one press
         base = seen = Math.max(step, Math.min(max - step, restoreTo));        // room to move both ways
         if (audio.getStreamVolume(AudioManager.STREAM_MUSIC) != base) { setVolume(base); seen = audio.getStreamVolume(AudioManager.STREAM_MUSIC); }
-        readAt = SystemClock.elapsedRealtime(); timer.removeCallbacks(read);
+        for (int i = 0; i < ALERTS.length; i++) rests[i] = audio.getStreamVolume(ALERTS[i]);
+        hear(true); readAt = SystemClock.elapsedRealtime(); timer.removeCallbacks(read);
         timer.post(() -> { if (watching && silence == null) { log("sound"); sound(); log("sound done"); } }); timer.postDelayed(read, READ_MS);   // `seen` was read before the sound: whatever moves meanwhile is a press
         Facts.put("volume at start", restoreTo + "/" + max + ", rests at " + seen);
     }
@@ -174,6 +176,7 @@ public class CountService extends Service {
         if (v != seen) log("level " + seen + " -> " + v + " after " + (now - readAt) + " ms, " + d + " pressed");
         if (now - readAt > gap) { gap = now - readAt; Facts.put("longest sleep", gap + " ms"); } readAt = now;
         if (v != seen) { setVolume(base); seen = audio.getStreamVolume(AudioManager.STREAM_MUSIC); if (seen != base) { nudge(); Facts.add("volume not put back", 1); } }   // `seen` and not `base`: a phone that refuses the reset must not count for ever
+        int r = d == 0 ? alerts() : 0; if (r != 0) { log("ringer moved " + r); h.post(() -> key(r, t, "ringer")); }
         for (int k = Math.abs(d); k > 0; k--) { final long at = t - (k - 1) * Counter.BOUNCE_MS; h.post(() -> key(Integer.signum(d), at, "volume")); }
         // A locked phone drops the key unless the SYSTEM believes that music plays (MediaSessionService: musicOnly && !isStreamActive). Our own track goes on
         // saying "playing" after the system has lost it (another output, a restarted sound server), so the system is asked, with the same question.
@@ -184,6 +187,39 @@ public class CountService extends Service {
         }
         timer.postDelayed(this, READ_MS);
     } };
+    /* ---- the ringer road: one level is a press and is put back; more than one is somebody else (a silent hour, a routine) and stays ---- */
+    private static final int[] ALERTS = {AudioManager.STREAM_RING, AudioManager.STREAM_NOTIFICATION};
+    private final int[] rests = new int[ALERTS.length]; private int full = -1;
+    private int alerts() {
+        int d = 0;
+        for (int i = 0; i < ALERTS.length; i++) {                              // on most phones the two are one: after the first is put back the second has not moved
+            int v = audio.getStreamVolume(ALERTS[i]), m = v - rests[i]; if (m == 0) continue;
+            if (Math.abs(m) == 1) { if (d == 0) d = m; setLevel(ALERTS[i], rests[i]); }
+            rests[i] = audio.getStreamVolume(ALERTS[i]);
+        }
+        return d;
+    }
+    /** A ringer at its highest level cannot show a press upwards. One step down, only for as long as the alert sounds. */
+    private void room(boolean sounding) {
+        int max = audio.getStreamMaxVolume(AudioManager.STREAM_NOTIFICATION);
+        if (sounding && watching && full < 0 && rests[1] == max && max > 2) { full = max; setLevel(AudioManager.STREAM_NOTIFICATION, max - 1); }
+        else if ((!sounding || !watching) && full >= 0) { if (audio.getStreamVolume(AudioManager.STREAM_NOTIFICATION) == full - 1) setLevel(AudioManager.STREAM_NOTIFICATION, full); full = -1; }
+        else return;
+        for (int i = 0; i < ALERTS.length; i++) rests[i] = audio.getStreamVolume(ALERTS[i]);
+    }
+    private AudioManager.AudioPlaybackCallback sounds;
+    private void hear(boolean on) {
+        if (Build.VERSION.SDK_INT < 26) return;
+        if (!on) { if (sounds != null) audio.unregisterAudioPlaybackCallback(sounds); sounds = null; return; }
+        if (sounds != null) return;
+        sounds = new AudioManager.AudioPlaybackCallback() { @Override public void onPlaybackConfigChanged(java.util.List<android.media.AudioPlaybackConfiguration> all) {
+            boolean s = false; for (android.media.AudioPlaybackConfiguration c : all) { int u = c.getAudioAttributes().getUsage(); if (u == AudioAttributes.USAGE_NOTIFICATION || u == AudioAttributes.USAGE_NOTIFICATION_EVENT || (u >= 7 && u <= 9)) s = true; }
+            room(s);
+        } };
+        audio.registerAudioPlaybackCallback(sounds, timer);
+    }
+
+    private void setLevel(int stream, int v) { try { audio.setStreamVolume(stream, v, 0); } catch (RuntimeException e) { Facts.put("ringer", Facts.error(e)); /* do-not-disturb owns it */ } }
     private void setVolume(int v) { try { audio.setStreamVolume(AudioManager.STREAM_MUSIC, v, 0); } catch (RuntimeException e) { Facts.put("volume", Facts.error(e)); /* do-not-disturb owns the volume */ } }
     /** A few phones ignore a volume that is set but obey one that is stepped. */
     private void nudge() {

@@ -91,6 +91,17 @@ for wait in (4, 2, 4, 2, 4, 2, 1, 1, 4, 2):
     for _ in range((n or before) - 17): key('VOLUMEDOWN')
     time.sleep(1); assert number() == 17, 'could not go back to 17'
 print('first press lost:', bad); assert not bad, bad
+# A message arrives while locked and its sound plays: Android then turns the ringer instead of the music. Also with the ringer at its highest.
+level = lambda stream: int(re.search(r'volume is (\d+)', shell(f'cmd media_session volume --stream {stream} --get'))[1])
+for ring in (5, 7):
+    shell(f'cmd media_session volume --stream 2 --set {ring}'); time.sleep(1); was = level(2), level(5); before = number(); shell('logcat -c'); shell('input keyevent KEYCODE_SLEEP'); time.sleep(4)
+    for i in range(4): shell(f"cmd notification post -t Test alert{ring}{i} Hello"); time.sleep(.35); key('VOLUMEUP'); time.sleep(2.5)
+    told = shell('logcat -d -v raw -b events -s volume_changed:I') + shell('logcat -d -v raw -s mala:V'); unlock(3); n = look(); now = level(2), level(5)
+    print(f'four presses during alerts, ringer {was}: {before} + 4 -> {n}, ringer after {now}, went to the ringer: {len(re.findall("ringer moved", told))}'); 
+    if n != before + 4 or now != was: print('made', MADE[-4:]); print(told[-4000:])
+    assert n == before + 4, n; assert now == was, now
+    for _ in range(4): key('VOLUMEDOWN')
+    time.sleep(1); assert number() == 17, 'could not go back to 17'
 # The phone's sound server dies while locked (a phone does the like when an earphone goes away): our silent track is gone, and without a playing track Android drops the keys.
 before = number(); shell('logcat -c'); shell('input keyevent KEYCODE_SLEEP'); time.sleep(4); print('sound server:', shell('pidof audioserver').strip(), end=' -> '); shell('kill -9 $(pidof audioserver)'); time.sleep(8); print(shell('pidof audioserver').strip())
 key('VOLUMEUP'); key('VOLUMEUP'); time.sleep(1); told = shell('logcat -d -v raw -s mala:V'); unlock(3); n = look(); print(f'sound server killed while locked: {before} + 2 -> {n}'); print(told[-1500:]); assert n == before + 2, n

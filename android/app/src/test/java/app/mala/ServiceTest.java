@@ -78,6 +78,14 @@ public class ServiceTest {
         heard.setIsMusicActive(false); for (int i = 0; i < 3; i++) look(); assertEquals("started again within half a second", 1, SlowTrack.started);
         for (int i = 0; i < 10; i++) look(); assertEquals("but not over and over", 1, SlowTrack.started); heard.setIsMusicActive(true); for (int i = 0; i < 40; i++) look(); assertEquals(1, SlowTrack.started);
     }
+    /** While a message alert sounds, Android turns the ringer instead of the music (seen on Android 13: volume_changed [2,5,6,7]). */
+    @Test @Config(sdk = {23, 30, 33, 34, 36}) public void pressDuringAnAlertIsCounted() throws Exception {
+        up(); int ring = AudioManager.STREAM_RING; audio.setStreamVolume(ring, 5, 0); audio.setStreamVolume(AudioManager.STREAM_MUSIC, 7, 0); app.sendBroadcast(new Intent(Intent.ACTION_SCREEN_OFF)); idle();
+        audio.setStreamVolume(ring, 6, 0); look(); idle(); assertEquals(1, CountService.counter.today); assertEquals("the ringer is as loud as before", 5, audio.getStreamVolume(ring)); assertEquals(7, vol());
+        look(); idle(); assertEquals("our own reset is not a press", 1, CountService.counter.today);
+        Thread.sleep(200); audio.setStreamVolume(ring, 4, 0); look(); idle(); assertEquals(0, CountService.counter.today); assertEquals(5, audio.getStreamVolume(ring));
+        Thread.sleep(200); audio.setStreamVolume(ring, 1, 0); look(); idle(); assertEquals("a silent hour is no press", 0, CountService.counter.today); assertEquals("and is left alone", 1, audio.getStreamVolume(ring));
+    }
     /** Unlocked and locked again at once: the level to give back is still the user's own. */
     @Test @Config(sdk = 33) public void quickRelockKeepsTheUsersVolume() {
         up(); audio.setStreamVolume(AudioManager.STREAM_MUSIC, 0, 0); c.get().listen(true); idle(); c.get().listen(false); c.get().listen(true); idle(); look(); assertEquals(1, vol()); c.get().listen(false); idle(); assertEquals(0, vol()); assertEquals(0, CountService.counter.today);
