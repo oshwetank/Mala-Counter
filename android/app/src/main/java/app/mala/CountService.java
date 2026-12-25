@@ -125,29 +125,31 @@ public class CountService extends Service {
         Facts.put("locked", "heard"); gap = 0;
         wake.acquire(IDLE_MS);                                                // volume keys do not wake a sleeping processor
         PlaybackState playing = new PlaybackState.Builder().setActions(PlaybackState.ACTION_SKIP_TO_NEXT | PlaybackState.ACTION_SKIP_TO_PREVIOUS | PlaybackState.ACTION_PLAY_PAUSE | PlaybackState.ACTION_STOP).setState(PlaybackState.STATE_PLAYING, PlaybackState.PLAYBACK_POSITION_UNKNOWN, 1f).build();
-        watchVolume();
+        // The keys come first: starting the sound can take a slow phone seconds, and a bead made meanwhile must have somewhere to go.
         session.setPlaybackState(playing); session.setActive(true);
         remote.setPlaybackState(playing); remote.setActive(true);             // the last one lies on top
         log("has the keys");
+        watchVolume();
         foreground();
     }
 
     private void release() {
         remote.setActive(false); session.setActive(false);
-        if (watching) { watching = false; timer.removeCallbacks(read); final int back = restoreTo; timer.post(() -> { if (!watching) setVolume(back); }); }   // on the reader's own thread: a reading in progress would take the old level for a press and undo it
-        hush();
+        // On the reader's own thread: a reading in progress would take the old level for a press and undo it, and the sound may still be starting.
+        if (watching) { watching = false; owed = true; timer.removeCallbacks(read); timer.post(() -> { synchronized (level) { if (watching) return; setVolume(restoreTo); owed = false; } hush(); }); }
         if (wake.isHeld()) wake.release();
     }
 
     /* ---- the volume road: read each step, then put it back ---- */
-    private int restoreTo;
+    private int restoreTo; private boolean owed; private final Object level = new Object();   // owed: the user's level is not given back yet
     private void watchVolume() {
-        watching = true; tick = 0;
-        int max = audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC); restoreTo = audio.getStreamVolume(AudioManager.STREAM_MUSIC);
+        int max = audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
+        synchronized (level) { watching = true; tick = 0; if (!owed) restoreTo = audio.getStreamVolume(AudioManager.STREAM_MUSIC); }
         step = max > 100 ? 10 : 1;                                            // phones with 150 fine levels move several at one press
-        base = Math.max(step, Math.min(max - step, restoreTo)); if (base != restoreTo) setVolume(base);   // room to move both ways
-        log("sound"); sound(); log("sound done");
-        seen = audio.getStreamVolume(AudioManager.STREAM_MUSIC); readAt = SystemClock.elapsedRealtime(); timer.postDelayed(read, READ_MS);
+        base = seen = Math.max(step, Math.min(max - step, restoreTo));        // room to move both ways
+        if (audio.getStreamVolume(AudioManager.STREAM_MUSIC) != base) { setVolume(base); seen = audio.getStreamVolume(AudioManager.STREAM_MUSIC); }
+        readAt = SystemClock.elapsedRealtime(); timer.removeCallbacks(read);
+        timer.post(() -> { if (watching && silence == null) { log("sound"); sound(); log("sound done"); } }); timer.postDelayed(read, READ_MS);   // `seen` was read before the sound: whatever moves meanwhile is a press
         Facts.put("volume at start", restoreTo + "/" + max + ", rests at " + seen);
     }
     /** Without something playing the system drops volume keys while the screen is off, and some makers freeze the app. */
@@ -260,4 +262,5 @@ public class CountService extends Service {
         note(); ambient(""); remote.release(); session.release(); keys.quitSafely(); if (wake.isHeld()) wake.release();
     }
     boolean isListening() { return listening; }
+    boolean hasKeys() { return remote.isActive(); }
 }

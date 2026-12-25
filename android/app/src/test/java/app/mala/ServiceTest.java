@@ -58,6 +58,22 @@ public class ServiceTest {
     @Test @Config(sdk = 33) public void volumeZeroComesBack() {
         up(); audio.setStreamVolume(AudioManager.STREAM_MUSIC, 0, 0); c.get().listen(true); assertEquals(1, vol()); press(1); look(); idle(); assertEquals(1, CountService.counter.today); assertEquals(1, vol()); c.get().listen(false); idle(); look(); assertEquals(0, vol());
     }
+    /** A silent track that takes its time to start, as on a phone under load: `meanwhile` happens in between. */
+    @org.robolectric.annotation.Implements(android.media.AudioTrack.class) public static class SlowTrack extends org.robolectric.shadows.ShadowAudioTrack {
+        static Runnable meanwhile; @org.robolectric.annotation.RealObject android.media.AudioTrack real;
+        @org.robolectric.annotation.Implementation protected void play() { Runnable r = meanwhile; meanwhile = null; if (r != null) r.run(); org.robolectric.shadow.api.Shadow.directlyOn(real, android.media.AudioTrack.class, "play"); }
+    }
+    /** The first press right after locking, while the sound is still starting: the session already has the keys, and a moved volume is a bead and not the new resting place. */
+    @Test @Config(sdk = {30, 33, 36}, shadows = SlowTrack.class) public void pressWhileTheSoundStartsIsCounted() {
+        up(); audio.setStreamVolume(AudioManager.STREAM_MUSIC, 7, 0); boolean[] keys = new boolean[2];
+        SlowTrack.meanwhile = () -> { keys[0] = true; keys[1] = c.get().hasKeys(); press(1); };
+        app.sendBroadcast(new Intent(Intent.ACTION_SCREEN_OFF)); idle(); look(); idle();
+        assertTrue("the track was started", keys[0]); assertTrue("the keys come first", keys[1]); assertEquals(1, CountService.counter.today); assertEquals(7, vol());
+    }
+    /** Unlocked and locked again at once: the level to give back is still the user's own. */
+    @Test @Config(sdk = 33) public void quickRelockKeepsTheUsersVolume() {
+        up(); audio.setStreamVolume(AudioManager.STREAM_MUSIC, 0, 0); c.get().listen(true); idle(); c.get().listen(false); c.get().listen(true); idle(); look(); assertEquals(1, vol()); c.get().listen(false); idle(); assertEquals(0, vol()); assertEquals(0, CountService.counter.today);
+    }
     /** The next bead must not cut the long buzz of a finished mala short. */
     @Test @Config(sdk = 34) public void roundBuzzIsNotCutShort() {
         up(); android.os.Vibrator v = (android.os.Vibrator) app.getSystemService(Context.VIBRATOR_SERVICE); long[] all = {0, 600, 150, 600, 150, 900};
