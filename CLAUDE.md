@@ -36,9 +36,9 @@ Multi-faith japa / tasbih / rosary counter. `README.md` = what it is and how to 
 | Part | State |
 |---|---|
 | Web | Works. Seen in current Chromium and in real Chromium 38 (2014) |
-| Android, emulators | 0.2.0 passed on API 29, 33, 34, 35, 36. 0.3.0: see the last CI run of the pull request |
+| Android, emulators | 0.3.0 passed the whole locked test on API 29, 31, 33, 34 (two images), 35, 36: 14 presses, deep sleep off the charger with the volume at 0 and at full, page and app killed, a mala completed in the dark with its long buzz |
 | Real phones | The owner reported that 0.2.0 did not count while locked; model and maker unknown. 0.3.0 was changed for this but is NOT tested on a real phone. Settings has a locked test that shows the facts of the phone: ask for that screenshot |
-| iPhone | 0.2.0 built and opened in the simulator. Locked counting NOT tested; needs a Mac, a device and an Apple Developer account |
+| iPhone | 0.3.0 builds and opens in the simulator. Locked counting NOT tested; needs a Mac, a device and an Apple Developer account |
 | Data | 411 entries, 105 pictures, 25 beads |
 
 CI runs on every push (`[skip ci]` in the message skips it; a new push cancels a running one). On API 33 and 34 the emulator program often dies ("EMULATOR DIED") and the job passes on a later try; a red mark there may be that, so read the log. A wrong count is never retried.
