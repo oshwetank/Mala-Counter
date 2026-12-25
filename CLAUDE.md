@@ -30,7 +30,7 @@ Multi-faith japa / tasbih / rosary counter. `README.md` = what it is and how to 
 |---|---|
 | Web | Works. Seen in current Chromium and in real Chromium 38 and 42 |
 | Android, app open | Works on emulators, API 29, 33, 34, 35, 36 |
-| Android, locked volume keys, final release APK | Pass on API 29, 34, 35, 36. API 33: passed on an earlier version; the emulator crashed on every try with the final one. Others untested |
+| Android, locked volume keys, final release APK | 0.2.0 passes on API 29, 35, 36, also when the page or the whole app is killed in mid-count. API 33 and 34 passed on earlier versions; with 0.2.0 the emulator keeps crashing before the test. Others untested |
 | Real phones | NOT tested by us. Waiting for the owner's own test (10 presses while locked) |
 | iPhone | Builds, unit tests pass, opens in the simulator. Locked counting NOT tested; needs a Mac, a device and an Apple Developer account |
 | Data | 411 entries, 61 pictures, 25 beads |
@@ -53,6 +53,8 @@ CI runs on every push (`[skip ci]` in the message skips it; a new push cancels a
 - Android 12L-15 give volume keys to a "remote" session only with a routing session, so a silent track is played and the volume is read ten times a second. Do NOT go back to the `VOLUME_CHANGED` broadcast: since Android 14 it is merged and delayed for background apps (3 of 14 presses arrived).
 - The screen may go off before the service exists (seen on Android 16), so the service also checks for itself.
 - `adb emu event` key presses never reached the phone; the test writes to the kernel input device as root.
+- A freshly started page shows nothing to the first `uiautomator` look: look again before calling a screen empty.
+- `-gpu guest` does nothing on the API 33 image (it falls back to swiftshader). Each CI retry uses another graphics path instead.
 - Emulator 37.3.10 crashes often, so CI pins build 13701740. Cloud sessions have no KVM: emulators there are too slow, use CI.
 - Maven Central may answer 429; `settings.gradle` uses Google's mirror first, for build plugins as well as test libraries.
 - `node --test test/` fails on Node 22; use the glob in `package.json`.
