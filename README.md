@@ -6,6 +6,7 @@ A japa, simran, zikr and rosary counter for phones. You see your deity, you hold
 - **411** deities, names and prayers in 7 traditions, **25** bead materials, **15** languages. Hindi is the default.
 - Follows real practice: the mala turns at the meru (guru) bead instead of crossing it; tasbih runs 33 · 33 · 34; the rosary follows its own prayers.
 - Several malas in folders, several deities on one mala, totals by day and by deity, daily goals and sankalp.
+- Every bead is saved twice at once, so a crash or a closed app does not lose it (on iPhone: once).
 - No account, no ads, no internet. The Android app does not even ask for network permission.
 
 ## How it is built
@@ -44,12 +45,18 @@ Android (needs JDK 21, Gradle 8.14, Android SDK 36), after the web build:
 cd android && gradle testDebugUnitTest lintRelease assembleRelease
 ```
 
-For Google Play, set `MALA_KEYSTORE`, `MALA_KEYSTORE_PASS` and `MALA_KEY_ALIAS` first. Without them the APK carries a debug key: fine for your own phone, not for the store.
+For Google Play, set `MALA_KEYSTORE`, `MALA_KEYSTORE_PASS` and `MALA_KEY_ALIAS` first. Without them the APK carries a debug key: fine for your own phone, not for the store. [Signing](docs/signing.md) explains how to make one permanent key, so that updates keep the counts.
 
 iPhone (needs a Mac with Xcode and `xcodegen`), after the web build:
 
 ```bash
 cp -R dist ios/www && cd ios && xcodegen && open Mala.xcodeproj
+```
+
+Browser tests, with `npm run serve -- 8099` running in another shell:
+
+```bash
+node scripts/crash_test.mjs && node scripts/stall_test.mjs
 ```
 
 Locked-phone test, with an Android emulator running and the release APK installed:

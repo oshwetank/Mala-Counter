@@ -90,7 +90,7 @@ function session(): void {
   const p = st.cur(); if (!p || p.x) { nat.session(null); return; }
   const ph = phases(p), marks: number[] = []; let s = 0; if (ph) ph.forEach(x => { s += x.n; if (s < p.n) marks.push(s); });
   const d = (st.LOG[dayKey(Date.now())] || {})[p.id] || [0, 0];
-  nat.session({ id: p.id, name: pname(p), sub: script(p.t).slice(0, 80), n: p.n, p: p.p, today: d[0], marks, vol: st.S.vol, swap: st.S.swap, lock: st.S.lock, vib: st.S.vib });
+  nat.session({ id: p.id, name: pname(p), sub: script(p.t).slice(0, 80), n: p.n, p: p.p, today: d[0], marks, vol: st.S.vol, swap: st.S.swap, lock: st.S.lock, vib: st.S.vib, jr: st.S.jr, at: Date.now(), here: view ? 0 : 1 });
 }
 let lastTap = 0;
 /** `at` = when the finger touched, by the event's own clock. A slow phone handles several real taps at once, so the time of handling says nothing. */
@@ -128,6 +128,7 @@ let dark = false, wake: any = null, holdT = 0;
 function setDark(on: boolean): void {
   dark = on; $('dark').style.display = on ? 'block' : 'none'; const p = st.cur(); if (on && p) text(p);
   const n: any = navigator; if (on && n['wakeLock']) n['wakeLock'].request('screen').then((x: any) => { if (dark) wake = x; else x.release(); }, () => { }); else if (wake) { wake.release(); wake = null; }
+  nat.awake(on);
   $('dhint').style.opacity = '1'; if (on) setTimeout(() => { $('dhint').style.opacity = '.35'; }, 2600);
 }
 
@@ -204,7 +205,7 @@ function vDays(): string {
   const vows = st.P.filter(p => p.v && ok(p.id) && !p.x);
   st.P.forEach(p => { const v = dd[p.id] || (p.id === st.S.cur && sel <= today ? [0, 0] : null); if (v && ok(p.id)) rows += '<div class="li">' + arch(p.d[0], p.im) + '<span>' + esc(pname(p)) + '</span><b>' + num(v[1]) + IC.mala + '</b><small>' + num(v[0]) + '</small>' + (p.x ? '' : '<button class="tb" data-a="addr:' + p.id + '" aria-label="+1">' + IC.plus + '</button>') + '</div>'; });
   return top(t('days'), '', true) + (ds.length > 1 ? '<div class="sc faces"><button class="face' + (who ? '' : ' on') + '" data-a="who:"><span class="arch add">' + IC.mala + '</span></button>' + ds.map(d => '<button class="face' + (who === d ? ' on' : '') + '" data-a="who:' + d + '" aria-label="' + esc(nameOf(ent(d))) + '">' + arch(d) + '</button>').join('') + '</div>' : '') +
-    '<div class="tot">' + line(t('today'), sum(st.LOG, today, today, ok)) + line(t('month'), sum(st.LOG, mon + '00', mon + '99', ok)) + line(t('total'), T) + '</div>' +
+    '<div class="tot">' + line(t('today'), sum(st.LOG, today, today, ok)) + line(mon === today.slice(0, 6) ? t('month') : title, sum(st.LOG, mon + '00', mon + '99', ok)) + line(t('total'), T) + '</div>' +
     '<div class="mon"><button class="tb flip" data-a="mon:-1">' + IC.back + '</button><b>' + title + '</b>' + (mon < today.slice(0, 6) ? '<button class="tb flip" data-a="mon:1">' + IC.next + '</button>' : '<span class="tb"></span>') + '</div><div class="cal">' + g + '</div>' +
     (T.c ? rows : '<p class="empty">' + t('empty') + '</p>') +
     vows.map(p => '<div class="li vow">' + arch(p.d[0], p.im) + '<span>' + t('vow') + '<i class="bar"><i style="width:' + Math.min(100, p.c / p.v * 100) + '%"></i></i></span><small>' + num(p.c) + ' / ' + num(p.v) + '</small></div>').join('') + (now ? '' : '');
@@ -213,7 +214,7 @@ function vSet(): string {
   const S = st.S, sw = (k: string, ic: string, l: string, on: any) => '<button class="set" role="switch" aria-checked="' + !!on + '" data-a="tog:' + k + '">' + IC[ic] + '<span>' + l + '</span><i class="sw' + (on ? ' on' : '') + '"></i></button>';
   return top(t('settings')) + '<button class="set" data-a="go:lang">' + IC.lang + '<span>' + t('lang') + '</span><b>' + LANGS.filter(l => l[0] === lang())[0][1] + '</b></button>' +
     (hasDigits() ? sw('dig', 'dig', t('dig'), digitsOn()).replace('१२', script('१२')) : '') + sw('vib', 'vib', t('vib'), S.vib) + sw('snd', 'sound', t('sound'), S.snd) +
-    (nat.shell === 'web' ? '' : sw('vol', 'vol', t('vol'), S.vol) + (S.vol ? sw('swap', 'swap', t('swap'), S.swap) + sw('lock', 'lock', t('lock'), S.lock) : '')) +
+    (nat.shell === 'web' ? '' : sw('vol', 'vol', t('vol'), S.vol) + (S.vol ? sw('swap', 'swap', t('swap'), S.swap) + sw('lock', 'lock', t('lock'), S.lock) + (S.lock && nat.shell === 'android' ? '<button class="set" data-a="bg">' + IC.gear + '<span>' + t('bg') + '</span></button>' : '') : '')) +
     '<h2>' + t('sound') + '</h2><div class="row">' + ['', 'tanpura', 'rain'].map(a => '<button class="chip' + (S.amb === a ? ' on' : '') + '" data-a="amb:' + a + '">' + (a ? t(a) : t('silent')) + '</button>').join('') + '</div>' +
     '<h2>&nbsp;</h2><button class="set" data-a="export">' + IC.up + '<span>' + t('backup') + '</span></button><button class="set" data-a="import">' + IC.down + '<span>' + t('restore') + '</span></button><input id="file" type="file" accept=".json,application/json,text/plain" hidden><p class="ver">' + '__VERSION__' + '</p>';
 }
@@ -224,6 +225,7 @@ function render(keep?: boolean): void {
   if (!st.S.lang) v = 'lang'; else if (!st.cur() && v !== 'pick' && v !== 'edit' && v !== 'lang' && v !== 'set' && v !== 'shelf' && v !== 'days') v = st.shelf().length ? 'shelf' : 'pick';
   if (v === 'edit' && !E) v = 'shelf';
   if (v !== 'pick') { q = ''; more = false; if (v !== 'edit') adding = false; }
+  if (v === 'days' && !keep) { sel = dayKey(Date.now()); mon = sel.slice(0, 6); }      // the app may have been open since yesterday
   view = v; const o = $('view'), y = o.scrollTop;
   document.documentElement.lang = lang(); document.documentElement.dir = lang() === 'ur' ? 'rtl' : 'ltr';
   $('nav').innerHTML = [['', 'mala', 'mala'], ['shelf', 'shelf', 'shelf'], ['days', 'days', 'days']].map(n => '<button class="' + (v === n[0] ? 'on' : '') + '" data-a="go:' + n[0] + '">' + IC[n[1]] + '<span>' + t(n[2]) + '</span></button>').join('');
@@ -240,10 +242,10 @@ const go = (h: string) => { if (location.hash.slice(1) === h) render(); else loc
 let undoAdd = () => { };
 function toast(s: string, un?: boolean): void { const e = $('toast'); e.innerHTML = esc(s) + (un ? ' <button data-a="unadd">' + IC.undo + t('undo') + '</button>' : ''); e.className = un ? 'on un' : 'on'; clearTimeout(toastT); toastT = window.setTimeout(() => { e.className = ''; }, un ? 6000 : 2600); }
 function dialog(html: string, yes: () => void): void { const d = $('dlg'); d.innerHTML = '<div class="p1">' + html + '<div class="row end"><button class="chip" data-a="dno">' + t('cancel') + '</button><button class="chip on" data-a="dyes">' + IC.check + '</button></div></div>'; d.style.display = 'block'; dyes = yes; const i = d.querySelector('input'); if (i) i.focus(); }
-let dyes: () => void = () => { }, ficon = 0;
+let dyes: () => void = () => { }, ficon = 0, p0 = 0;
 function keepFields(): void {
   if (!E || view !== 'edit') return; const v = (i: string) => (($(i) as HTMLInputElement) || { value: '' }).value.trim();
-  E.nm = v('nm') || undefined; const o = v('own'); if (o) { if (o !== E.t) E.la = ''; E.t = o; E.ph = 0; }
+  E.nm = v('nm') || undefined; const o = v('own'); if (o) { if (o !== E.t) E.la = ''; E.t = o; E.ph = 0; } else if (E.t && !E.ph && !ent(E.d[0]).m.some(m => m[0] === E!.t)) E.t = E.la = '';   // own words wiped out
   const n = parseInt(v('cn'), 10); if (n > 0) setN(Math.min(1008, n)); const w = parseInt(v('cv'), 10); if (w > 0) E.v = Math.min(99999999, w);
 }
 function setN(n: number): void { if (!E) return; E.n = n; if (E.p >= n) E.p = 0; }
@@ -267,13 +269,13 @@ const ACT: { [k: string]: (a: string) => void } = {
   n: a => { keepFields(); setN(+a); render(true); }, g: a => { keepFields(); E!.g = +a; render(true); }, v: a => { keepFields(); E!.v = +a; render(true); }, f: a => { keepFields(); E!.f = a; render(true); },
   save: () => {
     keepFields(); const p = E!; if (!p.t && !p.nm) p.nm = p.d[0] ? undefined : t('mala');
-    if (isNew) st.P.unshift(p); else for (let i = 0; i < st.P.length; i++) if (st.P[i].id === p.id) st.P[i] = p;
+    if (isNew) st.P.unshift(p); else for (let i = 0; i < st.P.length; i++) if (st.P[i].id === p.id) { const o = st.P[i]; if (o.p !== p0) p.p = o.p; if (p.p >= p.n) p.p = 0; p.r = o.r; p.c = o.c; p.u = o.u; st.P[i] = p; }   // beads counted since the editor was opened stay
     st.S.cur = p.id; st.saveP(p); st.saveS(); shownFor = ''; E = null; isNew = false;
     if (location.hash) { history.replaceState(null, '', location.pathname + location.search); render(); } else render();
   },
   del: () => dialog('<p>' + t('delq') + '</p>', () => { const p = st.byId(E!.id)!; p.x = 1; st.saveP(p); if (st.S.cur === p.id) { const s = st.shelf()[0]; st.S.cur = s ? s.id : ''; st.saveS(); } E = null; shownFor = ''; go('shelf'); }),
   use: a => { st.S.cur = a; const p = st.byId(a)!; p.u = Date.now(); st.saveP(p); st.saveS(); shownFor = ''; go(''); },
-  edit: a => { const p = a ? st.byId(a) : st.cur(); if (!p) return; E = JSON.parse(JSON.stringify(p)); isNew = false; go('edit'); },
+  edit: a => { const p = a ? st.byId(a) : st.cur(); if (!p) return; E = JSON.parse(JSON.stringify(p)); p0 = p.p; isNew = false; go('edit'); },
   fold: a => { fold = a; render(true); },
   newf: () => {
     if (view === 'edit') keepFields(); ficon = st.S.fs.length % 8;
@@ -286,11 +288,15 @@ const ACT: { [k: string]: (a: string) => void } = {
   dno: () => { $('dlg').style.display = 'none'; }, dyes: () => { dyes(); $('dlg').style.display = 'none'; },
   day: a => { sel = a; render(true); }, who: a => { who = a; render(true); },
   /** A mala done on real beads can be written in by hand. It adds to history, not to the bead you are holding. */
-  addr: a => { const p = st.byId(a)!, d = st.LOG[sel] || (st.LOG[sel] = {}), v = d[a] || (d[a] = [0, 0]); v[0] += p.n; v[1]++; p.c += p.n; st.saveCount(p, sel); render(true); undoAdd = () => { v[0] -= p.n; v[1]--; p.c -= p.n; if (!v[0]) delete d[a]; st.saveCount(p, sel); render(true); }; toast('+' + num(p.n), true); },
+  addr: a => {
+    const k = sel, n = st.byId(a)!.n, add = (s: number) => { const p = st.byId(a), d = st.LOG[k] || (st.LOG[k] = {}), v = d[a] || (d[a] = [0, 0]); if (!p) return; v[0] = Math.max(0, v[0] + s * n); v[1] = Math.max(0, v[1] + s); p.c = Math.max(0, p.c + s * n); if (!v[0]) delete d[a]; st.saveCount(p, k); if (view === 'days') render(true); };
+    add(1); undoAdd = () => add(-1); toast('+' + num(n), true);
+  },
   unadd: () => { undoAdd(); undoAdd = () => { }; $('toast').className = ''; },
   mon: a => { const d = new Date(+mon.slice(0, 4), +mon.slice(4) - 1 + +a, 1); mon = dayKey(d.getTime()).slice(0, 6); render(true); },
   tog: a => { const S = st.S as any; S[a] = a === 'dig' ? (digitsOn() ? 0 : 1) : S[a] ? 0 : 1; if (a === 'dig') setLang(S.lang, S.dig); if (a === 'vib' && S.vib) nat.buzz([30]); if (a === 'snd' && S.snd) snd.bell(); st.saveS(); render(true); },
   amb: a => { st.S.amb = a; st.saveS(); snd.setAmbient(a); render(true); },
+  bg: () => nat.background(),
   export: () => nat.saveFile('mala-' + dayKey(Date.now()) + '.json', st.exportAll()),
   import: () => ($('file') as HTMLInputElement).click(),
   undo: () => count(-1), dark: () => setDark(true)
@@ -340,7 +346,7 @@ document.addEventListener('keydown', e => {
 });
 window.addEventListener('hashchange', () => { $('dlg').style.display = 'none'; render(); });
 let rz = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = window.setTimeout(() => { unit(); if (!view) mala.resize(); }, 80); });
-window.addEventListener('storage', () => { st.load(); if (st.S.lang) setLang(st.S.lang, st.S.dig); shownFor = ''; if (view !== 'edit') render(true); });   // counted in another tab
+window.addEventListener('storage', ev => { if (ev.key && ev.key.indexOf('m.')) return; st.load(); if (st.S.lang) setLang(st.S.lang, st.S.dig); shownFor = ''; if (view !== 'edit') render(true); });   // counted in another tab
 function unit(): void { document.documentElement.style.setProperty('--u', Math.min($('app').clientWidth, $('app').clientHeight) / 100 + 'px'); }
 
 /* ---------- called by the shells ---------- */
@@ -348,13 +354,22 @@ const w = window as any;
 /** A hardware key while the app is open. */
 w.MalaKey = (d: number) => { count(d * (st.S.swap ? -1 : 1)); return true; };
 /** Beads counted while the phone was locked; true tells the shell it may forget them. */
-w.MalaJournal = (id: string, j: string) => { st.takeJournal(id, j); shownFor = ''; if (st.S.lang) render(true); return true; };
+w.MalaJournal = (id: string, j: string) => { keepFields(); st.takeJournal(id, j); shownFor = ''; if (st.S.lang) render(true); return true; };
 /** Android back button. Returns false when the app should close. */
-w.MalaBack = () => { if (dark) { setDark(false); return true; } if ($('dlg').style.display === 'block') { ACT.dno(''); return true; } if (location.hash && st.cur()) { history.back(); return true; } return false; };
+w.MalaBack = () => { if (dark) { setDark(false); return true; } if ($('dlg').style.display === 'block') { ACT.dno(''); return true; } if (location.hash) { history.back(); return true; } return false; };
 
 $('undo').innerHTML = IC.undo; $('pocket').innerHTML = IC.moon; $('edit').innerHTML = IC.edit;
 $('amb').onclick = () => { if (st.S.amb) ambLast = st.S.amb; else if (tr(st.cur()!).A) ambLast = 'rain'; ACT.amb(st.S.amb ? '' : ambLast); };
-st.load(); setLang(st.S.lang || guess((navigator as any).languages || [navigator.language || 'hi']), st.S.dig);
-sel = dayKey(Date.now()); mon = sel.slice(0, 6); unit(); render(); nat.ready();
-const nv: any = navigator; if (nv.storage && nv.storage.persist && st.P.length) nv.storage.persist();
+const nv: any = navigator; let shown = '';
+st.recover(() => {
+  st.load(); st.tidy(); setLang(st.S.lang || guess((navigator as any).languages || [navigator.language || 'hi']), st.S.dig);
+  if (st.S.amb) { ambLast = st.S.amb; st.S.amb = ''; st.saveS(); }             // a fresh start is silent; the icon must say so
+  nat.ambient(''); shown = sel = dayKey(Date.now()); mon = sel.slice(0, 6); unit(); render(); nat.ready();
+  if (nv.storage && nv.storage.persist && st.P.length) nv.storage.persist();
+});
+/** Back on screen: a new day may have begun, and browsers drop the "stay awake" lock whenever the page is hidden. */
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden || !st.S.lang) return; if (dark) setDark(true);
+  const k = dayKey(Date.now()); if (k !== shown) { shown = k; if (view !== 'edit') render(); else session(); }
+});
 if (nat.shell === 'web' && nv.serviceWorker && location.protocol === 'https:' || location.hostname === 'localhost' && nv.serviceWorker) nv.serviceWorker.register('sw.js');

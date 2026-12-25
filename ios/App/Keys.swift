@@ -16,7 +16,14 @@ final class Keys: NSObject {
     private var player: AVAudioPlayer?, playing = ""
     private(set) var on = false
 
-    func attach(to v: UIView) { v.addSubview(volumeView) }
+    func attach(to v: UIView) {
+        v.addSubview(volumeView)
+        // After a phone call the sound must start again, or iOS puts the locked app to sleep.
+        NotificationCenter.default.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { [weak self] n in
+            guard let s = self, let t = n.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt, t == AVAudioSession.InterruptionType.ended.rawValue else { return }
+            if s.on || s.player != nil { try? s.session.setActive(true) }; s.player?.play()
+        }
+    }
 
     func start() {
         guard !on else { return }; on = true

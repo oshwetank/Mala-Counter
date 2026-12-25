@@ -52,7 +52,7 @@ public class CountService extends Service {
     private MediaSession session; private AudioManager audio; private PowerManager.WakeLock wake;
     private AudioTrack silence; private MediaPlayer ambient; private String ambientName = "";
     private Handler timer; private volatile boolean watching; private volatile int base, seen; private volatile long readAt; private boolean listening;
-    private final Runnable idle = this::stopSelf;
+    private final Runnable idle = new Runnable() { @Override public void run() { if (MainActivity.visible) h.postDelayed(this, IDLE_MS); else stopSelf(); } };   // the sound stays while the mala is on screen
 
     private final BroadcastReceiver screen = new BroadcastReceiver() {
         @Override public void onReceive(Context c, Intent i) {
@@ -87,7 +87,7 @@ public class CountService extends Service {
     @Override public int onStartCommand(Intent i, int flags, int id) {
         String a = i == null ? "" : i.getAction();
         foreground();
-        if (PLUS.equals(a)) count(1); else if (MINUS.equals(a)) count(-1); else if (AMBIENT.equals(a)) ambient(MainActivity.ambient);
+        if (PLUS.equals(a)) count(1); else if (MINUS.equals(a)) count(-1); else if (AMBIENT.equals(a)) { ambient(MainActivity.ambient); if (ambient == null && MainActivity.visible) { stopSelf(); return START_NOT_STICKY; } }
         else if (OFF.equals(a) || (counter == null && ambient == null)) { stopSelf(); return START_NOT_STICKY; }
         // A slow phone may turn the screen off before this service exists and hears about it, so look as well as listen.
         if (ON.equals(a)) { if (!listening) wake.acquire(10_000); look.run(); for (long t : new long[]{400, 1200, 3000, 6000}) h.postDelayed(look, t); }
@@ -157,7 +157,7 @@ public class CountService extends Service {
     /* ---- the count survives anything: it is written on every press and handed to the page on return ---- */
     @SuppressLint("ApplySharedPref") static void save(Context c) {
         if (counter == null || counter.journal.length() == 0) return;
-        prefs(c).edit().putString("j", counter.id + "|" + counter.journal).commit();
+        prefs(c).edit().putString("j", counter.all()).commit();
     }
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences(PREF, MODE_PRIVATE); }
 
@@ -168,13 +168,17 @@ public class CountService extends Service {
         try { if (Build.VERSION.SDK_INT >= 26) v.vibrate(VibrationEffect.createWaveform(w, -1), a); else v.vibrate(w, -1, a); } catch (RuntimeException e) { /* no motor */ }
     }
 
-    private void ambient(String name) {
-        if (name.equals(ambientName)) return; ambientName = name;
+    /** A phone call or another player silences the tanpura; it comes back after a call. */
+    private final AudioManager.OnAudioFocusChangeListener focus = f -> { if (ambient == null) return; if (f == AudioManager.AUDIOFOCUS_GAIN) ambient.start(); else if (f == AudioManager.AUDIOFOCUS_LOSS || f == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) { if (ambient.isPlaying()) ambient.pause(); } };
+    @SuppressWarnings("deprecation") private boolean focus() { return audio.requestAudioFocus(focus, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED; }
+
+    @SuppressWarnings("deprecation") private void ambient(String name) {
+        if (name.equals(ambientName)) { if (ambient != null && !ambient.isPlaying() && focus()) ambient.start(); return; } ambientName = name;
         if (ambient != null) { ambient.release(); ambient = null; }
-        if (name.isEmpty()) return;
+        if (name.isEmpty()) { audio.abandonAudioFocus(focus); return; }
         try (AssetFileDescriptor f = getAssets().openFd("www/audio/" + name + ".mp3")) {
             ambient = new MediaPlayer(); ambient.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build());
-            ambient.setDataSource(f.getFileDescriptor(), f.getStartOffset(), f.getLength()); ambient.setLooping(true); ambient.setVolume(.5f, .5f); ambient.prepare(); ambient.start();
+            ambient.setDataSource(f.getFileDescriptor(), f.getStartOffset(), f.getLength()); ambient.setLooping(true); ambient.setVolume(.5f, .5f); ambient.setWakeMode(this, PowerManager.PARTIAL_WAKE_LOCK); ambient.prepare(); if (focus()) ambient.start();
         } catch (Exception e) { if (ambient != null) ambient.release(); ambient = null; ambientName = ""; }
     }
 

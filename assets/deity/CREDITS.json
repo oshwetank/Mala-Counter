@@ -675,6 +675,32 @@
   ],
   "tint": "#4b3e31"
  },
+ "sita": {
+  "title": "Rama and Sita enthroned with Lakshmana and Hanuman attending, from a Kalighat album (detail: Sita)",
+  "artist": "Eastern India, Bengal, Kolkata, Kalighat",
+  "date": "c. 1890",
+  "source_url": "https://clevelandart.org/art/2003.152",
+  "license": "CC0",
+  "why_pd": "Anonymous Kalighat painting c.1890, copyright expired; Cleveland Museum of Art image is CC0 (Open Access)",
+  "focus": [
+   0.37,
+   0.43
+  ],
+  "tint": "#57371f"
+ },
+ "sita-ram": {
+  "title": "Rama and Sita enthroned (recto), from a Kalighat album",
+  "artist": "Eastern India, Bengal, Kolkata, Kalighat",
+  "date": "c. 1890",
+  "source_url": "https://clevelandart.org/art/2003.134.a",
+  "license": "CC0",
+  "why_pd": "Anonymous Kalighat painting c.1890, copyright expired; Cleveland Museum of Art image is CC0 (Open Access)",
+  "focus": [
+   0.47,
+   0.29
+  ],
+  "tint": "#57461d"
+ },
  "surya": {
   "title": "Mandala of the Sun God Surya",
   "artist": "Kitaharasa",

@@ -10,6 +10,9 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci && npm run check && npm test && npm run build
+      - run: |
+          npm install -g playwright@1.63.0 && playwright install --with-deps --only-shell chromium
+          (npm run serve -- 8099 &) ; sleep 2; node scripts/crash_test.mjs && node scripts/stall_test.mjs
       - uses: actions/upload-artifact@v4
         with: { name: web, path: dist }
   android:
@@ -23,7 +26,9 @@ jobs:
         with: { distribution: temurin, java-version: 21 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: 8.14.3 }
-      - run: cd android && gradle testDebugUnitTest lintRelease assembleDebug assembleRelease
+      # The owner's permanent key, if the repository secrets hold one (docs/signing.md). Without it: a throw-away debug key, new on every run.
+      - run: sh scripts/ci-sign.sh gradle testDebugUnitTest lintRelease assembleDebug assembleRelease
+        env: { MALA_KEYSTORE_B64: '${{ secrets.MALA_KEYSTORE_B64 }}', MALA_KEYSTORE_PASS: '${{ secrets.MALA_KEYSTORE_PASS }}', MALA_KEY_ALIAS: '${{ secrets.MALA_KEY_ALIAS }}' }
       - uses: actions/upload-artifact@v4
         with: { name: apk, path: 'android/app/build/outputs/apk/**/*.apk' }
   locked-phone:
@@ -35,6 +40,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: apk, path: apk }
       - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      # The emulator program often dies on API 33 and 34 as soon as the app draws, so each further try uses another graphics path. (-gpu guest is no way out: these images refuse it.)
       # Emulator pinned: 37.3.10 crashes in its own graphics code. Another try happens only if the emulator program died, never for a wrong count.
       - uses: reactivecircus/android-emulator-runner@v2
         continue-on-error: true
@@ -42,11 +48,13 @@ jobs:
       - uses: reactivecircus/android-emulator-runner@v2
         if: hashFiles('emulator-died') != ''
         continue-on-error: true
-        with: { api-level: '${{ matrix.api }}', arch: x86_64, target: '${{ matrix.image }}', profile: pixel_4, ram-size: 3072M, disk-size: 4096M, emulator-build: 13701740, emulator-options: '-no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect', disable-animations: true, script: 'rm -f emulator-died; adb install -r apk/release/app-release.apk && python3 scripts/device/lock_test.py' }
+        with: { api-level: '${{ matrix.api }}', arch: x86_64, target: '${{ matrix.image }}', profile: pixel_4, ram-size: 3072M, disk-size: 4096M, emulator-build: 13701740, emulator-options: '-no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -feature -Vulkan', disable-animations: true, script: 'rm -f emulator-died; adb install -r apk/release/app-release.apk && python3 scripts/device/lock_test.py' }
       - uses: reactivecircus/android-emulator-runner@v2
         if: hashFiles('emulator-died') != '' && hashFiles('lock-passed') == ''
         continue-on-error: true
-        with: { api-level: '${{ matrix.api }}', arch: x86_64, target: '${{ matrix.image }}', profile: pixel_4, ram-size: 3072M, disk-size: 4096M, emulator-build: 13701740, emulator-options: '-no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect', disable-animations: true, script: 'rm -f emulator-died; adb install -r apk/release/app-release.apk && python3 scripts/device/lock_test.py' }
+        with: { api-level: '${{ matrix.api }}', arch: x86_64, target: '${{ matrix.image }}', profile: pixel_4, ram-size: 3072M, disk-size: 4096M, emulator-build: 13701740, emulator-options: '-no-window -no-audio -no-boot-anim -no-snapshot -gpu swangle_indirect', disable-animations: true, script: 'rm -f emulator-died; adb install -r apk/release/app-release.apk && python3 scripts/device/lock_test.py' }
+      - run: sudo dmesg | grep -iE 'segfault|general protection|trap|oom|killed process' | tail -20 || true
+        if: hashFiles('emulator-died') != ''
       - run: test -f lock-passed
       - uses: actions/upload-artifact@v4
         if: always()

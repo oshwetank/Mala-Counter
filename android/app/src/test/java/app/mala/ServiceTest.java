@@ -34,6 +34,11 @@ public class ServiceTest {
         up(); idle(); assertFalse(c.get().isListening());
         Shadows.shadowOf((android.os.PowerManager) app.getSystemService(Context.POWER_SERVICE)).turnScreenOn(false); Shadows.shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(2)); assertTrue(c.get().isListening());
     }
+    /** The tanpura used to fall silent after 20 minutes in the middle of a japa. */
+    @Test @Config(sdk = 34) public void longSittingKeepsTheServiceWhileVisible() {
+        up(); idle(); Shadows.shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMinutes(21)); assertFalse(Shadows.shadowOf(c.get()).isStoppedBySelf());
+        MainActivity.visible = false; Shadows.shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMinutes(21)); assertTrue(Shadows.shadowOf(c.get()).isStoppedBySelf());
+    }
     /** Presses made while the main thread was stuck are handled together; each must still count. */
     @Test @Config(sdk = 34) public void busyMainThreadLosesNothing() throws Exception {
         up(); audio.setStreamVolume(AudioManager.STREAM_MUSIC, 7, 0); app.sendBroadcast(new Intent(Intent.ACTION_SCREEN_OFF)); idle();
