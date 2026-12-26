@@ -12,12 +12,16 @@ for (const tr of T) for (const e of read(`data/deities/${tr.id}.json`)) {
   const o = { i: e.id, T: tr.id, s: e.sa, e: e.en, u: e.ur, a: e.alt || '', k: e.rank, g: e.group || '', c: e.color, b: e.malas || [], m: (e.mantras || []).filter(m => m.note !== 'diksha').map(m => [m.t, m.la || '', m.n || 108, m.lang || '', ...(m.phases ? [m.phases.map(p => ({ t: p.t, la: p.la || '', n: p.n }))] : [])]) };
   if (e.names && Object.keys(e.names).length) o.N = e.names; if (e.aniconic || tr.aniconic) o.A = 1; if (e.mean) o.mean = e.mean;
   for (const m of o.m) if (m[4] && m[4].reduce((a, p) => a + p.n, 0) !== m[2]) throw Error(e.id + ': phases do not add up');
+  const same = credits[e.id] && credits[e.id].same_as; if (same) { o.p = same; o.art = credits[same].focus || [.5, .3]; } else
   if (fs.existsSync(at('assets/deity', e.id + '.jpg'))) { const c = credits[e.id]; if (c && c.license && c.source_url && fs.existsSync(at('assets/deity/s', e.id + '.jpg'))) o.art = c.focus || [.5, .3]; else console.warn('left out, no licence record or thumbnail:', e.id); }
   E.push(o);
 }
 const trads = T.map(t => ({ i: t.id, s: t.sa, e: t.en, u: t.ur, N: t.names, y: t.symbol, c: t.color, w: t.terms.count, b: t.defaultMala, n: t.defaultBeads, ns: t.counts, rev: t.rounds === 'reverse' ? 1 : 0, ...(t.aniconic ? { A: 1 } : {}) }));
 const beads = read('data/malas.json').filter(b => MAT[b.id]).map(b => ({ i: b.id, s: b.sa, e: b.en, u: b.ur, N: b.names || {}, th: MAT[b.id].thread }));
 fs.writeFileSync(at('dist/data.js'), 'var __DATA__=' + JSON.stringify({ E, T: trads, B: beads }) + ';');
+// ---- who made each picture: [title, maker, licence, page, licence text, place]
+const cc = l => { const m = /^CC (BY(?:-SA)?) (\d\.\d)( \w\w)?$/.exec(l); return m ? `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/${m[3] ? m[3].trim().toLowerCase() + '/' : ''}` : /^CC0/.test(l) ? 'https://creativecommons.org/publicdomain/zero/1.0/' : ''; };
+fs.writeFileSync(at('dist/credits.js'), 'window.__CREDITS__=' + JSON.stringify(Object.fromEntries(E.filter(e => e.art).map(e => { const c = credits[e.p || e.i]; if (/^CC BY/.test(c.license) && !(c.artist && !/unknown/i.test(c.artist) && cc(c.license))) throw Error(e.i + ': this licence needs a name and a known licence text'); return [e.i, [c.title, c.artist || '', c.license, c.source_url, cc(c.license), ...(c.place ? [c.place] : [])]]; }))) + ';');
 // ---- script: TypeScript lowers to ES5 for the WebViews of 2015, esbuild bundles and minifies
 await build({ entryPoints: [at('web/src/main.ts')], bundle: true, minify: true, target: 'es5', charset: 'utf8', outfile: at('dist/app.js'), legalComments: 'none',
   plugins: [{ name: 'es5', setup(b) { b.onLoad({ filter: /\.ts$/ }, a => ({ loader: 'js', contents: ts.transpileModule(fs.readFileSync(a.path, 'utf8'), { compilerOptions: { target: 'ES5', module: 'ESNext' } }).outputText.replace('__VERSION__', read('package.json').version) })); } }] });
@@ -26,7 +30,7 @@ fs.writeFileSync(at('dist/index.html'), fs.readFileSync(at('web/index.html'), 'u
 // ---- pictures
 const cp = (a, b) => fs.existsSync(at(a)) && fs.cpSync(at(a), at(b), { recursive: true, filter: f => !/\.(json|md)$/.test(f) });
 cp('web/beads', 'dist/beads'); cp('web/fonts', 'dist/fonts'); cp('web/audio', 'dist/audio');
-for (const e of E) if (e.art) { cp(`assets/deity/${e.i}.jpg`, `dist/deity/${e.i}.jpg`); cp(`assets/deity/s/${e.i}.jpg`, `dist/deity/s/${e.i}.jpg`); }
+for (const e of E) if (e.art && !e.p) { cp(`assets/deity/${e.i}.jpg`, `dist/deity/${e.i}.jpg`); cp(`assets/deity/s/${e.i}.jpg`, `dist/deity/s/${e.i}.jpg`); }
 for (const f of ['icon-192.png', 'icon-512.png', 'manifest.webmanifest']) cp('web/' + f, 'dist/' + f);
 // ---- offline copy: everything is cached on first visit, except the large pictures, which are kept once seen
 const files = []; (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); fs.statSync(p).isDirectory() ? walk(p) : files.push(path.relative(dist, p)); } })(dist);

@@ -17,13 +17,13 @@ Multi-faith japa / tasbih / rosary counter. `README.md` = what it is and how to 
 - No runtime libraries, no ads, no login, no network permission. ES5 output; CSS for Chrome 37 / Safari 11 (old WebViews go blank on newer syntax).
 - Never lose a bead. Time presses when they are MADE (event clock, own thread), never when handled. `scripts/stall_test.mjs` guards this.
 - Islamic entries never show a picture. Mantras marked `diksha` are filtered out at build.
-- A picture ships only with a licence record in `assets/deity/CREDITS.json` and a thumbnail (`python3 scripts/thumbs.py`). Its file name must be an entity id.
+- A picture ships only with a licence record in `assets/deity/CREDITS.json` and a thumbnail (`python3 scripts/thumbs.py`). Its file name must be an entity id. CC BY needs a named maker, shown under Settings, "Picture credits". New pictures: show the owner first, then add. At most 32 KB each.
 - Customs carry a source and are called custom; no promises. Sikh: no lucky days, colours, directions. Islam: no recommended numbers without a hadith.
 - The counting rules live in three places that must agree: `web/src/engine.ts`, `Counter.java`, `Counter.swift`.
 - The repo is public: no names, e-mails or keys.
 
 ## Map
-- `web/src/main.ts` screens and input · `engine.ts` counting · `mala.ts` bead drawing · `store.ts` saving and backup · `native.ts` bridge to the shells · `i18n.ts` and `words.ts` 15 languages x 118 strings · `theme.ts` colours per faith · `icons.ts` icons, ornaments, logo · `plan.ts` vows · `guide.ts` direction and customs (facts: `data/practice.json`).
+- `web/src/main.ts` screens and input · `engine.ts` counting · `mala.ts` bead drawing · `store.ts` saving and backup · `native.ts` bridge to the shells · `i18n.ts` and `words.ts` 15 languages x 120 strings · `theme.ts` colours per faith · `icons.ts` icons, ornaments, logo · `plan.ts` vows · `guide.ts` direction and customs (facts: `data/practice.json`).
 - Calendar: `sky.ts` Sun and Moon · `cal.ts` dates of each faith · `days.ts` festivals and the hour that decides each · `names.ts` names. Tests compare with `test/panchang-fixtures.json` (printed almanacs).
 - Flow: lang > path > who > how > today; then four tabs (today, explore, cal, journey), `edit`, `set`, and `japa` for counting.
 - Ordered prayers (tasbih 33/33/34, rosary) are `mantras[i].phases`; a practice stores `ph` = i+1.
@@ -32,21 +32,21 @@ Multi-faith japa / tasbih / rosary counter. `README.md` = what it is and how to 
 - `ios/App/Keys.swift` volume keys; `Keys.countWhenLocked` switches the locked part off if App Review objects.
 - `scripts/`: `build.mjs`, `bake-beads.mjs [ids]` (renders beads from `bead.glsl`), `device/lock_test.py`, `icons.mjs` (all icon files from the mark in `icons.ts`), `dev/shots.mjs` (screenshots), `dev/ci-phones.sh <run>` (phone results), `dev/artifact-page.sh` (private preview page).
 
-## State, 25 Dec 2026 (version 0.3.1: the rebuild, and a lost locked press fixed)
+## State, 26 Dec 2026 (version 0.3.2: photos of temples and murtis, picture credits)
 | Part | State |
 |---|---|
 | Web | Works. Seen in current Chromium and in real Chromium 38 (2014) |
 | Android, emulators | 0.3.0 passed the whole locked test on API 29, 31, 33, 34 (two images), 35, 36: 14 presses, deep sleep off the charger with the volume at 0 and at full, page and app killed, a mala completed in the dark with its long buzz |
 | Real phones | The owner reported that 0.2.0 did not count while locked; model and maker unknown. 0.3.0 was changed for this but is NOT tested on a real phone. Settings has a locked test that shows the facts of the phone: ask for that screenshot |
 | iPhone | 0.3.0 builds and opens in the simulator. Locked counting NOT tested; needs a Mac, a device and an Apple Developer account |
-| Data | 411 entries, 106 pictures, 25 beads |
+| Data | 411 entries, 249 pictures for 258 entries, 25 beads. The web build is 14 MB, half of it pictures; 7 MB before 0.3.2 |
 
 CI runs on every push (`[skip ci]` in the message skips it; a new push cancels a running one). On API 33 and 34 the emulator program often dies ("EMULATOR DIED") and the job passes on a later try; a red mark there may be that, so read the log. A wrong count is never retried.
 
 ## Open work
 1. Owner's real-phone result with 0.3.0: the locked test in the settings. If a maker freezes the app, the row "allow in background" opens that maker's page; pocket mode (moon button) works on every phone.
 2. Signing: every CI build has a different debug key, so a new APK will not install over an old one, and uninstalling erases counts (save a backup first). CI is ready for one permanent key (`scripts/ci-sign.sh`); the owner must make it and add the repository secrets: `docs/signing.md`.
-3. Pictures: about 300 entries still show a lettered tile. What was searched, leads and doubts are in `docs/research/art.md`. Owner has been asked about Durga (four arms); no answer yet. Owner's decisions: Hanuman without blood (done); chhinnamasta with the severed head (done), without the couple below her. Left out: yamuna (stone too worn).
+3. Pictures: the owner wants photos from famous temples, for every deity. The first round is in the app (0.3.2). Second round, waiting for the owner's choice: 15 pictures turned down, five held back for rights or damage, and the gaps; the list with reasons is in `docs/research/art.md`. Until then the old picture or the lettered tile stays. Islamic entries and Sikh aniconic ones never get one. Chhinnamasta is shown as in her temple.
 4. Native readers must check names, translations and mantras, Urdu first; a scholar of each faith should check `docs/research/practice.md`. Nepali readers get the lunar date but not Bikram Sambat day numbers (no simple rule). 93 lesser-known Hindu mantras have no source (`docs/research/hindu.md`).
 5. Public web address: not chosen. GitHub Pages or any host can serve `dist/`; ask the owner first.
 6. Stores: Play developer account and declaration of the media-playback service; Apple review risk in `docs/research/platform.md`.

@@ -50,7 +50,12 @@ public class MainActivity extends Activity {
                 if (v != web) return true; web = null; loaded = false; android.view.ViewGroup g = (android.view.ViewGroup) v.getParent(); if (g != null) g.removeView(v); v.destroy();
                 if (visible) recreate(); return true;                          // otherwise onResume builds a new page
             }
-            @Override public boolean shouldOverrideUrlLoading(WebView v, String u) { return !HOST.equals(Uri.parse(u).getHost()); }
+            @Override public boolean shouldOverrideUrlLoading(WebView v, String u) {
+                Uri x = Uri.parse(u); if (HOST.equals(x.getHost())) return false;
+                // the source of a picture opens in the phone's own browser; this app has no network permission
+                if ("https".equals(x.getScheme())) try { startActivity(new Intent(Intent.ACTION_VIEW, x)); } catch (RuntimeException e) { /* no browser */ }
+                return true;
+            }
         });
         web.setWebChromeClient(new WebChromeClient() {
             @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
