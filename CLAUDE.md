@@ -66,6 +66,7 @@ CI runs on every push (`[skip ci]` in the message skips it; a new push cancels a
 - The screen may go off before the service exists (seen on Android 16), so the service also checks for itself.
 - `adb emu event` key presses never reached the phone; the test writes to the kernel input device as root.
 - The WebView of the Android 12 emulator image (91) shows the page but gives screen readers an empty tree from the third welcome page on; the phone test then touches known places. Not understood; newer WebViews (109 and later) are fine.
+- On the Android 10 and 12 images the phone test touches the locked-test row at a fixed place (`SPOT` in `lock_test.py`): a new row in the settings moves it, and the test then opens the wrong thing and reads as a wrong count.
 - A freshly started page shows nothing to the first `uiautomator` look: look again before calling a screen empty.
 - `-gpu guest` does nothing on the API 33 image (it falls back to swiftshader). Each CI retry uses another graphics path instead.
 - Emulator 37.3.10 crashes often, so CI pins build 13701740. Cloud sessions have no KVM: emulators there are too slow, use CI.

@@ -19,7 +19,7 @@ def shell(c): return sh('shell', c)
 def screen(): return shell('rm -f /sdcard/u.xml; uiautomator dump /sdcard/u.xml; cat /sdcard/u.xml')
 def blank(x): return len(re.findall(r'(?:text|content-desc)="([^"]+)"', x)) <= 1
 # The WebView of the Android 12 image (91) shows its page but gives uiautomator an empty tree after a few pages; the one of Android 10 (74) names a row but gives its place from before the scroll. Only then these places are touched, as parts of width and height, and the count is read from the phone's storage.
-SPOT = {'शिव': (.5, .26), 'आरंभ': (.5, .755), '/ 108': (.5, .617), 'सेटिंग': (.893, .07), 'लॉक में': (.4, .484)}
+SPOT = {'शिव': (.5, .26), 'आरंभ': (.5, .755), '/ 108': (.5, .617), 'सेटिंग': (.893, .07), 'लॉक में': (.4, .409)}   # the last one moves when a row is added to the settings below it: measure it on shot-scrolled.png
 def find(text, tries=20):
     """The smallest thing on screen that says `text`, once it has stood still for two looks: right after a change a page reports old places."""
     last = None
