@@ -1,4 +1,32 @@
 {
+ "adi-lakshmi": {
+  "title": "NarayanaTirumala18",
+  "artist": "Rajasekhar1961",
+  "date": "1899-11-30",
+  "source_url": "https://commons.wikimedia.org/wiki/File:NarayanaTirumala18.JPG",
+  "license": "CC BY-SA 4.0",
+  "place": "Narayana Tirumala temple",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#4d433e"
+ },
+ "adi-shankaracharya": {
+  "title": "AdiShankara1",
+  "artist": "User:Sarvagnya",
+  "date": "",
+  "source_url": "https://commons.wikimedia.org/wiki/File:AdiShankara1.jpg",
+  "license": "CC BY 2.5",
+  "place": "Temple in Mysuru",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#463533"
+ },
  "agni": {
   "title": "Agni, God of Fire",
   "artist": "India, Uttar Pradesh",
@@ -11,6 +39,34 @@
    0.38
   ],
   "tint": "#574939"
+ },
+ "ajitanatha": {
+  "title": "Ajit nath Bhagwan",
+  "artist": "Incridible.jainism",
+  "date": "6 January 2025 (according to Exif data)",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Ajit_nath_Bhagwan.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Ajitanatha",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "tint": "#251e1e"
+ },
+ "akhilandeshwari": {
+  "title": "Jambukeswarar Temple, Thiruvanaikaval (also Thiruvanaikal, Jambukeswaram) is a famous Shiva temple in Tiruchirapalli (Trichy) district, in the state of Tamil Nadu, India",
+  "artist": "SpeakingArch",
+  "date": "2026-09-30",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Jambukeswarar_Temple,_Thiruvanaikaval_(also_Thiruvanaikal,_Jambukeswaram)_is_a_famous_Shiva_temple_in_Tiruchirapalli_(Trichy)_district,_in_the_state_of_Tamil_Nadu,_India.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Jambukeswarar temple, Thiruvanaikaval",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#50514c"
  },
  "ambika": {
   "title": "Ambika from Ravi Varma press",
@@ -25,6 +81,20 @@
   ],
   "tint": "#574c1a"
  },
+ "ambika-jain": {
+  "title": "Kuldevi Sri Ambika Devi, Santhu",
+  "artist": "Shanammumbai",
+  "date": "2005-10-03",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Kuldevi_Sri_Ambika_Devi,_Santhu.JPG",
+  "license": "CC BY-SA 3.0",
+  "place": "Ambika Devi, Santhu, Rajasthan",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.42
+  ],
+  "tint": "#645138"
+ },
  "amitabha": {
   "title": "Seated Amitabha with Attendants",
   "artist": "India, Western Himalayas, Lahul and Spiti, Tabo Monastery",
@@ -38,18 +108,75 @@
   ],
   "tint": "#572d1a"
  },
- "annapurna": {
-  "title": "Annapurna and Shiva",
-  "artist": "Eastern India, Bengal, Kolkata, Kalighat",
-  "date": "c. 1890",
-  "source_url": "https://clevelandart.org/art/2003.162",
-  "license": "CC0",
-  "why_pd": "Anonymous Kalighat painting c.1890, copyright expired; Cleveland Museum of Art image is CC0 (Open Access)",
+ "anantanatha": {
+  "title": "श्री अनंतनाथ भगवान",
+  "artist": "Kjain.askn15",
+  "date": "2023-05-25",
+  "source_url": "https://commons.wikimedia.org/wiki/File:%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80_%E0%A4%85%E0%A4%A8%E0%A4%82%E0%A4%A4%E0%A4%A8%E0%A4%BE%E0%A4%A5_%E0%A4%AD%E0%A4%97%E0%A4%B5%E0%A4%BE%E0%A4%A8.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Anantanatha",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
   "focus": [
-   0.3,
-   0.29
+   0.5,
+   0.4
   ],
-  "tint": "#572827"
+  "tint": "#040102"
+ },
+ "andal": {
+  "title": "Aandaal alangaram",
+  "artist": "Harizen20",
+  "date": "2016-04-02",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Aandaal_alangaram.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Andal in festival dress",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#39342e"
+ },
+ "angalamman": {
+  "title": "Om angalaparameshwari amman",
+  "artist": "Advcravikumar",
+  "date": "2013-02-15",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Om_angalaparameshwari_amman.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Angala Parameshwari Amman",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "tint": "#736a58"
+ },
+ "annapurna": {
+  "title": "Annapurnadevi, Narisingapadu - 01",
+  "artist": "యర్రా రామారావు",
+  "date": "2019-12-08 12:29:14",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Annapurnadevi,_Narisingapadu_-_01.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Kashi Vishweshwara temple, Narisingapadu, Andhra Pradesh",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "tint": "#2e2b25"
+ },
+ "aranatha": {
+  "title": "श्री अरहनाथ तीर्थंकर",
+  "artist": "Kjain.askn15",
+  "date": "9 December 2024 (according to Exif data)",
+  "source_url": "https://commons.wikimedia.org/wiki/File:%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80_%E0%A4%85%E0%A4%B0%E0%A4%B9%E0%A4%A8%E0%A4%BE%E0%A4%A5_%E0%A4%A4%E0%A5%80%E0%A4%B0%E0%A5%8D%E0%A4%A5%E0%A4%82%E0%A4%95%E0%A4%B0.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Aranatha",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "tint": "#635449"
  },
  "ardhanarishvara": {
   "title": "The Half-Male, Half-Female Form of Shiva (Shiva Ardhanarishvara) [Bronze]",
@@ -63,6 +190,20 @@
    0.27
   ],
   "tint": "#574d38"
+ },
+ "ashapura": {
+  "title": "Ashapura Mata Tempe, Matano Madh, Kachchh",
+  "artist": "Raman Patel",
+  "date": "2011-12-14",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Ashapura_Mata_Tempe,_Matano_Madh,_Kachchh.jpg",
+  "license": "CC BY 3.0",
+  "place": "Ashapura temple, Mata no Madh, Kutch",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#27485e"
  },
  "avalokiteshvara": {
   "title": "Eleven-Headed, Thousand-Armed Bodhisattva of Compassion (Avalokiteshvara)",
@@ -103,18 +244,61 @@
   ],
   "tint": "#575439"
  },
- "bagalamukhi": {
-  "title": "Bagalamukhi, the eighth Mahavidya, from a Dashamahavidya series",
-  "artist": "Northwestern India, Rajasthan, Rajput Kingdom of Sirohi; or Northern Deccan, Aurangabad",
-  "date": "c. 1725",
-  "source_url": "https://clevelandart.org/art/2018.200",
-  "license": "CC0",
-  "why_pd": "Work centuries old; Cleveland Museum of Art releases both work and photograph as CC0 (Open Access)",
+ "baba-balak-nath": {
+  "title": "Sidh Bawa Balak Nath Ji",
+  "artist": "9 nishant kumar",
+  "date": "2018-04-20",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Sidh_Bawa_Balak_Nath_Ji.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Balak Nath temple, Prem Nagar",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
   "focus": [
    0.5,
-   0.33
+   0.4
   ],
-  "tint": "#574938"
+  "tint": "#420d06"
+ },
+ "badrinath": {
+  "title": "Badrinath Morning",
+  "artist": "Raji.srinivas at English Wikipedia",
+  "date": "27 September 2009 (original upload date)",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Badrinath_Morning.JPG",
+  "license": "Public domain",
+  "place": "Badrinath temple, Uttarakhand",
+  "why_pd": "Named public domain by the source",
+  "focus": [
+   0.5,
+   0.36
+  ],
+  "tint": "#4f4e43"
+ },
+ "bagalamukhi": {
+  "title": "Bagalamukhi Bhawan , Temple",
+  "artist": "BagalamukhiChoudwar",
+  "date": "2026-08-14 19:12:09",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Bagalamukhi_Bhawan_,_Temple.jpg",
+  "license": "CC BY 4.0",
+  "place": "Bagalamukhi Bhawan",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#384334"
+ },
+ "bal-gopal": {
+  "title": "लड्डू गोपाल",
+  "artist": "आर्या जोशी",
+  "date": "11 June 2026 (according to Exif data)",
+  "source_url": "https://commons.wikimedia.org/wiki/File:%E0%A4%B2%E0%A4%A1%E0%A5%8D%E0%A4%A1%E0%A5%82_%E0%A4%97%E0%A5%8B%E0%A4%AA%E0%A4%BE%E0%A4%B2.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Laddu Gopal, puja in Adhik Maas",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#4b351a"
  },
  "balarama": {
   "title": "Standing Balarama",
@@ -129,6 +313,48 @@
   ],
   "tint": "#574b39"
  },
+ "bamleshwari": {
+  "title": "Maa bamleshwari",
+  "artist": "Amitkumar1706",
+  "date": "2013-01-24",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Maa_bamleshwari.jpg",
+  "license": "CC BY-SA 3.0",
+  "place": "Bamleshwari temple, Dongargarh",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#423623"
+ },
+ "banashankari": {
+  "title": "Banashankari 2",
+  "artist": "Jaisuvyas",
+  "date": "2017-09-08 11:58:32",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Banashankari_2.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Banashankari temple, Badami",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#53594d"
+ },
+ "banke-bihari": {
+  "title": "Banke Bihari Vrindavan",
+  "artist": "Kridha20",
+  "date": "2023-06-15 10:25:13",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Banke_Bihari_Vrindavan.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Banke Bihari, Vrindavan",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#40352a"
+ },
  "bhadrakali": {
   "title": "Standing figure of Bhadrakali; bronze; Tiruppalatturai (plate CVI)",
   "artist": "T. A. Gopinatha Rao (d. 1919), Elements of Hindu Iconography, vol. I part 2, Law Printing House, Madras",
@@ -141,6 +367,20 @@
    0.31
   ],
   "tint": "#515739"
+ },
+ "bhimashankar": {
+  "title": "Temple kalash",
+  "artist": "Mechatron00",
+  "date": "2014-01-01 02:59:40",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Temple_kalash.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Bhimashankar temple, Maharashtra",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#172c2e"
  },
  "bhuvaneshwari": {
   "title": "Bhuvanesvari (left half of Bhuvanesvari and Bagala)",
@@ -155,6 +395,20 @@
   ],
   "tint": "#534d34"
  },
+ "biraja": {
+  "title": "Biraja khetra",
+  "artist": "Zabir786",
+  "date": "2023-02-10 20:48:33",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Biraja_khetra.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Biraja temple, Jajpur",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#395969"
+ },
  "brahma": {
   "title": "Brahma",
   "artist": "Eastern India, Bengal, Kolkata, Kalighat",
@@ -167,6 +421,20 @@
    0.31
   ],
   "tint": "#573731"
+ },
+ "brahmacharini": {
+  "title": "Brahmacharini",
+  "artist": "Adamina; derivative work: Redtigerxyz",
+  "date": "2011-07-31 05:13",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Brahmacharini.jpg",
+  "license": "CC BY 2.0",
+  "place": "Metal relief, Jaipur",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.41
+  ],
+  "tint": "#736553"
  },
  "brihaspati": {
   "title": "Broopasputy (Brihaspati, Jupiter), plate 20 (E. A. Rodrigues, The Complete Hindoo Pantheon)",
@@ -207,6 +475,34 @@
   ],
   "tint": "#572d24"
  },
+ "chakreshvari": {
+  "title": "Dadabari, Mehrauli - Chakreshwari Devi",
+  "artist": "Pratyk321",
+  "date": "2019-09-07 11:18:36",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Dadabari,_Mehrauli_-_Chakreshwari_Devi.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Dadabari, Mehrauli, Delhi",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#5f5c58"
+ },
+ "chamundeshwari": {
+  "title": "Chamundeshwari Devi Temple-Dr. Murali Mohan Gurram (23)",
+  "artist": "Dr Murali Mohan Gurram",
+  "date": "2023-02-06 17:29:58",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Chamundeshwari_Devi_Temple-Dr._Murali_Mohan_Gurram_(23).jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Chamundi Hill, Mysuru",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "tint": "#29495e"
+ },
  "chandra": {
   "title": "Mandala of Chandra, God of the Moon",
   "artist": "Nepal, Kathmandu Valley",
@@ -219,6 +515,20 @@
    0.2
   ],
   "tint": "#572a1a"
+ },
+ "chandraghanta": {
+  "title": "Chandraghanta Sanghasri 2010 Arnab Dutta",
+  "artist": "Jonoikobangali",
+  "date": "",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Chandraghanta_Sanghasri_2010_Arnab_Dutta.JPG",
+  "license": "CC BY-SA 3.0",
+  "place": "Durga Puja, Kalighat, Kolkata, 2010",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.41
+  ],
+  "tint": "#211915"
  },
  "chandraprabha": {
   "title": "Jaina Tirthankara Chandraprabha Standing in Meditation (Kayotsarga)",
@@ -234,17 +544,32 @@
   "tint": "#574939"
  },
  "chhinnamasta": {
-  "title": "Hindu deities: Shiva, Chhinnamasta, Kamadeva and Rati (detail: Chhinnamasta)",
-  "artist": "Anonymous Indian artist",
-  "date": "1800s",
-  "source_url": "https://wellcomecollection.org/works/w46aj5h6",
-  "license": "Public domain",
-  "why_pd": "Anonymous painting of the 1800s, copyright long expired; Wellcome Collection marks the image Public Domain Mark",
+  "title": "Statue of chinnamasta Bhagwati (1)",
+  "artist": "Bijay chaurasia",
+  "date": "2015-09-26 09:08:57",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Statue_of_chinnamasta_Bhagwati_(1).JPG",
+  "license": "CC BY-SA 4.0",
+  "place": "Chhinnamasta Bhagwati, Saptari, Nepal",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
   "focus": [
-   0.6,
-   0.6
+   0.5,
+   0.45
   ],
-  "tint": "#5c3c24"
+  "tint": "#241813"
+ },
+ "chintpurni": {
+  "title": "Jai Mata Di...Maa Chintpurni's Durbar as seen from the ancient havan kund on left",
+  "artist": "Gopal Aggarwal from India",
+  "date": "2009-10-27 18:17",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Jai_Mata_Di...Maa_Chintpurni%27s_Durbar_as_seen_from_the_ancient_havan_kund_on_left.jpg",
+  "license": "CC BY 2.0",
+  "place": "Durbar of Chintpurni temple, Himachal",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.39
+  ],
+  "tint": "#44321d"
  },
  "chitragupta": {
   "title": "Chandragupta (?) (inscribed Chethragooptha = Chitragupta)",
@@ -272,18 +597,103 @@
   ],
   "tint": "#573939"
  },
- "dattatreya": {
-  "title": "Raja Ravi Varma - Dattatreya",
-  "artist": "Raja Ravi Varma",
-  "date": "c. 1910",
-  "source_url": "https://commons.wikimedia.org/wiki/File%3ARaja_Ravi_Varma_-_Dattatreya.jpg",
-  "license": "Public domain",
-  "why_pd": "Ravi Varma Press lithograph, published c.1910 (US: before 1931; India: publication+60 / Ravi Varma d.1906)",
+ "danteshwari": {
+  "title": "0011122 Dantewada Danteswari Mata Mandir Chattisgarh 038",
+  "artist": "Ms Sarah Welch",
+  "date": "2022-01-11 13:51:38",
+  "source_url": "https://commons.wikimedia.org/wiki/File:0011122_Dantewada_Danteswari_Mata_Mandir_Chattisgarh_038.jpg",
+  "license": "CC0",
+  "place": "Danteshwari temple, Dantewada",
+  "why_pd": "CC0: released by the maker",
   "focus": [
-   0.58,
-   0.28
+   0.5,
+   0.4
   ],
-  "tint": "#574927"
+  "tint": "#254d4b"
+ },
+ "dattatreya": {
+  "title": "Gurudev datta murti",
+  "artist": "Wind Hashira",
+  "date": "2022-03-05 19:48:38",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Gurudev_datta_murti.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Datta murti",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.43
+  ],
+  "tint": "#58422a"
+ },
+ "dhairya-lakshmi": {
+  "title": "NarayanaTirumala19",
+  "artist": "Rajasekhar1961",
+  "date": "1899-11-30",
+  "source_url": "https://commons.wikimedia.org/wiki/File:NarayanaTirumala19.JPG",
+  "license": "CC BY-SA 4.0",
+  "place": "Narayana Tirumala temple",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#46403a"
+ },
+ "dhana-lakshmi": {
+  "title": "NarayanaTirumala25",
+  "artist": "Rajasekhar1961",
+  "date": "1899-11-30",
+  "source_url": "https://commons.wikimedia.org/wiki/File:NarayanaTirumala25.JPG",
+  "license": "CC BY-SA 4.0",
+  "place": "Narayana Tirumala temple",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#534538"
+ },
+ "dhanvantari": {
+  "title": "Dhanwantari Bhagwan",
+  "artist": "Dhanwantari4u",
+  "date": "2017-09-25",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Dhanwantari_Bhagwan.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Dhanvantari temple, Ayurved Sankul, Anand",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "tint": "#3e3416"
+ },
+ "dhanya-lakshmi": {
+  "title": "NarayanaTirumala24",
+  "artist": "Rajasekhar1961",
+  "date": "1899-11-30",
+  "source_url": "https://commons.wikimedia.org/wiki/File:NarayanaTirumala24.JPG",
+  "license": "CC BY-SA 4.0",
+  "place": "Narayana Tirumala temple",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#4f453e"
+ },
+ "dharmanatha": {
+  "title": "Dharmnath Prabhu Jayanagar Bangalore",
+  "artist": "TrueIndian09",
+  "date": "2023-04-03",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Dharmnath_Prabhu_Jayanagar_Bangalore.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Jayanagar, Bengaluru",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#5d4a38"
  },
  "dhumavati": {
   "title": "Goddess Dhumavati",
@@ -298,6 +708,34 @@
   ],
   "tint": "#574e38"
  },
+ "divine-mercy": {
+  "title": "Kazimirowski Eugeniusz, Divine Mercy, 1934",
+  "artist": "Eugeniusz Kazimirowski",
+  "date": "1934",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Kazimirowski_Eugeniusz,_Divine_Mercy,_1934.jpg",
+  "license": "Public domain",
+  "place": "The first painting (Kazimirowski, 1934), Vilnius",
+  "why_pd": "Named public domain by the source",
+  "focus": [
+   0.5,
+   0.21
+  ],
+  "tint": "#050c11"
+ },
+ "dnyaneshwar": {
+  "title": "Mauli",
+  "artist": "User:Swapniladitya",
+  "date": "4 July 2013 (according to Exif data)",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Mauli.jpg",
+  "license": "CC BY-SA 3.0",
+  "place": "Samadhi, Alandi",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#2e2513"
+ },
  "durga": {
   "title": "Durga by Raja Ravi Varma",
   "artist": "Raja Ravi Varma",
@@ -310,6 +748,34 @@
    0.16
   ],
   "tint": "#573127"
+ },
+ "dwarkadhish": {
+  "title": "Dwarakadhish Temple, 2011",
+  "artist": "Babujid",
+  "date": "2011-10-04 14:44:14",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Dwarakadhish_Temple,_2011.jpg",
+  "license": "CC BY-SA 3.0",
+  "place": "Dwarkadhish temple, Dwarka",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#4b3d33"
+ },
+ "ekvira": {
+  "title": "Ekvira Devi Temple, Lonavala",
+  "artist": "Udaykumar PR",
+  "date": "Taken on 2 November 2012",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Ekvira_Devi_Temple,_Lonavala.jpg",
+  "license": "CC BY 3.0",
+  "place": "Ekvira temple, Karla, Lonavala",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "tint": "#504a36"
  },
  "gaja-lakshmi": {
   "title": "Gajalakshmi with elephants",
@@ -324,18 +790,33 @@
   ],
   "tint": "#573725"
  },
- "ganesha": {
-  "title": "Riddhi-Siddhi Ganapati",
-  "artist": "Ravi Varma Press, Karla-Lonavala",
-  "date": "ca. 1900-15",
-  "source_url": "https://www.metmuseum.org/art/collection/search/849524",
-  "license": "CC0",
-  "why_pd": "19th/early 20th-century print, published over 60 years ago (India) and before 1931 (US); Metropolitan Museum of Art image is CC0 (Open Access, isPublicDomain)",
+ "gajanan-maharaj": {
+  "title": "Gajanan Maharaj monument",
+  "artist": "Dhanu Krishna",
+  "date": "2014-12-13 15:41:54",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Gajanan_Maharaj_monument.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Gajanan Maharaj monument",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
   "focus": [
    0.5,
-   0.41
+   0.4
   ],
-  "tint": "#57231a"
+  "tint": "#4f4e4b"
+ },
+ "ganesha": {
+  "title": "Ganesh idol in Dagdusheth Halwai Ganapati Temple, Pune",
+  "artist": "Siddheshnampurkar",
+  "date": "2012-10-07 14:04:04",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Ganesh_idol_in_Dagdusheth_Halwai_Ganapati_Temple,_Pune.jpg",
+  "license": "CC BY-SA 3.0",
+  "place": "Dagdusheth Halwai Ganapati temple, Pune",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "tint": "#342a1d"
  },
  "ganga": {
   "title": "River Goddess Ganga on Her Croccodile Mount (Makara)",
@@ -376,6 +857,62 @@
   ],
   "tint": "#415739"
  },
+ "ghantakarna": {
+  "title": "GhantakarnMahvir-RavindraJain",
+  "artist": "Ravi1121",
+  "date": "2009-10-23",
+  "source_url": "https://commons.wikimedia.org/wiki/File:GhantakarnMahvir-RavindraJain.JPG",
+  "license": "CC BY 3.0",
+  "place": "Mahudi, Gujarat",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#6c5249"
+ },
+ "glory-be": {
+  "title": "Max Fürst Dreieinigkeit mit Krone",
+  "artist": "Max Fürst",
+  "date": "between 1860 and 1917 date QS:P571,+1500",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Max_F%C3%BCrst_Dreieinigkeit_mit_Krone.jpg",
+  "license": "Public domain",
+  "place": "Holy Trinity, Max Fuerst",
+  "why_pd": "Named public domain by the source",
+  "focus": [
+   0.5,
+   0.41
+  ],
+  "tint": "#4e3e29"
+ },
+ "gogaji": {
+  "title": "Jaharveer baba idol at Dadrewa Gogaji",
+  "artist": "Ishant9",
+  "date": "20 June 2026 (according to Exif data)",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Jaharveer_baba_idol_at_Dadrewa_Gogaji.jpg",
+  "license": "CC BY 3.0",
+  "place": "Gogaji, Dadrewa, Rajasthan",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "tint": "#1e1e15"
+ },
+ "gorakhnath": {
+  "title": "Guru Gorakhnath at Gorakshtila Gogamedi dham",
+  "artist": "Gogajikabhakt",
+  "date": "2026-09-08 16:57:17",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Guru_Gorakhnath_at_Gorakshtila_Gogamedi_dham.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Gorakshtila, Gogamedi",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#151a1c"
+ },
  "green-tara": {
   "title": "Green Tara",
   "artist": "Central Tibet",
@@ -388,6 +925,34 @@
    0.36
   ],
   "tint": "#571d1a"
+ },
+ "grishneshwar": {
+  "title": "Grishneshwar Temple",
+  "artist": "sowrirajan s from Chennai, india",
+  "date": "2008-04-26 07:42",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Grishneshwar_Temple.jpg",
+  "license": "CC BY 2.0",
+  "place": "Grishneshwar temple, Ellora",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#32454d"
+ },
+ "guruvayurappan": {
+  "title": "009392022 Guruvayur temple, Kerala 037",
+  "artist": "Ms Sarah Welch",
+  "date": "2022-09-30",
+  "source_url": "https://commons.wikimedia.org/wiki/File:009392022_Guruvayur_temple,_Kerala_037.jpg",
+  "license": "CC0",
+  "place": "Guruvayur temple, Kerala",
+  "why_pd": "CC0: released by the maker",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#0f5334"
  },
  "hanuman": {
   "title": "Mahavir Hanuman (Hanuman fetches the herb-bearing mountain)",
@@ -415,6 +980,20 @@
   ],
   "tint": "#573948"
  },
+ "hinglaj": {
+  "title": "Mata mandir Hinglaj",
+  "artist": "Tayyab Malikk",
+  "date": "2017-09-19",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Mata_mandir_Hinglaj.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Hinglaj Mata temple, Balochistan",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "tint": "#4c4639"
+ },
  "holy-rosary": {
   "title": "Virgin of the Rosary with Dominican Saints and Donor",
   "artist": "Unknown painter",
@@ -441,6 +1020,20 @@
   ],
   "tint": "#395754"
  },
+ "infant-jesus": {
+  "title": "Child Jesus of Prague (original statue) (crop)",
+  "artist": "Fotobanka ČTK, René Fluger;",
+  "date": "2012-07-27",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Child_Jesus_of_Prague_(original_statue)_(crop).jpg",
+  "license": "CC BY-SA 3.0",
+  "place": "The original statue, Prague",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#0f0803"
+ },
  "jagaddhatri": {
   "title": "Goddess Jagadhatri",
   "artist": "West Bengal, Calcutta",
@@ -455,17 +1048,46 @@
   "tint": "#564638"
  },
  "jagannath": {
-  "title": "Jagannath, Subhadra and Balarama in an Arch",
-  "artist": "Southern India, Andhra Pradesh, possibly Tirupati",
-  "date": "1700s",
-  "source_url": "https://clevelandart.org/art/1973.102.b",
-  "license": "CC0",
-  "why_pd": "Work centuries old; Cleveland Museum of Art releases both work and photograph as CC0 (Open Access)",
+  "title": "Suna Besha Edited Image",
+  "artist": "Satya Narayan Baral",
+  "date": "2025-01-16",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Suna_Besha_Edited_Image.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Suna Besha (gold dress)",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.61,
+   0.45
+  ],
+  "tint": "#010101"
+ },
+ "jalaram": {
+  "title": "Jalaram Bapa Idol",
+  "artist": "Jethwarp",
+  "date": "2007-11-18",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Jalaram_Bapa_Idol.JPG",
+  "license": "CC BY 3.0",
+  "place": "Jalaram Bapa murti",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
   "focus": [
    0.5,
-   0.5
+   0.4
   ],
-  "tint": "#574638"
+  "tint": "#3b342f"
+ },
+ "jeen-mata": {
+  "title": "Jeen Mata",
+  "artist": "Beedsar",
+  "date": "2012-03-14",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Jeen_Mata.jpg",
+  "license": "CC BY-SA 3.0",
+  "place": "Jeen Mata, Sikar",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#642f26"
  },
  "jesus": {
   "title": "Jesus Christ - Hofmann",
@@ -480,31 +1102,103 @@
   ],
   "tint": "#574737"
  },
- "kala-bhairava": {
-  "title": "Mask of Bhairava",
-  "artist": "Nepal, Kathmandu Valley",
-  "date": "16th century",
-  "source_url": "https://www.metmuseum.org/art/collection/search/78187",
-  "license": "CC0",
-  "why_pd": "Work centuries old; Metropolitan Museum of Art image is CC0 (Open Access, isPublicDomain)",
+ "jhulelal": {
+  "title": "Jhulelal hindu deity",
+  "artist": "Coolross ( talk )",
+  "date": "20 April 2008 (original upload date)",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Jhulelal_hindu_deity.jpg",
+  "license": "CC BY-SA 3.0",
+  "place": "Jhulelal murti",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
   "focus": [
    0.5,
-   0.6
+   0.4
   ],
-  "tint": "#2e1e1e"
+  "tint": "#543424"
+ },
+ "jwala-devi": {
+  "title": "Maa jwalamukhi.big",
+  "artist": "Jwalamukhimaa",
+  "date": "2014-07-26 07:54:07",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Maa_jwalamukhi.big.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Jwalamukhi temple, Himachal",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#302f22"
+ },
+ "jyotiba": {
+  "title": "DCP 0020 SVT trustee Mr Shankar Matkar visiting Mahalaxmi Temple, Kolhapur",
+  "artist": "SMBhagwat",
+  "date": "2003-06-21 11:43:15",
+  "source_url": "https://commons.wikimedia.org/wiki/File:DCP_0020_SVT_trustee_Mr_Shankar_Matkar_visiting_Mahalaxmi_Temple,_Kolhapur.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Jyotiba, Kolhapur",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.51,
+   0.44
+  ],
+  "tint": "#2e2525"
+ },
+ "kaila-devi": {
+  "title": "Ma-Kailadevi-",
+  "artist": "Seoduniya,pramod kumar gupta, karauli adminstration",
+  "date": "2017-06-13",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Ma-Kailadevi-.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Kaila Devi temple, Karauli",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.6,
+   0.4
+  ],
+  "tint": "#2a312f"
+ },
+ "kala-bhairava": {
+  "title": "Lord Kal Bhairav, Ujjain",
+  "artist": "K.vishnupranay",
+  "date": "2014-01-20 14:23:57",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Lord_Kal_Bhairav,_Ujjain.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Kal Bhairav temple, Ujjain",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "tint": "#4f3919"
+ },
+ "kalaratri": {
+  "title": "Kalratri Sanghasri 2010 Arnab Dutta",
+  "artist": "Jonoikobangali",
+  "date": "",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Kalratri_Sanghasri_2010_Arnab_Dutta.JPG",
+  "license": "CC BY-SA 3.0",
+  "place": "Durga Puja, Kalighat, Kolkata, 2010",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.42
+  ],
+  "tint": "#4b4743"
  },
  "kali": {
-  "title": "Kali by Raja Ravi Varma",
-  "artist": "Raja Ravi Varma",
-  "date": "c. 1910",
-  "source_url": "https://commons.wikimedia.org/wiki/File%3AKali_by_Raja_Ravi_Varma.jpg",
+  "title": "Kalighat1",
+  "artist": "Sankarrukku at en.wikipedia",
+  "date": "15 November 2007 (original upload date)",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Kalighat1.jpg",
   "license": "Public domain",
-  "why_pd": "Ravi Varma Press lithograph, published c.1910 (US: before 1931; India: publication+60 / Ravi Varma d.1906)",
+  "place": "Kalighat, Kolkata",
+  "why_pd": "Named public domain by the source",
   "focus": [
-   0.52,
-   0.17
+   0.5,
+   0.43
   ],
-  "tint": "#384d57"
+  "tint": "#502c24"
  },
  "kalki": {
   "title": "Kalki Avatar by Ravi Varma",
@@ -519,6 +1213,48 @@
   ],
   "tint": "#574636"
  },
+ "kamadhenu": {
+  "title": "Arulmigu Rajamariamman Devasthanam, JB (2025) - img 57 (cropped)",
+  "artist": "Chainwit.",
+  "date": "2025-03-16 10:55:05",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Arulmigu_Rajamariamman_Devasthanam,_JB_(2025)_-_img_57_(cropped).jpg",
+  "license": "CC BY 4.0",
+  "place": "Rajamariamman temple, Johor Bahru",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#142526"
+ },
+ "kamakhya": {
+  "title": "Kamrup-Kamakhya , Hindu temple dedicated to the mother goddess Kamakhya located in Assam, Guwahati",
+  "artist": "SpeakingArch",
+  "date": "2026-10-05",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Kamrup-Kamakhya_,_Hindu_temple_dedicated_to_the_mother_goddess_Kamakhya_located_in_Assam,_Guwahati.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Kamakhya temple, Guwahati",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#67615f"
+ },
+ "kamakshi": {
+  "title": "Kamakshi with sree chakram",
+  "artist": "S.v.madhav",
+  "date": "Taken on 12 August 2012",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Kamakshi_with_sree_chakram.JPG",
+  "license": "CC BY-SA 3.0",
+  "place": "Kamakshi with Sri Chakra",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#0d0e1d"
+ },
  "kamalatmika": {
   "title": "Goddess Kamalatmika",
   "artist": "The Hindu Art Studio",
@@ -531,6 +1267,34 @@
    0.42
   ],
   "tint": "#574738"
+ },
+ "kanaka-durga": {
+  "title": "Bezawada Kanaka Durga Temple",
+  "artist": "EnrichIndegi",
+  "date": "17 October 2024 (according to Exif data)",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Bezawada_Kanaka_Durga_Temple.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Kanaka Durga temple, Vijayawada",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#535252"
+ },
+ "karni-mata": {
+  "title": "La statue de la déesse entourée des rats sacrés (Temple de Karni Mata) (8423510937)",
+  "artist": "Jean-Pierre Dalbéra from Paris, France",
+  "date": "2013-01-12 08:35",
+  "source_url": "https://commons.wikimedia.org/wiki/File:La_statue_de_la_d%C3%A9esse_entour%C3%A9e_des_rats_sacr%C3%A9s_(Temple_de_Karni_Mata)_(8423510937).jpg",
+  "license": "CC BY 2.0",
+  "place": "Karni Mata temple, Deshnoke",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "tint": "#5e5c55"
  },
  "kartikeya": {
   "title": "Shanmukha Subrahmanya Swami with Valli and Devasena",
@@ -545,6 +1309,20 @@
   ],
   "tint": "#223522"
  },
+ "karuppasamy": {
+  "title": "043 Sri Chinna Karuppar (40467585551)",
+  "artist": "Anandajoti Bhikkhu from Sadao, Thailand",
+  "date": "2017-11-13 23:56",
+  "source_url": "https://commons.wikimedia.org/wiki/File:043_Sri_Chinna_Karuppar_(40467585551).jpg",
+  "license": "CC BY 2.0",
+  "place": "Sri Chinna Karuppar, Veeramakaliamman temple, Singapore",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "tint": "#464a4a"
+ },
  "kashi-vishwanath": {
   "title": "Shiva as Lord of the Universe in Benares (Kashi Vishvanatha)",
   "artist": "India, Kolkata",
@@ -557,6 +1335,48 @@
    0.36
   ],
   "tint": "#574330"
+ },
+ "katyayani": {
+  "title": "Katyayani Sanghasri 2010 Arnab Dutta",
+  "artist": "Jonoikobangali",
+  "date": "",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Katyayani_Sanghasri_2010_Arnab_Dutta.JPG",
+  "license": "CC BY-SA 3.0",
+  "place": "Durga Puja, Kalighat, Kolkata, 2010",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.44
+  ],
+  "tint": "#49463f"
+ },
+ "kaveri": {
+  "title": "Statue of Kaveri at Krishana Raja Sagara Dam - Brindavan Gardens",
+  "artist": "Ranjithsiji",
+  "date": "2017-01-27 18:05:58",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Statue_of_Kaveri_at_Krishana_Raja_Sagara_Dam_-_Brindavan_Gardens.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Kaveri at Krishna Raja Sagara dam",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "tint": "#3e3b3b"
+ },
+ "kedarnath": {
+  "title": "Baba Kedarnath",
+  "artist": "JB is Rock",
+  "date": "2022-09-14 07:53:57",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Baba_Kedarnath.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Kedarnath temple, Uttarakhand",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.21
+  ],
+  "tint": "#514d4d"
  },
  "ketu": {
   "title": "Kathoo (Ketu), plate 24 (E. A. Rodrigues, The Complete Hindoo Pantheon)",
@@ -572,43 +1392,74 @@
   "tint": "#573939"
  },
  "khandoba": {
-  "title": "Khandoba, riding on a white horse, holding the trident and his consort, Mhalsa",
-  "artist": "Anonymous Indian artist",
-  "date": "1800s",
-  "source_url": "https://wellcomecollection.org/works/j3jx9w8m",
-  "license": "Public domain",
-  "why_pd": "Anonymous painting of the 1800s, copyright long expired; Wellcome Collection marks the image Public Domain Mark",
+  "title": "Khandoba Mhalsa Banai",
+  "artist": "Dr.sachin23",
+  "date": "2012-06-15",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Khandoba_Mhalsa_Banai.jpg",
+  "license": "CC BY-SA 3.0",
+  "place": "Khandoba with Mhalsa and Banai, Nalawane",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
   "focus": [
-   0.57,
-   0.24
+   0.5,
+   0.4
   ],
-  "tint": "#574a39"
+  "tint": "#6e4009"
+ },
+ "khatu-shyam": {
+  "title": "Idol Pad Yatra Kota Khatushyamji 2009",
+  "artist": "Shyam",
+  "date": "2009-03-04",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Idol_Pad_Yatra_Kota_Khatushyamji_2009.JPG",
+  "license": "CC BY-SA 3.0",
+  "place": "Baba Shyam idol of the walk from Kota to Khatu, 2009",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#42413b"
+ },
+ "kheer-bhavani": {
+  "title": "Kheer Bhawani",
+  "artist": "Akshey25",
+  "date": "2011-06-25",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Kheer_Bhawani.jpg",
+  "license": "CC BY 3.0",
+  "place": "Kheer Bhavani temple, Kashmir",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#4d261e"
  },
  "kolhapur-mahalakshmi": {
-  "title": "Kollapura Mahalakshmi; stone; Kolhapur (plate CXII)",
-  "artist": "T. A. Gopinatha Rao (d. 1919), Elements of Hindu Iconography, vol. I part 2, Law Printing House, Madras",
-  "date": "1914",
-  "source_url": "https://archive.org/details/b29002023_0003/page/n137",
-  "license": "Public domain",
-  "why_pd": "Published 1914 (US: before 1931); author died 1919 and publication over 60 years ago (India)",
+  "title": "Mahalaxmi of Kolhapur",
+  "artist": "Tanmaykelkar at English Wikipedia",
+  "date": "2008-08-13",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Mahalaxmi_of_Kolhapur.jpg",
+  "license": "CC BY-SA 3.0",
+  "place": "Ambabai, Kolhapur",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
   "focus": [
-   0.51,
-   0.5
+   0.5,
+   0.4
   ],
-  "tint": "#573939"
+  "tint": "#402323"
  },
  "krishna": {
-  "title": "Krishna playing the flute (crop from Krishna and Radha)",
-  "artist": "Anonymous (British Museum popular print album 2003,1022,0.68)",
-  "date": "c. 1895",
-  "source_url": "https://commons.wikimedia.org/wiki/File%3APopular_print%2C_album_%28BM_2003%2C1022%2C0.68%29.jpg",
-  "license": "Public domain",
-  "why_pd": "Anonymous Indian chromolithograph c.1895, published over 60 years ago (India) and before 1931 (US)",
+  "title": "God Keshav Dev at Keshav Dev Temple",
+  "artist": "Raghvendra Sharma ( User:S raghu20 )",
+  "date": "2005-01",
+  "source_url": "https://commons.wikimedia.org/wiki/File:God_Keshav_Dev_at_Keshav_Dev_Temple.JPG",
+  "license": "CC BY-SA 3.0",
+  "place": "Keshav Dev temple, Mathura",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
   "focus": [
-   0.62,
-   0.33
+   0.5,
+   0.4
   ],
-  "tint": "#445727"
+  "tint": "#4d2521"
  },
  "kshitigarbha": {
   "title": "Jizo Bosatsu (Kshitigarbha)",
@@ -636,6 +1487,20 @@
   ],
   "tint": "#573939"
  },
+ "kunthunatha": {
+  "title": "श्री कुंथुनाथ तीर्थंकर",
+  "artist": "Kjain.askn15",
+  "date": "9 December 2024 (according to Exif data)",
+  "source_url": "https://commons.wikimedia.org/wiki/File:%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80_%E0%A4%95%E0%A5%81%E0%A4%82%E0%A4%A5%E0%A5%81%E0%A4%A8%E0%A4%BE%E0%A4%A5_%E0%A4%A4%E0%A5%80%E0%A4%B0%E0%A5%8D%E0%A4%A5%E0%A4%82%E0%A4%95%E0%A4%B0.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Kunthunatha",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "tint": "#645851"
+ },
  "kurma": {
   "title": "Kurma Avatar by Raja Ravi Varma",
   "artist": "Raja Ravi Varma",
@@ -649,18 +1514,33 @@
   ],
   "tint": "#314957"
  },
- "lakshmi": {
-  "title": "Raja Ravi Varma, Goddess Lakshmi, 1896",
-  "artist": "Raja Ravi Varma",
-  "date": "1896",
-  "source_url": "https://commons.wikimedia.org/wiki/File%3ARaja_Ravi_Varma%2C_Goddess_Lakshmi%2C_1896.jpg",
-  "license": "Public domain",
-  "why_pd": "Raja Ravi Varma died 1906 (India: life+60 expired 1966; US: published before 1931)",
+ "kushmanda": {
+  "title": "Kushmanda Sanghasri 2010 Arnab Dutta",
+  "artist": "Jonoikobangali",
+  "date": "",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Kushmanda_Sanghasri_2010_Arnab_Dutta.JPG",
+  "license": "CC BY-SA 3.0",
+  "place": "Durga Puja, Kalighat, Kolkata, 2010",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
   "focus": [
    0.5,
-   0.23
+   0.4
   ],
-  "tint": "#573630"
+  "tint": "#2c271e"
+ },
+ "lakshmi": {
+  "title": "Mahalaxmi temple Pune",
+  "artist": "Pointn",
+  "date": "2021-10-20 10:35:20",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Mahalaxmi_temple_Pune.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Mahalaxmi temple, Pune",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#523219"
  },
  "lakshmi-narayan": {
   "title": "Shri Sheshanarayana's eternal rest (Vishnu with Lakshmi, Brahma above)",
@@ -674,6 +1554,62 @@
    0.42
   ],
   "tint": "#574538"
+ },
+ "lokenath": {
+  "title": "বাবা লোকনাথ সমাধি মন্দির",
+  "artist": "ব্যবহারকারী:Swarno rudra",
+  "date": "",
+  "source_url": "https://commons.wikimedia.org/wiki/File:%E0%A6%AC%E0%A6%BE%E0%A6%AC%E0%A6%BE_%E0%A6%B2%E0%A7%8B%E0%A6%95%E0%A6%A8%E0%A6%BE%E0%A6%A5_%E0%A6%B8%E0%A6%AE%E0%A6%BE%E0%A6%A7%E0%A6%BF_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Baba Lokenath samadhi temple",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#5b5c58"
+ },
+ "mahagauri": {
+  "title": "Mahagauri Sanghasri 2010 Arnab Dutta",
+  "artist": "Jonoikobangali",
+  "date": "",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Mahagauri_Sanghasri_2010_Arnab_Dutta.JPG",
+  "license": "CC BY-SA 3.0",
+  "place": "Durga Puja, Kalighat, Kolkata, 2010",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.44
+  ],
+  "tint": "#403936"
+ },
+ "mahakal": {
+  "title": "Ujjain Mandir",
+  "artist": "Damnshell",
+  "date": "2023-09-10 14:21:41",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Ujjain_Mandir.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Mahakaleshwar temple, Ujjain",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#64666a"
+ },
+ "mahalasa": {
+  "title": "Mahalsa Temple, Verna-Goa",
+  "artist": "Vedika Behare",
+  "date": "2023-08-19",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Mahalsa_Temple,_Verna-Goa.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Mahalasa temple, Mardol, Goa",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#282922"
  },
  "mahavira": {
   "title": "Mahavira in the Realm of Liberation (Nirvana), Folio 43 (verso), from a Kalpa-sutra",
@@ -701,6 +1637,34 @@
   ],
   "tint": "#573928"
  },
+ "mallikarjuna": {
+  "title": "Statue of Shiva in Rudra Park, Srisailam",
+  "artist": "రవిచంద్ర",
+  "date": "2025-08-21 10:12:26",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Statue_of_Shiva_in_Rudra_Park,_Srisailam.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Rudra Park, Srisailam",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#575b6b"
+ },
+ "mallinatha": {
+  "title": "Mallinath Temple, Madhuban",
+  "artist": "Bodhisattwa",
+  "date": "2014-09-13 08:43:25",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Mallinath_Temple,_Madhuban.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Mallinath temple, Madhuban, Shikharji",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#1f1f0e"
+ },
  "mangal": {
   "title": "Ungaraka (Angaraka, Mars), plate 18 (E. A. Rodrigues, The Complete Hindoo Pantheon)",
   "artist": "E. A. Rodrigues, Oriental Lithographic Press, Madras",
@@ -714,6 +1678,62 @@
   ],
   "tint": "#573939"
  },
+ "mangala": {
+  "title": "Maa Mangala",
+  "artist": "Shaktiprasadbarik",
+  "date": "2018-03-20",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Maa_Mangala.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Maa Mangala, Kakatpur",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#362f25"
+ },
+ "mangeshi": {
+  "title": "Goa - Shri Mangueshi temple 2",
+  "artist": "Vinayaraj",
+  "date": "2007-08-30",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Goa_-_Shri_Mangueshi_temple_2.JPG",
+  "license": "CC BY-SA 3.0",
+  "place": "Mangeshi temple, Goa",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#4f4b46"
+ },
+ "manibhadra": {
+  "title": "മണിഭദ്ര വീരൻ ജൈനിസം",
+  "artist": "Ranakeerthi",
+  "date": "2025-11-14",
+  "source_url": "https://commons.wikimedia.org/wiki/File:%E0%B4%AE%E0%B4%A3%E0%B4%BF%E0%B4%AD%E0%B4%A6%E0%B5%8D%E0%B4%B0_%E0%B4%B5%E0%B5%80%E0%B4%B0%E0%B5%BB_%E0%B4%9C%E0%B5%88%E0%B4%A8%E0%B4%BF%E0%B4%B8%E0%B4%82.jpg",
+  "license": "CC0",
+  "place": "Manibhadra Veer",
+  "why_pd": "CC0: released by the maker",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#604a19"
+ },
+ "manjunatha": {
+  "title": "Dharmasthala Temple Tower",
+  "artist": "Gopal Venkatesan from Cupertino, United States",
+  "date": "Unknown date Date, time or both in the f",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Dharmasthala_Temple_Tower.jpg",
+  "license": "CC BY 2.0",
+  "place": "Dharmasthala temple",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#475870"
+ },
  "manjushri": {
   "title": "Bodhisattva of Wisdom (Manjushri)",
   "artist": "Nepal",
@@ -726,6 +1746,20 @@
    0.42
   ],
   "tint": "#57472d"
+ },
+ "mariamman": {
+  "title": "The Nanalthidal Mariamman",
+  "artist": "Ramamanivannan",
+  "date": "2013-01-23 00:28:11",
+  "source_url": "https://commons.wikimedia.org/wiki/File:The_Nanalthidal_Mariamman.JPG",
+  "license": "CC BY-SA 3.0",
+  "place": "Nanalthidal Mariamman, near Porayar",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#332a22"
  },
  "matangi": {
   "title": "Matangi",
@@ -766,6 +1800,20 @@
   ],
   "tint": "#57261a"
  },
+ "meenakshi": {
+  "title": "Madurai Meenakshi Amman Golden Statue",
+  "artist": "கவிஸ்ரீ",
+  "date": "2021-09-08",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Madurai_Meenakshi_Amman_Golden_Statue.jpg",
+  "license": "CC0",
+  "place": "Golden statue of Meenakshi, Madurai",
+  "why_pd": "CC0: released by the maker",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#513b16"
+ },
  "mother-mary": {
   "title": "The Virgin in Prayer",
   "artist": "Giovanni Battista Salvi da Sassoferrato",
@@ -778,6 +1826,132 @@
    0.31
   ],
   "tint": "#2e1f16"
+ },
+ "mumbadevi": {
+  "title": "Mumba Devi Temple exterior",
+  "artist": "Aman Agrahari",
+  "date": "2022-02-13",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Mumba_Devi_Temple_exterior.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Mumbadevi temple, Mumbai",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "tint": "#555451"
+ },
+ "muneeswaran": {
+  "title": "Arulmigu Sri Angala Easwari Muneeswarar Aalayam",
+  "artist": "Udhayan1983",
+  "date": "2015-08-25 06:57:57",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Arulmigu_Sri_Angala_Easwari_Muneeswarar_Aalayam.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Muneeswarar temple, Guindy, Chennai",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "tint": "#374d59"
+ },
+ "munisuvrata": {
+  "title": "Munisuvrat swami",
+  "artist": "Incridible.jainism",
+  "date": "7 January 2025 (according to Exif data)",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Munisuvrat_swami.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Munisuvrat Swami",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "tint": "#423930"
+ },
+ "muthappan": {
+  "title": "Muthappan Theyyam Ramanthali Kannur 09",
+  "artist": "Manojk",
+  "date": "2025-03-02 15:35:29",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Muthappan_Theyyam_Ramanthali_Kannur_09.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Muthappan theyyam, Kannur",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "tint": "#5f3828"
+ },
+ "naga-devata": {
+  "title": "Sarpa-Kavu-3",
+  "artist": "Rajesh Kakkanatt",
+  "date": "",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Sarpa-Kavu-3.jpg",
+  "license": "CC BY-SA 3.0",
+  "place": "Sarpa Kavu, Thrissur, Kerala",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "tint": "#49463a"
+ },
+ "naina-devi": {
+  "title": "Naina Devi",
+  "artist": "Iamharishjoshi",
+  "date": "2013-08-28 11:31:52",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Naina_Devi.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Naina Devi, Satya Narayan temple",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#605f5b"
+ },
+ "nakoda-bhairav": {
+  "title": "Nakoda Parshwanath Jain Tirth 20",
+  "artist": "Nizil Shah",
+  "date": "4 February 2025 (according to Exif data)",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Nakoda_Parshwanath_Jain_Tirth_20.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Nakoda temple, Rajasthan",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#655c4e"
+ },
+ "naminatha": {
+  "title": "Tirthankara Naminath",
+  "artist": "Samyakta2255",
+  "date": "2023-06-14",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Tirthankara_Naminath.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Kalikund Tirth, Gujarat",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#4c3c2d"
+ },
+ "nanda-devi": {
+  "title": "UTTARAKHAND ALMORA",
+  "artist": "MAHENDRA SINGH MEHRA",
+  "date": "2022-11-15",
+  "source_url": "https://commons.wikimedia.org/wiki/File:UTTARAKHAND_ALMORA.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Nanda Devi temple, Almora",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.38
+  ],
+  "tint": "#6a4949"
  },
  "nandi": {
   "title": "Nandi; bronze; Panchanadikkulam, Tanjore District (plate CXXXII)",
@@ -805,6 +1979,20 @@
   ],
   "tint": "#1e262e"
  },
+ "narmada": {
+  "title": "Narmada temple",
+  "artist": "Chitragrapher",
+  "date": "2012-12-30 11:27:25",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Narmada_temple.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Narmada temple, Amarkantak",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#07191a"
+ },
  "nataraja": {
   "title": "Nataraja, Shiva as the Lord of Dance",
   "artist": "South India, Tamil Nadu, Chola period (900–1200s)",
@@ -817,6 +2005,61 @@
    0.3
   ],
   "tint": "#573838"
+ },
+ "navagraha": {
+  "title": "Navagraha RuthraKaliamman",
+  "artist": "Thaejas",
+  "date": "2012-02-20",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Navagraha_RuthraKaliamman.jpg",
+  "license": "CC BY-SA 3.0",
+  "place": "Ruthra Kaliamman temple, Singapore",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#544932"
+ },
+ "navpad-acharya": {
+  "same_as": "siddhachakra"
+ },
+ "navpad-arihant": {
+  "same_as": "siddhachakra"
+ },
+ "navpad-sadhu": {
+  "same_as": "siddhachakra"
+ },
+ "navpad-samyak-charitra": {
+  "same_as": "siddhachakra"
+ },
+ "navpad-samyak-darshan": {
+  "same_as": "siddhachakra"
+ },
+ "navpad-samyak-gyan": {
+  "same_as": "siddhachakra"
+ },
+ "navpad-samyak-tap": {
+  "same_as": "siddhachakra"
+ },
+ "navpad-siddha": {
+  "same_as": "siddhachakra"
+ },
+ "navpad-upadhyaya": {
+  "same_as": "siddhachakra"
+ },
+ "neem-karoli-baba": {
+  "title": "Statue and Samadhi of Neem Karoli Baba at Kainchi Dham",
+  "artist": "Kartik Paliwal",
+  "date": "2017-04-14",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Statue_and_Samadhi_of_Neem_Karoli_Baba_at_Kainchi_Dham.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Kainchi Dham, Uttarakhand",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#504335"
  },
  "neminatha": {
   "title": "Nemi Enthroned, Folio 54 (verso), from a Kalpa-sutra",
@@ -831,6 +2074,62 @@
   ],
   "tint": "#572b24"
  },
+ "omkareshwar": {
+  "title": "0102621 Omkareswar Jyothirlinga temple, Mandhata Madhya Pradesh 011",
+  "artist": "Ms Sarah Welch",
+  "date": "2021-10-26 08:52:13",
+  "source_url": "https://commons.wikimedia.org/wiki/File:0102621_Omkareswar_Jyothirlinga_temple,_Mandhata_Madhya_Pradesh_011.jpg",
+  "license": "CC0",
+  "place": "Omkareshwar temple, Madhya Pradesh",
+  "why_pd": "CC0: released by the maker",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#32383b"
+ },
+ "our-father": {
+  "title": "Aramaic Lords prayer painting",
+  "artist": "Adam Izgin",
+  "date": "2021-08-05 12:26:54",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Aramaic_Lords_prayer_painting.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "The prayer in Aramaic",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#433326"
+ },
+ "padmanabha": {
+  "title": "Sree Padmanabhaswamy Temple",
+  "artist": "Manu Jha",
+  "date": "Taken on 26 June 2011",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Sree_Padmanabhaswamy_Temple.JPG",
+  "license": "CC BY-SA 3.0",
+  "place": "Padmanabhaswamy temple, Thiruvananthapuram",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#31446b"
+ },
+ "padmaprabha": {
+  "title": "Padmaprabha Swami",
+  "artist": "Expectopatronum30",
+  "date": "2024-09-29",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Padmaprabha_Swami.jpg",
+  "license": "CC0",
+  "place": "Agashi Jain temple, Virar",
+  "why_pd": "CC0: released by the maker",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "tint": "#665139"
+ },
  "padmasambhava": {
   "title": "Guru Rinpoche (Padmasambhava) in Multiple Forms, with Peaceful and Wrathful Meditational Deities and Protectors",
   "artist": "Tibet",
@@ -843,6 +2142,34 @@
    0.25
   ],
   "tint": "#572c1a"
+ },
+ "padmavathi": {
+  "title": "Goddess Rajalakshmi Padmavathi idol (Decorated on the eve of Varamahalakshmi festival)",
+  "artist": "Gpkp",
+  "date": "2024-08-17 04:59:20",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Goddess_Rajalakshmi_Padmavathi_idol_(Decorated_on_the_eve_of_Varamahalakshmi_festival).jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Rajalakshmi Padmavathi, ISKCON Bengaluru",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#3e2d1e"
+ },
+ "padmavati-jain": {
+  "title": "Ahichchhatra Shwethambar Tirth - Padmavati Idol",
+  "artist": "Pratyk321",
+  "date": "2022-04-16 07:34:57",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Ahichchhatra_Shwethambar_Tirth_-_Padmavati_Idol.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Ahichchhatra Tirth",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.42
+  ],
+  "tint": "#33251c"
  },
  "parashurama": {
   "title": "Vishnu's sixth avatar Parashu Rama",
@@ -883,6 +2210,20 @@
   ],
   "tint": "#36574b"
  },
+ "pashupatinath": {
+  "title": "पशुपतिनाथ ( pasupatinath temple )",
+  "artist": "Rajmainali.wiki",
+  "date": "2025-05-27 19:11:51",
+  "source_url": "https://commons.wikimedia.org/wiki/File:%E0%A4%AA%E0%A4%B6%E0%A5%81%E0%A4%AA%E0%A4%A4%E0%A4%BF%E0%A4%A8%E0%A4%BE%E0%A4%A5_(_pasupatinath_temple_).jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Pashupatinath temple, Kathmandu",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#2d3449"
+ },
  "prajnaparamita": {
   "title": "Prajnaparamita, Painting from a Prajnaparamita Sutra Manuscript [Gouache and black in]",
   "artist": "Unidentified artist",
@@ -896,31 +2237,61 @@
   ],
   "tint": "#573424"
  },
- "radha": {
-  "title": "Radha in the Moonlight",
-  "artist": "RAJA RAVI VARMA (1848 - 1906)",
-  "date": "1890",
-  "source_url": "https://commons.wikimedia.org/wiki/File%3ARadha_in_the_Moonlight.jpg",
-  "license": "Public domain",
-  "why_pd": "Raja Ravi Varma died 1906 (India: life+60 expired 1966; US: published before 1931)",
+ "pushpadanta": {
+  "title": "Suvidhinath Kakandi",
+  "artist": "TrueIndian09",
+  "date": "2017-03-07",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Suvidhinath_Kakandi.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Kakandi, Uttar Pradesh",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
   "focus": [
-   0.45,
-   0.29
+   0.5,
+   0.42
   ],
-  "tint": "#171e2e"
+  "tint": "#454340"
+ },
+ "radha": {
+  "title": "Goddess Radha",
+  "artist": "Kridha20",
+  "date": "2021-03-07 19:09:18",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Goddess_Radha.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Radha murti",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "tint": "#2f271d"
  },
  "radha-krishna": {
-  "title": "Popular print, album (BM 2003,1022,0.63)",
-  "artist": "Anonymous, Calcutta popular print album",
-  "date": "c. 1895",
-  "source_url": "https://commons.wikimedia.org/wiki/File%3APopular_print%2C_album_%28BM_2003%2C1022%2C0.63%29.jpg",
-  "license": "Public domain",
-  "why_pd": "Anonymous Indian chromolithograph c.1895, published over 60 years ago (India) and before 1931 (US)",
+  "title": "Radha Syamasundar Vrindavan Radhastami 2004",
+  "artist": "Sahadeva",
+  "date": "2004-10-25",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Radha_Syamasundar_Vrindavan_Radhastami_2004.jpg",
+  "license": "CC BY-SA 3.0",
+  "place": "Krishna Balaram Mandir, Vrindavan",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
   "focus": [
-   0.55,
-   0.26
+   0.5,
+   0.45
   ],
-  "tint": "#484a30"
+  "tint": "#51160a"
+ },
+ "raghavendra": {
+  "title": "Ragavendra2",
+  "artist": "Mohan Krishnan ( talk )",
+  "date": "24 March 2009 (original upload date)",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Ragavendra2.jpg",
+  "license": "CC BY-SA 3.0",
+  "place": "Raghavendra Swami shrine",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.44
+  ],
+  "tint": "#24344b"
  },
  "rahu": {
   "title": "Rauhoo (Rahu), plate 23 (E. A. Rodrigues, The Complete Hindoo Pantheon)",
@@ -936,17 +2307,18 @@
   "tint": "#573939"
  },
  "rama": {
-  "title": "Ramapanchayatan (Rama with Sita, Lakshmana, brothers and Hanuman)",
-  "artist": "Raja Ravi Varma",
-  "date": "before 1906",
-  "source_url": "https://commons.wikimedia.org/wiki/File%3ARamapanchayan%2C_Raja_Ravi_Varma_%28Lithograph%29.jpg",
-  "license": "Public domain",
-  "why_pd": "Raja Ravi Varma died 1906 (India: life+60 expired 1966; US: published before 1931)",
+  "title": "PM at the Pran Pratishtha ceremony of Shree Ram Janmaboomi Temple in Ayodhya, Uttar Pradesh on January 22, 2024 (cropped)",
+  "artist": "Prime Minister's Office",
+  "date": "2024-01-22 12:01:48",
+  "source_url": "https://commons.wikimedia.org/wiki/File:PM_at_the_Pran_Pratishtha_ceremony_of_Shree_Ram_Janmaboomi_Temple_in_Ayodhya,_Uttar_Pradesh_on_January_22,_2024_(cropped).jpg",
+  "license": "GODL-India",
+  "place": "Ram Lalla, Ayodhya, 22 January 2024",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
   "focus": [
    0.5,
-   0.27
+   0.45
   ],
-  "tint": "#57252d"
+  "tint": "#685539"
  },
  "ramakrishna": {
   "title": "Photograph of Ramakrishna seated at Dakshineswar",
@@ -960,6 +2332,90 @@
    0.17
   ],
   "tint": "#573939"
+ },
+ "ramana-maharshi": {
+  "title": "Sri Ramana Maharshi - Portrait - G. G Welling - 1948",
+  "artist": "G. G. Welling",
+  "date": "1948",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Sri_Ramana_Maharshi_-_Portrait_-_G._G_Welling_-_1948.jpg",
+  "license": "Public domain",
+  "place": "Portrait by G. G. Welling",
+  "why_pd": "Named public domain by the source",
+  "focus": [
+   0.5,
+   0.44
+  ],
+  "tint": "#282828"
+ },
+ "ramanuja": {
+  "title": "Statue of Sri Ramanuja named as statue of Equality in Telangana, India (2)",
+  "artist": "BHARATHESHA ALASANDEMAJALU",
+  "date": "6 October 2024, 14:51",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Statue_of_Sri_Ramanuja_named_as_statue_of_Equality_in_Telangana,_India_(2).jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Statue of Equality, Hyderabad",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "tint": "#585c65"
+ },
+ "ramdevji": {
+  "title": "Ramdev Pir 3",
+  "artist": "Impact Designing Studio",
+  "date": "2018-09-19 23:41:46",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Ramdev_Pir_3.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Ramdev Pir",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "tint": "#4d2d0c"
+ },
+ "rameshwaram": {
+  "title": "Temple 400",
+  "artist": "AmanAgrahari01",
+  "date": "2025-03-05",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Temple_400.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Ramanathaswamy temple, Rameswaram",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#606769"
+ },
+ "ranganatha": {
+  "title": "Sri Ranganatha Swamy Utsava Murthy Panchaloha Idols ,Bangalore",
+  "artist": "ASG Balaji",
+  "date": "2012-03",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Sri_Ranganatha_Swamy_Utsava_Murthy_Panchaloha_Idols_,Bangalore.jpg",
+  "license": "CC BY-SA 3.0",
+  "place": "Festival murti, chariot festival",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#594913"
+ },
+ "renuka": {
+  "title": "Renukadevi mahur",
+  "artist": "V.narsikar",
+  "date": "2009-12-21",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Renukadevi_mahur.JPG",
+  "license": "CC BY-SA 3.0",
+  "place": "Renuka temple, Mahur",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#3d281f"
  },
  "rishabhanatha": {
   "title": "Seated Jina Rishabha Enshrined, from a Jain Manuscript: Kalpa-Sutra",
@@ -987,6 +2443,20 @@
   ],
   "tint": "#574d39"
  },
+ "sachiya-mata": {
+  "title": "Sachchiya Mata",
+  "artist": "Its.lanos",
+  "date": "2015-05-27",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Sachchiya_Mata.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Sachiya Mata temple, Osian",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "tint": "#302f25"
+ },
  "sacred-heart": {
   "title": "Sacred Heart of Jesus",
   "artist": "Pompeo Batoni",
@@ -999,6 +2469,90 @@
    0.24
   ],
   "tint": "#3c1b12"
+ },
+ "samaleswari": {
+  "title": "23s ଭାବର ଦେବୀ ମା' ସମଲେଇ (cropped)",
+  "artist": "Argus News",
+  "date": "2022-10-02",
+  "source_url": "https://commons.wikimedia.org/wiki/File:23s_%E0%AC%AD%E0%AC%BE%E0%AC%AC%E0%AC%B0_%E0%AC%A6%E0%AD%87%E0%AC%AC%E0%AD%80_%E0%AC%AE%E0%AC%BE%27_%E0%AC%B8%E0%AC%AE%E0%AC%B2%E0%AD%87%E0%AC%87_(cropped).png",
+  "license": "CC BY 3.0",
+  "place": "Samaleswari, Sambalpur",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#250c0a"
+ },
+ "sambhavanatha": {
+  "title": "Sambhavnatha at Sambhavnathni Khadki, Ahmedabad",
+  "artist": "Brihaspati",
+  "date": "2025-10-02 10:46:48",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Sambhavnatha_at_Sambhavnathni_Khadki,_Ahmedabad.jpg",
+  "license": "CC BY 4.0",
+  "place": "Sambhavnath ni Khadki, Ahmedabad",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.42
+  ],
+  "tint": "#524f4a"
+ },
+ "santana-lakshmi": {
+  "title": "NarayanaTirumala23",
+  "artist": "Rajasekhar1961",
+  "date": "1899-11-30",
+  "source_url": "https://commons.wikimedia.org/wiki/File:NarayanaTirumala23.JPG",
+  "license": "CC BY-SA 4.0",
+  "place": "Narayana Tirumala temple",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#514b43"
+ },
+ "santoshi": {
+  "title": "Shree Santoshi Mata",
+  "artist": "Nishu0246",
+  "date": "2016-11-10",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Shree_Santoshi_Mata.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Santoshi Mata murti",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#676560"
+ },
+ "saptashrungi": {
+  "title": "Goddess Saptashrungi Devi Temple1",
+  "artist": "AmitUdeshi",
+  "date": "Taken on 14 January 2011, 09:47:58",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Goddess_Saptashrungi_Devi_Temple1.jpg",
+  "license": "CC BY-SA 3.0",
+  "place": "Saptashrungi temple, Nashik",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#2b292c"
+ },
+ "sarada-devi": {
+  "title": "Holy mother sarada",
+  "artist": "",
+  "date": "probably 1890",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Holy_mother_sarada.jpg",
+  "license": "Public domain",
+  "place": "Photograph of Sarada Devi",
+  "why_pd": "Named public domain by the source",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#282828"
  },
  "saraswati": {
   "title": "Saraswati by Raja Ravi Varma",
@@ -1026,6 +2580,20 @@
   ],
   "tint": "#574939"
  },
+ "shailaputri": {
+  "title": "Shailaputri Sanghasri 2010 Arnab Dutta",
+  "artist": "Jonoikobangali",
+  "date": "",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Shailaputri_Sanghasri_2010_Arnab_Dutta.JPG",
+  "license": "CC BY-SA 3.0",
+  "place": "Durga Puja, Kalighat, Kolkata, 2010",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "tint": "#1e1b18"
+ },
  "shakyamuni": {
   "title": "Votive initiation card (tsakali) with preaching Buddha Shakyamuni",
   "artist": "Western Tibet, Tholing Monastery",
@@ -1051,6 +2619,62 @@
    0.32
   ],
   "tint": "#57441a"
+ },
+ "shantadurga": {
+  "title": "Shantadurga Kalangutkarin Idol",
+  "artist": "Agawas",
+  "date": "2012-04-12",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Shantadurga_Kalangutkarin_Idol.JPG",
+  "license": "CC BY-SA 3.0",
+  "place": "Shantadurga Kalangutkarin, Goa",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "tint": "#1e130e"
+ },
+ "shantinatha": {
+  "title": "श्री शांतिनाथ भगवान 2",
+  "artist": "Kjain.askn15",
+  "date": "9 December 2024 (according to Exif data)",
+  "source_url": "https://commons.wikimedia.org/wiki/File:%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80_%E0%A4%B6%E0%A4%BE%E0%A4%82%E0%A4%A4%E0%A4%BF%E0%A4%A8%E0%A4%BE%E0%A4%A5_%E0%A4%AD%E0%A4%97%E0%A4%B5%E0%A4%BE%E0%A4%A8_2.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Shantinatha",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "tint": "#665953"
+ },
+ "sharadamba": {
+  "title": "Sri Sharada shrine at Sringeri",
+  "artist": "Starstuffseyyon",
+  "date": "2026-03-22 07:09:30",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Sri_Sharada_shrine_at_Sringeri.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Sharada temple, Sringeri",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#59655f"
+ },
+ "sharda-maihar": {
+  "title": "Maa Sharda Temple, Maihar",
+  "artist": "RishiAgrahari95",
+  "date": "2024-04-11",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Maa_Sharda_Temple,_Maihar.jpg",
+  "license": "CC0",
+  "place": "Sharda temple, Maihar",
+  "why_pd": "CC0: released by the maker",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#39404c"
  },
  "sheetala": {
   "title": "Sheetaladevi",
@@ -1078,6 +2702,34 @@
   ],
   "tint": "#573939"
  },
+ "shirdi-sai-baba": {
+  "title": "Idol of sai baba",
+  "artist": "Sanskar RM Khatri",
+  "date": "2017-12-23",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Idol_of_sai_baba.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Samadhi Mandir, Shirdi",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#766039"
+ },
+ "shitalanatha": {
+  "title": "Lord Shitalnath Bhagwan",
+  "artist": "Livingstonshr",
+  "date": "2024-12-13 03:19:56",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Lord_Shitalnath_Bhagwan.jpg",
+  "license": "CC0",
+  "place": "Shitalanatha",
+  "why_pd": "CC0: released by the maker",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#857551"
+ },
  "shiva": {
   "title": "Shankar (Shiva with Parvati, Ganesha and Nandi)",
   "artist": "ravi varma press",
@@ -1090,6 +2742,20 @@
    0.31
   ],
   "tint": "#57371a"
+ },
+ "shreyansanatha": {
+  "title": "श्री श्रेयांसनाथ भगवान",
+  "artist": "Kjain.askn15",
+  "date": "2023-05-25",
+  "source_url": "https://commons.wikimedia.org/wiki/File:%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80_%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%87%E0%A4%AF%E0%A4%BE%E0%A4%82%E0%A4%B8%E0%A4%A8%E0%A4%BE%E0%A4%A5_%E0%A4%AD%E0%A4%97%E0%A4%B5%E0%A4%BE%E0%A4%A8.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Shreyansanatha",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#1a1817"
  },
  "shrinathji": {
   "title": "Sri Nathaji (Shrinathji)",
@@ -1117,6 +2783,34 @@
   ],
   "tint": "#573939"
  },
+ "siddhachakra": {
+  "title": "Small siddhachakra",
+  "artist": "Vinayavijaya and Yaśovijaya",
+  "date": "2013-01-11 02:32:11",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Small_siddhachakra.jpg",
+  "license": "Public domain",
+  "place": "Siddhachakra, 17th to 18th century",
+  "why_pd": "Named public domain by the source",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#482f2e"
+ },
+ "siddhidatri": {
+  "title": "Siddhidatri Sanghasri 2010 Arnab Dutta",
+  "artist": "Jonoikobangali",
+  "date": "",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Siddhidatri_Sanghasri_2010_Arnab_Dutta.JPG",
+  "license": "CC BY-SA 3.0",
+  "place": "Durga Puja, Kalighat, Kolkata, 2010",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "tint": "#3e3d3a"
+ },
  "sita": {
   "title": "Rama and Sita enthroned with Lakshmana and Hanuman attending, from a Kalighat album (detail: Sita)",
   "artist": "Eastern India, Bengal, Kolkata, Kalighat",
@@ -1142,6 +2836,34 @@
    0.29
   ],
   "tint": "#57461d"
+ },
+ "skandamata": {
+  "title": "Skandamata Sanghasri 2010 Arnab Dutta",
+  "artist": "Jonoikobangali",
+  "date": "",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Skandamata_Sanghasri_2010_Arnab_Dutta.JPG",
+  "license": "CC BY-SA 3.0",
+  "place": "Durga Puja, Kalighat, Kolkata, 2010",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.42
+  ],
+  "tint": "#22201b"
+ },
+ "somnath": {
+  "title": "Shree Somnath Jyotirlinga Temple during Dwaraka DWARASPDB 2015 (25)",
+  "artist": "Vinayaraj",
+  "date": "2015-10-06 06:48",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Shree_Somnath_Jyotirlinga_Temple_during_Dwaraka_DWARASPDB_2015_(25).jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Somnath temple, Gujarat",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#747777"
  },
  "st-anthony": {
   "title": "Saint Anthony of Padua",
@@ -1182,6 +2904,34 @@
   ],
   "tint": "#575539"
  },
+ "sumatinatha": {
+  "title": "Sumatinath",
+  "artist": "Painter not known, Deccan, 18th century",
+  "date": "18 th century date QS:P,+1750-00-00T00:0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Sumatinath.jpg",
+  "license": "Public domain",
+  "place": "Miniature painting",
+  "why_pd": "Named public domain by the source",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#5f3e32"
+ },
+ "suparshvanatha": {
+  "title": "तीर्थंकर सुपार्श्वनाथ",
+  "artist": "Kjain.askn15",
+  "date": "2024-07-10",
+  "source_url": "https://commons.wikimedia.org/wiki/File:%E0%A4%A4%E0%A5%80%E0%A4%B0%E0%A5%8D%E0%A4%A5%E0%A4%82%E0%A4%95%E0%A4%B0_%E0%A4%B8%E0%A5%81%E0%A4%AA%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%A8%E0%A4%BE%E0%A4%A5.jpg",
+  "license": "CC0",
+  "place": "Suparshvanatha",
+  "why_pd": "CC0: released by the maker",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#47453f"
+ },
  "surya": {
   "title": "Mandala of the Sun God Surya",
   "artist": "Kitaharasa",
@@ -1195,6 +2945,34 @@
   ],
   "tint": "#57271e"
  },
+ "swaminarayan": {
+  "title": "God swaminarayan",
+  "artist": "Samrudra",
+  "date": "2021-12-12 18:23:59",
+  "source_url": "https://commons.wikimedia.org/wiki/File:God_swaminarayan.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Swaminarayan murti",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#25402b"
+ },
+ "tanot-mata": {
+  "title": "Tanot temple",
+  "artist": "Jupiterthescholar",
+  "date": "2024-12-28 11:26:53",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Tanot_temple.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Gate of Tanot temple, Jaisalmer",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#253e5f"
+ },
  "tara": {
   "title": "Goddess Tara",
   "artist": "West Bengal, Calcutta",
@@ -1207,6 +2985,48 @@
    0.22
   ],
   "tint": "#574b38"
+ },
+ "tarini": {
+  "title": "Tarini pitha khankira",
+  "artist": "Pabitra kumar moharana",
+  "date": "2013-10-05",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Tarini_pitha_khankira.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Tarini Pitha, Khankira",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#442311"
+ },
+ "tejaji": {
+  "title": "Tejaji",
+  "artist": "Ashok Todawata",
+  "date": "2018-05-16 07:39:29",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Tejaji.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Tejaji, Diggi, Rajasthan",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#342317"
+ },
+ "trimbakeshwar": {
+  "title": "Trimbakeshwar Shiva Temple, Trimbak, Nashik district",
+  "artist": "World8115",
+  "date": "",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Trimbakeshwar_Shiva_Temple,_Trimbak,_Nashik_district.jpg",
+  "license": "CC BY-SA 3.0",
+  "place": "Trimbakeshwar temple, Nashik",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#3d6675"
  },
  "tripura-bhairavi": {
   "title": "Bhairavi (right half of Kamala and Bhairavi)",
@@ -1233,6 +3053,104 @@
    0.53
   ],
   "tint": "#394c57"
+ },
+ "triratna": {
+  "title": "Veneration of the Three Jewels, Chorasan, Gandhara, 2nd century AD, schist - Ethnological Museum, Berlin - DSC01642",
+  "artist": "Daderot",
+  "date": "2014-11-11 09:30:54",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Veneration_of_the_Three_Jewels,_Chorasan,_Gandhara,_2nd_century_AD,_schist_-_Ethnological_Museum,_Berlin_-_DSC01642.JPG",
+  "license": "CC0",
+  "place": "Three Jewels, Gandhara, Berlin museum",
+  "why_pd": "CC0: released by the maker",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#5f5b55"
+ },
+ "tukaram": {
+  "title": "देहू येथील गाथा मंदिरात संत तुकाराम महाराज यांची मूर्ती",
+  "artist": "आर्या जोशी",
+  "date": "19 August 2022 (according to Exif data)",
+  "source_url": "https://commons.wikimedia.org/wiki/File:%E0%A4%A6%E0%A5%87%E0%A4%B9%E0%A5%82_%E0%A4%AF%E0%A5%87%E0%A4%A5%E0%A5%80%E0%A4%B2_%E0%A4%97%E0%A4%BE%E0%A4%A5%E0%A4%BE_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0%E0%A4%BE%E0%A4%A4_%E0%A4%B8%E0%A4%82%E0%A4%A4_%E0%A4%A4%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%AE_%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%9C_%E0%A4%AF%E0%A4%BE%E0%A4%82%E0%A4%9A%E0%A5%80_%E0%A4%AE%E0%A5%82%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A5%80.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Gatha temple, Dehu",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#39322a"
+ },
+ "tulja-bhavani": {
+  "title": "Tuljabhavani 2",
+  "artist": "अरविंद धरेप्पा बगले",
+  "date": "2020-07-26",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Tuljabhavani_2.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Tulja Bhavani temple, Tuljapur",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "tint": "#2f212f"
+ },
+ "tulsi-devi": {
+  "title": "Tulsidevi01",
+  "artist": "en:User:GourangaUK",
+  "date": "2006-Sep-2006",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Tulsidevi01.jpg",
+  "license": "Public domain",
+  "place": "Vrinda Devi, ISKCON",
+  "why_pd": "Named public domain by the source",
+  "focus": [
+   0.5,
+   0.42
+  ],
+  "tint": "#22201f"
+ },
+ "umiya": {
+  "title": "Unjha - Gujarat, India (4588810749)",
+  "artist": "Emmanuel DYAN from Paris, France",
+  "date": "2009-10-17 08:07",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Unjha_-_Gujarat,_India_(4588810749).jpg",
+  "license": "CC BY 2.0",
+  "place": "Umiya temple, Unjha",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#2a2218"
+ },
+ "vaidyanath": {
+  "title": "Baidyanath temple and temple complex, Deoghar 17",
+  "artist": "Pinakpani",
+  "date": "2026-03-28 07:40:21",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Baidyanath_temple_and_temple_complex,_Deoghar_17.jpg",
+  "license": "CC BY 4.0",
+  "place": "Baidyanath Dham, Deoghar",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.38
+  ],
+  "tint": "#555a5e"
+ },
+ "vaishno-devi": {
+  "title": "Vaishno Devi Pindi Katra Vaishno Devi",
+  "artist": "Narayan00",
+  "date": "2026-05-30 16:46:11",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Vaishno_Devi_Pindi_Katra_Vaishno_Devi.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Labelled as the pindis at Katra",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#6d5c37"
  },
  "vajrapani": {
   "title": "Bodhisattva Vajrapani",
@@ -1299,6 +3217,34 @@
   ],
   "tint": "#573939"
  },
+ "vasavi": {
+  "title": "VasaviMata",
+  "artist": "SridharSetty at English Wikipedia",
+  "date": "30 October 2006 (original upload date)",
+  "source_url": "https://commons.wikimedia.org/wiki/File:VasaviMata.JPG",
+  "license": "Public domain",
+  "place": "Vasavi Kanyaka Parameshwari",
+  "why_pd": "Named public domain by the source",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "tint": "#241209"
+ },
+ "vasupujya": {
+  "title": "वासुपूज्य भगवान",
+  "artist": "Kjain.askn15",
+  "date": "2024-07-02",
+  "source_url": "https://commons.wikimedia.org/wiki/File:%E0%A4%B5%E0%A4%BE%E0%A4%B8%E0%A5%81%E0%A4%AA%E0%A5%82%E0%A4%9C%E0%A5%8D%E0%A4%AF_%E0%A4%AD%E0%A4%97%E0%A4%B5%E0%A4%BE%E0%A4%A8.jpg",
+  "license": "CC0",
+  "place": "Vasupujya",
+  "why_pd": "CC0: released by the maker",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#6a616d"
+ },
  "vayu": {
   "title": "Vayoova (Vayu), the God of Wind, plate 11 (E. A. Rodrigues, The Complete Hindoo Pantheon)",
   "artist": "E. A. Rodrigues, Oriental Lithographic Press, Madras",
@@ -1311,6 +3257,20 @@
    0.32
   ],
   "tint": "#573939"
+ },
+ "velankanni": {
+  "title": "Mary Jesus Statue Thomas Mount Church Chennai Aug22 A7C 02263",
+  "artist": "Timothy A. Gonsalves",
+  "date": "2022-08-09 08:35:57",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Mary_Jesus_Statue_Thomas_Mount_Church_Chennai_Aug22_A7C_02263.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "St Thomas Mount, Chennai",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "tint": "#3e3b36"
  },
  "venkateswara": {
   "title": "Vishnu Venkateshvara, Lord of Tirupati",
@@ -1325,6 +3285,48 @@
   ],
   "tint": "#57291e"
  },
+ "vidya-lakshmi": {
+  "title": "NarayanaTirumala26",
+  "artist": "Rajasekhar1961",
+  "date": "1899-11-30",
+  "source_url": "https://commons.wikimedia.org/wiki/File:NarayanaTirumala26.JPG",
+  "license": "CC BY-SA 4.0",
+  "place": "Narayana Tirumala temple",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#5e5854"
+ },
+ "vijaya-lakshmi": {
+  "title": "NarayanaTirumala20",
+  "artist": "Rajasekhar1961",
+  "date": "1899-11-30",
+  "source_url": "https://commons.wikimedia.org/wiki/File:NarayanaTirumala20.JPG",
+  "license": "CC BY-SA 4.0",
+  "place": "Narayana Tirumala temple",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#514438"
+ },
+ "vimalanatha": {
+  "title": "Jain Vimalnath",
+  "artist": "Peter Blohm",
+  "date": "circa 1800 date QS:P,+1800-00-00T00:00:0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Jain_Vimalnath.jpg",
+  "license": "Public domain",
+  "place": "Painting, Jodhpur, about 1800",
+  "why_pd": "Named public domain by the source",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#5e3d3a"
+ },
  "virabhadra": {
   "title": "Virabhadra with six arms, killing a snake with a trishul (trident)",
   "artist": "Anonymous Indian artist",
@@ -1337,6 +3339,20 @@
    0.33
   ],
   "tint": "#574939"
+ },
+ "vishalakshi": {
+  "title": "காசி விசாலாட்சி கோயில்",
+  "artist": "Kailash PL",
+  "date": "2018-12-27",
+  "source_url": "https://commons.wikimedia.org/wiki/File:%E0%AE%95%E0%AE%BE%E0%AE%9A%E0%AE%BF_%E0%AE%B5%E0%AE%BF%E0%AE%9A%E0%AE%BE%E0%AE%B2%E0%AE%BE%E0%AE%9F%E0%AF%8D%E0%AE%9A%E0%AE%BF_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Vishalakshi temple, Kashi",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#4f5152"
  },
  "vishnu": {
   "title": "Vishnu and the divine serpent (Shesh Narayana)",
@@ -1352,17 +3368,18 @@
   "tint": "#572f1a"
  },
  "vitthal": {
-  "title": "Vithoba of Pandharpur (frontispiece; inscribed Shri Vitthal, Pandharpur)",
-  "artist": "Anonymous devotional print, reproduced in Nicol Macnicol (d. 1952), Psalms of Maratha Saints, Association Press, Calcutta",
-  "date": "1919",
-  "source_url": "https://archive.org/details/psalmsofmarathas00macn/page/n9",
-  "license": "Public domain",
-  "why_pd": "Published 1919 (US: before 1931); over 60 years after publication and after the death of the author in 1952 (India)",
+  "title": "Vitthal - Rakhumai",
+  "artist": "Shreeram Ghaisas",
+  "date": "2008-10-09 11:35:03",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Vitthal_-_Rakhumai.jpg",
+  "license": "CC BY 2.0",
+  "place": "Vitthal temple, Sion, Mumbai",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
   "focus": [
-   0.485,
-   0.3
+   0.35,
+   0.45
   ],
-  "tint": "#574239"
+  "tint": "#2a3015"
  },
  "white-tara": {
   "title": "White Tara, folio from an Ashtasahasrika Prajnaparamita",
@@ -1376,5 +3393,33 @@
    0.38
   ],
   "tint": "#57391a"
+ },
+ "yamuna": {
+  "title": "Devotees at Yamunotri Temple",
+  "artist": "Tanusree Das",
+  "date": "2017-05-24 11:25:38",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Devotees_at_Yamunotri_Temple.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Yamunotri temple, Uttarakhand",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.08
+  ],
+  "tint": "#2b240f"
+ },
+ "yogeshwari": {
+  "title": "Ambajogai Yogeshwari Temple",
+  "artist": "Mahajandeepakv",
+  "date": "2014-12-04",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Ambajogai_Yogeshwari_Temple.jpg",
+  "license": "CC BY-SA 3.0",
+  "place": "Yogeshwari temple, Ambajogai",
+  "why_pd": "Not public domain: shown under this licence, with name and link in the app; cropped and made smaller",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "tint": "#393228"
  }
 }
