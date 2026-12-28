@@ -3,7 +3,7 @@ plugins { id 'com.android.application' }
 android {
     namespace 'app.mala'
     compileSdk 36
-    defaultConfig { applicationId 'app.mala'; minSdk 21; targetSdk 36; versionCode 5; versionName '0.3.2' }
+    defaultConfig { applicationId 'app.mala'; minSdk 21; targetSdk 36; versionCode 6; versionName '1.0.0' }
     signingConfigs {
         release {
             def ks = System.getenv('MALA_KEYSTORE')

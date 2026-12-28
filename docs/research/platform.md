@@ -38,4 +38,5 @@ A page cannot see volume keys on a phone, nor run while the phone is locked. The
 ## Stores
 
 - Google Play requires new apps to [target API 36](https://developer.android.com/google/play/requirements/target-sdk). This app does.
+- Every form, text and graphic for Google Play is ready in `store/`.
 - The foreground service type has to be [declared in Play Console](https://support.google.com/googleplay/android-developer/answer/13392821).
