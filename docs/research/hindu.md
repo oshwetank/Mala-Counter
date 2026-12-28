@@ -1,11 +1,12 @@
 # Hindu dataset: research notes
 
-Data: `data/deities/hindu.json`. 215 entries (rank 1: 12, rank 2: 70, rank 3: 133), 243 mantras, 150 with a source URL, 93 with `"src":""` (all rank 3).
-Sources read or excerpted: 336 pages on 96 sites (table at the end). Most are devotional websites, not scholarly editions.
+Data: `data/deities/hindu.json`. 215 entries (rank 1: 12, rank 2: 70, rank 3: 133), 243 mantras, 195 with a source URL, 48 with `"src":""` (all rank 3).
+Sources read or excerpted in the first round: 336 pages on 96 sites (table at the end). Most are devotional websites, not scholarly editions.
 
 ## How it was built
 
 - Every rank 1 and rank 2 mantra was seen on the page in its `src`. Two were seen only in roman script and written in Devanagari by us: Khodiyar, Jhulelal. At rank 3 the same is true of Kheer Bhavani.
+- On 28 December 2026 the 93 mantras then without a source were compared by script with 269 lists of names on drikpanchang.com and stotranidhi.com, and the rest searched for. 45 were found letter for letter (anusvara and class nasal count as the same). 35 stand on a page about the same deity. 10 stand in the list of a related one, named in `via`, for example `jwala-devi` among the thousand names of Durga: the words are attested, but not that this shrine uses them. Matches that name somebody else were not used, such as Subhadra as a name of Saraswati, or Nandi as a name of Shiva.
 - Rank 3 without a source is a plain "ॐ + dative + नमः" naam mantra, declined by us. For folk deities where a Sanskrit dative would be an invention, the entry uses a jaikara in the local language instead (Ramdevji, Gogaji, Tejaji, Golu Devta, Jyotiba, Meldi and similar). These are also unsourced.
 - `n` is 108 throughout. Sources agree on 108 per mala. A few pages also state totals (ISKCON practice of 16 rounds a day; navagraha anushthan totals from 7,000 for Surya to 23,000 for Shani at grahaguru.in). These are goals, not round sizes, so they are not in the data.
 - `ur`, `names` and `color` are our own work. Native names were **not** checked against a source. A native reader should review them, Urdu first.
@@ -68,15 +69,15 @@ devta.app calls rudraksha valid for every deity; validvastu.com says it is ineff
 ## Lists that vary
 
 - Dashavatara: Balarama, Buddha, Krishna, Vithoba and Jagannath trade places by region. The `avatar` group has eight; Rama and Krishna are in `main`. Buddha is left out here because the claim is contested and he has his own entry in the Buddhist file.
-- Ashtalakshmi: astrobhava.com prints Vira and Aishwarya where the data has Dhairya and Vidya. Those two mantras therefore have no source.
+- Ashtalakshmi: astrobhava.com prints Vira and Aishwarya where the data has Dhairya and Vidya. Both are among the eight names on drikpanchang.com, which is now their source.
 - Regional identities are often merged (Renuka/Yellamma, Banashankari/Shakambhari, Khandoba/Mallanna/Mailar, Dwarkadhish/Ranchhodrai). They are one entry with search aliases. Not every community accepts the merge.
 
 ## Open doubts
 
-1. 93 rank 3 entries have no source for their mantra: sita-ram, parashurama, ranganatha, badrinath, bal-gopal, lakshmana, subhadra, tulsi-devi, garuda, shesha, batuk-bhairav, nandi, naga-devata, pashupatinath, somnath, mallikarjuna, omkareshwar, kedarnath, bhimashankar, kashi-vishwanath, trimbakeshwar, vaidyanath, nageshwar, rameshwaram, grishneshwar, navagraha, tara, tripura-sundari, chhinnamasta, tripura-bhairavi, dhumavati, matangi, kamalatmika, dhairya-lakshmi, vidya-lakshmi, annapurna, varahi, pratyangira, bala-tripura-sundari, shashthi, jagaddhatri, ambika, ganga, yamuna, kaveri, vaishno-devi, jwala-devi, chintpurni, nanda-devi, golu-devta, sharda-maihar, danteshwari, bamleshwari, kaila-devi, hinglaj, sachiya-mata, jeen-mata, tanot-mata, ramdevji, gogaji, tejaji, meldi, umiya, jyotiba, mumbadevi, shantadurga, mangeshi, mahalasa, mookambika, sharadamba, manjunatha, padmavathi, kanaka-durga, angalamman, akhilandeshwari, abirami, kanyakumari, karuppasamy, ayyanar, muthappan, samaleswari, tarini, biraja, mangala, brahma, vayu, kamadhenu, sarada-devi, ramana-maharshi, adi-shankaracharya, ramanuja, dnyaneshwar, jalaram.
+1. 48 rank 3 entries have no source for their mantra: sita-ram, ranganatha, badrinath, lakshmana, subhadra, batuk-bhairav, nandi, naga-devata, navagraha, shashthi, chintpurni, nanda-devi, golu-devta, danteshwari, bamleshwari, kaila-devi, sachiya-mata, tanot-mata, ramdevji, gogaji, tejaji, meldi, umiya, jyotiba, mumbadevi, shantadurga, mangeshi, mahalasa, mookambika, sharadamba, manjunatha, kanaka-durga, angalamman, akhilandeshwari, abirami, kanyakumari, karuppasamy, ayyanar, muthappan, samaleswari, tarini, biraja, vayu, kamadhenu, sarada-devi, ramana-maharshi, adi-shankaracharya, dnyaneshwar. Near forms seen: "जै बाबा रामदेव" (missionkuldevi.in) for ramdevji, "सूर्यादि नवग्रहेभ्यो नमः" (karmkandvidhi.in) for navagraha, "श्रीशङ्कराचार्यवर्याय नमः" (Sringeri Sharada Peetham) for adi-shankaracharya, "जय श्री गोलू देवा" (tirth.com) for golu-devta.
 2. Weak single sources: Khatu Shyam, Baba Balak Nath, Muneeswaran, Naina Devi, Ashapura, Vishalakshi, Gorakhnath (all tirth.com); Karni Mata (pavitragranth.com); Kheer Bhavani and Khodiyar (hindu-blog.com).
 3. Neem Karoli Baba: राम राम is the practice he taught, not a mantra to him. The "ॐ श्री नीम करोली बाबा नमः" found online is ungrammatical and was left out.
-4. Vaishno Devi, Vaishnavi: only verses were found, so the naam mantra is ours.
+4. Vaishno Devi: ॐ वैष्णव्यै नमः is one of the 108 names of Durga; no page of the shrine with it was found.
 5. Jhulelal's mantra comes from a Wikipedia infobox. Community review is advised.
 6. Kamakhya's sanctum has no image, only the yoni stone. She is not marked `aniconic`, but a figure may be the wrong picture for her.
 7. Hinglaj, Sachiya, Shantadurga and other goddess datives use one of several name forms.

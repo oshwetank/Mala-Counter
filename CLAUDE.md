@@ -1,6 +1,6 @@
 # Mala: start here
 
-Multi-faith japa / tasbih / rosary counter. `README.md` = what it is and how to build. `docs/research/` = why, with sources. `data/SCHEMA.md` = data format. This file = rules, state and traps.
+Multi-faith japa / tasbih / rosary counter. `README.md` = what it is and how to build. `docs/README.md` = map of all documents. `docs/research/` = why, with sources. `data/SCHEMA.md` = data format. This file = rules, state and traps.
 
 ## What the owner asked for
 - A visual bond with the deity, not a mere counter. Many deities and faiths, a few main ones first. Genuine-looking 3D malas in many materials, following real counting customs.
@@ -31,6 +31,7 @@ Multi-faith japa / tasbih / rosary counter. `README.md` = what it is and how to 
 - Every write goes to two places: localStorage and `keep()` in `native.ts` (files on Android, IndexedDB on the web). At start the newer one wins (`recover` in `store.ts`). iPhone has only the first.
 - `store/` texts, graphics and answers for Google Play, with the steps for the owner · `PRIVACY.md` the public privacy policy, linked from the settings (`vPriv`).
 - `ios/App/Keys.swift` volume keys; `Keys.countWhenLocked` switches the locked part off if App Review objects.
+- `docs/catalogue/` is made from `data/` by `npm run catalogue`: run it after every change of data or pictures, or `npm test` fails. It also checks numbers and links in the documents. A new version needs `CHANGELOG.md`, `README.md` and `llms.txt`.
 - `scripts/`: `build.mjs`, `bake-beads.mjs [ids]` (renders beads from `bead.glsl`), `device/lock_test.py`, `icons.mjs` (all icon files from the mark in `icons.ts`), `store.mjs` (Google Play graphics), `dev/shots.mjs` (screenshots), `dev/ci-phones.sh <run>` (phone results), `dev/artifact-page.sh` (private preview page).
 
 ## State, 28 Dec 2026 (version 1.0.0: murtis for every shrine, ready for Google Play)
@@ -38,18 +39,18 @@ Multi-faith japa / tasbih / rosary counter. `README.md` = what it is and how to 
 |---|---|
 | Web | Works. Seen in current Chromium and in real Chromium 38 (2014) |
 | Google Play | CI builds the app bundle (`play` artifact). Not uploaded yet |
-| Android, emulators | 0.3.0 passed the whole locked test on API 29, 31, 33, 34 (two images), 35, 36: 14 presses, deep sleep off the charger with the volume at 0 and at full, page and app killed, a mala completed in the dark with its long buzz |
-| Real phones | The owner reported that 0.2.0 did not count while locked; model and maker unknown. 0.3.0 was changed for this but is NOT tested on a real phone. Settings has a locked test that shows the facts of the phone: ask for that screenshot |
-| iPhone | 0.3.0 builds and opens in the simulator. Locked counting NOT tested; needs a Mac, a device and an Apple Developer account |
+| Android, emulators | 1.0.0 passed the whole locked test on API 29, 31, 33, 34 (two images), 35, 36: 14 presses, deep sleep off the charger with the volume at 0 and at full, page and app killed, a mala completed in the dark with its long buzz |
+| Real phones | The owner reported that 0.2.0 did not count while locked; model and maker unknown. 0.3.0 and later were changed for this but are NOT tested on a real phone. Settings has a locked test that shows the facts of the phone: ask for that screenshot |
+| iPhone | 1.0.0 builds and opens in the simulator. Locked counting NOT tested; needs a Mac, a device and an Apple Developer account |
 | Data | 411 entries, 245 pictures for 274 entries, 25 beads. The web build is 14 MB, half of it pictures |
 
 CI runs on every push (`[skip ci]` in the message skips it; a new push cancels a running one). On API 33 and 34 the emulator program often dies ("EMULATOR DIED") and the job passes on a later try; a red mark there may be that, so read the log. A wrong count is never retried.
 
 ## Open work
-1. Owner's real-phone result with 0.3.0: the locked test in the settings. If a maker freezes the app, the row "allow in background" opens that maker's page; pocket mode (moon button) works on every phone.
+1. Owner's real-phone result with 1.0.0: the locked test in the settings. If a maker freezes the app, the row "allow in background" opens that maker's page; pocket mode (moon button) works on every phone.
 2. Signing: every CI build has a different debug key, so a new APK will not install over an old one, and uninstalling erases counts (save a backup first). CI is ready for one permanent key (`scripts/ci-sign.sh`); the owner must make it and add the repository secrets: `docs/signing.md`.
 3. Pictures: the owner will look through the 1.0.0 set and ask for changes. 20 shrines share the picture of their parent form (`same_as`), five have none, and gayatri has weak rights: lists in `docs/research/art.md`. Islamic entries and Sikh aniconic ones never get a picture. Chhinnamasta is shown as in her temple.
-4. Native readers must check names, translations and mantras, Urdu first; a scholar of each faith should check `docs/research/practice.md`. Nepali readers get the lunar date but not Bikram Sambat day numbers (no simple rule). 93 lesser-known Hindu mantras have no source (`docs/research/hindu.md`).
+4. Native readers must check names, translations and mantras, Urdu first; a scholar of each faith should check `docs/research/practice.md`. Nepali readers get the lunar date but not Bikram Sambat day numbers (no simple rule). 48 lesser-known Hindu mantras have no source (`docs/research/hindu.md`).
 5. Public web address: not chosen. GitHub Pages or any host can serve `dist/`; ask the owner first.
 6. Google Play: everything is ready in `store/README.md`. Only the owner can open the account, pay, verify, make the video and upload; a new personal account needs 12 testers for 14 days first. Review risk: the silent track when no sound is chosen. Apple review risk in `docs/research/platform.md`.
 7. No licence file: the owner has not decided.

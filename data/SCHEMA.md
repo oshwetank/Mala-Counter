@@ -18,6 +18,7 @@ The app shows little text and ships offline, so data is compact. All JSON is UTF
   "aniconic": true,           // OPTIONAL: must never be pictured as a figure
   "mantras": [
     {"t":"ॐ गं गणपतये नमः","la":"Om Gam Ganapataye Namah","n":108,"src":"https://..."}
+    // src = a page on which this very text was read; "" = none found yet. Optional "via": the page is the list of names of that other entry.
     // t = original script; optional "ar":true if Arabic script; optional "lang": "sa|ar|pa|pi|bo|la|en|ta|hi..."
     // n = customary count per round
   ]
