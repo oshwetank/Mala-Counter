@@ -5,18 +5,24 @@ Pictures: `assets/deity/<id>.jpg`, 480x640, progressive JPEG, at most 45 KB each
 ## Method
 - Sources: Wikimedia Commons API (`extmetadata` licence, artist, date), Metropolitan Museum API (`isPublicDomain`, CC0), Cleveland Museum of Art Open Access (CC0), Art Institute of Chicago API (`is_public_domain`, CC0), Library of Congress ("no known restrictions"), Wellcome Collection (Public Domain Mark only), Minneapolis Institute of Art (Public Domain), and old books at the Internet Archive.
 - Books that paid off: E. A. Rodrigues, The Complete Hindoo Pantheon (Madras 1842; captioned colour plates of the planets and direction guardians); T. A. Gopinatha Rao, Elements of Hindu Iconography (1914-16); H. Krishna Sastri, South-Indian Images of Gods and Goddesses (1916); N. Macnicol, Psalms of Maratha Saints (1919).
-- Rule: artist died 60+ years ago, or an anonymous / press work published 60+ years ago (India), and published before 1931 (US). CC-BY, CC-BY-SA, undated modern bazaar prints and watermarked files were rejected. Museum CC0 copies were preferred over Commons uploads when both existed.
+- Rule for old pictures: artist died 60+ years ago, or an anonymous / press work published 60+ years ago (India), and published before 1931 (US). Museum CC0 copies were preferred over Commons uploads when both existed.
+- Rule for photographs of temples and murtis (since 0.3.2, chosen by the owner one by one): CC0, public domain, CC BY, CC BY-SA or GODL-India, with the maker named. The app names title, maker and licence with links under Settings, "Picture credits" (`dist/credits.js`, made by `build.mjs`, which stops the build when a CC BY picture has no maker). `place` in the record says what is shown.
+- Not used, whatever the licence tag says: a foreign watermark, "author unknown" on a recent photograph, a copy from a website or a printer, a file named after another deity than the one shown. Free-licence pictures stay under their own licence; whoever reuses them must name the maker.
 - Identity: taken from the museum or uploader's title and checked against the attributes visible in the picture (weapons, mount, colour, number of heads and arms).
 - Editing: crop, resize, a light blur where the printing dots would waste bytes, and mild contrast levelling on a few thangkas. Small dust specks on the white paper of the Rodrigues plates were removed, and kolhapur-mahalakshmi was made greyscale with more contrast. Nothing was repainted. Every crop was looked at.
 - `focus` is the centre of the main face in the crop; `tint` is a darkened dominant colour from the edges.
 - Wikimedia limits downloads of full-size originals; use the listed thumbnail sizes (960, 1280, 1920 px) and obey `Retry-After`.
 
-## Missing: no good free picture found
-- Hindu: chamunda, bahuchara, khodiyar, meenakshi, dhanvantari, lakshmana, vishwakarma, manasa, navagraha (as a group), varahi, kamadhenu, naga-devata, all nine navadurga, most jyotirlingas and regional mothers.
-- Saints: shirdi-sai-baba, sarada-devi, tukaram, dnyaneshwar, adi-shankaracharya, ramanuja, gorakhnath, ramana-maharshi, swami-samarth, gajanan-maharaj, lokenath, swaminarayan, jalaram, raghavendra, neem-karoli-baba.
-- Jain: all missing Tirthankaras except chandraprabha and neminatha. Their images differ only by a small emblem, so an unnamed one must not be used.
-- Christian: divine-mercy (painted 1943, probably still protected), infant-jesus, velankanni, our-father, glory-be.
-- Not every one of these names was searched in every source: Wikimedia limited us for the whole session, and its categories after "Adi Shankara" were not read.
+## Missing: no picture the owner has approved yet
+- Hindu: chamunda, pratyangira, bala-tripura-sundari, manasa, shashthi, nageshwar, batuk-bhairav (first choice turned down); varahi, abirami, kanyakumari, golu-devta; bahuchara, khodiyar, vishwakarma, lakshmana, mookambika, vindhyavasini (only modern prints with unclear rights were found at first); meldi (nothing found).
+- Saints: swami-samarth. Jain: navkar, abhinandananatha.
+
+### Held back after a second look at the file page
+- hanuman, `Salasar_Balaji.jpg`: the watermark of the temple's own live-darshan account; the uploader is somebody else.
+- ayyappa, `Ayyappan_images.jpg`: the file page says "Author unknown".
+- navkar, `Carved-in-white-marble7.jpg`: copied from a community website, author unknown.
+- abhinandananatha, `Abhinandan_Swami.jpg`: source "friend", author unknown, tagged public domain.
+- golu-devta, `GoluDev.jpg`: the file on Commons is damaged, with torn lines across the murti.
 
 ### Leads
 - shirdi-sai-baba: `Baba stone.jpg` on Commons, taken before 1918, photographer unknown. Only a 330 px copy could be downloaded and no early printing was found that proves the US status.
@@ -39,17 +45,21 @@ Pictures: `assets/deity/<id>.jpg`, 480x640, progressive JPEG, at most 45 KB each
 The owner asked for a picture without blood. Now: the Ravi Varma Press print "Mahavir Hanuman" with the mountain and the mace, named on the print itself. Its date is uncertain (Commons: 1910s, a dealer: 1920s). Before it, a print of him opening his chest was used (Commons `Ravivarmapress.jpg`).
 
 ## Doubts
+- Photographs of murtis (0.3.2): the licence is the photographer's. Indian law allows photographs of sculpture kept permanently in a place open to the public (Copyright Act 1957, section 52(1)(s) and (t)); some temples forbid cameras inside all the same.
+- mallikarjuna, vaishno-devi, khatu-shyam and others show a statue, a cave or a replica near the shrine and not the shrine's own murti: `place` says so.
+- All nine navpad entries share one file (`same_as` in the record): the Siddhachakra, which holds all nine padas.
+- shitalanatha looks computer-made; the uploader calls it own work.
+- divine-mercy: Kazimirowski died in 1939; painted 1934, so US status is open. ramana-maharshi: photograph by G. G. Welling, 1948.
+- jeen-mata (195 px), ghantakarna (207 px) and brahmacharini (372 px wide) are small files and look soft.
 - sita is a detail of a Kalighat painting of Rama's court; Rama's sleeve shows at the left edge. The Commons print called "Sita in exile" is documented as a copy of Ravi Varma's Shakuntala, so it was rejected.
 - sita-ram shows the whole court. Lakshmana is painted green like Rama; the museum says so too.
 - durga, kartikeya, kalki, shani: attributed to Raja Ravi Varma (d. 1906) on Commons with no exact date. Public domain follows from his death; the attribution is the uploader's.
 - varaha: "circa 1930", so it may be slightly after the US 1931 line. Indian protection had lapsed before 1996, so US copyright was not restored.
 - ambika, hanuman, shiva, matsya, kurma, gaja-lakshmi: dates (c. 1910s) come from uploaders, not from a museum.
 - durga shows the goddess with two lions, not the buffalo-slaying form.
-- kala-bhairava is a Nepalese festival mask of Bhairava, not the Kashi form with a dog.
 - tripura-bhairavi is titled only "Bhairavi", from a Mahavidya series.
 - lakshmi-narayan is Vishnu resting on Shesha, with Lakshmi beside him and Brahma above.
-- krishna is cropped from a Radha-Krishna print; Radha's arm shows at the right edge.
-- kali, tara and chhinnamasta include severed heads or blood, as their iconography requires.
+- tara includes severed heads, as her iconography requires.
 - tripura-bhairavi has a few small black specks from the original print.
 - manjushri is the four-armed form with bow and arrow; the title is the museum's.
 - mahavira is a manuscript page with old losses at the top.

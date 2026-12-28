@@ -126,5 +126,9 @@ final class Page: UIViewController, WKScriptMessageHandler, WKURLSchemeHandler, 
         t.didReceive(HTTPURLResponse(url: u, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: ["Content-Type": types[f.pathExtension] ?? "application/octet-stream", "Content-Length": "\(d.count)"])!); t.didReceive(d); t.didFinish()
     }
     func webView(_ w: WKWebView, stop t: WKURLSchemeTask) {}
-    func webView(_ w: WKWebView, decidePolicyFor n: WKNavigationAction, decisionHandler d: @escaping (WKNavigationActionPolicy) -> Void) { d(["mala", "about", "blob"].contains(n.request.url?.scheme ?? "") ? .allow : .cancel) }
+    func webView(_ w: WKWebView, decidePolicyFor n: WKNavigationAction, decisionHandler d: @escaping (WKNavigationActionPolicy) -> Void) {
+        let u = n.request.url, own = ["mala", "about", "blob"].contains(u?.scheme ?? "")
+        if !own, n.navigationType == .linkActivated, u?.scheme == "https", let u = u { UIApplication.shared.open(u) }   // the source of a picture, in the phone's own browser
+        d(own ? .allow : .cancel)
+    }
 }

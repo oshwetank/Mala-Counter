@@ -1,7 +1,7 @@
 # Xcode project definition. On a Mac: npm run build && cp -R dist ios/www && cd ios && xcodegen && open Mala.xcodeproj
 name: Mala
 options: { bundleIdPrefix: app.mala, deploymentTarget: { iOS: "14.0" }, developmentLanguage: en }
-settings: { base: { SWIFT_VERSION: "5.0", MARKETING_VERSION: "0.3.1", CURRENT_PROJECT_VERSION: "4", TARGETED_DEVICE_FAMILY: "1,2", CODE_SIGN_STYLE: Automatic } }
+settings: { base: { SWIFT_VERSION: "5.0", MARKETING_VERSION: "0.3.2", CURRENT_PROJECT_VERSION: "5", TARGETED_DEVICE_FAMILY: "1,2", CODE_SIGN_STYLE: Automatic } }
 targets:
   Mala:
     type: application
