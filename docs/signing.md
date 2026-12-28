@@ -31,3 +31,7 @@ Then delete `mala.b64`. The next push builds a release APK with this key; the CI
 ## The first change of key
 
 A phone that has an older build must uninstall it one last time. **Save a backup in the app first**, then uninstall, install the new APK, and restore the backup. After that, updates install over each other.
+
+## Google Play
+
+Play signs the app for the phones with a key that Google keeps (Play App Signing). The key here is then only the **upload key**: if it is lost, the account owner can ask Google for a new one, and nobody loses the app. CI puts the bundle for Play in the artifact `play` of every run; with the three secrets set it is signed and can be uploaded as it is. An app from Play and an app from a CI APK carry different signatures: whoever changes from one to the other saves a backup first.

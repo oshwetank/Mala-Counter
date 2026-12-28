@@ -180,7 +180,7 @@ const lunarish = (x: string) => x !== 'christian' && x !== 'sikh' && x !== 'othe
 /** The sky as it is outside now: its colour, and the Sun or Moon where it stands. */
 function skyCard(): string {
   const now = Date.now(), noon = noonNow(), p = cal.pan(noon), o = own(T(), noon), s = sky.sunAt(now, cal.city())[0], mode = s < -8 ? 'night' : s < 8 ? (now < noon ? 'dawn' : 'dusk') : 'noon';
-  const k = now >= p.rise && now <= p.set ? (now - p.rise) / (p.set - p.rise) : (now < p.rise ? now + sky.DAY - p.set : now - p.set) / (sky.DAY - p.set + p.rise), x = 50 + 40 * k, y = 58 - 46 * Math.sin(Math.PI * k), night = mode === 'night';
+  const k = now >= p.rise && now <= p.set ? (now - p.rise) / (p.set - p.rise) : (now < p.rise ? now + sky.DAY - p.set : now - p.set) / (sky.DAY - p.set + p.rise), x = 65 + 19 * k, y = 58 - 46 * Math.sin(Math.PI * k), night = mode === 'night';
   const fs = cal.fests(T(), noon), nx = cal.ahead(T(), noon, 1, 2)[0];
   let stars = ''; if (night) for (let i = 0; i < 26; i++) stars += '<circle cx="' + (i * 61 % 360) + '" cy="' + (i * 37 % 110) + '" r="' + (i % 3 ? .8 : 1.4) + '"/>';
   return btn('go:cal', 'sky ' + mode, (stars ? '<svg class="stars" viewBox="0 0 360 200" preserveAspectRatio="xMidYMin slice" fill="#fff">' + stars + '</svg>' : '') + '<span class="orb' + (night ? '' : ' sun') + '" style="left:' + (lang() === 'ur' ? 92 - x : x).toFixed(1) + '%;top:' + y.toFixed(1) + '%">' + (night ? moonDisc(sky.elong(now), 54) : '') + '</span><span class="hill">' + HILL[T()] + '</span>' +
@@ -329,7 +329,7 @@ function vSet(): string {
   return top(t('settings')) + '<div class="card">' + go1('go:path', MARK[T()], t('path0'), esc(nameOf(trad(T())))) + go1('go:lang', IC.lang, t('lang'), LANGS.filter(l => l[0] === lang())[0][1]) + go1('city', IC.pin, t('city'), esc(C.i ? nameOf(C) : '')) + (hasDigits() ? sw('dig', 'dig', t('dig'), digitsOn()).replace('१२', twelve()) : '') + '</div>' +
     '<div class="card">' + sw('vib', 'vib', t('vib'), S.vib) + (S.vib ? go1('tryv', IC.mala, t('tryv')) : '') + sw('snd', 'sound', t('sound'), S.snd) + '<div class="set nb">' + IC.f2 + '<span>' + ['', 'tanpura', 'rain'].map(a => btn('amb:' + a, 'chip' + (S.amb === a ? ' on' : ''), a ? t(a) : t('silent'))).join('') + '</span></div></div>' +
     (native ? '<h2 class="hd">' + t('locked') + '</h2><div class="card">' + sw('vol', 'vol', t('vol'), S.vol) + (S.vol ? sw('swap', 'swap', t('swap'), S.swap) + sw('lock', 'lock', t('lock'), S.lock) + (S.lock ? go1('test', IC.check, t('test')) + (nat.shell === 'android' ? go1('bg', IC.gear, t('bg')) : '') : '') : '') + '</div>' : '<p class="note">' + t('webl') + '</p>') +
-    '<div class="card">' + go1('how', IC.f5, t('how')) + go1('export', IC.up, t('backup')) + go1('import', IC.down, t('restore')) + (ENT.some(e => e.T === T() && !!e.art) ? go1('go:src', IC.photo, t('pics')) : '') + '</div><input id="file" type="file" accept=".json,application/json,text/plain" hidden><p class="note">' + '__VERSION__' + '</p>';
+    '<div class="card">' + go1('how', IC.f5, t('how')) + go1('export', IC.up, t('backup')) + go1('import', IC.down, t('restore')) + (ENT.some(e => e.T === T() && !!e.art) ? go1('go:src', IC.photo, t('pics')) : '') + go1('go:priv', IC.shield, t('priv')) + '</div><input id="file" type="file" accept=".json,application/json,text/plain" hidden><p class="note">' + '__VERSION__' + '</p>';
 }
 
 /** Who made each picture, and the licence it is shared under. The list is loaded only when someone opens it. */
@@ -338,6 +338,11 @@ function vSrc(): string {
   if (!creds) { const s = document.createElement('script'); s.src = 'credits.js'; s.onload = () => { creds = (window as any).__CREDITS__; if (view === 'src') render(true); }; document.body.appendChild(s); }
   const a = (u: string, l: string) => u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(l) + '</a>' : esc(l), C = creds;
   return top(t('pics')) + '<p class="note">' + t('picn') + '</p>' + (C ? '<div class="card">' + ENT.filter(e => e.T === T() && !!C[e.i]).map(e => { const c = C[e.i]; return '<div class="li cr">' + arch(e.i) + '<span><b>' + esc(nameOf(e)) + '</b><small dir="ltr">' + (c[5] ? esc(c[5]) + '<br>' : '') + a(c[3], c[0]) + (c[1] ? ' · ' + esc(c[1]) : '') + ' · ' + a(c[4], c[2]) + '</small></span></div>'; }).join('') + '</div>' : '');
+}
+
+/** Google Play wants the policy in the app as well as on the web. PRIVACY.md is the page behind the link. */
+function vPriv(): string {
+  return top(t('priv')) + '<div class="card pad"><p>' + t('privn') + '</p><p><a href="https://github.com/oshwetank/mala-counter/blob/HEAD/PRIVACY.md" target="_blank" rel="noopener">' + t('privf') + '</a></p></div>';
 }
 
 /* ---------- welcome ---------- */
@@ -354,7 +359,7 @@ function how(): string {
 }
 const vHow = () => steps(3) + '<h1 class="ask">' + t('how') + '</h1><div class="card pad">' + how() + '</div><div class="foot">' + btn('start', 'go', IC.mala + ' ' + t('begin')) + '</div>';
 
-const VIEWS: { [k: string]: () => string } = { lang: vLang, path: vPath, who: vWho, how: vHow, edit: vEdit, today: vToday, explore: vExplore, cal: vCal, journey: vJourney, set: vSet, src: vSrc };
+const VIEWS: { [k: string]: () => string } = { lang: vLang, path: vPath, who: vWho, how: vHow, edit: vEdit, today: vToday, explore: vExplore, cal: vCal, journey: vJourney, set: vSet, src: vSrc, priv: vPriv };
 const TABS: [string, string, () => string][] = [['', 'home', () => t('today')], ['explore', 'deity', () => t('x_' + T())], ['cal', 'days', () => t('cal')], ['journey', 'path', () => t('jour')]];
 
 function render(keep?: boolean): void {

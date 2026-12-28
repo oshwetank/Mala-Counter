@@ -22,6 +22,7 @@ scripts/   build, bead rendering, tests that need a browser or emulator
 android/   Java shell, Android 5 to 16, no libraries
 ios/       Swift shell, iOS 14+
 docs/      research with sources
+store/     texts, graphics and answers for Google Play
 ```
 
 | Choice | Why |
