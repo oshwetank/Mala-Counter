@@ -1,0 +1,36 @@
+# Mala
+
+> A japa, tasbih, simran and rosary counter for Android, iPhone and web, in 15 languages. Version 1.0.0. Offline: no account, no ads, no internet permission. 411 entries: six faiths and a neutral set, with sources for most mantras and prayers and a licence record for each picture.
+
+Not yet on Google Play. Counting while the phone is locked is tested on Android emulators only. Texts are researched, not certified by scholars. The code has no licence yet: all rights reserved.
+
+## Start
+
+- [README](README.md): what it does, state, how to build
+- [Documents by reader](docs/README.md): includes answers for app reviewers
+- [Changelog](CHANGELOG.md)
+
+## How it works
+
+- [Architecture](docs/architecture.md): parts, build, counting rules, locked phone
+- [Testing](docs/testing.md): what is tested and what is not
+- [Rules, state, open work and traps](CLAUDE.md)
+
+## Content
+
+- [Catalogue](docs/catalogue/README.md): every deity, mantra, prayer, bead and picture with its source
+- [Data format](data/SCHEMA.md): the JSON files in data/
+- [Picture records](assets/deity/CREDITS.json)
+
+## Policies
+
+- [Privacy policy](PRIVACY.md)
+- [Contributing and corrections](CONTRIBUTING.md)
+
+## Optional
+
+- [Google Play texts and answers](store/README.md)
+- [Signing](docs/signing.md)
+- [Practice: direction, days, customs](docs/research/practice.md)
+- [Calendars](docs/research/calendars.md)
+- [Pictures: method and doubts](docs/research/art.md)

@@ -1,6 +1,18 @@
 # Mala
 
+[![ci](https://github.com/oshwetank/mala-counter/actions/workflows/ci.yml/badge.svg)](https://github.com/oshwetank/mala-counter/actions/workflows/ci.yml)
+
 A japa, simran, zikr and rosary counter for phones. You see your deity, you hold a real-looking mala, and each touch moves one bead.
+
+Android 5 to 16 · iPhone with iOS 14 or later · web. Version 1.0.0. No account, no ads, no internet permission.
+
+| | | | |
+|---|---|---|---|
+| ![Counting Om Namah Shivaya on a rudraksha mala](store/graphics/en-IN/1-count.jpg) | ![Today: the lunar day and the mala in progress](store/graphics/en-IN/2-today.jpg) | ![Calendar with fasts and festivals](store/graphics/en-IN/4-calendar.jpg) | ![Tasbih Fatimah, 33, 33 and 34](store/graphics/en-IN/5-tasbih.jpg) |
+
+**Contents:** [What it does](#what-it-does) · [State](#state) · [How it is built](#how-it-is-built) · [Build and test](#build-and-test) · [Data and respect](#data-and-respect) · [Documents](#documents) · [Rights](#rights)
+
+## What it does
 
 - **One faith at a time.** Four short steps at the first start: language, path, deity, how it works. After that only your own tradition is shown: its names, malas, colours and calendar.
 - **Count** by tapping, by pulling one bead (one pull is always one bead), with the volume keys (up = forward, down = back), or with earphone buttons. On Android the volume keys also count while the phone is locked. A long buzz tells you that a mala is complete.
@@ -9,7 +21,19 @@ A japa, simran, zikr and rosary counter for phones. You see your deity, you hold
 - Follows real practice: the mala turns at the meru (guru) bead instead of crossing it; tasbih runs 33 · 33 · 34; the rosary follows its own prayers.
 - **411** deities, names and prayers in 7 traditions, **25** bead materials, **15** languages. The name under the icon follows the language of the phone.
 - Every bead is saved twice at once, so a crash or a closed app does not lose it (on iPhone: once).
-- No account, no ads, no internet. The Android app does not even ask for network permission.
+- Nothing leaves the phone. The Android app does not even ask for network permission: [privacy policy](PRIVACY.md).
+
+## State
+
+| Part | State |
+|---|---|
+| Web | Works. Seen in current Chromium and in Chromium 38 of 2014 |
+| Android | Works. Counting while locked passes on emulators of Android 10, 12, 13, 14, 15 and 16. **Not yet confirmed on a real phone** |
+| iPhone | Builds and opens in the simulator. **Counting while locked is not tested** |
+| Google Play | Everything is prepared in [`store/`](store/README.md); not published yet |
+| Texts | Researched, not certified. Native readers and scholars have not checked them yet |
+
+What is still open: [CLAUDE.md, "Open work"](CLAUDE.md#open-work). What changed: [CHANGELOG.md](CHANGELOG.md).
 
 ## How it is built
 
@@ -23,6 +47,7 @@ android/   Java shell, Android 5 to 16, no libraries
 ios/       Swift shell, iOS 14+
 docs/      research with sources
 store/     texts, graphics and answers for Google Play
+test/      unit tests, with days from printed almanacs
 ```
 
 | Choice | Why |
@@ -32,7 +57,7 @@ store/     texts, graphics and answers for Google Play
 | ES5 output, CSS for Chrome 37 | Android 5 phones may never have received a newer WebView |
 | Data stays on the phone | Prayer is private. Backup is a file you save yourself |
 
-## Build
+## Build and test
 
 ```bash
 npm ci && npm run check && npm test && npm run build
@@ -72,8 +97,22 @@ python3 scripts/device/lock_test.py
 
 - Calendars are calculated and checked against printed almanacs of 2024 to 2027. Local almanacs may differ by a day, and Islamic months begin when the Moon is seen.
 - Customs (direction, colours, fasts) are named as custom, never as a promise. Sikh entries have no lucky days, colours or directions.
-- Every mantra carries a source where one was found. Those without are listed in `docs/research/hindu.md`. Mantras that need initiation (diksha) are not offered.
+- Most mantras name the page they were read on. The [catalogue](docs/catalogue/README.md) lists every text with its source, and says so where none was found. Mantras that need initiation (diksha) are not offered.
 - Islamic entries never show a picture.
 - Names and prayers were researched, not certified. Have a native reader check each language before a public launch.
 
-Research: [Hindu](docs/research/hindu.md) · [other faiths](docs/research/faiths.md) · [malas and counting](docs/research/malas.md) · [other apps and design](docs/research/ux.md) · [platforms](docs/research/platform.md) · [real phones](docs/research/real-phones.md) · [calendars](docs/research/calendars.md) · [practice](docs/research/practice.md) · [colours and logo](docs/research/design.md)
+## Documents
+
+| Read this | For |
+|---|---|
+| [docs/README.md](docs/README.md) | The map of all documents, by reader |
+| [docs/architecture.md](docs/architecture.md) | How the parts work together, and how a bead is counted while the phone is locked |
+| [docs/testing.md](docs/testing.md) | What is tested, how, and what is not |
+| [docs/catalogue/](docs/catalogue/README.md) | Every deity, mantra, prayer, bead and picture, with sources |
+| [docs/research/](docs/README.md#research) | Why things are as they are, with sources |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | How to correct a text or send a change |
+| [PRIVACY.md](PRIVACY.md) | Privacy policy |
+
+## Rights
+
+The owner has not chosen a licence yet, so the code and texts are **not** open source: all rights are reserved. Pictures of deities keep their own licences (public domain, CC0, CC BY, CC BY-SA and others), named with their makers in [`CREDITS.json`](assets/deity/CREDITS.json) and in the app.

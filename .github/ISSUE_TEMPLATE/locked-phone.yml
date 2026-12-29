@@ -1,0 +1,17 @@
+name: Locked phone
+description: The volume keys do not count while the phone is locked
+title: "Locked: "
+body:
+  - type: markdown
+    attributes: { value: "In the app: Settings, locked test. Lock the phone, press volume up 10 times, unlock." }
+  - type: input
+    id: phone
+    attributes: { label: Maker, model and Android or iOS version }
+    validations: { required: true }
+  - type: input
+    id: count
+    attributes: { label: How many of the 10 presses counted }
+    validations: { required: true }
+  - type: textarea
+    id: facts
+    attributes: { label: Screenshot of the test }

@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "check": "tsc --noEmit",
-    "test": "node --test \"test/*.test.mjs\" && node scripts/check-i18n.mjs",
+    "test": "node --test \"test/*.test.mjs\" && node scripts/check-i18n.mjs && node scripts/catalogue.mjs --check",
     "bake": "node scripts/bake-beads.mjs",
     "build": "node scripts/build.mjs",
+    "catalogue": "node scripts/catalogue.mjs",
     "serve": "node scripts/serve.mjs"
   },
   "devDependencies": {

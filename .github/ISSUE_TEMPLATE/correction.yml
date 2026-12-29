@@ -1,0 +1,15 @@
+name: Correct a name, mantra or custom
+description: Something is misspelt, wrong, or offends
+title: "Text: "
+body:
+  - type: input
+    id: entry
+    attributes: { label: Which entry, description: "Its id from docs/catalogue, or its name in the app", placeholder: kanaka-durga }
+    validations: { required: true }
+  - type: textarea
+    id: right
+    attributes: { label: What is right, description: "The text in its own script, and what is wrong now" }
+    validations: { required: true }
+  - type: textarea
+    id: source
+    attributes: { label: Where it can be read, description: "A book with its page, or a link. Leave empty if you know it by heart, and say so" }

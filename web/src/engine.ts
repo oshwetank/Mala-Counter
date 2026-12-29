@@ -1,4 +1,4 @@
-// Pure counting logic. No DOM, no storage: the same rules are mirrored in CountStore.java and Counter.swift.
+// Pure counting logic. No DOM, no storage: the same rules are mirrored in Counter.java and Counter.swift.
 export interface Practice {
   id: string; d: string[];          // deities this japa is offered to
   t: string; la?: string;           // mantra text, romanisation
