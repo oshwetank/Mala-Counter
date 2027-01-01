@@ -18,7 +18,7 @@ Rules checked on 1 January 2027. If a form differs, answer what is true of the a
 3. **Build and upload**, on a Mac with [Xcode 26 or later](https://developer.apple.com/news/upcoming-requirements/):
 
    ```bash
-   npm ci && npm run build && rm -rf ios/www && cp -R dist ios/www && cd ios && xcodegen && open Mala.xcodeproj
+   npm ci && npm run build && rm -rf ios/www && cp -R dist ios/www && rm -f ios/www/voice/*/*.ogg && cd ios && xcodegen && open Mala.xcodeproj
    ```
 
    Target Mala, Signing & Capabilities: choose your team. Device "Any iOS Device", then Product, Archive, Distribute App, App Store Connect.

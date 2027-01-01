@@ -85,7 +85,7 @@ For Google Play, set `MALA_KEYSTORE`, `MALA_KEYSTORE_PASS` and `MALA_KEY_ALIAS` 
 iPhone (needs a Mac with Xcode 26 or later and `xcodegen`), after the web build:
 
 ```bash
-cp -R dist ios/www && cd ios && xcodegen && open Mala.xcodeproj
+cp -R dist ios/www && rm -f ios/www/voice/*/*.ogg && cd ios && xcodegen && open Mala.xcodeproj
 ```
 
 Browser tests, with `npm run serve -- 8099` running in another shell:
