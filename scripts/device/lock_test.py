@@ -153,7 +153,11 @@ unlock(); n = look(); shot('round'); print('mala completed in the dark, 2 beads 
 shell('dumpsys battery reset')
 # The locked test in the settings: it must number the presses and leave the count alone.
 shell('input keyevent KEYCODE_BACK'); time.sleep(2); tap(find('सेटिंग')); time.sleep(2); shot('settings')
-for _ in range(3): shell('input swipe %d %d %d %d 500' % (w // 50, int(h * .75), w // 50, int(h * .25))); time.sleep(1.5)   # to the end of the page: a row below the edge reports a place it does not have
+was = b''
+for i in range(8):                                     # to the very end of the page: a row below the edge reports a place it does not have, and three swipes once stopped 50 points short (Android 10)
+    shell('input swipe %d %d %d %d 500' % (w // 50, int(h * .75), w // 50, int(h * .25))); time.sleep(1.5); now = shell('screencap | tail -c +%d | md5sum' % (w * 4 * 120)).encode()
+    if now == was: break
+    was = now
 shot('scrolled'); tap(find('[^"]*लॉक में गिनती[^"]*')); time.sleep(2); shot('test-open'); lock(); time.sleep(8)
 for _ in range(3): key('VOLUMEUP')
 time.sleep(1); prefs = shell('cat /data/data/app.mala/shared_prefs/count.xml'); print('test, still locked:', re.findall(r'name="tested" value="(\d+)"', prefs)); assert re.findall(r'name="tested" value="(\d+)"', prefs) == ['3'], prefs[:1500]
