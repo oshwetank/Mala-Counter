@@ -11,7 +11,7 @@
 | [Jain](jain.md) | 41 | 45 | 43 | 40 |
 | [Buddhist](buddhist.md) | 15 | 30 | 30 | 14 |
 | [Christian](christian.md) | 10 | 19 | 19 | 10 |
-| [Other](other.md) | 9 | 10 | 4 | 0 |
+| [Parsi, Bahá’í and personal](other.md) | 9 | 10 | 4 | 0 |
 
 ## Bead materials
 

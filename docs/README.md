@@ -23,7 +23,7 @@
 | Can the user stop it? | Yes: with the × in the notification, or the switches in the settings. Without a chosen sound it also ends by itself when the user goes to another app | [CountService.java](../android/app/src/main/java/app/mala/CountService.java) |
 | Third-party code? | None in the app. Only build and test tools | [package.json](../package.json), [build.gradle](../android/app/build.gradle) |
 | Where do the pictures come from? | Museums and photographers, each with maker and licence | [CREDITS.json](../assets/deity/CREDITS.json), and Settings, "Picture credits" in the app |
-| What about faiths that show no images? | Islamic entries never have a picture, and Sikh entries marked `aniconic` have none | [catalogue](catalogue/README.md) |
+| What about faiths that show no images? | Islamic and Sikh entries show words, or a photo of a holy place (Makkah, Madinah, Sri Harmandir Sahib: `data/places.json`), never a being | [catalogue](catalogue/README.md) |
 
 ## Research
 

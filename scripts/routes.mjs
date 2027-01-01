@@ -14,6 +14,7 @@ const walk = async ([seed, STEPS, lang, faith]) => {
   const sum = () => { let n = 0; for (const k in localStorage) if (/^m\.(u\w+\.)?p\./.test(k)) n += JSON.parse(localStorage[k]).c; return n; }, cur = () => { const S = JSON.parse(localStorage['m.' + pre() + 's'] || '{}'), p = localStorage['m.' + pre() + 'p.' + S.cur]; return p ? JSON.parse(p) : null; }, pre = () => { const U = JSON.parse(localStorage['m.u'] || '{"cur":""}'); return U.cur ? 'u' + U.cur + '.' : ''; };
   const W = innerWidth, H = innerHeight, label = e => (e.getAttribute('data-a') || e.id || e.tagName);
   const strip = e => { for (e = e.parentElement; e && e.id !== 'view'; e = e.parentElement) if (/auto|scroll/.test(getComputedStyle(e).overflowX) && e.scrollWidth > e.clientWidth) return true; return false; };   // a row that is meant to be pushed sideways
+  const wide = e => { let m = 0; const T = document.createTreeWalker(e, 4), g = document.createRange(); for (let x; (x = T.nextNode());) { let q = x.parentElement; while (q !== e && getComputedStyle(q).overflowX !== 'hidden') q = q.parentElement; if (q === e) { g.selectNodeContents(x); m = Math.max(m, g.getBoundingClientRect().right); } } return m; };      // the text itself: neither an enlarged touch area nor a name shortened with dots
   const look = () => {
     const box = vis($('dlg')) ? $('dlg') : vis($('dark')) ? $('dark') : vis($('japa')) ? $('japa') : document.body, where = location.hash + (box.id ? '#' + box.id : '');
     if (box === document.body && !($('view').innerText || '').trim()) say('EMPTY PAGE ' + where);
@@ -22,7 +23,7 @@ const walk = async ([seed, STEPS, lang, faith]) => {
       const r = e.getBoundingClientRect(), a = label(e); if ((r.left < -1 || r.right > W + 1) && !strip(e)) say('OVER THE SIDE ' + a.replace(/:.*/, '') + ' ' + where.replace(/=.*/, ''));
       if (e.tagName === 'BUTTON' && !(e.innerText || '').trim() && !e.getAttribute('aria-label') && !e.querySelector('[aria-label]')) say('NO NAME ' + a.replace(/:.*/, '') + ' ' + where);
       if (e.tagName === 'BUTTON' && (r.width < 30 || r.height < 30)) say('TOO SMALL ' + a.replace(/:.*/, '') + ' ' + Math.round(r.width) + 'x' + Math.round(r.height) + ' ' + where);
-      if (e.tagName === 'BUTTON' && e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).overflow !== 'hidden') say('TEXT OUTSIDE ' + a.replace(/:.*/, '') + ' ' + where);
+      if (e.tagName === 'BUTTON' && wide(e) > r.right + 2 && getComputedStyle(e).overflow !== 'hidden') say('TEXT OUTSIDE ' + a.replace(/:.*/, '') + ' ' + where);
     });
     return box;
   };
@@ -30,7 +31,7 @@ const walk = async ([seed, STEPS, lang, faith]) => {
   for (let i = 0; i < 50 && !document.querySelector('[data-a^="lang:"]'); i++) await wait(60);
   const want = ['[data-a="lang:' + lang + '"]', '[data-a="trad:' + faith + '"]'];
   for (const q of want) { const e = document.querySelector(q); if (!e) { say('MISSING ' + q); return bad; } e.click(); way.push(q.slice(9, -2)); await wait(40); look(); }
-  let n = sum(), prev = '';
+  let n = sum(), prev = '', beadAt = 0;
   for (let i = 0; i < STEPS; i++) {
     const box = look(), tip = document.querySelector('#tour .tip'), L = Array.from((box === document.body ? document : box).querySelectorAll('[data-a]')).concat(tip && vis(tip) && !vis($('dlg')) ? Array.from(tip.querySelectorAll('[data-a]')) : []).filter(e => vis(e) && !/^(import|photo|pphoto|addpic|export)/.test(label(e)) && (label(e) !== 'unadd' || $('toast').className));
     if (!L.length) { say('NOTHING TO TOUCH ' + location.hash); break; }
@@ -39,8 +40,10 @@ const walk = async ([seed, STEPS, lang, faith]) => {
     let e = pick(L); const kinds = {}; L.forEach(x => { kinds[label(x).replace(/:.*/, '')] = x; }); if (rnd() < .6) e = pick(L.filter(x => label(x).replace(/:.*/, '') === pick(Object.keys(kinds))).concat(rnd() < .3 ? [kinds[pick(Object.keys(kinds))]] : [])) || e;
     e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, top = document.elementFromPoint(x, y), a = label(e);
     if (top && !e.contains(top) && !top.contains(e) && !(top.closest && top.closest('#tour,#toast'))) say('COVERED ' + a.replace(/:.*/, '') + ' by ' + (top.id || top.className || top.tagName) + ' ' + location.hash);
-    const p = cur(), c0 = p ? p.c : 0; way.push(a); e.click(); await wait(a === 'close' ? 120 : 45);
+    const p = cur(), c0 = p ? p.c : 0; way.push(a); const t1 = Date.now(); e.click(); await wait(a === 'close' ? 120 : 45);
     const gone = a === 'dyes' && /^pdel/.test(prev) || /^addr/.test(a) && sum() > n || a === 'unadd' && sum() <= n; let add = a === 'bead' ? 1 : a === 'undo' ? (c0 > 0 ? -1 : 0) : 0; const m = sum();
+    // On the counting screen a touch of the direction within 1.6 s of a bead is meant as a bead (`compass` in main.ts); later it never is
+    if (a === 'compass' && m === n + 1 && t1 - beadAt < 1600) add = 1; if (add > 0) beadAt = Date.now();
     if (gone) n = m; else if (m !== n + add) { say('COUNT: ' + n + ' and ' + a + ' gave ' + m + ', expected ' + (n + add)); n = m; } else n = m; if (a !== 'dyes') prev = a;
   }
   const J = Object.keys(localStorage).some(k => /p\./.test(k)); const atFirst = () => document.querySelector('.steps') && document.querySelector('[data-a^="wb:"]');   // the welcome shows its own arrow

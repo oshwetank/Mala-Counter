@@ -1,6 +1,7 @@
 import { translit } from './translit';
 import { K2, S2 } from './words';
 import { W3, K3, at3 } from './words3';
+import { W4, W5 } from './words4';
 import { WORD } from './names';
 // Every string in the app, in one fixed order. Keep it short: icons and pictures carry the meaning.
 const K = 'mala|shelf|days|today|total|goal|vow|all|folder|newf|name|save|del|undo|search|own|begin|mantra|beads|sound|vib|lang|vol|swap|lock|dig|tanpura|rain|backup|restore|dark|photo|counts|settings|choose|edit|empty|month|cancel|bead|tap|delq|silent|added|deity|more|bg|app|badf'.split('|');
@@ -24,6 +25,11 @@ ne: 'माला|मेरा मालाहरू|दिन|आज|जम्�
 export const LANGS: [string, string][] = [['hi', 'हिन्दी'], ['en', 'English'], ['mr', 'मराठी'], ['bn', 'বাংলা'], ['te', 'తెలుగు'], ['ta', 'தமிழ்'], ['gu', 'ગુજરાતી'], ['ur', 'اردو'], ['kn', 'ಕನ್ನಡ'], ['ml', 'മലയാളം'], ['or', 'ଓଡ଼ିଆ'], ['pa', 'ਪੰਜਾਬੀ'], ['as', 'অসমীয়া'], ['sa', 'संस्कृतम्'], ['ne', 'नेपाली']];
 // First digit of each script, and whether that script's numerals are the everyday default (per Unicode CLDR).
 const DIG: { [l: string]: [number, number] } = { hi: [0x966, 0], sa: [0x966, 1], mr: [0x966, 1], ne: [0x966, 1], bn: [0x9e6, 1], as: [0x9e6, 1], gu: [0xae6, 0], pa: [0xa66, 0], ta: [0xbe6, 0], te: [0xc66, 0], kn: [0xce6, 0], ml: [0xd66, 0], or: [0xb66, 0], ur: [0x6f0, 1] };
+/** Names written by hand, by their Hindi form, where turning Devanagari letter by letter gives a wrong word: data/names.json */
+let NAMES: { [s: string]: { [l: string]: string } } = {};
+export const setNames = (x: typeof NAMES) => { NAMES = x; };
+/** Whose words are spoken just now: 'islam', 'hindu' ... */
+let faith = ''; export const setFaith = (x: string) => { faith = x; };
 let cur = 'hi', native = false, tab: { [k: string]: string } = {};
 export function setLang(l: string, dig?: number): void {
   cur = S[l] ? l : 'en'; tab = {};
@@ -35,7 +41,11 @@ export const hasDigits = () => !!DIG[cur];
 /** 12 in the reader's own numerals, whatever is switched on. */
 export const twelve = () => { const z = DIG[cur] ? DIG[cur][0] : 48; return String.fromCharCode(z + 1, z + 2); };
 export const digitsOn = () => native;
-export const t = (k: string): string => tab[k] || (WORD[k] ? nameOf(WORD[k]) : k);
+/** A word for this faith first, in the one language or in all, then the word for everybody. */
+export const t = (k: string): string => {
+  const a = faith + '.' + k, b = '*.' + k, one = W5[cur] || {}, i = at3(cur); if (one[a]) return one[a]; if (W4[a]) return W4[a].split('|')[i]; if (one[b]) return one[b]; if (W4[b]) return W4[b].split('|')[i];
+  const s = tab[k] || (WORD[k] ? nameOf(WORD[k]) : k); return cur === 'ur' && faith && faith !== 'islam' ? s.replace(/تسبیح/g, faith === 'christian' ? 'روزری' : 'مالا') : s;
+};
 /** A string with its {0} and {1} filled in. */
 export const f = (k: string, a: string, b?: string) => t(k).split('{0}').join(a).replace('{1}', b || '');
 /** Indian grouping (12,34,567) in the reader's numerals. */
@@ -52,7 +62,7 @@ export function nameOf(d: Named, l?: string): string {
   if (d.N && d.N[x]) return d.N[x];
   if (x === 'en') return d.e;
   if (x === 'ur') return d.u || d.e;
-  return translit(d.s, x);
+  const y = NAMES[d.s]; return (y && y[x]) || translit(d.s, x);
 }
 export const COUNT_OF_STRINGS = K.length + K2.length + K3.length;
 export const STRINGS: { [l: string]: string } = {};

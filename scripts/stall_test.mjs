@@ -10,7 +10,8 @@ console.log('5 taps 200 ms apart during a 1.5 s stall ->', await n());
 await p.evaluate(() => { MalaKey(1); MalaKey(1); MalaKey(1); }); console.log('+3 queued keys ->', await n());
 await p.waitForTimeout(300); await tap(); await tap(); const last = await n(); console.log('+ a bouncing double contact ->', last); 
 const pull = async (from, to, steps, y) => { await p.waitForTimeout(260); const q = await n(), t = (type, x) => c.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] }); await t('touchStart', from); for (let i = 1; i <= steps; i++) await t('touchMove', from + (to - from) * i / steps); await t('touchEnd'); await p.waitForTimeout(80); return await n() - q; };
-const got = []; for (const a of [[40, 330, 3, 600], [40, 330, 40, 600], [40, 350, 2, 300], [150, 200, 8, 600], [330, 40, 5, 600], [175, 185, 3, 600]]) got.push(await pull(...a));
+const got = [];   // all below the picture: above the count a swipe turns the picture (tested further down)
+ for (const a of [[40, 330, 3, 600], [40, 330, 40, 600], [40, 350, 2, 460], [150, 200, 8, 600], [330, 40, 5, 600], [175, 185, 3, 600]]) got.push(await pull(...a));
 console.log('one pull each: long and quick, long and slow, flick, short, backwards, trembling tap ->', got.join(' '));
 // The bead button, the undo beside it, a hand that rests on the picture, and turning the picture.
 const at = async s => { const r = await p.locator(s).boundingBox(); return [r.x + r.width / 2, r.y + r.height / 2]; }, touch = (type, a) => c.send('Input.dispatchTouchEvent', { type, touchPoints: a.map((q, id) => ({ x: q[0], y: q[1], id })) }), B = await at('#bead'), more = [];

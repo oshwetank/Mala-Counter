@@ -13,9 +13,10 @@ function levels(id: string, ground: string, done: (l: Lv[]) => void): void {
     const out: Lv[] = []; let src: any = im, ps = SIZE;
     for (let s = SIZE; s >= 12; s /= 2) {                       // halving keeps tiny beads crisp
       const on = cv(s * FR, s), a = on.getContext('2d')!;
-      a.drawImage(src, 0, 0, ps * FR, ps, 0, 0, s * FR, s);
+      if (s === SIZE) { a.shadowColor = 'rgba(255,238,208,.75)'; a.shadowBlur = s * .05; } a.drawImage(src, 0, 0, ps * FR, ps, 0, 0, s * FR, s); a.shadowColor = 'transparent';            // a thin rim of light: a red bead stays a bead on a red ground
+     
       const off = cv(s * FR, s), b = off.getContext('2d')!;
-      b.drawImage(on, 0, 0); b.globalCompositeOperation = 'source-atop'; b.globalAlpha = .56; b.fillStyle = ground; b.fillRect(0, 0, s * FR, s);
+      b.drawImage(on, 0, 0); b.globalCompositeOperation = 'source-atop'; b.globalAlpha = .36; b.fillStyle = ground; b.fillRect(0, 0, s * FR, s);
       out.push({ s, on, off }); src = on; ps = s;
     }
     for (const k in cache) delete cache[k];                      // one mala in memory at a time
@@ -36,8 +37,8 @@ export function createMala(canvas: HTMLCanvasElement) {
 
   function layout() {
     if (!L || !W) return;
-    const cx = W / 2, top = Math.max(H * .045, Math.min(54, H * .12)), bot = H * .885, cy = (top + bot) / 2, ry = (bot - top) / 2, rx = W * .455;
-    const big = big0 = Math.min(W * .19, H * .125), need = L.n + GURU, M = 720; STEP = Math.min(.25, need / 200);
+    const cx = W / 2, top = Math.max(H * .045, Math.min(54, H * .12)), bot = H * .885, cy = (top + bot) / 2, ry = (bot - top) / 2, rx = Math.min(W * .455, H * .6);
+    const big = big0 = Math.min(W * .19, H * .125) * (L.n < 40 ? .8 : 1), need = L.n + GURU, M = 720; STEP = Math.min(.25, need / 200);
     const px: number[] = [], py: number[] = [], pt: number[] = [];
     for (let i = 0; i <= M; i++) {
       const a = i / M * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
@@ -131,7 +132,7 @@ export function createMala(canvas: HTMLCanvasElement) {
   function settle() { if (!act) return; act = 0; spin = 1; flip = nextDir; at = goal = 0; }
   function run() { if (!raf) { if (Date.now() - last > 60) last = Date.now() - 16; raf = requestAnimationFrame(tick); } }
   function resize() {
-    const r = canvas.parentElement!; W = r.clientWidth; H = r.clientHeight; if (!W) return;
+    W = canvas.clientWidth; H = canvas.clientHeight; if (!W) return;
     dpr = Math.max(.75, Math.min(2, window.devicePixelRatio || 1) * quality);
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); layout(); draw();
   }

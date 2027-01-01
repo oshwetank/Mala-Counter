@@ -12,7 +12,7 @@
 | **Holy Rosary** | रोज़री माला | `holy-rosary` | Hail Mary, full of grace, the Lord is with thee… | Rosary: 6 Our Father and 53 Hail Mary | 59 | [usccb.org](https://www.usccb.org/how-to-pray-the-rosary) |
 |  |  |  | प्रणाम मरिया कृपा पूर्ण, प्रभु तेरे साथ है… | Rozari Mala Vinti | 59 | [dioceseofjhansi.com](https://dioceseofjhansi.com/rosary) |
 |  |  |  | سلام اے مریم پر فضل، خداوند تیرے ساتھ ہے… | Pak Rozri | 59 | [catholicromanurduprayers.blogspot.com](http://catholicromanurduprayers.blogspot.com/2026/12/salam-ai-mariyam-hail-mary.html) |
-| **Jesus Christ** | यीशु | `jesus` | Lord Jesus Christ, Son of God, have mercy on me a sinner. | Jesus Prayer | 100 | [oca.org](https://www.oca.org/orthodoxy/the-orthodox-faith/spirituality/prayer-fasting-and-almsgiving/the-jesus-prayer) |
+| **Jesus Christ** | येशुः क्रिस्तः | `jesus` | Lord Jesus Christ, Son of God, have mercy on me a sinner. | Jesus Prayer | 100 | [oca.org](https://www.oca.org/orthodoxy/the-orthodox-faith/spirituality/prayer-fasting-and-almsgiving/the-jesus-prayer) |
 |  |  |  | हे प्रभु येसु, जीवन्त ईश्वर के पुत्र, मुझ पापी पर दया कीजिए | He Prabhu Yesu, jeevant Ishwar ke putra, mujh paapi par daya kijiye | 33 | [mycatholic.life](https://mycatholic.life/hi/kathalik-prarthanaen/daya-ki-mala-dusre-ko-kshama-karna) |
 | **Mother Mary** | माता मरियम | `mother-mary` | Hail Mary, full of grace, the Lord is with thee… | Hail Mary | 10 | [usccb.org](https://www.usccb.org/how-to-pray-the-rosary) |
 |  |  |  | प्रणाम मरिया कृपा पूर्ण, प्रभु तेरे साथ है… | Pranam Mariya Kripa Purn | 10 | [dioceseofjhansi.com](https://dioceseofjhansi.com/rosary) |
@@ -21,7 +21,7 @@
 | **Our Lady of Velankanni** | वेलांकन्नी माता | `velankanni` | Hail Mary, full of grace, the Lord is with thee… | Hail Mary | 9 | [velankannichurch.com](https://www.velankannichurch.com/content/3263/Novena-Prayer-to-Our-Lady-Of-Velankanni) |
 | **Divine Mercy** | दिव्य करुणा | `divine-mercy` | For the sake of His sorrowful Passion, have mercy on us and on the whole world. | Chaplet of Divine Mercy | 61 | [usccb.org](https://www.usccb.org/prayers/how-pray-chaplet-divine-mercy) |
 | **Sacred Heart of Jesus** | पवित्र हृदय | `sacred-heart` | Sweet Heart of Jesus, be Thou my love! | Sacred Heart chaplet, small beads | 30 | [catholicdevotions.org](https://catholicdevotions.org/2019/11/sacred-heart-chaplet-beads) |
-| **Infant Jesus** | बालक येसु | `infant-jesus` | And the Word was made flesh, and dwelt among us. | Little Crown: 3 Our Father, 12 Hail Mary | 15 | [ewtn.com](https://www.ewtn.com/catholicism/library/little-crown-of-the-infant-jesus-of-prague-11846) |
+| **Infant Jesus** | बालक यीशु | `infant-jesus` | And the Word was made flesh, and dwelt among us. | Little Crown: 3 Our Father, 12 Hail Mary | 15 | [ewtn.com](https://www.ewtn.com/catholicism/library/little-crown-of-the-infant-jesus-of-prague-11846) |
 | **Our Father** | प्रभु की प्रार्थना | `our-father` | Our Father, who art in heaven… | Our Father | 33 | [usccb.org](https://www.usccb.org/how-to-pray-the-rosary) |
 |  |  |  | हे पिता हमारे… | He Pita Hamare | 33 | [dioceseofjhansi.com](https://dioceseofjhansi.com/rosary) |
 |  |  |  | اے ہمارے باپ جو آسمان پر ہے… | Ae hamare Baap | 33 | [ministrants.com](https://ministrants.com/lords-prayer_urdu.php) |

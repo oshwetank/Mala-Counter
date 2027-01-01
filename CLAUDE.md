@@ -16,7 +16,7 @@ Multi-faith japa / tasbih / rosary counter. `README.md` = what it is and how to 
 ## Rules
 - No runtime libraries, no ads, no login, no network permission. ES5 output; CSS for Chrome 37 / Safari 11 (old WebViews go blank on newer syntax).
 - Never lose a bead. Time presses when they are MADE (event clock, own thread), never when handled. `scripts/stall_test.mjs` guards this.
-- Islamic entries never show a picture. Mantras marked `diksha` are filtered out at build.
+- Islamic entries never show a being: only Makkah and Madinah themselves, with the plain words as an equal choice (owner, 1 Jan 2027). Sikh: Sri Harmandir Sahib, never a picture of a Guru or of Waheguru. Photos of places: `assets/places/`, facts and licences in `data/places.json`. Mantras marked `diksha` are filtered out at build.
 - A picture ships only with a licence record in `assets/deity/CREDITS.json` and a thumbnail (`python3 scripts/thumbs.py`). Its file name must be an entity id. CC BY needs a named maker, shown under Settings, "Picture credits". The owner wants the murti itself, never a temple building, and Shiva alone and calm. Aim at 32 KB each; busy photos go up to 75 KB.
 - Customs carry a source and are called custom; no promises. Sikh: no lucky days, colours, directions. Islam: no recommended numbers without a hadith.
 - The counting rules live in three places that must agree: `web/src/engine.ts`, `Counter.java`, `Counter.swift`.

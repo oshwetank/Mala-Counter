@@ -1,5 +1,5 @@
 <!-- Made by scripts/catalogue.mjs from data/. Do not edit: change the data and run "npm run catalogue". -->
-# Other: 9 entries, 10 mantras and prayers
+# Parsi, Bahá’í and personal: 9 entries, 10 mantras and prayers
 
 [All traditions](README.md) · data: [`data/deities/other.json`](../../data/deities/other.json)
 

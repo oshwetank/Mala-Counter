@@ -2,11 +2,11 @@
 process.env.TZ = 'Asia/Kolkata';
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'fs'; import { build } from 'esbuild';
 const E = fs.readdirSync('data/deities').flatMap(f => JSON.parse(fs.readFileSync('data/deities/' + f)).map(e => ({ i: e.id, s: e.sa, e: e.en, T: f.slice(0, -5) })));
-const H = JSON.parse(fs.readFileSync('data/paths.json')).map(p => ({ i: p.id, m: p.main, o: p.ids, d: p.days.map(d => ({ s: d.sa, e: d.en, d: d.ids, w: d.wd, t: d.ti && d.ti.map(x => x - 1), f: d.fest })) }));
+const H = JSON.parse(fs.readFileSync('data/paths.json')).map(p => ({ i: p.id, T: p.T || 'hindu', m: p.main, o: p.ids, d: p.days.map(d => ({ s: d.sa, e: d.en, d: d.ids, w: d.wd, t: d.ti && d.ti.map(x => x - 1), f: d.fest })) }));
 globalThis.window = {}; globalThis.__DATA__ = { E, T: [], B: [], H }; globalThis.localStorage = { getItem: () => null, setItem() { }, removeItem() { }, length: 0, key: () => null };
 const r = await build({ stdin: { contents: "export * as paths from './paths'; export { noonOf } from './sky'; export { S } from './store';", resolveDir: 'web/src', loader: 'ts' }, bundle: true, write: false, format: 'esm', target: 'es2020' });
 const { paths, noonOf, S } = await import('data:text/javascript;base64,' + Buffer.from(r.outputFiles[0].text).toString('base64'));
-S.city = 'delhi'; const on = (path, d, T = 'hindu') => { S.path = path; const x = paths.special(T, noonOf(...d.split('-').map((v, i) => +v - (i === 1 ? 1 : 0)))), n = a => a.map(z => (z.nm ? z.nm.e : 'weekday') + ':' + (z.d[0] || '')); return { own: n(x.own), other: n(x.other) }; };
+S.city = 'delhi'; const on = (path, d, T = 'hindu') => { S.ps = { [T]: path }; const x = paths.special(T, noonOf(...d.split('-').map((v, i) => +v - (i === 1 ? 1 : 0)))), n = a => a.map(z => (z.nm ? z.nm.e : 'weekday') + ':' + (z.d[0] || '')); return { own: n(x.own), other: n(x.other) }; };
 test('own days first, those of others apart', () => {
   assert.deepEqual(on('shaiva', '2027-01-01'), { own: [], other: ['weekday:lakshmi'] });                                   // the owner's example: Friday for Lakshmi, seen by a Shaiva
   assert.deepEqual(on('shaiva', '2026-12-28').own, ['weekday:shiva']);

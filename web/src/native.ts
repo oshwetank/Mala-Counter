@@ -9,6 +9,13 @@ function send(fn: string, a: any[]): boolean {
 export interface Session { id: string; name: string; sub: string; n: number; p: number; today: number; marks: number[]; vol: number; swap: number; lock: number; vib: number; jr: number; at: number; here: number }
 /** What the native side needs to go on counting alone while the screen is locked. '' = nothing to count. */
 export const session = (s: Session | null) => { if (shell !== 'web') send('session', [s ? JSON.stringify(s) : '']); };
+export const heading = (on: boolean): boolean => shell !== 'web' && send('heading', [on ? '1' : '']);
+/** Where the phone is, asked only when the person touches the button. The shells answer through MalaPlace; nothing is sent anywhere. */
+export const canLocate = (): boolean => shell === 'web' ? !!(navigator as any).geolocation && (location.protocol === 'https:' || location.hostname === 'localhost') : !A || !!A.locate;
+export function locate(done: (la: number, lo: number) => void): void {
+  w.MalaPlace = (la: number, lo: number) => { done(la, lo); return true; }; if (shell !== 'web') { if (!send('locate', [])) done(NaN, NaN); return; }
+  (navigator as any).geolocation.getCurrentPosition((p: any) => done(p.coords.latitude, p.coords.longitude), () => done(NaN, NaN), { enableHighAccuracy: false, timeout: 20000, maximumAge: 6e5 });
+}
 export const ready = () => { send('ready', []); };
 export function buzz(pattern: number[]): void { if (!send('buzz', [pattern.join(',')]) && (navigator as any).vibrate) try { (navigator as any).vibrate(pattern); } catch (e) { /* blocked */ } }
 /** One mala done: long enough to be felt through a pocket. The same pattern is in CountService.java and Keys.swift. */

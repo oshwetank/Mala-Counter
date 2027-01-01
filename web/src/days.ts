@@ -17,7 +17,7 @@ hj|*|14|r|x0|satyanarayan|1|पूर्णिमा|Purnima|پورنیما
 hj|*|29|r|x0||1|अमावस्या|Amavasya|اماوسیہ
 h|0|0|r||durga|3|चैत्र नवरात्रि · नववर्ष|Chaitra Navaratri · New Year|چیتر نوراتری
 h|0|8|m||rama|3|राम नवमी|Rama Navami|رام نومی
-h|0|14|r||hanuman|3|हनुमान जन्मोत्सव|Hanuman Janmotsav|ہنومان جینتی
+h|0|14|r||hanuman|3|हनुमान जन्मोत्सव|Hanuman Janmotsav|ہنومان جنموتسو
 h|1|2|k||lakshmi|2|अक्षय तृतीया|Akshaya Tritiya|اکشے ترتیا
 h|1|8|m||sita|1|सीता नवमी|Sita Navami|سیتا نومی
 h|1|13|s|2|narasimha|1|नृसिंह जयंती|Narasimha Jayanti|نرسنگھ جینتی
@@ -69,7 +69,7 @@ h|10|28|n||shiva|3|महाशिवरात्रि|Maha Shivaratri|مہا �
 h|11|14|p|||2|होलिका दहन|Holika Dahan|ہولیکا دہن
 h|11|14|p|+||3|होली|Holi|ہولی
 h|11|22|r|2|sheetala|1|शीतला अष्टमी|Sheetala Ashtami|شیتلا اشٹمی
-j|0|12|r||mahavira|3|महावीर जन्म कल्याणक|Mahavir Janma Kalyanak|مہاویر جینتی
+j|0|12|r||mahavira|3|महावीर जन्म कल्याणक|Mahavir Janma Kalyanak|مہاویر جنم کلیانک
 j|0|6|r||siddhachakra|2|नवपद ओली|Navpad Oli|نوپد اولی
 j|1|2|k||rishabhanatha|2|अक्षय तृतीया · वर्षीतप पारणा|Akshaya Tritiya · Varshitap|اکشے ترتیا
 j|3|13|r|||1|चातुर्मास आरंभ|Chaturmas begins|چاترماس
@@ -81,7 +81,7 @@ j|6|6|r|2|siddhachakra|2|नवपद ओली|Navpad Oli|نوپد اولی
 j|6|29|p||mahavira|3|महावीर निर्वाण · दीपावली|Mahavir Nirvana · Diwali|مہاویر نروان
 j|7|4|r|2||2|ज्ञान पंचमी|Gyan Panchami|گیان پنچمی
 j|8|10|r|||2|मौन एकादशी|Maun Ekadashi|مون ایکادشی
-j|8|24|r||parshvanatha|2|पार्श्वनाथ जन्म कल्याणक|Parshvanath Janma Kalyanak|پارشوناتھ جینتی
+j|8|24|r||parshvanatha|2|पार्श्वनाथ जन्म कल्याणक|Parshvanath Janma Kalyanak|پارشوناتھ جنم کلیانک
 b|*|14|r|x0|shakyamuni|1|पूर्णिमा उपोसथ|Full-moon Uposatha|پورنیما اپوستھ
 b|*|29|r|x0||1|अमावस्या उपोसथ|New-moon Uposatha|اماوسیہ اپوستھ
 b|*|7|r|x0||1|अष्टमी|Eighth day|اشٹمی
@@ -91,12 +91,12 @@ b|3|14|r||shakyamuni|2|आषाढ़ पूर्णिमा · धम्म�
 b|6|14|r|||1|पवारणा|Pavarana|پوارنا
 b|10|14|r|||2|माघ पूर्णिमा|Magha Puja|ماگھ پورنیما
 s|6|29|p|||2|बंदी छोड़ दिवस|Bandi Chhor Divas|بندی چھوڑ دیوس
-s|7|14|r|||3|गुरु नानक गुरपुरब|Guru Nanak Gurpurab|گرو نانک گرپورب
+s|7|14|r|||3|श्री गुरु नानक देव जी गुरपुरब|Sri Guru Nanak Dev Ji Gurpurab|شری گرو نانک دیو جی گرپورب
 s|11|15|r|2||2|होला मोहल्ला|Hola Mohalla|ہولا محلہ
-s|2|3|r|2||3|गुरु अर्जन देव शहीदी|Martyrdom of Guru Arjan Dev|شہادت گرو ارجن
-s|5|0|r|2||2|गुरु ग्रंथ साहिब पहला प्रकाश|First Parkash of Guru Granth Sahib|گرو گرنتھ صاحب پرکاش
-s|8|4|r|2||3|गुरु तेग़ बहादुर शहीदी|Martyrdom of Guru Tegh Bahadur|شہادت گرو تیغ بہادر
-s|9|6|r|||3|गुरु गोबिंद सिंह गुरपुरब|Guru Gobind Singh Gurpurab|گرو گوبند سنگھ گرپورب`;
+s|2|3|r|2||3|श्री गुरु अर्जन देव जी शहीदी गुरपुरब|Shaheedi Gurpurab of Sri Guru Arjan Dev Ji|شہیدی گرپورب شری گرو ارجن دیو جی
+s|5|0|r|2||2|श्री गुरु ग्रंथ साहिब जी: पहला प्रकाश|First Parkash of Sri Guru Granth Sahib Ji|شری گرو گرنتھ صاحب جی: پہلا پرکاش
+s|8|4|r|2||3|श्री गुरु तेग़ बहादुर जी शहीदी गुरपुरब|Shaheedi Gurpurab of Sri Guru Tegh Bahadur Ji|شہیدی گرپورب شری گرو تیغ بہادر جی
+s|9|6|r|||3|श्री गुरु गोबिंद सिंह जी गुरपुरब|Sri Guru Gobind Singh Ji Gurpurab|شری گرو گوبند سنگھ جی گرپورب`;
 export interface Lunar extends Fest { T: string; m: number; t: number; h: string; two: boolean; next: number; low: boolean; adh: boolean; its: boolean }
 export const FEST: Lunar[] = F.split('\n').map(l => { const p = l.split('|'), f = p[4]; return { T: p[0], m: p[1] === '*' ? -1 : +p[1], t: +p[2], h: p[3], two: f.indexOf('2') >= 0, next: f.indexOf('+') >= 0 ? 1 : f.indexOf('<') >= 0 ? -7 : 0, low: f.indexOf('0') >= 0, its: f.indexOf('y') >= 0, adh: f.indexOf('x') >= 0, d: p[5], big: +p[6], s: p[7], e: p[8], u: p[9] }; });
 
@@ -134,7 +134,7 @@ c|815|mother-mary|3|मरियम का स्वर्गारोहण|Ass
 c|908|velankanni|2|मरियम का जन्म · वेलंकन्नी|Birth of Mary · Velankanni|ولادت مریم
 c|1007|holy-rosary|2|रोज़री की माता|Our Lady of the Rosary|تسبیح کی مریم
 c|1101||3|सब संतों का पर्व|All Saints|تمام مقدسین
-c|1102||2|सब मृत विश्वासी|All Souls|تمام ارواح
+c|1102||2|मृत विश्वासियों का स्मरण|All Souls|مرحوم ایمانداروں کی یاد
 c|1203||1|संत फ़्रांसिस ज़ेवियर|Saint Francis Xavier|مقدس فرانسس زیویر
 c|1208|mother-mary|2|निष्कलंक गर्भागमन|Immaculate Conception|بے داغ حمل`);
 /** Days from Easter Sunday. */
@@ -152,7 +152,7 @@ c|68|sacred-heart|2|येसु का पवित्र हृदय|Sacred H
 /** Hijri month * 100 + day. The three nights stand on the day whose evening opens them. */
 export const HFEST = D(`i|101||2|इस्लामी नया साल|Islamic New Year|اسلامی نیا سال
 i|110||3|आशूरा|Ashura|عاشورہ
-i|312||3|मीलादुन्नबी|Milad un-Nabi|میلاد النبی
+i|312||3|मीलादुन्नबी ﷺ|Milad un-Nabi ﷺ|میلاد النبی ﷺ
 i|726||2|शबे मेराज|Shab-e-Meraj|شب معراج
 i|814||2|शबे बरात|Shab-e-Barat|شب برات
 i|901||3|रमज़ान आरंभ|Ramadan begins|آغاز رمضان

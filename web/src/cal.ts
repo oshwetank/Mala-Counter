@@ -1,6 +1,6 @@
 // The day as each faith counts it: its date, its observances, and what custom connects with it. Rules and sources: docs/research/calendars.md and practice.md
 import * as sky from './sky';
-import { Named, lang } from './i18n';
+import { Named, lang, t } from './i18n';
 import { dayKey } from './engine';
 import { TITHI, MASA, HIJRI, NANAK, CITY, City, SOLAR } from './names';
 import { FEST, Lunar, STAR, GREG, HFEST, NFEST, WEEK, EASTER } from './days';
@@ -12,11 +12,12 @@ function memo<T>(k: string, f: () => T): T { if (hit[k] === undefined) { if (++h
 /** Until a city is chosen, an Indian clock and the language say where the day is most likely reckoned. */
 const HOME: { [l: string]: string } = { mr: 'mumbai', gu: 'ahmedabad', bn: 'kolkata', ta: 'chennai', te: 'hyderabad', kn: 'bengaluru', ml: 'kochi', or: 'bhubaneswar', as: 'guwahati', pa: 'amritsar' };
 export function city(): City {
+  if (S.city === 'here' && isFinite(S.la) && isFinite(S.lo)) { const n = t('myloc'); return { i: 'here', s: n, e: n, u: n, la: S.la, lo: S.lo, z: -new Date().getTimezoneOffset() / 60 } as City; }
   for (let i = 0; i < CITY.length; i++) if (CITY[i].i === S.city) return CITY[i];
   const home = HOME[lang()], z = -new Date(new Date().getFullYear(), 0, 1).getTimezoneOffset() / 60; for (let i = 0; i < CITY.length; i++) if (CITY[i].z === z && (z !== 5.5 || !home || CITY[i].i === home)) return CITY[i];
   return { i: '', s: '', e: '', la: 28.61, lo: z * 15, z };
 }
-const tag = (noon: number) => dayKey(noon) + city().i;
+const tag = (noon: number) => dayKey(noon) + city().i + city().la;
 export const pan = (noon: number): sky.Panchang => memo('p' + tag(noon), () => sky.panchang(noon, city()));
 export interface Fest extends Named { d: string; big: number }
 
@@ -134,7 +135,7 @@ export function season(noon: number): number {
 
 /** What is kept on this day, the greatest first. */
 export function fests(T: string, noon: number): Fest[] {
-  const ta = T === 'hindu' && (S.path === 'kaumara' || lang() === 'ta');
+  const ta = T === 'hindu' && (((S.ps && S.ps.hindu) || '').indexOf('kaumara') >= 0 || lang() === 'ta');
   return memo('f' + T + S.hij + (ta ? 'k' : '') + 'ml bn'.indexOf(lang()) + tag(noon), () => {
     let o: Fest[] = T === 'hindu' || T === 'jain' || T === 'buddhist' || T === 'sikh' ? lunar(noon, T.charAt(0)).slice() : []; const x = new Date(noon), md = (x.getMonth() + 1) * 100 + x.getDate();
     if (T === 'islam') { const h = hijri(noon); o = HFEST.filter(f => f.t === (h.m + 1) * 100 + h.d); }

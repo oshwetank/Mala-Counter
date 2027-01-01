@@ -141,14 +141,14 @@
 | **Vidya Lakshmi** | विद्यालक्ष्मी | `vidya-lakshmi` | ॐ विद्यालक्ष्म्यै नमः | Om Vidyalakshmyai Namah | 108 | [drikpanchang.com](https://www.drikpanchang.com/deities-namavali/goddesses/lakshmi/ashta-lakshmi-names.html) |
 | **Dhana Lakshmi** | धनलक्ष्मी | `dhana-lakshmi` | ॐ धनलक्ष्म्यै नमः | Om Dhanalakshmyai Namah | 108 | [astrobhava.com](https://astrobhava.com/mantra/ashtalakshmi-mantra/) |
 | **Annapurna** | अन्नपूर्णा | `annapurna` | ॐ अन्नपूर्णायै नमः | Om Annapurnayai Namah | 108 | [drikpanchang.com](https://www.drikpanchang.com/deities-namavali/goddesses/annapurna/1000-annapurna-names.html) |
-| **Santoshi Mata** | सन्तोषी | `santoshi` | ॐ श्री सन्तोषी मात्रे नमः | Om Shri Santoshi Matre Namah | 108 | [astrobhava.com](https://astrobhava.com/mantra/santoshi-mata/) |
+| **Santoshi Mata** | संतोषी माता | `santoshi` | ॐ श्री सन्तोषी मात्रे नमः | Om Shri Santoshi Matre Namah | 108 | [astrobhava.com](https://astrobhava.com/mantra/santoshi-mata/) |
 | **Chamunda** | चामुण्डा | `chamunda` | ॐ श्रीचामुण्डायै नमः | Om Shri Chamundayai Namah | 108 | [astrobhava.com](https://astrobhava.com/mantra/chamundeshwari-ashtottara-shatanamavali/) |
 | **Bhadrakali** | भद्रकाली | `bhadrakali` | ॐ भद्रकाल्यै नमः | Om Bhadrakalyai Namah | 108 | [astrobhava.com](https://astrobhava.com/mantra/bhadrakali-mantra/) |
 | **Varahi** | वाराही | `varahi` | ॐ वाराह्यै नमः | Om Varahyai Namah | 108 | [stotranidhi.com](https://stotranidhi.com/hi/sri-maha-varahi-ashtottara-shatanamavali-in-sanskrit/) |
 | **Pratyangira** | प्रत्यङ्गिरा | `pratyangira` | ॐ प्रत्यङ्गिरायै नमः | Om Pratyangirayai Namah | 108 | [stotranidhi.com](https://stotranidhi.com/hi/sri-pratyangira-ashtottara-shatanamavali-in-sanskrit/) |
 | **Bala Tripura Sundari** | बालात्रिपुरसुन्दरी | `bala-tripura-sundari` | ॐ बालात्रिपुरसुन्दर्यै नमः | Om Balatripurasundaryai Namah | 108 | [stotranidhi.com](https://stotranidhi.com/hi/sri-rajarajeshwari-ashtottara-satanamavali-in-sanskrit/), in the list of `tripura-sundari` |
-| **Sheetala Mata** | शीतला | `sheetala` | ॐ ह्रीं श्रीं शीतलायै नमः | Om Hreem Shreem Shitalayai Namah | 108 | [tirth.com](https://www.tirth.com/mantra/sheetla-beej-mantra) |
-| **Manasa Devi** | मनसा | `manasa` | ॐ नमो मनसायै | Om Namo Manasayai | 108 | [astrobhava.com](https://astrobhava.com/mantra/manasa-devi-mantra/) |
+| **Sheetala Mata** | शीतला माता | `sheetala` | ॐ ह्रीं श्रीं शीतलायै नमः | Om Hreem Shreem Shitalayai Namah | 108 | [tirth.com](https://www.tirth.com/mantra/sheetla-beej-mantra) |
+| **Manasa Devi** | मनसा देवी | `manasa` | ॐ नमो मनसायै | Om Namo Manasayai | 108 | [astrobhava.com](https://astrobhava.com/mantra/manasa-devi-mantra/) |
 | **Shashthi / Chhathi Maiya** | षष्ठी | `shashthi` | ॐ षष्ठीदेव्यै नमः | Om Shashthidevyai Namah | 108 | none found |
 | **Jagaddhatri** | जगद्धात्री | `jagaddhatri` | ॐ जगद्धात्र्यै नमः | Om Jagaddhatryai Namah | 108 | [drikpanchang.com](https://www.drikpanchang.com/deities-namavali/goddesses/durga/1000-durga-names.html), in the list of `durga` |
 | **Amba / Ambaji** | अम्बिका | `ambika` | ॐ अम्बिकायै नमः | Om Ambikayai Namah | 108 | [drikpanchang.com](https://www.drikpanchang.com/deities-namavali/goddesses/durga/108-durga-names.html), in the list of `durga` |
@@ -169,7 +169,7 @@
 | **Golu Devta** | गोलू देवता | `golu-devta` | जय गोलू देवता | Jay Golu Devta | 108 | none found |
 | **Baba Balak Nath** | बाबा बालकनाथ | `baba-balak-nath` | ॐ श्री सिद्ध बाबा बालक नाथाय नमः | Om Shri Siddha Baba Balak Nathaya Namah | 108 | [tirth.com](https://www.tirth.com/mantra/baba-balak-nath-mantra) |
 | **Vindhyavasini** | विन्ध्यवासिनी | `vindhyavasini` | श्री विन्ध्यवासिन्यै नमः | Shri Vindhyavasinyai Namah | 108 | [marathiglobalvillage.com](https://marathiglobalvillage.com/kuldevata-dhyanmantra) |
-| **Sharda Mata (Maihar)** | शारदा | `sharda-maihar` | ॐ शारदायै नमः | Om Sharadayai Namah | 108 | [drikpanchang.com](https://www.drikpanchang.com/deities-namavali/goddesses/saraswati/12-saraswati-names.html), in the list of `saraswati` |
+| **Sharda Mata (Maihar)** | शारदा माता (मैहर) | `sharda-maihar` | ॐ शारदायै नमः | Om Sharadayai Namah | 108 | [drikpanchang.com](https://www.drikpanchang.com/deities-namavali/goddesses/saraswati/12-saraswati-names.html), in the list of `saraswati` |
 | **Danteshwari** | दन्तेश्वरी | `danteshwari` | ॐ दन्तेश्वर्यै नमः | Om Danteshvaryai Namah | 108 | none found |
 | **Bamleshwari** | बम्लेश्वरी | `bamleshwari` | जय माँ बम्लेश्वरी | Jay Maa Bamleshwari | 108 | none found |
 | **Karni Mata** | करणी माता | `karni-mata` | ॐ ऐं ह्रीं क्लीं करण्यै नमः | Om Aim Hreem Kleem Karanyai Namah | 108 | [pavitragranth.com](https://pavitragranth.com/chalisa/shree-karni-mata-chalisa) |
@@ -178,14 +178,14 @@
 | **Sachiya Mata** | सच्चियाय माता | `sachiya-mata` | जय सच्चियाय माता | Jay Sachchiyay Mata | 108 | none found |
 | **Jeen Mata** | जीण माता | `jeen-mata` | जय जीण माता | Jay Jeen Mata | 108 | [khatu.org](https://www.khatu.org/2026/03/jai-jai-jeen-mata-bhajan) |
 | **Tanot Mata** | तनोट माता | `tanot-mata` | जय तनोट माता | Jay Tanot Mata | 108 | none found |
-| **Ramdevji (Ramsa Pir)** | रामदेव | `ramdevji` | जय बाबा रामदेव | Jay Baba Ramdev | 108 | none found |
+| **Baba Ramdevji (Ramsa Pir)** | बाबा रामदेवजी | `ramdevji` | जय बाबा रामदेव | Jay Baba Ramdev | 108 | none found |
 | **Gogaji** | गोगाजी | `gogaji` | जय गोगाजी | Jay Gogaji | 108 | none found |
 | **Tejaji** | तेजाजी | `tejaji` | जय तेजाजी | Jay Tejaji | 108 | none found |
-| **Bahuchara Mata** | बहुचरा | `bahuchara` | ॐ बहुचरायै नमः | Om Bahucharayai Namah | 108 | [bharatmetrolocator.com](https://bharatmetrolocator.com/aarti/bahuchar-mata-ki-aarti) |
-| **Khodiyar Maa** | खोडियार | `khodiyar` | ॐ खोडियारायै नमः | Om Khodiyarayai Namah | 108 | [hindu-blog.com](https://www.hindu-blog.com/2010/01/sri-khodiyar-mata-jayanti-goddess.html) |
-| **Ashapura Mata** | आशापुरा | `ashapura` | ॐ ह्रीं आशापूरायै नमः | Om Hreem Ashapurayai Namah | 108 | [tirth.com](https://www.tirth.com/mantra/ashapura-maa-mantra) |
-| **Meldi Maa** | मेलडी | `meldi` | જય મેલડી મા | Jay Meldi Maa | 108 | none found |
-| **Umiya Mata** | उमिया | `umiya` | જય ઉમિયા મા | Jay Umiya Maa | 108 | none found |
+| **Bahuchara Mata** | बहुचरा माता | `bahuchara` | ॐ बहुचरायै नमः | Om Bahucharayai Namah | 108 | [bharatmetrolocator.com](https://bharatmetrolocator.com/aarti/bahuchar-mata-ki-aarti) |
+| **Khodiyar Maa** | खोडियार माँ | `khodiyar` | ॐ खोडियारायै नमः | Om Khodiyarayai Namah | 108 | [hindu-blog.com](https://www.hindu-blog.com/2010/01/sri-khodiyar-mata-jayanti-goddess.html) |
+| **Ashapura Mata** | आशापुरा माता | `ashapura` | ॐ ह्रीं आशापूरायै नमः | Om Hreem Ashapurayai Namah | 108 | [tirth.com](https://www.tirth.com/mantra/ashapura-maa-mantra) |
+| **Meldi Maa** | मेलडी माँ | `meldi` | જય મેલડી મા | Jay Meldi Maa | 108 | none found |
+| **Umiya Mata** | उमिया माता | `umiya` | જય ઉમિયા મા | Jay Umiya Maa | 108 | none found |
 | **Jhulelal** | झूलेलाल | `jhulelal` | ॐ वं वरुणाय नमः | Om Vam Varunaya Namah | 108 | [en.wikipedia.org](https://en.wikipedia.org/wiki/Jhulelal_%28Hinduism%29) |
 | **Khandoba** | खण्डोबा | `khandoba` | ॐ श्री मार्तण्ड भैरवाय नमः | Om Shri Martanda Bhairavaya Namah | 108 | [tirth.com](https://www.tirth.com/mantra/khandoba-mantra) |
 | **Tulja Bhavani** | तुळजाभवानी | `tulja-bhavani` | श्री तुळजाभवान्यै नमः | Shri Tuljabhavanyai Namah | 108 | [marathiglobalvillage.com](https://marathiglobalvillage.com/kuldevata-dhyanmantra) |
@@ -218,7 +218,7 @@
 | **Ayyappa** | अय्यप्प | `ayyappa` | சுவாமியே சரணம் ஐயப்பா | Swamiye Saranam Ayyappa | 108 | [astrobhava.com](https://astrobhava.com/mantra/swamiye-saranam-ayyappa/) |
 | **Muthappan** | मुत्तप्पन् | `muthappan` | ഓം മുത്തപ്പായ നമഃ | Om Muthappaya Namah | 108 | none found |
 | **Samaleswari** | समलेश्वरी | `samaleswari` | ॐ समलेश्वर्यै नमः | Om Samaleshvaryai Namah | 108 | none found |
-| **Maa Tarini** | तारिणी | `tarini` | जय माँ तारिणी | Jay Maa Tarini | 108 | none found |
+| **Maa Tarini** | माँ तारिणी | `tarini` | जय माँ तारिणी | Jay Maa Tarini | 108 | none found |
 | **Biraja** | विरजा | `biraja` | ॐ विरजायै नमः | Om Virajayai Namah | 108 | none found |
 | **Mangala** | मङ्गला | `mangala` | ॐ मङ्गलायै नमः | Om Mangalayai Namah | 108 | [drikpanchang.com](https://www.drikpanchang.com/deities-namavali/goddesses/durga/1000-durga-names.html), in the list of `durga` |
 | **Brahma** | ब्रह्मा | `brahma` | ॐ ब्रह्मणे नमः | Om Brahmane Namah | 108 | [drikpanchang.com](https://www.drikpanchang.com/deities-namavali/gods/lord-brahma/108-brahma-names.html) |
@@ -241,15 +241,15 @@
 | **Neem Karoli Baba** | नीम करौली बाबा | `neem-karoli-baba` | राम राम | Ram Ram | 108 | [nkbmeditation.org](https://nkbmeditation.org/blog/ram-ram-jaap-neem-karoli-baba-mantra) |
 | **Raghavendra Swamy** | राघवेन्द्र | `raghavendra` | ॐ श्री राघवेन्द्राय नमः | Om Shri Raghavendraya Namah | 108 | [mantra.tips](https://mantra.tips/en/mantras/sri-raghavendra-stotra) |
 | **Ramakrishna Paramahamsa** | रामकृष्ण परमहंस | `ramakrishna` | ॐ नमो भगवते रामकृष्णाय | Om Namo Bhagavate Ramakrishnaya | 108 | [srath.com](https://srath.com/spirituality/mantra/om-hrim-ritam-mantra) |
-| **Sarada Devi** | सारदा देवी | `sarada-devi` | ॐ श्रीसारदादेव्यै नमः | Om Shri Saradadevyai Namah | 108 | none found |
+| **Sri Ma Sarada Devi** | श्री माँ सारदा देवी | `sarada-devi` | ॐ श्रीसारदादेव्यै नमः | Om Shri Saradadevyai Namah | 108 | none found |
 | **Chaitanya Mahaprabhu** | चैतन्य महाप्रभु | `chaitanya` | हरे कृष्ण हरे कृष्ण कृष्ण कृष्ण हरे हरे हरे राम हरे राम राम राम हरे हरे | Hare Krishna Hare Krishna Krishna Krishna Hare Hare Hare Rama Hare Rama Rama Rama Hare Hare | 108 | [hinducalculator.com](https://hinducalculator.com/mantra/hare-krishna-maha-mantra) |
-| **Gorakhnath** | गोरखनाथ | `gorakhnath` | ॐ शिव गोरक्ष योगी | Om Shiva Goraksha Yogi | 108 | [tirth.com](https://www.tirth.com/mantra/guru-gorakhnath-mantra) |
+| **Guru Gorakhnath** | गुरु गोरखनाथ | `gorakhnath` | ॐ शिव गोरक्ष योगी | Om Shiva Goraksha Yogi | 108 | [tirth.com](https://www.tirth.com/mantra/guru-gorakhnath-mantra) |
 | **Ramana Maharshi** | रमण महर्षि | `ramana-maharshi` | ॐ नमो भगवते श्रीरमणाय | Om Namo Bhagavate Shri Ramanaya | 108 | none found |
 | **Baba Lokenath** | लोकनाथ ब्रह्मचारी | `lokenath` | জয় বাবা লোকনাথ | Jay Baba Lokenath | 108 | [babalokenath.org](https://babalokenath.org/) |
 | **Adi Shankaracharya** | आदि शङ्कराचार्य | `adi-shankaracharya` | ॐ शङ्कराचार्याय नमः | Om Shankaracharyaya Namah | 108 | none found |
-| **Ramanuja** | रामानुज | `ramanuja` | ॐ रामानुजाय नमः | Om Ramanujaya Namah | 108 | [stotranidhi.com](https://stotranidhi.com/hi/sri-ramanuja-ashtottara-shatanamavali-in-sanskrit/) |
-| **Dnyaneshwar** | ज्ञानेश्वर | `dnyaneshwar` | ॐ ज्ञानेश्वराय नमः | Om Jnaneshvaraya Namah | 108 | none found |
-| **Tukaram** | तुकाराम | `tukaram` | राम कृष्ण हरी | Ram Krishna Hari | 108 | [evivek.com](https://www.evivek.com/Encyc/2024/1/13/Saint-Tukaram-s-Ram-Bhakti-.html) |
+| **Sri Ramanujacharya** | श्री रामानुजाचार्य | `ramanuja` | ॐ रामानुजाय नमः | Om Ramanujaya Namah | 108 | [stotranidhi.com](https://stotranidhi.com/hi/sri-ramanuja-ashtottara-shatanamavali-in-sanskrit/) |
+| **Sant Dnyaneshwar Maharaj** | संत ज्ञानेश्वर महाराज | `dnyaneshwar` | ॐ ज्ञानेश्वराय नमः | Om Jnaneshvaraya Namah | 108 | none found |
+| **Sant Tukaram Maharaj** | संत तुकाराम महाराज | `tukaram` | राम कृष्ण हरी | Ram Krishna Hari | 108 | [evivek.com](https://www.evivek.com/Encyc/2024/1/13/Saint-Tukaram-s-Ram-Bhakti-.html) |
 | **Jalaram Bapa** | जलाराम बापा | `jalaram` | જય જલારામ | Jay Jalaram | 108 | [gujarati.webdunia.com](https://gujarati.webdunia.com/article/about-hinduism/jalaram-bavani-lyrics-in-gujara-121111000036_1.html) |
 
 ## Pictures
@@ -400,7 +400,7 @@ Full records: [`assets/deity/CREDITS.json`](../../assets/deity/CREDITS.json). Me
 | Sachiya Mata | Sachiya Mata temple, Osian | Its.lanos | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Sachchiya_Mata.jpg) |
 | Jeen Mata | Jeen Mata, Sikar | Beedsar | CC BY-SA 3.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Jeen_Mata.jpg) |
 | Tanot Mata | Tanot Mata temple, Jaisalmer | Lakshmikanta Manna | CC0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Tanot_Mata2024-02-06.jpg) |
-| Ramdevji (Ramsa Pir) | Ramdev Pir | Impact Designing Studio | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Ramdev_Pir_3.jpg) |
+| Baba Ramdevji (Ramsa Pir) | Ramdev Pir | Impact Designing Studio | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Ramdev_Pir_3.jpg) |
 | Gogaji | Gogaji, Dadrewa, Rajasthan | Ishant9 | CC BY 3.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Jaharveer_baba_idol_at_Dadrewa_Gogaji.jpg) |
 | Tejaji | Tejaji, Diggi, Rajasthan | Ashok Todawata | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Tejaji.jpg) |
 | Bahuchara Mata | Old painting, Bahuchara on her rooster | anonymous | Public domain | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Bahuchara.jpg) |
@@ -458,13 +458,13 @@ Full records: [`assets/deity/CREDITS.json`](../../assets/deity/CREDITS.json). Me
 | Neem Karoli Baba | Kainchi Dham, Uttarakhand | Kartik Paliwal | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Statue_and_Samadhi_of_Neem_Karoli_Baba_at_Kainchi_Dham.jpg) |
 | Raghavendra Swamy | Raghavendra Swami shrine | Mohan Krishnan ( talk ) | CC BY-SA 3.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Ragavendra2.jpg) |
 | Ramakrishna Paramahamsa | Photograph of Ramakrishna seated at Dakshineswar | Photograph credited to Abinash Chandra Dna (Dan) | Public domain | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Ramakrishna.jpg) |
-| Sarada Devi | Photograph of Sarada Devi | not known | Public domain | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Holy_mother_sarada.jpg) |
+| Sri Ma Sarada Devi | Photograph of Sarada Devi | not known | Public domain | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Holy_mother_sarada.jpg) |
 | Chaitanya Mahaprabhu | Krishna (Shri Shri Guranga Avatara) | Chore Bagan Art Studio | CC0 | [metmuseum.org](https://www.metmuseum.org/art/collection/search/688471) |
-| Gorakhnath | Gorakshtila, Gogamedi | Gogajikabhakt | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Guru_Gorakhnath_at_Gorakshtila_Gogamedi_dham.jpg) |
+| Guru Gorakhnath | Gorakshtila, Gogamedi | Gogajikabhakt | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Guru_Gorakhnath_at_Gorakshtila_Gogamedi_dham.jpg) |
 | Ramana Maharshi | Portrait by G. G. Welling | G. G. Welling | Public domain | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Sri_Ramana_Maharshi_-_Portrait_-_G._G_Welling_-_1948.jpg) |
 | Baba Lokenath | Baba Lokenath samadhi temple | ব্যবহারকারী:Swarno rudra | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:%E0%A6%AC%E0%A6%BE%E0%A6%AC%E0%A6%BE_%E0%A6%B2%E0%A7%8B%E0%A6%95%E0%A6%A8%E0%A6%BE%E0%A6%A5_%E0%A6%B8%E0%A6%AE%E0%A6%BE%E0%A6%A7%E0%A6%BF_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0.jpg) |
 | Adi Shankaracharya | Temple in Mysuru | User:Sarvagnya | CC BY 2.5 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:AdiShankara1.jpg) |
-| Ramanuja | Statue of Equality, Hyderabad | BHARATHESHA ALASANDEMAJALU | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Statue_of_Sri_Ramanuja_named_as_statue_of_Equality_in_Telangana,_India_%282%29.jpg) |
-| Dnyaneshwar | Samadhi, Alandi | User:Swapniladitya | CC BY-SA 3.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Mauli.jpg) |
-| Tukaram | Gatha temple, Dehu | आर्या जोशी | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:%E0%A4%A6%E0%A5%87%E0%A4%B9%E0%A5%82_%E0%A4%AF%E0%A5%87%E0%A4%A5%E0%A5%80%E0%A4%B2_%E0%A4%97%E0%A4%BE%E0%A4%A5%E0%A4%BE_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0%E0%A4%BE%E0%A4%A4_%E0%A4%B8%E0%A4%82%E0%A4%A4_%E0%A4%A4%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%AE_%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%9C_%E0%A4%AF%E0%A4%BE%E0%A4%82%E0%A4%9A%E0%A5%80_%E0%A4%AE%E0%A5%82%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A5%80.jpg) |
+| Sri Ramanujacharya | Statue of Equality, Hyderabad | BHARATHESHA ALASANDEMAJALU | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Statue_of_Sri_Ramanuja_named_as_statue_of_Equality_in_Telangana,_India_%282%29.jpg) |
+| Sant Dnyaneshwar Maharaj | Samadhi, Alandi | User:Swapniladitya | CC BY-SA 3.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Mauli.jpg) |
+| Sant Tukaram Maharaj | Gatha temple, Dehu | आर्या जोशी | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:%E0%A4%A6%E0%A5%87%E0%A4%B9%E0%A5%82_%E0%A4%AF%E0%A5%87%E0%A4%A5%E0%A5%80%E0%A4%B2_%E0%A4%97%E0%A4%BE%E0%A4%A5%E0%A4%BE_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0%E0%A4%BE%E0%A4%A4_%E0%A4%B8%E0%A4%82%E0%A4%A4_%E0%A4%A4%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%AE_%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%9C_%E0%A4%AF%E0%A4%BE%E0%A4%82%E0%A4%9A%E0%A5%80_%E0%A4%AE%E0%A5%82%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A5%80.jpg) |
 | Jalaram Bapa | Jalaram Bapa murti | Jethwarp | CC BY 3.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Jalaram_Bapa_Idol.JPG) |

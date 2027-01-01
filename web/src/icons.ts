@@ -1,3 +1,4 @@
+import { PH, PHF } from './phosphor';
 const s = (d: string, x?: string) => '<svg class="ic" viewBox="0 0 24 24" ' + (x || 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"') + '>' + d + '</svg>';
 const ring = (() => { let o = ''; for (let i = 0; i < 11; i++) { const a = i / 11 * 6.283 + .285; o += '<circle cx="' + (12 + 7 * Math.sin(a)).toFixed(1) + '" cy="' + (10 - 7 * Math.cos(a)).toFixed(1) + '" r="1.7"/>'; } return o + '<path d="M11 17.5h2l.8 5h-3.6z"/>'; })();
 /** The cog everyone knows from other apps: eight teeth, worked out so that all are alike. */
@@ -110,3 +111,9 @@ export function moonDisc(e: number, size: number): string {
 export const MARK_ART = '<defs><radialGradient id="lA" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#fffbe6"/><stop offset=".22" stop-color="#ffe49a"/><stop offset=".55" stop-color="#f3b43f"/><stop offset="1" stop-color="#a55c12"/></radialGradient><radialGradient id="lB" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#ffd9bd"/><stop offset=".45" stop-color="#d07a4c"/><stop offset="1" stop-color="#6f3119"/></radialGradient><radialGradient id="lC"><stop offset=".45" stop-color="#ffcf6b" stop-opacity=".75"/><stop offset="1" stop-color="#ffcf6b" stop-opacity="0"/></radialGradient><linearGradient id="lD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a3376"/><stop offset="1" stop-color="#331538"/></linearGradient></defs>';
 export const MARK_BEADS = '<path d="M-40 148 148-40" stroke="#f6d9a0" stroke-width="3.500"/><circle cx="21" cy="87" r="15" fill="url(#lB)"/><circle cx="87" cy="21" r="15" fill="url(#lB)"/><circle cx="54" cy="54" r="42" fill="url(#lC)"/><circle cx="54" cy="54" r="24" fill="url(#lA)"/><ellipse cx="46" cy="43" rx="7" ry="4.500" transform="rotate(-38 46 43)" fill="#fff" opacity=".75"/>';
 export const logo = (): string => '<svg class="lgo" viewBox="0 0 108 108">' + MARK_ART + '<clipPath id="lE"><rect width="108" height="108" rx="30"/></clipPath><g clip-path="url(#lE)"><path fill="url(#lD)" d="M0 0h108v108H0z"/>' + MARK_BEADS + '</g></svg>';
+/* The pictograms of the buttons are Phosphor's, so that all have one weight and one hand. The beads, the volume key and the signs of the faiths stay our own. */
+const ph = (d: string) => '<svg class="ic" viewBox="0 0 256 256" fill="currentColor"><path d="' + d + '"/></svg>';
+for (const k in PH) IC[k] = ph(PH[k]);
+IC.home = IC.f3;
+/** Filled, for what is open now. */
+export const ICF: { [k: string]: string } = {}; for (const k in PHF) ICF[k] = ph(PHF[k]); ICF.home = ICF.f3;
