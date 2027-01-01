@@ -42,9 +42,9 @@ Multi-faith japa / tasbih / rosary counter. `README.md` = what it is and how to 
 | Part | State |
 |---|---|
 | Web | Works. Seen in current Chromium from 320x480 to 1366x768, upright and sideways. About 60,000 random touches in 1,300 routes without a wrong count (`scripts/routes.mjs`). Script memory 2.5 MB, page process about 105 MB |
-| Android | CI builds app and bundle. The result of the locked test for 1.2.0: see the newest CI run; 1.0.0 passed it on API 29, 31, 33, 34 (two images), 35, 36 |
+| Android, emulators | 1.2.0 passed the whole locked test on API 29, 31, 33, 34 (two images), 35, 36, each at the first try: 14 presses, first press after locking, sound server killed, page and app killed, deep sleep, a mala completed in the dark |
 | Real phones | The owner reported that 0.2.0 did not count while locked; model and maker unknown. 0.3.0 and later were changed for this but are NOT tested on a real phone. Settings has a locked test that shows the facts of the phone: ask for that screenshot. Compass, location, spoken help and voice search: NOT tested on any real phone |
-| iPhone | Built and unit-tested by CI only. Locked counting, compass and location NOT tested |
+| iPhone | 1.2.0 builds, passes its unit tests and opens in the simulator. Locked counting, compass and location NOT tested |
 | Data | 411 entries, 245 pictures for 274 entries, 25 beads, 21 traditions. The web build is 10 MB |
 | Words | The new sentences and the names in 12 scripts were NOT read by native readers |
 
