@@ -36,7 +36,7 @@ export function createMala(canvas: HTMLCanvasElement) {
 
   function layout() {
     if (!L || !W) return;
-    const cx = W / 2, top = Math.max(H * .045, Math.min(54, H * .12)), bot = H * .865, cy = (top + bot) / 2, ry = (bot - top) / 2, rx = W * .455;
+    const cx = W / 2, top = Math.max(H * .045, Math.min(54, H * .12)), bot = H * .885, cy = (top + bot) / 2, ry = (bot - top) / 2, rx = W * .455;
     const big = big0 = Math.min(W * .19, H * .125), need = L.n + GURU, M = 720; STEP = Math.min(.25, need / 200);
     const px: number[] = [], py: number[] = [], pt: number[] = [];
     for (let i = 0; i <= M; i++) {

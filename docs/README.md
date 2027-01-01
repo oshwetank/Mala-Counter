@@ -39,5 +39,6 @@ Each file gives its sources and its doubts.
 | [art.md](research/art.md) | Pictures: method, rights, doubts, what was turned down |
 | [design.md](research/design.md) | Colours per faith, and the logo |
 | [ux.md](research/ux.md) | Other counters, and the design rules taken from them |
+| [voice.md](research/voice.md) | Spoken help and voice search: what each phone allows |
 | [platform.md](research/platform.md) | Volume keys, locked phones, old phones, stores |
 | [real-phones.md](research/real-phones.md) | Why makers stop apps in the background |

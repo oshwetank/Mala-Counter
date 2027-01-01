@@ -21,7 +21,7 @@ export function recover(done: () => void): void {
   });
 }
 /** Own pictures that no mala uses any more would slowly fill the phone's small store. */
-export function tidy(): void { const used: { [k: string]: 1 } = {}; P.forEach(p => { if (p.im) used['i.' + p.im] = 1; }); keys('i.').forEach(k => { if (!used[k]) { ls()!.removeItem('m.' + k); keep(k, null, 0); } }); }
+export function tidy(): void { const used: { [k: string]: 1 } = {}; P.forEach(p => { if (p.im) used['i.' + p.im] = 1; (p.ims || []).forEach(k => { used['i.' + k] = 1; }); }); keys('i.').forEach(k => { if (!used[k]) { ls()!.removeItem('m.' + k); keep(k, null, 0); } }); }
 function get(k: string): any { try { const s = ls()!.getItem('m.' + k); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
 function keys(p: string): string[] { const o: string[] = [], l = ls(); if (l) for (let i = 0; i < l.length; i++) { const k = l.key(i)!; if (k.indexOf('m.' + p) === 0) o.push(k.slice(2)); } return o; }
 
@@ -63,7 +63,7 @@ function sound(k: string, v: any): boolean {
   const o = JSON.parse(v); if (!o || typeof o !== 'object') return false;
   const words = (a: any[]) => a.every(x => x === undefined || (typeof x === 'string' && WORD.test(x))), nums = (a: any[]) => a.every(x => x === undefined || (typeof x === 'number' && isFinite(x)));
   if (k === 's') return words([o.lang, o.trad, o.amb, o.cur, o.city]) && nums([o.dig, o.snd, o.vib, o.vol, o.swap, o.lock, o.jr, o.seen, o.hij, o.mas]) && (!o.fs || (Array.isArray(o.fs) && o.fs.every((f: any) => words([f.id]) && nums([f.ic]) && typeof f.nm === 'string')));
-  if (k.charAt(0) === 'p') return 'p.' + o.id === k && Array.isArray(o.d) && words(o.d.concat([o.ml, o.f, o.im])) && nums([o.n, o.g, o.v, o.p, o.r, o.c, o.u, o.x, o.ph, o.vd, o.vs, o.v0, o.sp]) && o.n >= 1 && o.n <= 1008 && o.n % 1 === 0 && o.p >= 0 && o.p < o.n && o.p % 1 === 0 && typeof o.t === 'string' && (!o.la || typeof o.la === 'string') && (!o.nm || typeof o.nm === 'string');
+  if (k.charAt(0) === 'p') return 'p.' + o.id === k && Array.isArray(o.d) && (o.ims === undefined || Array.isArray(o.ims)) && words(o.d.concat([o.ml, o.f, o.im, o.sl], o.ims || [])) && nums([o.n, o.g, o.v, o.p, o.r, o.c, o.u, o.x, o.ph, o.vd, o.vs, o.v0, o.sp]) && o.n >= 1 && o.n <= 1008 && o.n % 1 === 0 && o.p >= 0 && o.p < o.n && o.p % 1 === 0 && typeof o.t === 'string' && (!o.la || typeof o.la === 'string') && (!o.nm || typeof o.nm === 'string');
   for (const d in o) { if (!/^\d{8}$/.test(d)) return false; for (const id in o[d]) if (!WORD.test(id) || !Array.isArray(o[d][id]) || !nums(o[d][id])) return false; }
   return true;
 }

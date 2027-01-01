@@ -5,7 +5,7 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), at =
 const dist = at('dist'); fs.rmSync(dist, { recursive: true, force: true }); fs.mkdirSync(at('dist/deity/s'), { recursive: true });
 const credits = fs.existsSync(at('assets/deity/CREDITS.json')) ? read('assets/deity/CREDITS.json') : {};
 // ---- data
-const BLUR = read('data/blur.json'), T = read('data/traditions.json'), E = [], ids = new Set(), art = JSON.parse(fs.existsSync(at('data/art-map.json')) ? fs.readFileSync(at('data/art-map.json')) : '{}');
+const YAN = fs.existsSync(at('data/yantra.json')) ? read('data/yantra.json').filter(y => fs.existsSync(at('assets/yantra', y.id + '.svg'))) : [], BLUR = read('data/blur.json'), T = read('data/traditions.json'), E = [], ids = new Set(), art = JSON.parse(fs.existsSync(at('data/art-map.json')) ? fs.readFileSync(at('data/art-map.json')) : '{}');
 for (const tr of T) for (const e of read(`data/deities/${tr.id}.json`)) {
   if (ids.has(e.id)) throw Error('duplicate id ' + e.id); ids.add(e.id);
   for (const b of e.malas || []) if (!MAT[b]) throw Error(e.id + ': unknown bead ' + b);
@@ -15,6 +15,7 @@ for (const tr of T) for (const e of read(`data/deities/${tr.id}.json`)) {
   const same = credits[e.id] && credits[e.id].same_as; if (same) { o.p = same; o.art = credits[same].focus || [.5, .3]; } else
   if (fs.existsSync(at('assets/deity', e.id + '.jpg'))) { const c = credits[e.id]; if (c && c.license && c.source_url && fs.existsSync(at('assets/deity/s', e.id + '.jpg'))) o.art = c.focus || [.5, .3]; else console.warn('left out, no licence record or thumbnail:', e.id); }
   if (o.art) { o.q = BLUR[o.p || o.i]; if (!o.q) throw Error(e.id + ': no placeholder colours, run scripts/thumbs.py'); }
+  const yn = YAN.find(y => y.id === e.id || (y.for || []).includes(e.id)); if (yn) o.Y = yn.id;
   E.push(o);
 }
 const trads = T.map(t => ({ i: t.id, s: t.sa, e: t.en, u: t.ur, N: t.names, y: t.symbol, c: t.color, w: t.terms.count, b: t.defaultMala, n: t.defaultBeads, ns: t.counts, rev: t.rounds === 'reverse' ? 1 : 0, ...(t.aniconic ? { A: 1 } : {}) }));
@@ -36,6 +37,7 @@ fs.writeFileSync(at('dist/index.html'), fs.readFileSync(at('web/index.html'), 'u
 const cp = (a, b) => fs.existsSync(at(a)) && fs.cpSync(at(a), at(b), { recursive: true, filter: f => !/\.(json|md)$/.test(f) });
 cp('web/beads', 'dist/beads'); cp('web/fonts', 'dist/fonts'); cp('web/audio', 'dist/audio');
 for (const e of E) if (e.art && !e.p) { cp(`assets/deity/${e.i}.jpg`, `dist/deity/${e.i}.jpg`); cp(`assets/deity/s/${e.i}.jpg`, `dist/deity/s/${e.i}.jpg`); }
+for (const y of YAN) cp(`assets/yantra/${y.id}.svg`, `dist/yantra/${y.id}.svg`);
 for (const f of ['icon-192.png', 'icon-512.png', 'manifest.webmanifest', 'og.jpg']) cp('web/' + f, 'dist/' + f);
 // ---- offline copy: everything is cached on first visit, except the large pictures, which are kept once seen
 const files = []; (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); fs.statSync(p).isDirectory() ? walk(p) : files.push(path.relative(dist, p)); } })(dist);

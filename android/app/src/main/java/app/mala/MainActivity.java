@@ -69,7 +69,7 @@ public class MainActivity extends Activity {
 
     private WebResourceResponse serve(Uri u) {
         String p = u.getPath() == null ? "" : u.getPath(); String e = p.substring(p.lastIndexOf('.') + 1);
-        String type = e.equals("html") ? "text/html" : e.equals("js") ? "text/javascript" : e.equals("webp") ? "image/webp" : e.equals("jpg") ? "image/jpeg" : e.equals("woff2") ? "font/woff2" : e.equals("mp3") ? "audio/mpeg" : "application/octet-stream";
+        String type = e.equals("html") ? "text/html" : e.equals("js") ? "text/javascript" : e.equals("webp") ? "image/webp" : e.equals("svg") ? "image/svg+xml" : e.equals("jpg") ? "image/jpeg" : e.equals("woff2") ? "font/woff2" : e.equals("mp3") ? "audio/mpeg" : "application/octet-stream";
         if (HOST.equals(u.getHost()) && !p.contains("..")) try { return new WebResourceResponse(type, "utf-8", getAssets().open("www" + p)); } catch (IOException x) { /* 404 below */ }
         return new WebResourceResponse("text/plain", "utf-8", 404, "Not found", Collections.<String, String>emptyMap(), new ByteArrayInputStream(new byte[0]));
     }
@@ -95,7 +95,7 @@ public class MainActivity extends Activity {
         lastSeen = SystemClock.elapsedRealtime();
         // Must start while we still count as visible (Android 12+). The service listens only once the screen is really off.
         if ((CountService.testing || (lock && volume && CountService.counter != null)) && !isChangingConfigurations()) CountService.start(this, CountService.ON);
-        if (near != null && near.isHeld()) near.release();
+        sense(false);
         super.onPause();
     }
     @Override protected void onStop() {
@@ -107,14 +107,29 @@ public class MainActivity extends Activity {
 
     /**
      * Pocket mode: the page stays in front, black and dim, so the keys reach it like in any open app, on every phone. In a pocket or face down the
-     * distance sensor also turns the display off; the phone itself stays awake.
+     * distance sensor also turns the display off; the phone itself stays awake. It does so only after something has been near for a while: the sensor
+     * sits at the top of the phone, next to the button that leaves this screen, and a finger on its way there must not switch the touch off.
      */
+    private static final int NEAR_MS = 1500; private boolean sensing; private final android.os.Handler clock = new android.os.Handler(android.os.Looper.getMainLooper());
+    private final Runnable cover = () -> { if (pocket && visible && near != null && !near.isHeld()) near.acquire(); };
+    private final android.hardware.SensorEventListener distance = new android.hardware.SensorEventListener() {
+        @Override public void onSensorChanged(android.hardware.SensorEvent e) { near(e.values[0] < Math.min(5f, e.sensor.getMaximumRange())); }
+        @Override public void onAccuracyChanged(android.hardware.Sensor s, int a) { }
+    };
+    private boolean close;
+    private void near(boolean yes) { if (yes == close) return; close = yes; clock.removeCallbacks(cover); if (yes) clock.postDelayed(cover, NEAR_MS); else if (near != null && near.isHeld()) near.release(); }
+    private void sense(boolean on) {
+        android.hardware.SensorManager m = (android.hardware.SensorManager) getSystemService(SENSOR_SERVICE); android.hardware.Sensor s = m == null ? null : m.getDefaultSensor(android.hardware.Sensor.TYPE_PROXIMITY);
+        if (on && !sensing && s != null) sensing = m.registerListener(distance, s, android.hardware.SensorManager.SENSOR_DELAY_NORMAL);
+        else if (!on) { if (sensing) m.unregisterListener(distance); sensing = false; near(false); }
+    }
     @SuppressLint("WakelockTimeout") private void pocket(boolean on) {
-        pocket = on; android.view.WindowManager.LayoutParams a = getWindow().getAttributes(); a.screenBrightness = on ? .01f : -1f; getWindow().setAttributes(a);
+        pocket = on; android.view.WindowManager.LayoutParams a = getWindow().getAttributes(); a.screenBrightness = on ? .2f : -1f;   // .01 could not be read at all
+        getWindow().setAttributes(a);
         int f = android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON; if (on) getWindow().addFlags(f); else getWindow().clearFlags(f);
         PowerManager p = (PowerManager) getSystemService(POWER_SERVICE); int k = PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK;
         if (on && near == null && p.isWakeLockLevelSupported(k)) { near = p.newWakeLock(k, "mala:pocket"); near.setReferenceCounted(false); }
-        if (near != null) { if (on && visible) near.acquire(); else if (near.isHeld()) near.release(); }
+        sense(on && visible && near != null);
     }
 
     /** The answer of the locked test, also after the phone killed the app during it. */

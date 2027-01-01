@@ -69,18 +69,39 @@ function arch(id: string, im?: string, big?: boolean): string {
 }
 const beadImg = (id: string, c?: string) => '<span class="bead ' + (c || '') + '" style="background-image:url(beads/' + id + '.webp)"></span>';
 
+/* ---------- the pictures of one mala: the deity, the yantra, the person's own ---------- */
+interface Slide { k: string; u: string; e: Entity; own?: 1; y?: 1 }
+/** Islamic entries have none, whatever happens. */
+function slides(p: Practice): Slide[] {
+  const o: Slide[] = []; if (tr(p).A) return [{ k: 'd0', u: '', e: ent(p.d[0]) }];
+  p.d.forEach((d, i) => { const e = ent(d); if (!i || e.art) o.push({ k: 'd' + i, u: e.art ? 'deity/' + (e.p || e.i) + '.jpg' : '', e }); });
+  p.d.forEach((d, i) => { const e = ent(d); if (e.Y && !o.some(x => x.u === 'yantra/' + e.Y + '.svg')) o.push({ k: 'y' + i, u: 'yantra/' + e.Y + '.svg', e, y: 1 }); });
+  (p.ims || (p.im ? [p.im] : [])).forEach(k => { const u = st.pic(k); if (u) o.push({ k, u, e: ent(p.d[0]), own: 1 }); }); return o;
+}
+function slideAt(p: Practice, a: Slide[]): number { const k = p.sl || p.im || 'd0'; for (let i = 0; i < a.length; i++) if (a[i].k === k) return i; return 0; }
+/** An own picture or the deity then also stands for this mala in the lists; a yantra does not. */
+function choose(p: Practice, x: Slide): void { if (x.own) { p.im = x.k; delete p.sl; } else { if (!x.y) delete p.im; if (x.k === 'd0') delete p.sl; else p.sl = x.k; } }
+function addOwn(p: Practice, id: string): void { p.ims = (p.ims || (p.im ? [p.im] : [])).concat(id); p.im = id; delete p.sl; }
+function dropOwn(p: Practice, id: string): void { p.ims = (p.ims || []).filter(x => x !== id); if (p.im === id) delete p.im; }
+function turnPic(d: number): void {
+  const p = st.cur(); if (!p) return; const a = slides(p), n = a.length; if (n < 2) return; choose(p, a[(slideAt(p, a) + d + n) % n]); st.saveP(p); gkey = ''; showCount();
+  const z = [$('art'), $('yan')]; z.forEach(e => { e.style.animation = (e.style as any).webkitAnimation = 'none'; }); z[0].offsetWidth; z.forEach(e => { e.style.animation = (e.style as any).webkitAnimation = (d > 0 ? 'inl' : 'inr') + ' .3s ease-out'; });
+}
+
 /* ---------- counting ---------- */
 let shownFor = '', gkey = '';
 function showCount(): void {
   const p = st.cur(); if (!p) return;
-  const e = ent(p.d[0]), c = ground(p), R = tr(p), ph = phases(p);
-  const key = [p.id, p.im, p.ml, p.n, p.ph, c, p.d.join(), lang()].join();
+  const c = ground(p), R = tr(p), ph = phases(p);
+  const S0 = slides(p), sn = slideAt(p, S0), x0 = S0[sn], key = [p.id, x0.k, S0.length, p.ml, p.n, p.ph, c, p.d.join(), lang()].join();
   if (key !== gkey) {
     gkey = key; paint(T(), view === 'japa' ? c : '');
-    const src = p.im ? st.pic(p.im) : e.art ? 'deity/' + (e.p || e.i) + '.jpg' : '', a = $('art');
-    a.className = src ? '' : 'plain'; a.style.backgroundImage = src ? 'url(' + src + ')' + (p.im ? '' : ',url(deity/s/' + (e.p || e.i) + '.jpg),' + blur(e)) : 'none';   // the small one stands in until the large one arrives
-    a.style.backgroundPosition = e.art && !p.im ? '50% ' + Math.round(e.art[1] * 100) + '%' : '50% 30%';
-    a.innerHTML = src ? '' : seat(e, c);
+    const e0 = x0.e, src = x0.y ? '' : x0.u, a = $('art'), ya = $('yan');
+    a.className = src ? '' : 'plain'; a.style.backgroundImage = src ? 'url(' + src + ')' + (x0.own ? '' : ',url(deity/s/' + (e0.p || e0.i) + '.jpg),' + blur(e0)) : 'none';   // the small one stands in until the large one arrives
+    a.style.backgroundPosition = e0.art && !x0.own ? '50% ' + Math.round(e0.art[1] * 100) + '%' : '50% 30%';
+    a.innerHTML = src || x0.y ? '' : seat(e0, c); ya.style.display = x0.y ? 'block' : 'none'; if (x0.y) ya.style.backgroundImage = 'url(' + x0.u + ')';
+    $('pips').innerHTML = S0.length > 1 ? btn('turn:-1', '', IC.prev, t('picts') + ' −') + '<span>' + S0.map((_, i) => '<u' + (i === sn ? ' class="on"' : '') + '></u>').join('') + '</span>' + btn('turn:1', '', IC.next, t('picts') + ' +') : '';
+    $('bead').innerHTML = beadImg(p.ml) + '<b dir="ltr">+' + num(1) + '</b>';
     $('fade').style.background = src ? 'linear-gradient(' + rgba(c, .55) + ' 0,' + rgba(c, 0) + ' 18%,' + rgba(c, 0) + ' 44%,' + rgba(c, .84) + ' 60%,' + rgba(c, 1) + ' 72%)' : 'none';
     let sep: number[] = [], bigs: number[] = [], s = 0;
     if (ph) ph.forEach((x, i) => { if (i && x.n > 1 && ph[i - 1].n > 1) sep.push(s); if (x.n === 1 && R.i === 'christian') bigs.push(s); s += x.n; });
@@ -98,7 +119,7 @@ function seat(e: Entity, c: string): string {
 /** Malas offered today against today's share. */
 function share(p: Practice): [number, number] { const v = pl.plan(p, st.LOG, today()); return [dayOf(p)[1], v ? v.malas : p.g]; }
 const dots = (a: number, b: number) => { let g = ''; if (b && b <= 11) { for (let i = 0; i < b; i++) g += '<u' + (i < a ? ' class="on"' : '') + '></u>'; if (a > b) g += ' +' + num(a - b); } else g = IC.mala + ' ' + num(a) + (b ? '<i> / ' + num(b) + '</i>' : ''); return g; };
-let lastM = '';
+let lastM = '', lastD = '';
 function text(p: Practice): void {
   const ph = phases(p); let m = p.t, la = p.la || '', big = p.p, of = p.n;
   if (ph) { const a = phaseAt(ph, p.p); m = ph[a.i].t; la = ph[a.i].la || ''; big = a.at; of = ph[a.i].n; }
@@ -109,7 +130,8 @@ function text(p: Practice): void {
     const need = lang() === 'en' || lang() === 'ur' || !/[\u0900-\u097f]/.test(m);
     el.innerHTML = esc(s) + (need && la && la !== m ? '<small dir="ltr">' + esc(la) + '</small>' : '');
   }
-  const s = share(p); $('rounds').innerHTML = dots(s[0], s[1]); if (dark) $('dnum').innerHTML = num(big);
+  const s = share(p), dt = dots(s[0], s[1]); $('rounds').innerHTML = dt;
+  if (dark) { $('dnum').innerHTML = $('num').innerHTML; if (lastD !== lastM) { lastD = lastM; const b = $('dman'), a = $('mantra'); b.className = a.className; b.dir = a.dir; b.innerHTML = a.innerHTML; } $('dmal').innerHTML = dt; }
   $('stage').setAttribute('aria-label', pname(p) + ' ' + big + ' / ' + of);
 }
 function session(): void {
@@ -135,7 +157,7 @@ function count(d: number, at?: number): void {
     if (res === -2) mala.jump(p.p, dir(p)); else mala.go(p.p);
     if (S.vib && now > quiet) nat.buzz(d < 0 ? [10, 50, 10] : sec ? [60, 60, 60] : [22]); if (S.snd) { if (sec) snd.bell(); else snd.tick(); }     // the long buzz of a finished mala is not cut short by the next bead
   }
-  busyTill = now + 900; const B = document.body; B.className = B.className.replace(/ ?busy/, '') + ' busy';
+  busyTill = now + 300; const B = document.body; B.className = B.className.replace(/ ?busy/, '') + ' busy';
   clearTimeout(busyT); busyT = window.setTimeout(() => { B.className = B.className.replace(/ ?busy/, ''); }, 2500);
   if (!S.seen) { S.seen = 1; st.saveS(); $('hint').style.display = 'none'; }
   text(p); if (st.failed) toast('⚠ ' + t('backup'));
@@ -151,12 +173,11 @@ function petals(p: Practice): void {
 }
 
 /* ---------- dark, touch-anywhere screen ---------- */
-let dark = false, wake: any = null, holdT = 0;
+let dark = false, wake: any = null;
 function setDark(on: boolean): void {
-  dark = on; $('dark').style.display = on ? 'block' : 'none'; const p = st.cur(); if (on && p) text(p);
+  dark = on; lastD = ''; $('dark').style.display = on ? 'block' : 'none'; const p = st.cur(); if (on && p) text(p);
   const n: any = navigator; if (on && n['wakeLock']) n['wakeLock'].request('screen').then((x: any) => { if (dark) wake = x; else x.release(); }, () => { }); else if (wake) { wake.release(); wake = null; }
   nat.awake(on); nat.bar(on ? '#000000' : view === 'japa' && p ? ground(p) : LOOK[T()] ? LOOK[T()].bg : '#fff6e6');
-  $('dhint').style.opacity = '1'; if (on) setTimeout(() => { $('dhint').style.opacity = '.35'; }, 2600);
 }
 
 /* ---------- parts ---------- */
@@ -295,7 +316,7 @@ function vCal(): string {
     g += btn('cday:' + d, 'day' + (d === csel ? ' sel' : '') + (d === now ? ' now' : '') + (big ? ' f' + f1.big : f1 ? ' f1' : ''), '<b>' + num(i) + '</b><small>' + sub + '</small>', date(d, { day: 'numeric', month: 'long' }) + (f1 ? ' ' + nameOf(f1) : ''));
   }
   const up = cal.ahead(x, csel, 4, 2);
-  return top(t('cal'), btn('city', 'tb cityb', IC.pin + ' ' + esc(cal.city().i ? nameOf(cal.city()) : ''), t('city')), true) + '<div class="card cal0"><div class="mon">' + btn('cmon:-1', 'tb flip', IC.back, '-') + '<div><b>' + date(cmon, { month: 'long', year: 'numeric' }) + '</b><small>' + esc(span.join(' – ')) + '</small></div>' + btn('cmon:1', 'tb flip', IC.next, '+') + '</div><div class="cal">' + g + '</div></div>' + dayCard(csel) +
+  return top(t('cal'), btn('city', 'tb cityb', IC.pin + ' ' + esc(cal.city().i ? nameOf(cal.city()) : ''), t('city')), true) + '<div class="card cal0"><div class="mon">' + btn('cmon:-1', 'tb flip', IC.prev, '-') + '<div><b>' + date(cmon, { month: 'long', year: 'numeric' }) + '</b><small>' + esc(span.join(' – ')) + '</small></div>' + btn('cmon:1', 'tb flip', IC.next, '+') + '</div><div class="cal">' + g + '</div></div>' + dayCard(csel) +
     (up.length ? '<h2 class="hd">' + t('soon') + '</h2><div class="card">' + up.map(u => btn('cday:' + u.noon, 'li up', '<span class="dt"><b>' + num(new Date(u.noon).getDate()) + '</b><small>' + date(u.noon, { month: 'short' }) + '</small></span><span>' + esc(nameOf(u.f)) + '</span><small>' + (u.in === 1 ? t('tom') : f('ind', num(u.in))) + '</small>')).join('') + '</div>' : '') +
     (x === 'islam' ? '<div class="card pad"><div class="seg">' + [-2, -1, 0, 1, 2].map(k => btn('hij:' + k, st.S.hij === k ? 'on' : '', (k > 0 ? '+' : k < 0 ? '−' : '') + num(Math.abs(k)))).join('') + '</div></div>' : '') + (x === 'other' ? '' : '<p class="note">' + (x === 'islam' ? t('moonv') + ' · ' : '') + t('est') + '</p>');
 }
@@ -327,7 +348,7 @@ function vJourney(): string {
   return top(t('jour'), '', true) + '<div class="card tot">' + line(t('today'), sum(st.LOG, td, td, ok)) + line(mon === td.slice(0, 6) ? t('month') : date(new Date(y, m, 1, 12).getTime(), { month: 'long' }), sum(st.LOG, mon + '00', mon + '99', ok)) + line(t('total'), A) + '</div>' +
     vows.map(p => { const v = pl.plan(p, st.LOG, td)!; return '<div class="card pad vow">' + btn('japa:' + p.id, 'rw', arch(p.d[0], p.im) + '<span><small>' + t('vow') + (v.of ? ' · ' + f('dayof', num(v.day), num(v.of)) : '') + '</small><b>' + num(v.done) + ' <i>/ ' + num(p.v) + '</i></b>' + bar(v.done / p.v) + '<small>' + (v.left ? f('perd', num(v.malas)) + ' · ' + f('until', date(sky.noonOf(+v.end.slice(0, 4), +v.end.slice(4, 6) - 1, +v.end.slice(6)), { day: 'numeric', month: 'long' })) : t('vdone')) + '</small></span>') + ladder(p.v, v.done) + '</div>'; }).join('') +
     (ds.length > 1 ? '<div class="sc faces">' + btn('who:', 'face' + (who ? '' : ' on'), '<span class="arch add">' + IC.mala + '</span>', t('all')) + ds.map(d => btn('who:' + d, 'face' + (who === d ? ' on' : ''), arch(d), nameOf(ent(d)))).join('') + '</div>' : '') +
-    '<div class="card cal0"><div class="mon">' + btn('mon:-1', 'tb flip', IC.back, '-') + '<div><b>' + date(new Date(y, m, 1, 12).getTime(), { month: 'long', year: 'numeric' }) + '</b></div>' + (mon < td.slice(0, 6) ? btn('mon:1', 'tb flip', IC.next, '+') : '<span class="tb"></span>') + '</div><div class="cal">' + g + '</div></div>' +
+    '<div class="card cal0"><div class="mon">' + btn('mon:-1', 'tb flip', IC.prev, '-') + '<div><b>' + date(new Date(y, m, 1, 12).getTime(), { month: 'long', year: 'numeric' }) + '</b></div>' + (mon < td.slice(0, 6) ? btn('mon:1', 'tb flip', IC.next, '+') : '<span class="tb"></span>') + '</div><div class="cal">' + g + '</div></div>' +
     (rows ? '<div class="card">' + rows + '</div>' : '') + (A.c ? '' : '<p class="note">' + t('empty') + '</p>');
 }
 
@@ -377,23 +398,28 @@ function render(keep?: boolean): void {
   if (v === 'edit' && !E) v = 'today'; if (v === 'japa' && !st.cur()) v = 'today';
   if (v !== 'explore') { q = ''; group = ''; if (v !== 'edit') adding = false; } if (v !== 'edit') { allBeads = extra = false; }
   if (v === 'journey' && !keep) { sel = today(); mon = sel.slice(0, 6); } if (v === 'cal' && !keep) { csel = noonNow(); const d = new Date(csel); cmon = sky.noonOf(d.getFullYear(), d.getMonth(), 1); full = false; }
-  view = v; const o = $('view'), y = o.scrollTop, tab = v === 'today' ? '' : v, nav = !first && TABS.some(x => x[0] === tab) && !adding;
+  view = v; if (dark && v !== 'japa') setDark(false); const o = $('view'), y = o.scrollTop, tab = v === 'today' ? '' : v, nav = !first && TABS.some(x => x[0] === tab) && !adding;
   const D = document.documentElement; D.lang = lang(); D.dir = lang() === 'ur' ? 'rtl' : 'ltr'; document.title = t('app');
   $('nav').innerHTML = TABS.map(n => btn('go:' + n[0], tab === n[0] ? 'on' : '', IC[n[1]] + '<span>' + n[2]() + '</span>')).join('');
   document.body.className = (v === 'japa' ? 'injapa' : 'inview v-' + v) + (nav ? '' : ' nonav');
-  $('hint').textContent = t('tap'); $('hint').style.display = st.S.seen ? 'none' : ''; $('dhint').textContent = t('hold');
-  $('undo').setAttribute('aria-label', t('undo')); $('pocket').setAttribute('aria-label', t('dark')); $('close').setAttribute('aria-label', t('today'));
+  $('hint').textContent = t('tap'); $('hint').style.display = st.S.seen ? 'none' : ''; $('dhint').textContent = t('tap');
+  const say = (i: string, l: string, h?: string) => { $(i).setAttribute('aria-label', l); if (h) $(i).innerHTML = h + '<span>' + esc(l) + '</span>'; };
+  say('undo', t('undo'), IC.undo); say('dundo', t('undo'), IC.undo); say('dexit', t('light'), IC.lit); say('pocket', t('dark')); say('close', t('back')); say('bead', t('bead') + ' +1');
   const p = st.cur();
   if (v !== 'japa') { paint(T()); o.innerHTML = '<div class="in">' + VIEWS[v]() + '</div>'; o.scrollTop = keep ? y : 0; look(); }
-  else if (p) { $('title').textContent = pname(p); $('amb').innerHTML = st.S.amb ? IC.sound : IC.mute; gkey = ''; lastM = ''; showCount(); mala.resize(); }
+  else if (p) { $('title').textContent = pname(p); if (tr(p).A) say('pics', t('edit'), IC.edit); else say('pics', t('picts'), IC.pics); $('amb').innerHTML = st.S.amb ? IC.sound : IC.mute; gkey = ''; lastM = ''; showCount(); mala.resize(); }
   session();
 }
 const go = (h: string) => { if (location.hash.slice(1) === h) render(); else location.hash = h; };
+/** The pages behind this one, as far as this app opened them itself. The browser's own history may hold a stranger's page. */
+const trail: string[] = [];
+/** Back to where the person came from. From one of the four main pages, and after a restart, that is the first page. */
+function goBack(): void { adding = false; if (trail.length > 1 && !(TABS.some(x => x[0] === view) && view)) history.back(); else swap(''); }
 /** Leaves no step behind that the back button would return to. */
-const swap = (h: string) => { history.replaceState(null, '', location.pathname + location.search + (h ? '#' + h : '')); render(); };
+const swap = (h: string) => { trail[Math.max(0, trail.length - 1)] = h; history.replaceState(null, '', location.pathname + location.search + (h ? '#' + h : '')); render(); };
 let undoAdd = () => { };
 function toast(s: string, un?: boolean): void { const e = $('toast'); e.innerHTML = esc(s) + (un ? ' <button data-a="unadd">' + IC.undo + t('undo') + '</button>' : ''); e.className = un ? 'on un' : 'on'; clearTimeout(toastT); toastT = window.setTimeout(() => { e.className = ''; }, un ? 6000 : 3200); }
-function dialog(html: string, yes: (() => void) | null, verb?: string): void { const d = $('dlg'); d.innerHTML = '<div class="p1">' + html + '<div class="row end">' + (yes ? btn('dno', 'chip', t('cancel')) : '') + btn('dyes', 'chip on', verb ? esc(verb) : IC.check, verb ? '' : 'OK') + '</div></div>'; d.style.display = 'block'; dyes = yes || (() => { }); const i = d.querySelector('input'); if (i && i.id === 'fn') i.focus(); }
+function dialog(html: string, yes: (() => void) | null, verb?: string): void { const d = $('dlg'); d.innerHTML = '<div class="p1">' + html + '<div class="row end">' + (yes ? btn('dno', 'chip', t('cancel')) : '') + btn('dyes', 'chip on', verb ? esc(verb) : IC.check, verb ? '' : 'OK') + '</div></div>'; d.style.display = 'block'; look(); dyes = yes || (() => { }); const i = d.querySelector('input'); if (i && i.id === 'fn') i.focus(); }
 let dyes: () => void = () => { }, ficon = 0, p0 = 0;
 function keepFields(): void {
   if (!E || view !== 'edit') return; const has = (i: string) => !!$(i), v = (i: string) => (($(i) as HTMLInputElement) || { value: '' }).value.trim();
@@ -419,7 +445,7 @@ function compass(): void {
 
 const ACT: { [k: string]: (a: string) => void } = {
   nop: () => { },
-  back: () => { if (adding) { adding = false; } if (history.length > 1 && location.hash) history.back(); else go(''); },
+  back: () => goBack(),
   go: a => go(a),
   japa: a => { const p = st.byId(a); if (!p) return; if (st.S.cur !== a) { st.S.cur = a; p.u = Date.now(); st.saveP(p); st.saveS(); shownFor = ''; } go('japa'); },
   lang: a => { const f1 = first || !st.S.lang; st.S.lang = a; st.S.dig = -1; setLang(a); st.saveS(); if (f1) { first = true; if (st.S.trad) { first = false; swap(''); } else go('path'); } else ACT.back(''); },
@@ -433,7 +459,17 @@ const ACT: { [k: string]: (a: string) => void } = {
   start: () => { first = false; if (!E) { swap(''); return; } ACT.save(''); },
   adddeity: () => { keepFields(); adding = true; go('explore'); },
   drop: a => again(() => { E!.d.splice(+a, 1); }),
-  photo: () => { keepFields(); ($('file') as HTMLInputElement).click(); }, nophoto: () => again(() => { delete E!.im; }),
+  photo: () => { keepFields(); ($('file') as HTMLInputElement).click(); }, nophoto: () => again(() => { dropOwn(E!, E!.im!); }),
+  /** The sheet of pictures. Islamic entries have none, so there the same button opens the mala itself. */
+  pics: () => {
+    const p = st.cur(); if (!p) return; if (tr(p).A) { ACT.edit(''); return; } const a = slides(p), n = slideAt(p, a);
+    dialog('<h2>' + t('picts') + '</h2><div class="grid g3 pcs">' + a.map((x, i) => '<div class="pc' + (i === n ? ' on' : '') + '">' + btn('pic:' + x.k, 'tile', (x.own ? arch(p.d[0], x.k) : x.y ? '<span class="arch yn" style="background-color:' + ground(p) + ';background-image:url(' + x.u + ')"></span>' : arch(x.e.i)) + '<span>' + (x.own ? '' : x.y ? t('yantra') : esc(nameOf(x.e))) + '</span>') + (x.own ? btn('picx:' + x.k, 'px', IC.bin, t('del')) : '') + '</div>').join('') +
+      '<div class="pc">' + btn('addpic', 'tile', '<span class="arch add">' + IC.photo + '</span><span>' + t('addph') + '</span>') + '</div></div><input id="pfile" type="file" accept="image/*" hidden>', null);
+  },
+  pic: a => { const p = st.cur(); if (!p) return; const x = slides(p).filter(y => y.k === a)[0]; if (x) { choose(p, x); st.saveP(p); gkey = ''; showCount(); } ACT.dno(''); },
+  picx: a => { const p = st.cur(); if (!p) return; dropOwn(p, a); st.saveP(p); st.tidy(); gkey = ''; showCount(); ACT.pics(''); },
+  turn: a => turnPic(+a),
+  addpic: () => ($('pfile') as HTMLInputElement).click(),
   mantra: a => { const m = ent(E!.d[0]).m[+a]; keepFields(); E!.ph = m[4] ? +a + 1 : 0; E!.t = m[0]; E!.la = m[1]; delete E!.sp; if (m[4]) setN(m[2]); ($('own') as HTMLTextAreaElement).value = ''; render(true); },
   ml: a => { const r = fin(); again(() => { E!.ml = a; }); r(); }, allb: () => again(() => { allBeads = true; }), extra: () => again(() => { extra = true; }),
   n: a => again(() => setN(+a)), g: a => again(() => { E!.g = Math.max(0, Math.min(999, E!.g + +a)); }), g0: a => again(() => { E!.g = +a; }), f: a => again(() => { E!.f = a; }),
@@ -443,7 +479,7 @@ const ACT: { [k: string]: (a: string) => void } = {
     keepFields(); const p = E!; if (!p.t && !p.nm) p.nm = p.d[0] ? undefined : t('mala'); if (p.v && !p.vd) p.vd = 40;
     const wasNew = isNew; if (isNew) st.P.unshift(p); else for (let i = 0; i < st.P.length; i++) if (st.P[i].id === p.id) { const o = st.P[i]; if (o.p !== p0) p.p = o.p; if (p.p >= p.n) p.p = 0; p.r = o.r; p.c = o.c; p.u = o.u; st.P[i] = p; }   // beads counted since the editor was opened stay
     st.S.cur = p.id; st.saveP(p); st.saveS(); shownFor = ''; E = null; isNew = false;
-    if (wasNew) { history.replaceState(null, '', location.pathname + location.search); location.hash = 'japa'; } else swap('');
+    if (wasNew) { history.replaceState(null, '', location.pathname + location.search); trail[Math.max(0, trail.length - 1)] = ''; location.hash = 'japa'; } else goBack();
   },
   del: () => dialog('<p>' + t('delq') + '</p>', () => { const p = st.byId(E!.id)!; p.x = 1; st.saveP(p); if (st.S.cur === p.id) { const s = shelf()[0]; st.S.cur = s ? s.id : ''; st.saveS(); } E = null; shownFor = ''; swap(''); }, t('del')),
   edit: a => { const p = a ? st.byId(a) : st.cur(); if (!p) return; E = JSON.parse(JSON.stringify(p)); p0 = p.p; isNew = false; go('edit'); },
@@ -475,7 +511,9 @@ const ACT: { [k: string]: (a: string) => void } = {
   test: () => dialog('<h2>' + t('test') + '</h2><p>' + t('test1') + '</p><p id="tst"></p>', () => nat.test(false)),
   export: () => nat.saveFile('mala-' + today() + '.json', st.exportAll()),
   import: () => ($('file') as HTMLInputElement).click(),
-  undo: () => count(-1), dark: () => setDark(true)
+  undo: () => count(-1), dark: () => setDark(true), light: () => setDark(false),
+  /** Only for keyboards and screen readers: a finger on the bead button is handled by pad(), which knows when it touched. */
+  bead: () => { if (Date.now() - padT > 800) count(1); }
 };
 const later = ACT.test; ACT.test = a => { later(a); nat.test(true); };
 let ambLast = 'tanpura';
@@ -484,44 +522,63 @@ let ambLast = 'tanpura';
 document.addEventListener('click', ev => {
   let el = ev.target as HTMLElement | null; if (el === $('dlg')) { ACT.dno(''); return; } while (el && el !== document.body && !(el.getAttribute && el.getAttribute('data-a'))) el = el.parentElement;
   const a = el && el.getAttribute && el.getAttribute('data-a'); if (!a) return;
-  if (el!.id === 'close' && Date.now() < busyTill) return;            // a stray touch while counting must not leave the mala
+  if (el!.id === 'close' && Date.now() < busyTill) return;            // the second half of a double tap must not leave the mala
   const i = a.indexOf(':'), k = i < 0 ? a : a.slice(0, i); if (ACT[k]) ACT[k](i < 0 ? '' : a.slice(i + 1));
 });
 document.addEventListener('input', ev => { const e = ev.target as HTMLInputElement; if (e.id === 'q') { q = e.value; $('res').innerHTML = results([]); look(); } });
 document.addEventListener('change', ev => {
-  const e = ev.target as HTMLInputElement; if (e.id === 'cv' || e.id === 'cn') { again(() => { }); return; } if (e.id !== 'file' || !e.files || !e.files[0]) return; const r = new FileReader();
+  const e = ev.target as HTMLInputElement; if (e.id === 'cv' || e.id === 'cn') { again(() => { }); return; } if (e.id === 'pfile' && e.files && e.files[0]) { const p = st.cur(); photo(e.files[0], id => { if (p) { addOwn(p, id); st.saveP(p); gkey = ''; if (view === 'japa') showCount(); } ACT.dno(''); }); return; } if (e.id !== 'file' || !e.files || !e.files[0]) return; const r = new FileReader();
   if (view === 'set') { r.onload = () => { if (st.importAll(r.result as string)) { setLang(st.S.lang, st.S.dig); shownFor = ''; gkey = ''; toast(t('restore') + ' ✓'); render(); } else toast(t('badf')); }; r.readAsText(e.files[0]); return; }
-  r.onload = () => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = 420; c.height = 560; const k = Math.max(420 / im.width, 560 / im.height); c.getContext('2d')!.drawImage(im, (420 - im.width * k) / 2, (560 - im.height * k) * .3, im.width * k, im.height * k); if (E) { const id = st.newId(); st.savePic(id, c.toDataURL('image/jpeg', .74)); if (st.failed) toast('✕'); else E.im = id; render(true); } }; im.onerror = () => toast('✕'); im.src = r.result as string; };
-  r.readAsDataURL(e.files[0]);
+  photo(e.files[0], id => { if (E) { addOwn(E, id); render(true); } });
 });
-/** Touch: a tap is one bead. A pull is one bead too, however long or fast it is: the next one needs a new touch. */
-function pad(el: HTMLElement, isDark: boolean): void {
-  let x0 = 0, y0 = 0, live = false, moved = false, touch = 0;
+/** An own picture, made small enough for the phone's store. */
+function photo(file: File, done: (id: string) => void): void {
+  const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => {
+    const c = document.createElement('canvas'); c.width = 420; c.height = 560; const k = Math.max(420 / im.width, 560 / im.height); c.getContext('2d')!.drawImage(im, (420 - im.width * k) / 2, (560 - im.height * k) * .3, im.width * k, im.height * k);
+    const id = st.newId(); st.savePic(id, c.toDataURL('image/jpeg', .74)); if (st.failed) toast('✕ ' + t('photo')); else done(id);
+  }; im.onerror = () => toast('✕ ' + t('photo')); im.src = r.result as string; }; r.readAsDataURL(file);
+}
+/** When a finger or mouse last let go of a counting surface. The browser's own "click" may still follow it and must not count again. */
+let padT = 0;
+/**
+ * Touch: a tap is one bead. A pull is one bead too, however long or fast it is: the next one needs a new touch.
+ * `kind`: 0 the picture with the mala, 1 the bead button (any touch of it is one bead), 2 the black screen.
+ * Where there are several pictures, a sideways swipe in the upper part of the picture turns to the next one; a tap there still counts.
+ */
+function pad(el: HTMLElement, kind: number): void {
+  let x0 = 0, y0 = 0, t0 = 0, live = false, moved = false, side = false, dx0 = 0, touch = 0;
   const isBtn = (n: any) => { while (n && n !== el) { if (n.tagName === 'BUTTON') return true; n = n.parentNode; } return false; };
-  const down = (x: number, y: number) => { x0 = x; y0 = y; live = true; moved = false; if (isDark) holdT = window.setTimeout(() => { live = false; setDark(false); }, 900); };
+  const press = (on: boolean) => { if (kind === 1) el.className = on ? 'dn' : ''; };
+  const down = (x: number, y: number, at: number) => { x0 = x; y0 = y; t0 = at; dx0 = 0; live = true; moved = side = false; press(true); if (kind === 0) { const r = el.getBoundingClientRect(), p = st.cur(); side = y < r.top + r.height * .4 && !!p && slides(p).length > 1; } };
   const move = (x: number, y: number) => {
-    if (!live) return; const dx = (x - x0) * mala.flip(), dy = Math.abs(y - y0), w = isDark ? 70 : mala.beadWidth() * .55;
-    if (Math.abs(dx) + dy > 14) { moved = true; clearTimeout(holdT); }
-    if (Math.abs(dx) >= w && Math.abs(dx) > dy * .6) { live = false; count(dx > 0 ? 1 : -1); } else if (moved && !isDark) mala.pull(dx / w * .5);
+    if (!live || kind === 1) return; dx0 = x - x0; const dx = dx0 * mala.flip(), dy = Math.abs(y - y0), w = kind === 2 ? 70 : mala.beadWidth() * .55;
+    if (Math.abs(dx) + dy > 14) moved = true;
+    if (side) { if (Math.abs(dx0) > 48 && Math.abs(dx0) > dy) { live = false; turnPic(dx0 < 0 ? 1 : -1); } return; }
+    if (Math.abs(dx) >= w && Math.abs(dx) > dy * .6) { live = false; padT = Date.now(); count(dx > 0 ? 1 : -1); } else if (moved && kind === 0) mala.pull(dx / w * .5);
   };
-  const up = (at: number) => { clearTimeout(holdT); if (!live) return; live = false; if (!moved) count(1, at); else { const p = st.cur(); if (p && !isDark) mala.go(p.p); } };
-  el.addEventListener('touchstart', e => { touch = Date.now(); if (isBtn(e.target)) return; if (e.touches.length > 1) { live = false; clearTimeout(holdT); return; } down(e.touches[0].clientX, e.touches[0].clientY); });
-  el.addEventListener('touchmove', e => { if (!isBtn(e.target)) e.preventDefault(); if (live) move(e.touches[0].clientX, e.touches[0].clientY); }, { passive: false } as any);
+  const up = (at: number) => {
+    press(false); if (!live) return; live = false;
+    if (at - t0 > 700 && lastTap > t0) { const p = st.cur(); if (p && moved) mala.go(p.p); return; }        // a resting hand, while the other one counted
+    if (!moved) { padT = Date.now(); count(1, at); } else { const p = st.cur(); if (p && kind === 0) mala.go(p.p); }
+  };
+  const stop = () => { live = false; press(false); };
+  el.addEventListener('touchstart', e => { touch = Date.now(); if (isBtn(e.target)) return; if (e.targetTouches.length > 1) { stop(); return; } const f = e.targetTouches[0]; down(f.clientX, f.clientY, e.timeStamp); });
+  el.addEventListener('touchmove', e => { if (!isBtn(e.target)) e.preventDefault(); if (live) move(e.targetTouches[0].clientX, e.targetTouches[0].clientY); }, { passive: false } as any);
   el.addEventListener('touchend', e => { touch = Date.now(); if (live) { e.preventDefault(); up(e.timeStamp); } });
-  el.addEventListener('touchcancel', () => { live = false; clearTimeout(holdT); });
-  el.addEventListener('mousedown', e => { if (Date.now() - touch > 800 && !isBtn(e.target) && e.button === 0) down(e.clientX, e.clientY); });
-  el.addEventListener('mousemove', e => { if (Date.now() - touch > 800) move(e.clientX, e.clientY); });
+  el.addEventListener('touchcancel', stop);
+  el.addEventListener('mousedown', e => { if (Date.now() - touch > 800 && !isBtn(e.target) && e.button === 0) down(e.clientX, e.clientY, e.timeStamp); });
+  el.addEventListener('mousemove', e => { if (Date.now() - touch > 800) { if (live && (e as any).buttons === 0) stop(); else move(e.clientX, e.clientY); } });
   el.addEventListener('mouseup', e => { if (Date.now() - touch > 800) up(e.timeStamp); });
 }
-pad($('stage'), false); pad($('dark'), true);
+pad($('stage'), 0); pad($('bead'), 1); pad($('dark'), 2);
 document.addEventListener('keydown', e => {
   if ((e as any).repeat || /INPUT|TEXTAREA/.test((e.target as HTMLElement).tagName)) return; const k = e.key || '', c = e.keyCode, s = st.S.swap ? -1 : 1, on = view === 'japa';
   let d = 0; if (k === 'AudioVolumeUp' || k === 'VolumeUp' || c === 183) d = s; else if (k === 'AudioVolumeDown' || k === 'VolumeDown' || c === 182) d = -s;
   else if (on && (c === 38 || c === 39 || c === 34 || c === 107 || c === 187 || ((c === 32 || c === 13) && (e.target as HTMLElement).tagName !== 'BUTTON'))) d = 1; else if (on && (c === 40 || c === 37 || c === 33 || c === 109 || c === 189 || c === 8)) d = -1;
-  if (c === 27) { if (dark) setDark(false); else if ($('dlg').style.display === 'block') ACT.dno(''); else if (location.hash) ACT.back(''); return; }
+  if (c === 27) { if (dark) setDark(false); else if ($('dlg').style.display === 'block') ACT.dno(''); else if (location.hash) goBack(); return; }
   if (d && on) { e.preventDefault(); count(d, e.timeStamp); }
 });
-window.addEventListener('hashchange', () => { stopC(); $('dlg').style.display = 'none'; render(); });
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (trail.length > 1 && trail[trail.length - 2] === h) trail.pop(); else trail.push(h); stopC(); $('dlg').style.display = 'none'; render(); });
 let rz = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = window.setTimeout(() => { unit(); if (view === 'japa') mala.resize(); }, 80); });
 window.addEventListener('storage', ev => { if (ev.key && ev.key.indexOf('m.')) return; st.load(); if (st.S.lang) setLang(st.S.lang, st.S.dig); shownFor = ''; if (view !== 'edit') render(true); });   // counted in another tab
 function unit(): void { document.documentElement.style.setProperty('--u', Math.min($('app').clientWidth, $('app').clientHeight) / 100 + 'px'); }
@@ -533,18 +590,18 @@ w.MalaKey = (d: number) => { count(d * (st.S.swap ? -1 : 1)); return true; };
 /** Beads counted while the phone was locked; true tells the shell it may forget them. */
 w.MalaJournal = (id: string, j: string) => { keepFields(); st.takeJournal(id, j); shownFor = ''; if (st.S.lang) render(true); return true; };
 /** Result of the locked test: how many presses arrived, and the facts to photograph if none did. */
-w.MalaTest = (n: number, facts: string) => { dialog('<h2>' + t('test') + '</h2><p class="' + (n ? 'yes' : 'no') + '">' + (n ? f('testok', num(n)) : t('testno')) + '</p>' + (n ? '' : '<div class="row">' + (nat.shell === 'android' ? btn('bg', 'chip on', IC.gear + ' ' + t('bg')) : '') + btn('dusk', 'chip on', IC.moon + ' ' + t('dark')) + '</div>') + '<pre dir="ltr">' + esc(facts) + '</pre>', null); return true; };
+w.MalaTest = (n: number, facts: string) => { dialog('<h2>' + t('test') + '</h2><p class="' + (n ? 'yes' : 'no') + '">' + (n ? f('testok', num(n)) : t('testno')) + '</p>' + (n ? '' : '<div class="row">' + (nat.shell === 'android' ? btn('bg', 'chip on', IC.gear + ' ' + t('bg')) : '') + btn('dusk', 'chip on', IC.black + ' ' + t('dark')) + '</div>') + '<pre dir="ltr">' + esc(facts) + '</pre>', null); return true; };
 /** Android back button. Returns false when the app should close. */
-w.MalaBack = () => { if (dark) { setDark(false); return true; } if ($('dlg').style.display === 'block') { ACT.dno(''); return true; } if (location.hash) { history.back(); return true; } return false; };
+w.MalaBack = () => { if (dark) { setDark(false); return true; } if ($('dlg').style.display === 'block') { ACT.dno(''); return true; } if (location.hash && view !== 'today') { goBack(); return true; } return false; };
 
-$('undo').innerHTML = IC.undo; $('pocket').innerHTML = IC.moon; $('close').innerHTML = IC.chev;
+$('pocket').innerHTML = IC.black; $('close').innerHTML = IC.back;
 $('amb').onclick = () => { if (st.S.amb) ambLast = st.S.amb; else if (tr(st.cur()!).A) ambLast = 'rain'; ACT.amb(st.S.amb ? '' : ambLast); };
 const nv: any = navigator; let shown = '';
 st.recover(() => {
   st.load(); st.tidy(); setLang(st.S.lang || guess((navigator as any).languages || [navigator.language || 'en']), st.S.dig);
   if (!st.S.trad && st.shelf().length) { const p = st.cur() || st.shelf()[0]; st.S.trad = p.d[0] ? ent(p.d[0]).T : 'other'; st.saveS(); }        // came from 0.2, which had no home faith
   if (st.S.amb) { ambLast = st.S.amb; st.S.amb = ''; st.saveS(); }             // a fresh start is silent; the icon must say so
-  nat.ambient(''); shown = sel = today(); mon = sel.slice(0, 6); if (/^#(edit|how|who|path)$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); unit(); render(); nat.ready();
+  nat.ambient(''); shown = sel = today(); mon = sel.slice(0, 6); if (/^#(edit|how|who|path)$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); trail[0] = location.hash.slice(1); unit(); render(); nat.ready();
   if (nv.storage && nv.storage.persist && st.P.length) nv.storage.persist();
 });
 /** Back on screen: a new day may have begun, and browsers drop the "stay awake" lock whenever the page is hidden. */

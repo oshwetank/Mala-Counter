@@ -12,7 +12,8 @@ export interface Practice {
   p: number;                        // position in the current round, 0..n-1
   r: number;                        // rounds completed, lifetime (its parity gives the pulling direction)
   c: number;                        // counts, lifetime
-  nm?: string; im?: string;         // own name, own picture key
+  nm?: string; im?: string;         // own name, own picture key (the one that stands for this mala in lists)
+  ims?: string[]; sl?: string;      // all own pictures; what the counting screen shows when it is neither `im` nor the deity: 'y0' = yantra of the first deity, 'd1' = second deity
   x?: number;                       // 1 = removed from the shelf; history is kept
   u: number;                        // last used, ms
 }

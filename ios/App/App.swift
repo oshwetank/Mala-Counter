@@ -73,7 +73,7 @@ final class Page: UIViewController, WKScriptMessageHandler, WKURLSchemeHandler, 
     /// Pocket mode: the page stays in front, black and dim, so the keys work as in any open app.
     private func pocket(_ on: Bool) {
         UIApplication.shared.isIdleTimerDisabled = on; UIDevice.current.isProximityMonitoringEnabled = on
-        if on { if dimmed == nil { dimmed = UIScreen.main.brightness; UIScreen.main.brightness = 0.01 } } else if let b = dimmed { UIScreen.main.brightness = b; dimmed = nil }
+        if on { if dimmed == nil { dimmed = UIScreen.main.brightness; UIScreen.main.brightness = 0.2 } } else if let b = dimmed { UIScreen.main.brightness = b; dimmed = nil }
     }
     private func answer() {
         guard testing, loaded else { return }; testing = false; let d = UIDevice.current
@@ -124,7 +124,7 @@ final class Page: UIViewController, WKScriptMessageHandler, WKURLSchemeHandler, 
 
     // MARK: files
     func webView(_ w: WKWebView, start t: WKURLSchemeTask) {
-        guard let u = t.request.url else { return }; let types = ["html": "text/html", "js": "text/javascript", "webp": "image/webp", "jpg": "image/jpeg", "woff2": "font/woff2", "mp3": "audio/mpeg"]
+        guard let u = t.request.url else { return }; let types = ["html": "text/html", "js": "text/javascript", "webp": "image/webp", "svg": "image/svg+xml", "jpg": "image/jpeg", "woff2": "font/woff2", "mp3": "audio/mpeg"]
         let root = Bundle.main.resourceURL!.appendingPathComponent("www").standardizedFileURL, f = root.appendingPathComponent(u.path).standardizedFileURL
         guard f.path.hasPrefix(root.path + "/"), let d = try? Data(contentsOf: f) else { t.didFailWithError(URLError(.fileDoesNotExist)); return }
         t.didReceive(HTTPURLResponse(url: u, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: ["Content-Type": types[f.pathExtension] ?? "application/octet-stream", "Content-Length": "\(d.count)"])!); t.didReceive(d); t.didFinish()
