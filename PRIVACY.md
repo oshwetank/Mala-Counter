@@ -4,14 +4,20 @@ Last changed: 1 January 2027. This policy is for the app "Mala Counter" (`app.ma
 
 ## In short
 
-Mala Counter collects nothing, sends nothing and shares nothing. It has no account, no ads, no analytics and no tracking.
+Mala Counter collects nothing, sends nothing and shares nothing itself. Voice search, if you use it, is done by your phone's own speech app (see below). It has no account, no ads, no analytics and no tracking.
 
 ## What stays on your phone
 
-- Your malas, counts, goals, folders and settings, such as the language, the path and the city you choose for the calendar.
+- The names and pictures of the people who share the phone, if you add any, and for each person: malas, counts, goals, folders and settings, such as the language, the faith, the tradition and the city you choose for the calendar.
 - A photo, if you add one of your own. The app sees only the picture you pick.
 
 This information is kept in the app's own storage on your phone. The makers of Mala Counter never receive it and cannot see it.
+
+## Voice
+
+- The guide can speak. The phone's own voice reads the sentences; only voices that are already on the phone are used.
+- **Voice search is the one thing that involves another app.** When you tap "Speak" on Android, your phone's own speech app (often Google's) opens, listens, and may send your voice to its maker, under that maker's policy. Mala Counter never receives the recording. It gets the recognised words, uses them once to search on the phone, and does not keep them. If you never tap "Speak", nothing of this happens. In the web version your browser does the same.
+- On iPhone there is no such button; the microphone key belongs to Apple's keyboard.
 
 ## Internet and permissions
 

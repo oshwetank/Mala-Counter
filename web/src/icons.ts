@@ -11,6 +11,8 @@ export const IC: { [k: string]: string } = {
   edit: s('<path d="M5 7h9M18 7h1M5 12h2M11 12h8M5 17h7M16 17h3"/><circle cx="16" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="14" cy="17" r="2"/>'),
   sound: s('<path d="M4 10v4h4l5 4V6L8 10zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/>'),
   mute: s('<path d="M4 10v4h4l5 4V6L8 10zM17 10l4 4M21 10l-4 4"/>'),
+  speak: s('<path d="M9.500 21v-3.300H7.300a1.800 1.800 0 0 1-1.800-1.800v-2.400L3.300 12.300l2.200-3.200C5.500 5.500 8 3 11.300 3c1.900 0 3.400.7 4.500 1.900M15 21v-3"/><path d="M15 9.500a4 4 0 0 1 0 5M18 7.500a7 7 0 0 1 0 9"/><path d="M9.500 13.800h-3" stroke-width="1.500"/>'),
+  help: s('<circle cx="12" cy="12" r="9.500"/><path d="M9 9.300a3 3 0 1 1 4.300 2.700c-.9.500-1.300 1-1.300 2M12 17.300v.1"/>'),
   cross: s('<path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/>'),
   plus: s('<path d="M12 5v14M5 12h14"/>'), minus: s('<path d="M5 12h14"/>'),
   back: s('<path d="M20 12H5M11.500 5.500 5 12l6.500 6.500"/>'), prev: s('<path d="M15 5l-7 7 7 7"/>'), next: s('<path d="M9 5l7 7-7 7"/>'),

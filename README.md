@@ -21,7 +21,7 @@ Android 5 to 16 · iPhone with iOS 14 or later · web. Version 1.1.0. No account
 - Follows real practice: the mala turns at the meru (guru) bead instead of crossing it; tasbih runs 33 · 33 · 34; the rosary follows its own prayers.
 - **411** deities, names and prayers in 7 traditions, **25** bead materials, **15** languages. The name under the icon follows the language of the phone.
 - Every bead is saved twice at once, so a crash or a closed app does not lose it (on iPhone: once).
-- Nothing leaves the phone. The Android app does not even ask for network permission: [privacy policy](PRIVACY.md).
+- The app sends nothing. Voice search is done by the phone's own speech app. The Android app does not even ask for network permission: [privacy policy](PRIVACY.md).
 
 ## State
 

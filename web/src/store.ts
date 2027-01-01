@@ -1,8 +1,8 @@
 import { Practice, Log, replay, dayKey } from './engine';
 import { keep, kept } from './native';
 export interface Folder { id: string; nm: string; ic: number }
-export interface Settings { lang: string; trad: string; dig: number; snd: number; vib: number; vol: number; swap: number; lock: number; amb: string; cur: string; fs: Folder[]; jr: number; seen: number; city: string; hij: number; mas: number; path: string; h1: number; h2: number }          // path = tradition within Hinduism, '' = not asked; h1, h2 = "special today" put away: of the own tradition, of the others
-const D: Settings = { lang: '', trad: '', dig: -1, snd: 0, vib: 1, vol: 1, swap: 0, lock: 1, amb: '', cur: '', fs: [], jr: 0, seen: 0, city: '', hij: 0, mas: 0, path: '', h1: 0, h2: 0 };
+export interface Settings { lang: string; trad: string; dig: number; snd: number; vib: number; vol: number; swap: number; lock: number; amb: string; cur: string; fs: Folder[]; jr: number; seen: number; city: string; hij: number; mas: number; tour: number; mute: number; path: string; h1: number; h2: number }          // path = tradition within Hinduism, '' = not asked; h1, h2 = "special today" put away: of the own tradition, of the others
+const D: Settings = { lang: '', trad: '', dig: -1, snd: 0, vib: 1, vol: 1, swap: 0, lock: 1, amb: '', cur: '', fs: [], jr: 0, seen: 0, city: '', hij: 0, mas: 0, tour: 0, mute: 0, path: '', h1: 0, h2: 0 };
 export let S: Settings = D, P: Practice[] = [], LOG: Log = {};
 export let failed = false;                                          // storage refused a write
 const ls = (): Storage | null => { try { return window.localStorage; } catch (e) { return null; } };
@@ -102,7 +102,7 @@ function sound(k: string, v: any): boolean {
   const o = JSON.parse(v); if (!o || typeof o !== 'object') return false;
   const words = (a: any[]) => a.every(x => x === undefined || (typeof x === 'string' && WORD.test(x))), nums = (a: any[]) => a.every(x => x === undefined || (typeof x === 'number' && isFinite(x)));
   if (all) return Array.isArray(o.l) && o.l.length > 0 && words([o.cur]) && o.l.every((x: any) => x && /^[A-Za-z0-9]{0,20}$/.test(x.id) && words([x.im]) && nums([x.s]) && typeof x.nm === 'string');
-  if (k === 's') return words([o.lang, o.trad, o.amb, o.cur, o.city, o.path]) && nums([o.h1, o.h2, o.dig, o.snd, o.vib, o.vol, o.swap, o.lock, o.jr, o.seen, o.hij, o.mas]) && (!o.fs || (Array.isArray(o.fs) && o.fs.every((f: any) => words([f.id]) && nums([f.ic]) && typeof f.nm === 'string')));
+  if (k === 's') return words([o.lang, o.trad, o.amb, o.cur, o.city, o.path]) && nums([o.tour, o.mute, o.h1, o.h2, o.dig, o.snd, o.vib, o.vol, o.swap, o.lock, o.jr, o.seen, o.hij, o.mas]) && (!o.fs || (Array.isArray(o.fs) && o.fs.every((f: any) => words([f.id]) && nums([f.ic]) && typeof f.nm === 'string')));
   if (k.charAt(0) === 'p') return 'p.' + o.id === k && Array.isArray(o.d) && (o.ims === undefined || Array.isArray(o.ims)) && words(o.d.concat([o.ml, o.f, o.im, o.sl], o.ims || [])) && nums([o.wd, o.n, o.g, o.v, o.p, o.r, o.c, o.u, o.x, o.ph, o.vd, o.vs, o.v0, o.sp]) && o.n >= 1 && o.n <= 1008 && o.n % 1 === 0 && o.p >= 0 && o.p < o.n && o.p % 1 === 0 && typeof o.t === 'string' && (!o.la || typeof o.la === 'string') && (!o.nm || typeof o.nm === 'string');
   for (const d in o) { if (!/^\d{8}$/.test(d)) return false; for (const id in o[d]) if (!WORD.test(id) || !Array.isArray(o[d][id]) || !nums(o[d][id])) return false; }
   return true;

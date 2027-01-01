@@ -1,5 +1,5 @@
 import { t, f, num, setLang, lang, LANGS, guess, nameOf, hasDigits, digitsOn, twelve, Named } from './i18n';
-import { translit, latin } from './translit';
+import { translit } from './translit';
 import { ENT, TRAD, BEADS, PATHS, Entity, ent, trad, bead } from './data';
 import { path, inside, special, coming, Special } from './paths';
 import { Practice, step, dayKey, phaseAt, sum, Phase } from './engine';
@@ -15,6 +15,8 @@ import { SEASON, MYST } from './days';
 import { guide, facing, HOW } from './guide';
 import * as nat from './native';
 import * as snd from './sound';
+import * as find from './search';
+import * as tour from './tour';
 
 const $ = (id: string) => document.getElementById(id)!;
 const esc = (s: string) => ('' + s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -85,7 +87,7 @@ function choose(p: Practice, x: Slide): void { if (x.own) { p.im = x.k; delete p
 function addOwn(p: Practice, id: string): void { p.ims = (p.ims || (p.im ? [p.im] : [])).concat(id); p.im = id; delete p.sl; }
 function dropOwn(p: Practice, id: string): void { p.ims = (p.ims || []).filter(x => x !== id); if (p.im === id) delete p.im; }
 function turnPic(d: number): void {
-  const p = st.cur(); if (!p) return; const a = slides(p), n = a.length; if (n < 2) return; choose(p, a[(slideAt(p, a) + d + n) % n]); st.saveP(p); gkey = ''; showCount();
+  const p = st.cur(); if (!p) return; const a = slides(p), n = a.length; if (n < 2) return; tour.did('swipe'); choose(p, a[(slideAt(p, a) + d + n) % n]); st.saveP(p); gkey = ''; showCount();
   const z = [$('art'), $('yan')]; z.forEach(e => { e.style.animation = (e.style as any).webkitAnimation = 'none'; }); z[0].offsetWidth; z.forEach(e => { e.style.animation = (e.style as any).webkitAnimation = (d > 0 ? 'inl' : 'inr') + ' .3s ease-out'; });
 }
 
@@ -148,7 +150,7 @@ function session(): void {
   const ph = phases(p), marks: number[] = []; let s = 0; if (ph) ph.forEach(x => { s += x.n; if (s < p.n) marks.push(s); });
   nat.session({ id: p.id, name: pname(p), sub: script(p.t).slice(0, 80), n: p.n, p: p.p, today: dayOf(p)[0], marks, vol: st.S.vol, swap: st.S.swap, lock: st.S.lock, vib: st.S.vib, jr: st.S.jr, at: Date.now(), here: view === 'japa' ? 1 : 0 });
 }
-let lastTap = 0, lastBead = 0, quiet = 0;
+let lastTap = 0, lastBead = 0, quiet = 0, how1 = 'tap';                      // how1: 'tap' or 'pull', for the guide
 /** `at` = when the finger touched, by the event's own clock. A slow phone handles several real taps at once, so the time of handling says nothing. */
 function count(d: number, at?: number): void {
   const p = st.cur(); if (!p || view !== 'japa') return;
@@ -166,7 +168,7 @@ function count(d: number, at?: number): void {
     if (res === -2) mala.jump(p.p, dir(p)); else mala.go(p.p);
     if (S.vib && now > quiet) nat.buzz(d < 0 ? [10, 50, 10] : sec ? [60, 60, 60] : [22]); if (S.snd) { if (sec) snd.bell(); else snd.tick(); }     // the long buzz of a finished mala is not cut short by the next bead
   }
-  busyTill = now + 300; const B = document.body; B.className = B.className.replace(/ ?busy/, '') + ' busy';
+  tour.did(d < 0 ? 'undo' : how1); busyTill = now + 300; const B = document.body; B.className = B.className.replace(/ ?busy/, '') + ' busy';
   clearTimeout(busyT); busyT = window.setTimeout(() => { B.className = B.className.replace(/ ?busy/, ''); }, 2500);
   if (!S.seen) { S.seen = 1; st.saveS(); $('hint').style.display = 'none'; }
   text(p); if (st.failed) toast('⚠ ' + t('backup'));
@@ -184,7 +186,7 @@ function petals(p: Practice): void {
 /* ---------- dark, touch-anywhere screen ---------- */
 let dark = false, wake: any = null;
 function setDark(on: boolean): void {
-  dark = on; lastD = ''; $('dark').style.display = on ? 'block' : 'none'; const p = st.cur(); if (on && p) text(p);
+  if (on !== dark) tour.did(on ? 'dark' : 'light'); dark = on; lastD = ''; $('dark').style.display = on ? 'block' : 'none'; const p = st.cur(); if (on && p) text(p);
   const n: any = navigator; if (on && n['wakeLock']) n['wakeLock'].request('screen').then((x: any) => { if (dark) wake = x; else x.release(); }, () => { }); else if (wake) { wake.release(); wake = null; }
   nat.awake(on); nat.bar(on ? '#000000' : view === 'japa' && p ? ground(p) : LOOK[T()] ? LOOK[T()].bg : '#fff6e6');
 }
@@ -198,7 +200,7 @@ function tile(e: Entity, cls: string): string { return btn('deity:' + e.i, 'tile
 /** What the faith itself calls it: japa, zikr, simran ... */
 const term = (x: { w: { [l: string]: string } }) => esc(x.w[lang()] || script(x.w.hi || x.w.en));
 /** Hindus have one page more: which tradition. */
-const steps = (n: number) => '<div class="steps">' + (T() === 'hindu' ? [0, 1, 1.5, 2, 3] : [0, 1, 2, 3]).map(i => '<u' + (i === n ? ' class="on"' : '') + '></u>').join('') + '</div>';
+const steps = (n: number) => '<div class="steps">' + (T() === 'hindu' ? [0, 1, 1.5, 2] : [0, 1, 2]).map(i => '<u' + (i === n ? ' class="on"' : '') + '></u>').join('') + '</div>';
 
 /* ---------- the date, as each faith writes it ---------- */
 interface Own { big: string; small: string }
@@ -251,10 +253,12 @@ function altar(p: Practice): string {
     '<div class="dots">' + dots(s[0], s[1]) + '</div>' + bar(part) + (v ? '<small>' + (v.of ? f('dayof', num(v.day), num(v.of)) + ' · ' : '') + (!v.left ? t('vdone') : s[0] >= s[1] ? t('done') : f('dleft', num(s[1] - s[0]))) + '</small>' : over ? '<small>' + t('done') + '</small>' : '<small>' + mins(pl.pace(p) * Math.max(1, (s[1] || 1) * p.n - s[0] * p.n - p.p)) + '</small>') + '</div>' +
     btn('japa:' + p.id, 'go', IC.mala + ' ' + (p.p || s[0] ? t('cont') : t('begin')), pname(p) + ' ' + p.p + ' / ' + p.n) + btn('edit:' + p.id, 'tb pen', IC.edit, t('edit')) + '</div>';
 }
-function good(noon: number, bare?: boolean): string {
+/** On the first page (`p` given) the tiles speak of the mala in hand: which beads custom gives to its deity, and which way to sit. The deity of the day stands in `specials` there. */
+function good(noon: number, p?: Practice): string {
   const g = guide(T(), noon, st.S), o: string[] = [];
   if (g.color && COLOR[g.color]) o.push('<div class="gd"><i class="sw0" style="background-color:' + COLOR[g.color][0] + '"></i><small>' + t('col') + '</small><b>' + esc(nameOf(COLOR[g.color][1])) + '</b></div>');
-  if (!bare && g.who && ent(g.who).i) o.push(btn('deity:' + g.who, 'gd', arch(g.who) + '<small>' + t('dayd') + '</small><b>' + esc(nameOf(ent(g.who))) + '</b>'));
+  const b0 = p && p.d[0] ? ent(p.d[0]).b[0] : ''; if (b0) o.push(btn('edit:' + p!.id, 'gd', beadImg(b0, 'sw1') + '<small>' + t('mala') + '</small><b>' + esc(nameOf(bead(b0))) + '</b>'));
+  if (!p && g.who && ent(g.who).i) o.push(btn('deity:' + g.who, 'gd', arch(g.who) + '<small>' + t('dayd') + '</small><b>' + esc(nameOf(ent(g.who))) + '</b>'));
   if (T() === 'christian') o.push(btn('deity:holy-rosary', 'gd', '<i class="sw0 ic0">' + IC.mala + '</i><small>' + t('x_christian') + '</small><b>' + esc(nameOf(three(MYST[new Date(noon).getDay()]))) + '</b>'));
   const fc = facing(T(), Date.now(), cal.city(), noon); if (fc) o.push(btn('compass', 'gd', '<i class="sw0 ic0"><span style="-webkit-transform:rotate(' + fc.deg + 'deg);transform:rotate(' + fc.deg + 'deg)">' + IC.arrow + '</span></i><small>' + t('face') + '</small><b>' + (fc.qibla ? t('qibla') : esc(nameOf(DIRS[Math.round(fc.deg / 45) % 8]))) + '</b>'));
   return o.length ? '<div class="goods">' + o.join('') + '</div>' : '';
@@ -270,15 +274,19 @@ function occasion(z: Special, cls: string, head: string, tail?: string): string 
   const l = shelf(), d = z.d.slice().sort((a, b) => (l.some(p => p.d.indexOf(b) >= 0) ? 1 : 0) - (l.some(p => p.d.indexOf(a) >= 0) ? 1 : 0))[0] || '', nm = z.nm ? nameOf(z.nm) : d ? nameOf(ent(d)) : '', sub = z.nm ? (d ? nameOf(ent(d)) : '') : date(Date.now(), { weekday: 'long' });
   return btn(d ? 'sp:' + d : 'go:cal', cls, (d ? arch(d, '', cls === 'sp1' && sharp) : '<span class="lamp">' + IC.f7 + '</span>') + '<span>' + (head ? '<small>' + head + '</small>' : '') + '<b>' + esc(nm) + '</b><small>' + esc(tail || (sub === nm ? '' : sub)) + '</small></span>');
 }
-/** Special today in the own tradition; what other traditions keep stands below it in another dress. Both can be put away. */
-function specials(noon: number): string {
-  const x = special(T(), noon), o = x.own, S = st.S; let h = '';
+/**
+ * The person's own deities come first: their day today, else the next day of the one in hand. Then what the own tradition keeps today.
+ * What other traditions keep stands below it in another dress. Both can be put away.
+ */
+function specials(noon: number, p: Practice | undefined): string {
+  const x = special(T(), noon), S = st.S, my: string[] = []; shelf().forEach(q1 => q1.d.forEach(d => { if (d && my.indexOf(d) < 0) my.push(d); })); let h = '';
+  const is = (z: Special) => z.d.some(d => my.indexOf(d) >= 0), o = x.own.concat(x.other.filter(is)), a0 = o.filter(is).concat(o.filter(z => !is(z))), other = x.other.filter(z => !is(z));
   if (!S.h1) {
-    const big = o.filter(z => z.big > 0), nx = T() === 'hindu' && !big.length ? coming(T(), noon) : null, when = nx ? (nx.in === 1 ? t('tom') : f('ind', num(nx.in))) : '';
-    const a = o.slice(0, 3).map((z, i) => occasion(z, i ? 'sp2' : 'sp1', i ? '' : t('spec'))); if (nx) a.push(occasion(nx.s, a.length ? 'sp2' : 'sp1', '', when));
-    if (a.length) h += '<div class="card spc">' + a.join('') + btn('hide:1', 'hx', IC.cross, t('del') + ' ' + t('spec')) + '</div>';
+    const a: [Special, string, string][] = a0.slice(0, 3).map((z, i) => [z, i ? '' : t('spec'), ''] as [Special, string, string]), ids = p ? p.d : [], nx = ids[0] && !a0.some(z => z.d.some(d => ids.indexOf(d) >= 0)) ? coming(T(), noon, ids) : null;
+    if (nx) { const z = nx.s, when = nx.in === 1 ? t('tom') : f('ind', num(nx.in)), who1 = nameOf(ent(ids[0])), day = z.nm ? nameOf(z.nm) : date(noon + nx.in * sky.DAY, { weekday: 'long' }); a.splice(o.filter(is).length, 0, [{ nm: three([day, day, day]), d: [ids[0]], big: 1 }, '', who1 + ' · ' + when]); }
+    if (a.length) h += '<div class="card spc">' + a.map((z, i) => occasion(z[0], i ? 'sp2' : 'sp1', z[1], z[2])).join('') + btn('hide:1', 'hx', IC.cross, t('del') + ' ' + t('spec')) + '</div>';
   }
-  if (!S.h2 && x.other.length) h += '<div class="spo">' + occasion(x.other[0], 'sp2', t('spec2')) + btn('hide:2', 'hx', IC.cross, t('del') + ' ' + t('spec2')) + '</div>';
+  if (!S.h2 && other.length) h += '<div class="spo">' + occasion(other[0], 'sp2', t('spec2')) + btn('hide:2', 'hx', IC.cross, t('del') + ' ' + t('spec2')) + '</div>';
   return h;
 }
 function row(p: Practice): string {
@@ -289,21 +297,20 @@ function vToday(): string {
   const all = shelf(), c = st.cur(), p = c && mine(c) ? c : all[0], noon = noonNow(), rest = all.filter(x => x !== p).sort((x, y) => (due(y) ? 1 : 0) - (due(x) ? 1 : 0) || (x.id < y.id ? -1 : 1)); let list = '';
   const F = st.S.fs.filter(x => rest.some(y => y.f === x.id)); rest.filter(x => !F.some(y => y.id === x.f)).forEach(x => { list += row(x); });
   F.forEach(x => { list += '<h3>' + IC['f' + x.ic] + ' ' + esc(x.nm) + '</h3>' + rest.filter(y => y.f === x.id).map(row).join(''); });
-  return '<div class="bar0"><span class="lg">' + logo() + '</span><h1>' + t(T() === 'islam' || T() === 'christian' ? 'h_' + T() : 'app') + '</h1>' + btn('go:people', 'tb', st.U.l.length > 1 || st.me().im ? faceOf(st.me(), st.face(st.me())) : IC.person, t('people')) + btn('go:set', 'tb', IC.gear, t('settings')) + '</div>' + (p ? altar(p) : '') + specials(noon) +
-    (rest.length ? '<h2 class="hd">' + t('shelf') + '</h2><div class="card">' + list + '</div>' : '') + skyCard() + good(noon, !st.S.h1) + words(noon) + btn('go:explore', 'wide', IC.plus + ' ' + t('newm'));
+  return '<div class="bar0"><span class="lg">' + logo() + '</span><h1>' + t(T() === 'islam' || T() === 'christian' ? 'h_' + T() : 'app') + '</h1>' + btn('help', 'tb', IC.help, t('help')) + btn('go:people', 'tb', st.U.l.length > 1 || st.me().im ? faceOf(st.me(), st.face(st.me())) : IC.person, t('people')) + btn('go:set', 'tb', IC.gear, t('settings')) + '</div>' + skyCard() + (p ? altar(p) : '') +
+    (rest.length ? '<h2 class="hd">' + t('shelf') + '</h2><div class="card">' + list + '</div>' : '') + specials(noon, p) + good(noon, p) + words(noon) + btn('go:explore', 'wide', IC.plus + ' ' + t('newm')) + spk();
 }
 
 /* ---------- deities ---------- */
 function vExplore(): string {
   const w = cal.week(T(), new Date().getDay()), all = ENT.filter(e => e.T === T()), gs: string[] = []; all.forEach(e => { if (e.g && e.g !== 'main' && gs.indexOf(e.g) < 0 && all.filter(x => x.g === e.g).length > 2) gs.push(e.g); });
-  return top(adding ? t('deity') + ' +' : t('x_' + T()), '', !adding) + '<label class="find">' + IC.search + '<input id="q" type="search" autocomplete="off" placeholder="' + t('search') + '" value="' + esc(q) + '"></label>' +
+  return top(adding ? t('deity') + ' +' : t('x_' + T()), '', !adding) + '<label class="find">' + IC.search + '<input id="q" type="search" autocomplete="off" placeholder="' + t('search') + '" value="' + esc(q) + '"></label>' + spk() +
     (gs.length > 1 && t('g_' + gs[0]) !== 'g_' + gs[0] ? '<div class="sc">' + btn('group:', 'chip' + (group ? '' : ' on'), t('all')) + gs.filter(g => t('g_' + g) !== 'g_' + g).map(g => btn('group:' + g, 'chip' + (g === group ? ' on' : ''), t('g_' + g))).join('') + '</div>' : '') + '<div id="res">' + results(w ? w.d : []) + '</div>';
 }
 function results(day: string[]): string {
-  const s = q.trim().toLowerCase(), l = latin(s), all = ENT.filter(e => e.T === T());
+  const s = q.trim(), all = ENT.filter(e => e.T === T());
   if (s) {
-    const hit = all.map(e => { const n = nameOf(e).toLowerCase(), h = e.s, en = latin(e.e), a = latin(e.a + ' ' + (e.mean || '')); let v = 0; if (n.indexOf(s) === 0 || h.indexOf(s) === 0 || (e.u || '').indexOf(s) === 0) v = 9; else if (l && en.indexOf(l) === 0) v = 8; else if (n.indexOf(s) > 0 || h.indexOf(s) > 0 || (l && (' ' + a).indexOf(' ' + l) >= 0)) v = 6; else if (l && en.indexOf(l) > 0) v = 4; return { e, v: v ? v + (3 - e.k) * .5 : 0 }; }).filter(x => x.v > 0);
-    hit.sort((a, b) => b.v - a.v); return '<div class="grid g3">' + hit.slice(0, 60).map(x => tile(x.e, '')).join('') + ownTile() + '</div>';
+    const M = find.mantras(s, T(), 12), D = find.deities(s, T()); return (D.length || !M.length ? '<div class="grid g3">' + D.slice(0, 60).map(x => tile(x.e, '')).join('') + ownTile() + '</div>' : '') + (D.length || M.length ? '' : '<p class="note">' + t('none') + '</p>') + (M.length && !adding ? '<h2 class="hd">' + t('mantra') + '</h2><div class="ms">' + M.map(x => mline(x.e, x.i, 'mq:' + x.e.i + ':' + x.i, true)).join('') + '</div>' : '');
   }
   if (group) return '<div class="grid g3">' + all.filter(e => e.g === group).map(e => tile(e, '')).join('') + '</div>';
   const P = T() === 'hindu' ? path() : undefined;
@@ -313,6 +320,21 @@ function results(day: string[]): string {
   const r = (k: number) => all.filter(e => e.k === k), d = day.filter(x => ent(x).art).slice(0, 1);
   return (d[0] && !adding ? btn('deity:' + d[0], 'today1', arch(d[0], '', true) + '<span><small>' + t('dayd') + ' · ' + date(Date.now(), { weekday: 'long' }) + '</small><b>' + esc(nameOf(ent(d[0]))) + '</b></span>') : '') +
     '<div class="grid g3">' + r(1).map(e => tile(e, '')).join('') + '</div><div class="grid g4">' + r(2).map(e => tile(e, 'sm')).join('') + r(3).map(e => tile(e, 'sm')).join('') + ownTile() + '</div>';
+}
+/** The mouth that speaks: a picture known without reading, and the word beside it. Hidden where the phone cannot listen. */
+const spk = () => nat.hears() ? btn('hear', 'wide spk', IC.speak + ' ' + t('speak')) : '';
+/** One mantra in a list: the text, how to read it, whose it is, and how long a mala of it takes. */
+function mline(e: Entity, i: number, act: string, whose: boolean, on?: boolean, good1?: boolean): string {
+  const m = e.m[i], ph = m[4], n = m[2] || 108, sec = pl.pace({ t: m[0] } as Practice) * n;
+  return btn(act, 'm' + (on ? ' on' : '') + (/[\u0600-\u06ff]/.test(m[0]) ? ' ar' : ''), (good1 ? '<em>' + t('reco') + '</em>' : '') + (ph ? ph.filter((x, j, a) => !a.slice(0, j).some(y => y.t === x.t)).map(x => esc(clip(script(x.t), 34)) + ' <i>' + num(ph.reduce((s, y) => s + (y.t === x.t ? y.n : 0), 0)) + '</i>').join('<br>') : esc(whose ? clip(script(m[0]), 120) : script(m[0]))) +
+    (lang() === 'en' || !/[\u0900-\u097f]/.test(m[0]) ? '<small dir="ltr">' + esc(whose ? clip(m[1] || '', 90) : m[1] || '') + '</small>' : '') + '<small>' + (whose ? esc(nameOf(e)) + ' · ' : '') + (ph ? '' : num(n) + ' · ' + mins(sec)) + '</small>');
+}
+/** Every mantra of the faith, the deity's own first. Opened from the mala that is being made. */
+let mq = '';
+function vMants(): string { return top(t('mantra')) + '<label class="find">' + IC.search + '<input id="mq" type="search" autocomplete="off" placeholder="' + t('search') + '" value="' + esc(mq) + '"></label>' + spk() + '<div id="mres" class="ms">' + mlist() + '</div>'; }
+function mlist(): string {
+  const e0 = ent(E!.d[0]), ok = (e: Entity, i: number) => !e.m[i][4] || e === e0; if (mq.trim()) { const M = find.mantras(mq, T(), 60).filter(x => ok(x.e, x.i)); return M.map(x => mline(x.e, x.i, 'mp:' + x.e.i + ':' + x.i, true)).join('') || '<p class="note">' + t('none') + '</p>'; }
+  const seen: { [t: string]: 1 } = {}; let h = ''; [e0].concat(ENT.filter(e => e.T === T() && e !== e0 && e.k < 3).sort((a, b) => a.k - b.k)).forEach(e => e.m.forEach((m, i) => { if (m[0] && !seen[m[0]] && ok(e, i)) { seen[m[0]] = 1; h += mline(e, i, 'mp:' + e.i + ':' + i, true); } })); return h;
 }
 const ownTile = () => adding ? '' : btn('deity:', 'tile sm', '<span class="arch add">' + IC.photo + '</span><span>' + t('own') + '</span>');
 
@@ -336,13 +358,13 @@ function vEdit(): string {
     '<div class="sum"><b>' + f('perd', num(per)) + '</b><span>' + mins(sec * per) + ' · ' + f('until', date(new Date().setHours(12) + (d - 1) * sky.DAY, { day: 'numeric', month: 'long', year: 'numeric' })) + '</span>' + ladder(p.v, p.v - left) + '</div>';
   return top(esc(pname(p)), isNew ? '' : btn('del', 'tb', IC.bin, t('del'))) +
     '<div class="who">' + p.d.map((x, i) => btn(i ? 'drop:' + i : 'photo', '', arch(x, i ? '' : p.im, true) + (i ? '<em>' + IC.minus + '</em>' : ''))).join('') + '</div>' +
-    '<h2 class="hd">' + (R.i === 'hindu' || R.i === 'jain' || R.i === 'buddhist' ? t('mantra') : term(R)) + '</h2><div class="ms">' + e.m.map((m, i) => m[0] ? btn('mantra:' + i, 'm' + (p.ph ? (p.ph === i + 1 ? ' on' : '') : !m[4] && m[0] === p.t ? ' on' : '') + (/[\u0600-\u06ff]/.test(m[0]) ? ' ar' : ''), (m[4] ? m[4].filter((x, j, a) => !a.slice(0, j).some(y => y.t === x.t)).map(x => esc(clip(script(x.t), 34)) + ' <i>' + num(m[4]!.reduce((s, y) => s + (y.t === x.t ? y.n : 0), 0)) + '</i>').join('<br>') : esc(script(m[0]))) + (lang() === 'en' || !/[\u0900-\u097f]/.test(m[0]) ? '<small dir="ltr">' + esc(m[1] || '') + '</small>' : '')) : '').join('') +
-    '<textarea id="own" class="m' + (own1 ? ' on' : '') + '" rows="' + (own1 ? 2 : 1) + '" maxlength="600" placeholder="' + t('own') + ' ✎">' + (own1 ? esc(p.t) : '') + '</textarea></div>' +
+    '<h2 class="hd">' + (R.i === 'hindu' || R.i === 'jain' || R.i === 'buddhist' ? t('mantra') : term(R)) + '</h2><div class="ms">' + e.m.map((m, i) => m[0] ? mline(e, i, 'mantra:' + i, false, p.ph ? p.ph === i + 1 : !m[4] && m[0] === p.t, !i && e.m.length > 1) : '').join('') +
+    '<textarea id="own" class="m' + (own1 ? ' on' : '') + '" rows="' + (own1 ? 2 : 1) + '" maxlength="600" placeholder="' + t('own') + ' ✎">' + (own1 ? esc(p.t) : '') + '</textarea></div>' + btn('mants', 'wide', IC.search + ' ' + t('mans')) +
     '<h2 class="hd">' + t('mala') + '</h2><div class="show">' + beadImg(p.ml, 'xl') + '<b>' + esc(nameOf(bead(p.ml))) + '</b></div><div class="sc beads">' + ids.map(b => btn('ml:' + b, 'bd' + (b === p.ml ? ' on' : ''), beadImg(b) + esc(nameOf(bead(b))))).join('') + (allBeads ? '' : btn('allb', 'bd', '<span class="bead more0">' + IC.plus + '</span>' + t('allb'))) + '</div>' +
     '<h2 class="hd">' + t('howm') + '</h2><div class="card pad">' + '<div class="seg">' + btn('mode:0', p.v ? '' : 'on', t('aday')) + btn('mode:1', p.v ? 'on' : '', t('vow')) + '</div>' + much + '</div>' +
     (extra ? '<div class="card pad">' + (p.ph ? '' : '<h3>' + t('beads') + '</h3><div class="row">' + chips(sizes, p.n, 'n') + '<input class="chip" id="cn" type="number" inputmode="numeric" min="1" max="1008" placeholder="…"></div>') +
       '<label class="fld">' + t('name') + '<input id="nm" maxlength="40" value="' + esc(p.nm || '') + '" placeholder="' + esc(pname(p)) + '"></label><h3>' + t('photo') + ' · ' + t('deity') + '</h3><div class="row">' + btn('photo', 'chip', IC.photo + ' ' + t('photo')) + (p.im ? btn('nophoto', 'chip', IC.bin) : '') + (p.d[0] && p.d.length < 4 ? btn('adddeity', 'chip', IC.plus + ' ' + t('deity')) : '') + '</div>' +
-      '<h3>' + t('folder') + '</h3><div class="row">' + btn('f:', 'chip' + (p.f ? '' : ' on'), '–') + st.S.fs.map(x => btn('f:' + x.id, 'chip' + (x.id === p.f ? ' on' : ''), IC['f' + x.ic] + ' ' + esc(x.nm))).join('') + btn('newf', 'chip', IC.plus) + (p.f ? btn('delf', 'chip', IC.bin, t('del')) : '') + '</div></div>' : btn('extra', 'wide', t('more'))) +
+      '<h3>' + t('folder') + '</h3><div class="row">' + btn('f:', 'chip' + (p.f ? '' : ' on'), '–') + st.S.fs.map(x => btn('f:' + x.id, 'chip' + (x.id === p.f ? ' on' : ''), IC['f' + x.ic] + ' ' + esc(x.nm))).join('') + btn('newf', 'chip', IC.plus) + (p.f ? btn('delf', 'chip', IC.bin, t('del')) : '') + '</div></div>' : btn('extra', 'wide', IC.edit + ' ' + t('more'))) +
     '<div class="foot">' + btn('save', 'go', isNew ? IC.mala + ' ' + t('begin') : t('save')) + '</div><input id="file" type="file" accept="image/*" hidden>';
 }
 /** The way to a large number, as stepping stones. */
@@ -408,7 +430,7 @@ function vSet(): string {
   const native = nat.shell !== 'web', C = cal.city();
   return top(t('settings')) + '<div class="card">' + go1('go:people', IC.person, t('people'), st.U.l.length > 1 ? esc(called(st.me())) : '') + go1('go:path', MARK[T()], t('path0'), esc(nameOf(trad(T())))) + (T() === 'hindu' ? go1('go:sect', SIGN[path()!.i], t('sect'), S.path && S.path !== 'all' ? esc(nameOf(path()!)) : t('all')) : '') + go1('go:lang', IC.lang, t('lang'), LANGS.filter(l => l[0] === lang())[0][1]) + go1('city', IC.pin, t('city'), esc(C.i ? nameOf(C) : '')) + (hasDigits() ? sw('dig', 'dig', t('dig'), digitsOn()).replace('१२', twelve()) : '') + '</div>' +
     '<div class="card">' + sw('vib', 'vib', t('vib'), S.vib) + (S.vib ? go1('tryv', IC.mala, t('tryv')) : '') + sw('snd', 'sound', t('sound'), S.snd) + '<div class="set nb">' + IC.f2 + '<span>' + ['', 'tanpura', 'rain'].map(a => btn('amb:' + a, 'chip' + (S.amb === a ? ' on' : ''), a ? t(a) : t('silent'))).join('') + '</span></div></div>' +
-    '<div class="card">' + sw('h1', 'f7', t('spec'), !S.h1) + (T() === 'hindu' && S.path && S.path !== 'all' ? sw('h2', 'f1', t('spec2'), !S.h2) : '') + '</div>' +
+    '<div class="card">' + sw('mute', 'speak', t('talk'), !S.mute) + sw('h1', 'f7', t('spec'), !S.h1) + (T() === 'hindu' && S.path && S.path !== 'all' ? sw('h2', 'f1', t('spec2'), !S.h2) : '') + '</div>' +
     (native ? '<h2 class="hd">' + t('locked') + '</h2><div class="card">' + sw('vol', 'vol', t('vol'), S.vol) + (S.vol ? sw('swap', 'swap', t('swap'), S.swap) + sw('lock', 'lock', t('lock'), S.lock) + (S.lock ? go1('test', IC.check, t('test')) + (nat.shell === 'android' ? go1('bg', IC.gear, t('bg')) : '') : '') : '') + '</div>' : '<p class="note">' + t('webl') + '</p>') +
     '<div class="card">' + go1('how', IC.f5, t('how')) + go1('export', IC.up, t('backup')) + go1('import', IC.down, t('restore')) + (ENT.some(e => e.T === T() && !!e.art) ? go1('go:src', IC.photo, t('pics')) : '') + go1('go:priv', IC.shield, t('priv')) + '</div><input id="file" type="file" accept=".json,application/json,text/plain" hidden><p class="note">' + '__VERSION__' + '</p>';
 }
@@ -423,7 +445,7 @@ function vSrc(): string {
 
 /** Google Play wants the policy in the app as well as on the web. PRIVACY.md is the page behind the link. */
 function vPriv(): string {
-  return top(t('priv')) + '<div class="card pad"><p>' + t('privn') + '</p><p><a href="https://github.com/oshwetank/mala-counter/blob/HEAD/PRIVACY.md" target="_blank" rel="noopener">' + t('privf') + '</a></p></div>';
+  return top(t('priv')) + '<div class="card pad"><p>' + t('privn') + '</p><p><a href="https://github.com/oshwetank/mala-counter/blob/HEAD/PRIVACY.md" target="_blank" rel="noopener">' + t('privf') + '</a></p>' + (nat.hears() ? '<p>' + t('privs') + '</p>' : '') + '</div>';
 }
 
 /* ---------- welcome ---------- */
@@ -444,9 +466,8 @@ function how(): string {
   const n = nat.shell !== 'web', it = (ic: string, l: string) => '<div class="hw"><span>' + ic + '</span><p>' + l + '</p></div>';
   return it('<i class="tapi">' + beadImg(trad(T()).b) + '</i>', t('how1')) + it(IC.vol, n ? t('how2') : t('webl')) + it(IC.vib, t('how3')) + HOW(T()).map((h: [string, string]) => it(h[0], t(h[1]))).join('');
 }
-const vHow = () => steps(3) + '<h1 class="ask">' + t('how') + '</h1><div class="card pad">' + how() + '</div><div class="foot">' + btn('start', 'go', IC.mala + ' ' + t('begin')) + '</div>';
 
-const VIEWS: { [k: string]: () => string } = { lang: vLang, path: vPath, sect: vSect, who: vWho, how: vHow, edit: vEdit, today: vToday, explore: vExplore, cal: vCal, journey: vJourney, set: vSet, src: vSrc, priv: vPriv, people: vPeople, person: vPerson };
+const VIEWS: { [k: string]: () => string } = { lang: vLang, path: vPath, sect: vSect, who: vWho, edit: vEdit, today: vToday, explore: vExplore, cal: vCal, journey: vJourney, set: vSet, src: vSrc, priv: vPriv, people: vPeople, person: vPerson, mants: vMants };
 const TABS: [string, string, () => string][] = [['', 'home', () => t('today')], ['explore', 'deity', () => t('x_' + T())], ['cal', 'days', () => t('cal')], ['journey', 'path', () => t('jour')]];
 
 function render(keep?: boolean): void {
@@ -454,20 +475,34 @@ function render(keep?: boolean): void {
   if (!st.S.lang) { v = 'lang'; first = true; } else if (!st.S.trad) { v = 'path'; first = true; } else if (!shelf().length && (v === 'japa' || v === 'today')) { v = 'who'; first = !st.shelf().length || first; }
   if (v === 'person' && !PE) v = 'people'; if (ask && v !== 'person') v = 'people';
   if (v === 'sect' && T() !== 'hindu') v = 'today'; if (v === 'today' && !keep) pick();
-  if (v === 'edit' && !E) v = 'today'; if (v === 'japa' && !st.cur()) v = 'today';
-  if (v !== 'explore') { q = ''; group = ''; if (v !== 'edit') adding = false; } if (v !== 'edit') { allBeads = extra = false; }
+  if ((v === 'edit' || v === 'mants') && !E) v = 'today'; if (v === 'japa' && !st.cur()) v = 'today';
+  if (v !== 'explore') { q = ''; group = ''; if (v !== 'edit') adding = false; } if (v !== 'mants') mq = ''; if (v !== 'edit' && v !== 'mants') { allBeads = extra = false; }
   if (v === 'journey' && !keep) { sel = today(); mon = sel.slice(0, 6); } if (v === 'cal' && !keep) { csel = noonNow(); const d = new Date(csel); cmon = sky.noonOf(d.getFullYear(), d.getMonth(), 1); full = false; }
   view = v; if (dark && v !== 'japa') setDark(false); const o = $('view'), y = o.scrollTop, tab = v === 'today' ? '' : v, nav = !first && TABS.some(x => x[0] === tab) && !adding;
   const D = document.documentElement; D.lang = lang(); D.dir = lang() === 'ur' ? 'rtl' : 'ltr'; document.title = t('app');
   $('nav').innerHTML = TABS.map(n => btn('go:' + n[0], tab === n[0] ? 'on' : '', IC[n[1]] + '<span>' + n[2]() + '</span>')).join('');
   document.body.className = (v === 'japa' ? 'injapa' : 'inview v-' + v) + (nav ? '' : ' nonav');
-  $('hint').textContent = t('tap'); $('hint').style.display = st.S.seen ? 'none' : ''; $('dhint').textContent = t('tap');
+  $('hint').textContent = t('tap'); $('hint').style.display = 'none'; $('dhint').textContent = t('tap');
   const say = (i: string, l: string, h?: string) => { $(i).setAttribute('aria-label', l); if (h) $(i).innerHTML = h + '<span>' + esc(l) + '</span>'; };
   say('undo', t('undo'), IC.undo); say('dundo', t('undo'), IC.undo); say('dexit', t('light'), IC.lit); say('pocket', t('dark')); say('close', t('back')); say('bead', t('bead') + ' +1');
   const p = st.cur();
   if (v !== 'japa') { paint(T()); o.innerHTML = '<div class="in">' + VIEWS[v]() + '</div>'; o.scrollTop = keep ? y : 0; look(); }
   else if (p) { $('title').textContent = pname(p); if (tr(p).A) say('pics', t('edit'), IC.edit); else say('pics', t('picts'), IC.pics); $('amb').innerHTML = st.S.amb ? IC.sound : IC.mute; gkey = ''; lastM = ''; showCount(); mala.resize(); }
-  session();
+  session(); if (v === 'today') tour.did('home'); if (tour.on()) tour.again(); else if (v === 'japa' && p && st.S.tour < 2 && !dark) guide1(1); else if (v === 'today' && st.S.tour === 2 && p && !ask) guide1(2);
+}
+
+/* ---------- the guide ---------- */
+/** Our own tanpura gives way to the voice. */
+function voice(s: string): void { nat.say(lang(), s); }
+const JAPA = (): tour.Step[] => { const p = st.cur()!, n = slides(p).length, A = !!tr(p).A; return [
+  { k: 'g_tap', el: '#bead', v: 'japa', w: 'tap' }, { k: 'g_pull', el: '#beads', v: 'japa', w: 'pull', g: 'pull' }, { k: 'g_undo', el: '#undo', v: 'japa', w: 'undo' },
+  n > 1 ? { k: 'g_swp', el: '#stage', v: 'japa', w: 'swipe', g: 'swipe' } : { k: 'g_pic', el: '#pics', v: 'japa', if: () => !A },
+  { k: 'g_vol', el: '#bead', v: 'japa', if: () => nat.shell !== 'web' && !!st.S.vol }, { k: 'g_dark', el: '#pocket', v: 'japa', w: 'dark' }, { k: 'g_lit', el: '#dexit', v: 'dark', w: 'light' }, { k: 'g_back', el: '#close', v: 'japa', w: 'home' }]; };
+const HOME = (): tour.Step[] => { const z = (k: string, el: string): tour.Step => ({ k, el, v: 'today' }); return [z('g_home', '.altar .go'), z('g_edit', '.altar .pen'), z('g_new', '#nav [data-a="go:explore"]'), z('g_cal', '#nav [data-a="go:cal"]'), z('g_jour', '#nav [data-a="go:journey"]'), z('g_set', '[data-a="go:set"]')]; };
+/** Part 1 = counting, part 2 = the first page. Seen once by itself; afterwards only when asked for. */
+function guide1(part: number, asked?: boolean): void {
+  if (asked !== true) { st.S.tour = part; st.saveS(); } $('hint').style.display = 'none';
+  tour.start(part === 1 ? JAPA() : HOME(), { say: voice, where: () => $('dlg').style.display === 'block' ? '' : dark ? 'dark' : view, flip: () => mala.flip(), muted: () => !!st.S.mute, end: all => { if (asked !== true) { st.S.tour = part === 1 && all ? 2 : 9; st.saveS(); if (part === 1 && all && view === 'today') guide1(2); } } });
 }
 const go = (h: string) => { if (location.hash.slice(1) === h) render(); else location.hash = h; };
 /** The pages behind this one, as far as this app opened them itself. The browser's own history may hold a stranger's page. */
@@ -517,9 +552,8 @@ const ACT: { [k: string]: (a: string) => void } = {
   deity: a => {
     if (adding && E) { if (E.d.indexOf(a) < 0) E.d.push(a); adding = false; history.back(); return; }
     const had = shelf().filter(p => p.d[0] === a && a)[0]; if (had && !first) { ACT.edit(had.id); return; }
-    E = draft(a); isNew = true; if (first && a) go('how'); else go('edit');
+    E = draft(a); isNew = true; if (first && a) { first = false; ACT.save(''); } else go('edit');
   },
-  start: () => { first = false; if (!E) { swap(''); return; } ACT.save(''); },
   adddeity: () => { keepFields(); adding = true; go('explore'); },
   drop: a => again(() => { E!.d.splice(+a, 1); }),
   photo: () => { keepFields(); ($('file') as HTMLInputElement).click(); }, nophoto: () => again(() => { dropOwn(E!, E!.im!); }),
@@ -560,7 +594,14 @@ const ACT: { [k: string]: (a: string) => void } = {
   full: () => { full = true; render(true); }, hij: a => { st.S.hij = +a; st.saveS(); render(true); },
   city: () => { dialog('<h2>' + t('city') + '</h2><div class="cities">' + CITY.map(c => btn('setc:' + c.i, 'chip' + (c.i === cal.city().i ? ' on' : ''), esc(nameOf(c)))).join('') + '</div>', null); },
   setc: a => { st.S.city = a; st.saveS(); ACT.dno(''); render(true); },
-  compass, how: () => dialog('<h2>' + t('how') + '</h2>' + how(), null),
+  compass, how: () => dialog('<h2>' + t('how') + '</h2>' + how(), () => ACT.help('all'), t('help')),
+  /** The guide of this screen; 'all' = from the beginning. */
+  help: a => { if (a && st.cur()) { st.S.tour = 1; st.saveS(); if (view === 'japa') guide1(1); else go('japa'); } else guide1(view === 'japa' ? 1 : 2, true); },
+  tskip: () => tour.stop(false), tnext: () => tour.next(), tsay: () => { st.S.mute = st.S.mute ? 0 : 1; st.saveS(); if (st.S.mute) voice(''); tour.again(); },
+  hear: () => { voice(''); nat.hear(lang(), t('speakq')); },
+  mants: () => { keepFields(); mq = ''; go('mants'); },
+  mp: a => { const x = a.split(':'), m = ent(x[0]).m[+x[1]]; E!.ph = m[4] ? +x[1] + 1 : 0; E!.t = m[0]; E!.la = m[1]; delete E!.sp; if (m[4]) setN(m[2]); history.back(); },
+  mq: a => { const x = a.split(':'), m = ent(x[0]).m[+x[1]], had = shelf().filter(p => p.d[0] === x[0] && p.t === m[0])[0]; if (had) { ACT.japa(had.id); return; } E = draft(x[0]); isNew = true; E.ph = m[4] ? +x[1] + 1 : 0; E.t = m[0]; E.la = m[1]; if (m[4]) setN(m[2]); go('edit'); },
   /** A mala done on real beads can be written in by hand. It adds to history, not to the bead you are holding. */
   addr: a => {
     const k = sel, n = st.byId(a)!.n, add = (s: number) => { const p = st.byId(a), d = st.LOG[k] || (st.LOG[k] = {}), v = d[a] || (d[a] = [0, 0]); if (!p) return; v[0] = Math.max(0, v[0] + s * n); v[1] = Math.max(0, v[1] + s); p.c = Math.max(0, p.c + s * n); if (!v[0]) delete d[a]; st.saveCount(p, k); if (view === 'journey') render(true); };
@@ -597,7 +638,7 @@ document.addEventListener('click', ev => {
   if (el!.id === 'close' && Date.now() < busyTill) return;            // the second half of a double tap must not leave the mala
   const i = a.indexOf(':'), k = i < 0 ? a : a.slice(0, i); if (ACT[k]) ACT[k](i < 0 ? '' : a.slice(i + 1));
 });
-document.addEventListener('input', ev => { const e = ev.target as HTMLInputElement; if (e.id === 'q') { q = e.value; $('res').innerHTML = results([]); look(); } });
+document.addEventListener('input', ev => { const e = ev.target as HTMLInputElement; if (e.id === 'mq') { mq = e.value; $('mres').innerHTML = mlist(); } if (e.id === 'q') { q = e.value; $('res').innerHTML = results([]); look(); } });
 document.addEventListener('change', ev => {
   const e = ev.target as HTMLInputElement; if (e.id === 'cv' || e.id === 'cn') { again(() => { }); return; } if (e.id === 'pfile' && e.files && e.files[0]) { const p = st.cur(); ownPhoto(e.files[0], id => { if (p) { addOwn(p, id); st.saveP(p); gkey = ''; if (view === 'japa') showCount(); } ACT.dno(''); }); return; } if (e.id === 'ffile' && e.files && e.files[0]) { keepName(); photo(e.files[0], 240, 240, url => { if (PE) { PE.im = url; render(true); } }); return; } if (e.id !== 'file' || !e.files || !e.files[0]) return; const r = new FileReader();
   if (view === 'set') { const fl = e.files[0]; e.value = ''; r.onload = () => dialog('<h2>' + t('restore') + '</h2><p>' + t('restq') + '</p>', () => { if (st.importAll(r.result as string)) { fresh(); toast(t('added') + ' ✓'); render(); } else toast(t('badf')); }, t('restore')); r.readAsText(fl); return; }
@@ -627,7 +668,7 @@ function pad(el: HTMLElement, kind: number): void {
     if (!live || kind === 1) return; dx0 = x - x0; const dx = dx0 * mala.flip(), dy = Math.abs(y - y0), w = kind === 2 ? 70 : mala.beadWidth() * .55;
     if (Math.abs(dx) + dy > 14) moved = true;
     if (side) { if (Math.abs(dx0) > 48 && Math.abs(dx0) > dy) { live = false; turnPic(dx0 < 0 ? 1 : -1); } return; }
-    if (Math.abs(dx) >= w && Math.abs(dx) > dy * .6) { live = false; padT = Date.now(); count(dx > 0 ? 1 : -1); } else if (moved && kind === 0) mala.pull(dx / w * .5);
+    if (Math.abs(dx) >= w && Math.abs(dx) > dy * .6) { live = false; padT = Date.now(); how1 = 'pull'; count(dx > 0 ? 1 : -1); how1 = 'tap'; } else if (moved && kind === 0) mala.pull(dx / w * .5);
   };
   const up = (at: number) => {
     press(false); if (!live) return; live = false;
@@ -659,6 +700,13 @@ function unit(): void { document.documentElement.style.setProperty('--u', Math.m
 /* ---------- called by the shells ---------- */
 const w = window as any;
 /** A hardware key while the app is open. */
+/** What the phone's speech app heard, best guess first. */
+w.MalaHeard = (a: string[] | null) => {
+  if (!a || !a.length) { toast(t('nohr')); if (!st.S.mute) voice(t('nohr')); return true; } const h = find.heard(a, T());
+  if (view === 'mants' && !h.page) { mq = h.q; render(true); return true; }
+  if (h.page !== undefined) { if (h.page === 'help') ACT.help('all'); else go(h.page); return true; }
+  q = h.q; if (view === 'explore') render(true); else { const q1 = q; go('explore'); setTimeout(() => { q = q1; render(true); }, 60); } return true;
+};
 w.MalaKey = (d: number) => { count(d * (st.S.swap ? -1 : 1)); return true; };
 /** Beads counted while the phone was locked; true tells the shell it may forget them. */
 w.MalaJournal = (id: string, j: string) => { keepFields(); st.takeJournal(id, j); shownFor = ''; if (st.S.lang) render(true); return true; };
@@ -671,11 +719,11 @@ $('pocket').innerHTML = IC.black; $('close').innerHTML = IC.back;
 $('amb').onclick = () => { if (st.S.amb) ambLast = st.S.amb; else if (tr(st.cur()!).A) ambLast = 'rain'; ACT.amb(st.S.amb ? '' : ambLast); };
 const nv: any = navigator; let shown = '', hid = 0;
 st.recover(() => {
-  st.begin(); setLang(st.S.lang || guess((navigator as any).languages || [navigator.language || 'en']), st.S.dig);
+  st.begin(); if (st.S.seen && !st.S.tour) { st.S.tour = 9; st.saveS(); } setLang(st.S.lang || guess((navigator as any).languages || [navigator.language || 'en']), st.S.dig);
   if (!st.S.trad && st.shelf().length) { const p = st.cur() || st.shelf()[0]; st.S.trad = p.d[0] ? ent(p.d[0]).T : 'other'; st.saveS(); }        // came from 0.2, which had no home faith
   ask = st.U.l.length > 1 && !st.P.some(p => Date.now() - p.u < 180000);       // the page may have been rebuilt in the middle of counting: then nobody is asked
   if (st.S.amb) { ambLast = st.S.amb; st.S.amb = ''; st.saveS(); }             // a fresh start is silent; the icon must say so
-  nat.ambient(''); shown = sel = today(); mon = sel.slice(0, 6); if (/^#(edit|how|who|path|sect|person)$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); trail[0] = location.hash.slice(1); unit(); render(); nat.ready();
+  nat.ambient(''); shown = sel = today(); mon = sel.slice(0, 6); if (/^#(edit|mants|who|path|sect|person)$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); trail[0] = location.hash.slice(1); unit(); render(); nat.ready();
   if (nv.storage && nv.storage.persist && st.P.length) nv.storage.persist();
 });
 /** Back on screen: a new day may have begun, and browsers drop the "stay awake" lock whenever the page is hidden. */

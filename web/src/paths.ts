@@ -30,8 +30,8 @@ export function special(T: string, noon: number): { own: Special[]; other: Speci
   if (P.i !== 'all' && !other.length) { const w = path('all')!.d.filter(r => r.w === day)[0]; if (w && !inside(P, w.d[0])) other.push({ nm: null, d: has(w.d), big: 0 }); }
   return { own, other };
 }
-/** The next day of the own tradition that is more than a weekday. */
-export function coming(T: string, noon: number): { in: number; s: Special } | null {
-  const x = new Date(noon); if (T === 'hindu' && path()) for (let i = 1; i < 32; i++) { const o = special(T, sky.noonOf(x.getFullYear(), x.getMonth(), x.getDate() + i)).own.filter(y => y.big > 0 && y.d.length)[0]; if (o) return { in: i, s: o }; }
+/** The next day that belongs to one of these deities, a weekday of theirs as well; for other faiths the next festival of theirs. */
+export function coming(T: string, noon: number, ids: string[]): { in: number; s: Special } | null {
+  const x = new Date(noon); for (let i = 1; i < 32; i++) { const a = special(T, sky.noonOf(x.getFullYear(), x.getMonth(), x.getDate() + i)), o = a.own.concat(a.other).filter(y => y.d.some(d => ids.indexOf(d) >= 0))[0]; if (o) return { in: i, s: o }; }
   return null;
 }

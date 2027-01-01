@@ -67,6 +67,33 @@ public class MainActivity extends Activity {
         web.loadUrl("https://" + HOST + "/index.html");
     }
 
+    /* ---- the voice of the guide ---- docs/research/voice.md. It speaks only while the page is in front, and only with a voice of the asked language that is on the phone. */
+    private android.speech.tts.TextToSpeech tts; private boolean ttsOk; private String[] ttsWait; private final android.media.AudioManager.OnAudioFocusChangeListener hush = f -> { };
+    private void say(String tag, String text) {
+        if (text.isEmpty()) { ttsWait = null; if (tts != null) { tts.stop(); hushed(); } return; } if (!visible) return;
+        if (tts == null) {                                                     // started only when the guide first speaks: a phone that counts has no use for it
+            ttsWait = new String[]{tag, text};
+            tts = new android.speech.tts.TextToSpeech(getApplicationContext(), s -> runOnUiThread(() -> { ttsOk = s == android.speech.tts.TextToSpeech.SUCCESS; String[] w = ttsWait; ttsWait = null; if (ttsOk && w != null && tts != null) say(w[0], w[1]); }));
+            tts.setOnUtteranceProgressListener(new android.speech.tts.UtteranceProgressListener() {
+                @Override public void onStart(String i) { } @Override public void onDone(String i) { runOnUiThread(() -> hushed()); } @SuppressWarnings("deprecation") @Override public void onError(String i) { runOnUiThread(() -> hushed()); }
+            });
+            return;
+        }
+        if (!ttsOk) { ttsWait = new String[]{tag, text}; return; } android.speech.tts.Voice v = voice(tag); if (v == null) return;
+        try {
+            tts.setVoice(v); tts.setSpeechRate(.92f); CountService.soften(true); android.media.AudioManager a = (android.media.AudioManager) getSystemService(AUDIO_SERVICE);
+            a.requestAudioFocus(hush, android.media.AudioManager.STREAM_MUSIC, android.media.AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK);
+            if (tts.speak(text, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "g") != android.speech.tts.TextToSpeech.SUCCESS) hushed();
+        } catch (RuntimeException e) { hushed(); /* a faulty engine: the guide goes on in silence */ }
+    }
+    private void hushed() { CountService.soften(false); ((android.media.AudioManager) getSystemService(AUDIO_SERVICE)).abandonAudioFocus(hush); }
+    private android.speech.tts.Voice voice(String tag) {
+        String l = java.util.Locale.forLanguageTag(tag).getLanguage();
+        try { for (android.speech.tts.Voice v : tts.getVoices()) { java.util.Set<String> f = v.getFeatures(); if (v.getLocale().getLanguage().equals(l) && !v.isNetworkConnectionRequired() && (f == null || !f.contains(android.speech.tts.TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED))) return v; } } catch (RuntimeException e) { /* none */ }
+        return null;
+    }
+    private Intent listen(String tag, String ask) { return new Intent(android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH).putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL, android.speech.RecognizerIntent.LANGUAGE_MODEL_WEB_SEARCH).putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE, tag).putExtra(android.speech.RecognizerIntent.EXTRA_PROMPT, ask).putExtra(android.speech.RecognizerIntent.EXTRA_MAX_RESULTS, 5); }
+
     private WebResourceResponse serve(Uri u) {
         String p = u.getPath() == null ? "" : u.getPath(); String e = p.substring(p.lastIndexOf('.') + 1);
         String type = e.equals("html") ? "text/html" : e.equals("js") ? "text/javascript" : e.equals("webp") ? "image/webp" : e.equals("svg") ? "image/svg+xml" : e.equals("jpg") ? "image/jpeg" : e.equals("woff2") ? "font/woff2" : e.equals("mp3") ? "audio/mpeg" : "application/octet-stream";
@@ -95,7 +122,7 @@ public class MainActivity extends Activity {
         lastSeen = SystemClock.elapsedRealtime();
         // Must start while we still count as visible (Android 12+). The service listens only once the screen is really off.
         if ((CountService.testing || (lock && volume && CountService.counter != null)) && !isChangingConfigurations()) CountService.start(this, CountService.ON);
-        sense(false);
+        sense(false); say("", "");
         super.onPause();
     }
     @Override protected void onStop() {
@@ -103,7 +130,7 @@ public class MainActivity extends Activity {
         CountService.tell(this, CountService.AWAY);                            // locked: it listens; another app: it ends
         super.onStop();
     }
-    @Override protected void onDestroy() { if (self == this) self = null; if (web != null) web.destroy(); super.onDestroy(); }
+    @Override protected void onDestroy() { if (self == this) self = null; if (tts != null) { tts.shutdown(); tts = null; } if (web != null) web.destroy(); super.onDestroy(); }
 
     /**
      * Pocket mode: the page stays in front, black and dim, so the keys reach it like in any open app, on every phone. In a pocket or face down the
@@ -167,6 +194,7 @@ public class MainActivity extends Activity {
     @Override protected void onActivityResult(int code, int res, Intent d) {
         Uri u = res == RESULT_OK && d != null ? d.getData() : null;
         if (code == 1 && picker != null) { picker.onReceiveValue(u == null ? null : new Uri[]{u}); picker = null; }
+        if (code == 3) { java.util.ArrayList<String> r = res == RESULT_OK && d != null ? d.getStringArrayListExtra(android.speech.RecognizerIntent.EXTRA_RESULTS) : null; js("MalaHeard(" + (r == null ? "null" : new JSONArray(r).toString()) + ")"); }
         if (code == 2 && u != null && saving != null) { try (OutputStream o = getContentResolver().openOutputStream(u)) { if (o != null) o.write(saving.getBytes("UTF-8")); } catch (IOException e) { android.widget.Toast.makeText(this, "✕", android.widget.Toast.LENGTH_SHORT).show(); } saving = null; }
     }
 
@@ -197,6 +225,9 @@ public class MainActivity extends Activity {
             } catch (IOException | JSONException | RuntimeException e) { /* a damaged file is left out; the page has its own copy */ }
             return all.toString();
         }
+        @JavascriptInterface public void say(String tag, String text) { runOnUiThread(() -> MainActivity.this.say(tag, text)); }
+        @JavascriptInterface public boolean hears() { return listen("hi-IN", "").resolveActivity(getPackageManager()) != null; }
+        @JavascriptInterface public void hear(String tag, String ask) { runOnUiThread(() -> { try { startActivityForResult(listen(tag, ask), 3); } catch (RuntimeException e) { js("MalaHeard(null)"); } }); }
         /** The bars above and below take the colour of the page; dark signs on light paper. */
         @JavascriptInterface public void bar(String hex) { runOnUiThread(() -> bars(Color.parseColor(hex))); }
         @JavascriptInterface public void awake(String on) { runOnUiThread(() -> pocket(!on.isEmpty())); }
