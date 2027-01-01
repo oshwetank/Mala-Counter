@@ -1,11 +1,11 @@
 TITLE (max 30)
-Mala: Japa & Tasbih Counter
+Mala Counter: Japa & Tasbih
 
 SHORT (max 80)
 Japa, zikr, simran and rosary. No ads, no internet, no account. 15 languages.
 
 FULL (max 4000)
-Mala is a prayer bead counter for japa, naam jap, zikr, simran and the rosary. You see your deity, you hold a mala that looks real, and each touch moves one bead.
+Mala Counter is a prayer bead counter for japa, naam jap, zikr, simran and the rosary. You see your deity, you hold a mala that looks real, and each touch moves one bead.
 
 COUNT YOUR WAY
 • Tap, pull a bead, or press a volume key: up counts, down takes one back

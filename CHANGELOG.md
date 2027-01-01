@@ -2,6 +2,18 @@
 
 Newest first. Dates are of the merge into the main branch.
 
+## 1.1.0 (1 January 2027)
+
+The product is now called **Mala Counter**. Prepared for the App Store as well.
+
+- iPhone: privacy manifest, scene life cycle (needed by the iOS 27 SDK), a text for the camera in the photo picker, built with Xcode 26. Listing, pictures and answers in [`store/appstore/`](store/appstore/README.md).
+- First sight in a third of a second on a slow phone instead of 2.4 s: the mark stands in the page, scripts no longer block it, and nothing unstyled is shown.
+- Pictures load when they come near the screen; their own colours hold the place. Sharper tiles on dense screens.
+- Link previews for the web version, when it is built with its address.
+- A wrong backup file is refused with a sentence instead of a cross; "Remove" is written on the button that removes; buttons answer to the touch; switches that are off can be seen better.
+- Fixed on iPhone: every build called itself version 1.0.
+- Fixed on tablets: cut temple tops, a thin line beside the picture.
+
 ## 1.0.0 (28 December 2026)
 
 Prepared for Google Play.

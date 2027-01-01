@@ -1,7 +1,7 @@
 # Xcode project definition. On a Mac: npm run build && cp -R dist ios/www && cd ios && xcodegen && open Mala.xcodeproj
 name: Mala
 options: { bundleIdPrefix: app.mala, deploymentTarget: { iOS: "14.0" }, developmentLanguage: en }
-settings: { base: { SWIFT_VERSION: "5.0", MARKETING_VERSION: "1.0.0", CURRENT_PROJECT_VERSION: "6", TARGETED_DEVICE_FAMILY: "1,2", CODE_SIGN_STYLE: Automatic } }
+settings: { base: { SWIFT_VERSION: "5.0", MARKETING_VERSION: "1.1.0", CURRENT_PROJECT_VERSION: "7", TARGETED_DEVICE_FAMILY: "1,2", CODE_SIGN_STYLE: Automatic } }
 targets:
   Mala:
     type: application
@@ -10,8 +10,15 @@ targets:
     info:
       path: App/Info.plist
       properties:
-        CFBundleDisplayName: Mala
+        CFBundleDisplayName: Mala Counter
+        # The photo picker of a mala offers the camera; without this text iOS ends the app there.
+        NSCameraUsageDescription: To take a picture for your mala. It stays on your phone.
+        LSApplicationCategoryType: public.app-category.lifestyle
+        UIApplicationSceneManifest: { UIApplicationSupportsMultipleScenes: false, UISceneConfigurations: { UIWindowSceneSessionRoleApplication: [{ UISceneConfigurationName: Main, UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).SceneDelegate }] } }
         CFBundleDevelopmentRegion: en
+        # Without these two lines XcodeGen writes 1.0 (1) into every build, whatever the settings above say.
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: { UIColorName: Ground }
         UIBackgroundModes: [audio]
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]

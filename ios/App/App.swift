@@ -2,10 +2,14 @@ import AudioToolbox
 import UIKit
 import WebKit
 
-@main final class AppDelegate: UIResponder, UIApplicationDelegate {
+@main final class AppDelegate: UIResponder, UIApplicationDelegate {}
+
+/// Apps built with the iOS 27 SDK do not start without a scene.
+final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
-    func application(_ a: UIApplication, didFinishLaunchingWithOptions o: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        window = UIWindow(frame: UIScreen.main.bounds); window?.rootViewController = Page(); window?.makeKeyAndVisible(); return true
+    func scene(_ s: UIScene, willConnectTo session: UISceneSession, options o: UIScene.ConnectionOptions) {
+        guard let s = s as? UIWindowScene else { return }
+        window = UIWindow(windowScene: s); window?.rootViewController = Page(); window?.makeKeyAndVisible()
     }
 }
 

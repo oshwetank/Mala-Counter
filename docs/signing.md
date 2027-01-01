@@ -6,7 +6,7 @@ The key belongs to the owner alone. This repository is public: never commit the 
 
 ## Once, on your own computer (needs Java)
 
-`keytool` asks for a password (use a long one) and a name. The name can be read by anyone who has the app, so "Mala" is enough.
+`keytool` asks for a password (use a long one) and a name. The name can be read by anyone who has the app, so "Mala Counter" is enough.
 
 ```bash
 keytool -genkeypair -keystore mala.p12 -storetype PKCS12 -alias mala -keyalg RSA -keysize 4096 -validity 10000

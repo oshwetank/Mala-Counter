@@ -1,6 +1,8 @@
-# Publishing Mala on Google Play
+# Publishing Mala Counter on Google Play
 
-Everything the Play Console asks for, with the answers. Rules checked on 28 December 2026. Google changes its forms: if a question differs, answer what is true of the app, not what stands here.
+For the iPhone: [appstore/README.md](appstore/README.md).
+
+Everything the Play Console asks for, with the answers. Rules checked on 28 December 2026; target API level (36) again on 1 January 2027. Google changes its forms: if a question differs, answer what is true of the app, not what stands here.
 
 | File | For |
 |---|---|

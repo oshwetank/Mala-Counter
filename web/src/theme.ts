@@ -12,10 +12,12 @@ export const LOOK: { [t: string]: Look } = {
   christian: L('f1f5fb dfe8f6 ffffff 17243d 51607a 2b5597 ffffff d3ae58 cdd9ec 162a55 7a5717'),
   other: L('eef5f4 dcebe9 fcfefd 17302f 4c6564 1f6a6a fcfefd 7fbcae c8dbd8 123c3f 7a5a3a')
 };
+/** The same in every faith: what a colour means, not what it looks like. */
+const FIX: { [n: string]: string } = { ok: '#1c7a3f', bad: '#b3261e', lit: '#ffc23d', sky: '#f7a41d', lamp: '#fff6e6', tipbg: '#33180a', tip: '#fff4e0', tipact: '#ffcb57' };
 let sheet = '';
 /** The style sheet names its colours as var(--x). They are filled in here, because the WebViews of 2015 cannot. */
 export function paint(t: string, japa?: string): void {
   const k: any = LOOK[t] || LOOK.other, el = document.getElementById('theme')!; if (!sheet) sheet = document.getElementById('css')!.textContent || '';
-  const c = sheet.replace(/var\(--(\w+)\)/g, (all, n) => n === 'u' ? all : (n === 'japa' ? japa || k.deep : k[n]) || 'inherit'); if (el.textContent !== c) el.textContent = c;
+  const c = sheet.replace(/var\(--(\w+)\)/g, (all, n) => n === 'u' ? all : (n === 'japa' ? japa || k.deep : k[n] || FIX[n]) || 'inherit'); if (el.textContent !== c) el.textContent = c;
   const m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', japa || k.bg); bar(japa || k.bg);
 }

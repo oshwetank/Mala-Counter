@@ -5,7 +5,7 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), at =
 const dist = at('dist'); fs.rmSync(dist, { recursive: true, force: true }); fs.mkdirSync(at('dist/deity/s'), { recursive: true });
 const credits = fs.existsSync(at('assets/deity/CREDITS.json')) ? read('assets/deity/CREDITS.json') : {};
 // ---- data
-const T = read('data/traditions.json'), E = [], ids = new Set(), art = JSON.parse(fs.existsSync(at('data/art-map.json')) ? fs.readFileSync(at('data/art-map.json')) : '{}');
+const BLUR = read('data/blur.json'), T = read('data/traditions.json'), E = [], ids = new Set(), art = JSON.parse(fs.existsSync(at('data/art-map.json')) ? fs.readFileSync(at('data/art-map.json')) : '{}');
 for (const tr of T) for (const e of read(`data/deities/${tr.id}.json`)) {
   if (ids.has(e.id)) throw Error('duplicate id ' + e.id); ids.add(e.id);
   for (const b of e.malas || []) if (!MAT[b]) throw Error(e.id + ': unknown bead ' + b);
@@ -14,6 +14,7 @@ for (const tr of T) for (const e of read(`data/deities/${tr.id}.json`)) {
   for (const m of o.m) if (m[4] && m[4].reduce((a, p) => a + p.n, 0) !== m[2]) throw Error(e.id + ': phases do not add up');
   const same = credits[e.id] && credits[e.id].same_as; if (same) { o.p = same; o.art = credits[same].focus || [.5, .3]; } else
   if (fs.existsSync(at('assets/deity', e.id + '.jpg'))) { const c = credits[e.id]; if (c && c.license && c.source_url && fs.existsSync(at('assets/deity/s', e.id + '.jpg'))) o.art = c.focus || [.5, .3]; else console.warn('left out, no licence record or thumbnail:', e.id); }
+  if (o.art) { o.q = BLUR[o.p || o.i]; if (!o.q) throw Error(e.id + ': no placeholder colours, run scripts/thumbs.py'); }
   E.push(o);
 }
 const trads = T.map(t => ({ i: t.id, s: t.sa, e: t.en, u: t.ur, N: t.names, y: t.symbol, c: t.color, w: t.terms.count, b: t.defaultMala, n: t.defaultBeads, ns: t.counts, rev: t.rounds === 'reverse' ? 1 : 0, ...(t.aniconic ? { A: 1 } : {}) }));
@@ -26,15 +27,19 @@ fs.writeFileSync(at('dist/credits.js'), 'window.__CREDITS__=' + JSON.stringify(O
 await build({ entryPoints: [at('web/src/main.ts')], bundle: true, minify: true, target: 'es5', charset: 'utf8', outfile: at('dist/app.js'), legalComments: 'none',
   plugins: [{ name: 'es5', setup(b) { b.onLoad({ filter: /\.ts$/ }, a => ({ loader: 'js', contents: ts.transpileModule(fs.readFileSync(a.path, 'utf8'), { compilerOptions: { target: 'ES5', module: 'ESNext' } }).outputText.replace('__VERSION__', read('package.json').version) })); } }] });
 const css = await build({ entryPoints: [at('web/app.css')], minify: true, write: false, target: ['chrome37', 'safari11'] });
-fs.writeFileSync(at('dist/index.html'), fs.readFileSync(at('web/index.html'), 'utf8').replace('/*CSS*/', () => css.outputFiles[0].text.trim()));
+// Link previews need a full address, so they are written only when the address is known: SITE_URL=https://example.org/ npm run build
+const site = process.env.SITE_URL ? new URL('./', process.env.SITE_URL.replace(/\/?$/, '/')).href : '';
+// The mark stands in the page itself, so that something is seen before any script has arrived.
+const ic = await build({ entryPoints: [at('web/src/icons.ts')], bundle: true, write: false, format: 'esm' }), logoSvg = (await import('data:text/javascript,' + encodeURIComponent(ic.outputFiles[0].text))).logo().replace('class="lgo"', 'id="splash" aria-hidden="true"').replace(/\bl([A-E])\b/g, 's$1');
+fs.writeFileSync(at('dist/index.html'), fs.readFileSync(at('web/index.html'), 'utf8').replace('/*CSS*/', () => css.outputFiles[0].text.trim()).replace('<!--SPLASH-->', () => logoSvg).replace('<!--SITE-->', site ? `<link rel="canonical" href="${site}"><meta property="og:url" content="${site}"><meta property="og:image" content="${site}og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Mala Counter: one touch, one bead"><meta name="twitter:card" content="summary_large_image">` : ''));
 // ---- pictures
 const cp = (a, b) => fs.existsSync(at(a)) && fs.cpSync(at(a), at(b), { recursive: true, filter: f => !/\.(json|md)$/.test(f) });
 cp('web/beads', 'dist/beads'); cp('web/fonts', 'dist/fonts'); cp('web/audio', 'dist/audio');
 for (const e of E) if (e.art && !e.p) { cp(`assets/deity/${e.i}.jpg`, `dist/deity/${e.i}.jpg`); cp(`assets/deity/s/${e.i}.jpg`, `dist/deity/s/${e.i}.jpg`); }
-for (const f of ['icon-192.png', 'icon-512.png', 'manifest.webmanifest']) cp('web/' + f, 'dist/' + f);
+for (const f of ['icon-192.png', 'icon-512.png', 'manifest.webmanifest', 'og.jpg']) cp('web/' + f, 'dist/' + f);
 // ---- offline copy: everything is cached on first visit, except the large pictures, which are kept once seen
 const files = []; (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); fs.statSync(p).isDirectory() ? walk(p) : files.push(path.relative(dist, p)); } })(dist);
 const h = crypto.createHash('sha1'); files.sort().forEach(f => h.update(f).update(fs.readFileSync(path.join(dist, f))));
-fs.writeFileSync(at('dist/sw.js'), fs.readFileSync(at('web/sw.js'), 'utf8').replace('__V__', h.digest('hex').slice(0, 10)).replace('__F__', JSON.stringify(['./', ...files.filter(f => !/^deity\/[^\/]+\.jpg$/.test(f))])));
+fs.writeFileSync(at('dist/sw.js'), fs.readFileSync(at('web/sw.js'), 'utf8').replace('__V__', h.digest('hex').slice(0, 10)).replace('__F__', JSON.stringify(['./', ...files.filter(f => f !== 'og.jpg' && !/^deity\/[^\/]+\.jpg$/.test(f))])));
 const kb = n => (n / 1024).toFixed(0) + ' KB', size = f => fs.statSync(path.join(dist, f)).size;
 console.log(E.length, 'entities,', E.filter(e => e.art).length, 'with art | app.js', kb(size('app.js')), '| data.js', kb(size('data.js')), '| total', kb(files.reduce((a, f) => a + size(f), 0)));

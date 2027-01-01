@@ -1,4 +1,4 @@
-// Google Play graphics -> store/graphics. Needs Playwright and `npm run build` first: node scripts/store.mjs
+// Graphics for Google Play and the App Store -> store/graphics, and the picture of a shared link -> web/og.jpg. Needs Playwright and `npm run build` first: node scripts/store.mjs
 // Real screens of the app at 360x640, drawn three times as sharp: 1080x1920, a size Play accepts.
 import { buildSync } from 'esbuild'; import { createRequire } from 'module'; import { createServer } from 'http'; import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
 let pw; try { pw = createRequire(import.meta.url)('playwright'); } catch { pw = createRequire('/')('playwright'); }
@@ -10,21 +10,24 @@ mkdirSync(out, { recursive: true });
 const P = (id, d, o) => ({ id, d: [d], t: '', la: '', ph: 0, ml: 'rudraksha', n: 108, f: '', g: 3, v: 0, p: 41, r: 2, c: 257, u: now, ...o });
 // a month of counting for the calendar of the journey
 const days = id => { const o = {}; for (let i = 0; i < 24; i++) { const d = new Date(now - i * 864e5 + 198e5).toISOString().slice(0, 10).replace(/-/g, ''); if (i % 9 !== 7) (o['m.l.' + d.slice(0, 6)] = o['m.l.' + d.slice(0, 6)] || {})[d] = { [id]: i ? [108 * (1 + i * 7 % 4), 1 + i * 7 % 4] : [257, 2] }; } return o; };
-async function shot(name, lang, trad, p, view) {
-  const x = await b.newContext({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 3, hasTouch: true, timezoneId: 'Asia/Kolkata', serviceWorkers: 'block' }), g = await x.newPage();
+async function shot(name, lang, trad, p, view, [width, height, deviceScaleFactor] = [360, 640, 3]) {
+  const x = await b.newContext({ viewport: { width, height }, deviceScaleFactor, hasTouch: true, timezoneId: 'Asia/Kolkata', serviceWorkers: 'block' }), g = await x.newPage();
   g.on('pageerror', e => { console.log('ERROR', name, e.message); process.exitCode = 1; }); await g.clock.setFixedTime(now); await g.goto(U);
   await g.evaluate(s => { for (const k in s) localStorage.setItem(k, JSON.stringify(s[k])); }, { 'm.s': { lang, trad, cur: p.id, seen: 1, dig: -1, vib: 1, vol: 1, lock: 1, fs: [] }, ['m.p.' + p.id]: p, ...days(p.id) });
   await g.reload(); await g.waitForTimeout(500); if (view) { await g.evaluate(v => { location.hash = v; }, view); await g.waitForTimeout(900); }
-  await g.screenshot({ path: out + name + '.jpg', type: 'jpeg', quality: 90 }); await x.close();
+  await g.screenshot({ path: out + name + '.jpg', type: 'jpeg', quality: 86 }); await x.close();
 }
 const SETS = { 'en-IN': 'en', 'hi-IN': 'hi' }, jobs = [];
-for (const s in SETS) { const l = SETS[s]; mkdirSync(out + s, { recursive: true }); [
+for (const s in SETS) { const l = SETS[s]; for (const d of [s, 'ios-' + l]) mkdirSync(out + d, { recursive: true }); [
   ['1-count', 'hindu', P('a', 'shiva', { t: 'ॐ नमः शिवाय', la: 'Om Namah Shivaya' }), 'japa'], ['2-today', 'hindu', P('a', 'krishna', { ml: 'tulsi' }), ''], ['3-explore', 'hindu', P('a', 'krishna', { ml: 'tulsi' }), 'explore'],
   ['4-calendar', 'hindu', P('a', 'ganesha', {}), 'cal'], ['5-tasbih', 'islam', P('a', 'tasbih-fatimah', { ml: 'agate', p: 20, n: 100, ph: 1 }), 'japa'], ['6-rosary', 'christian', P('a', 'holy-rosary', { ml: 'olive-wood', p: 9, n: 59, ph: 1 }), 'japa'],
-  ['7-simran', 'sikh', P('a', 'waheguru', { ml: 'moti', t: 'ਵਾਹਿਗੁਰੂ' }), 'japa'], ['8-journey', 'hindu', P('a', 'krishna', { ml: 'tulsi' }), 'journey'] ].forEach(a => jobs.push(() => shot(s + '/' + a[0], l, a[1], a[2], a[3]))); }
-jobs.push(async () => {   // the wide picture above the listing: 1024x500, no transparency
-  const g = await b.newPage({ viewport: { width: 1024, height: 500 } }); await g.goto(U);
-  await g.setContent(`<style>body{margin:0;width:1024px;height:500px;display:flex;align-items:center;justify-content:center;gap:30px;background:linear-gradient(120deg,#FFF6E6,#FBE3C2);color:#5A2E14;font-family:Georgia,'Noto Serif',serif}svg{width:470px;height:470px;overflow:visible}h1{font-size:104px;margin:0 0 14px;font-weight:600}p{font-size:33px;margin:0;line-height:1.45}</style><svg viewBox="0 0 108 108">${m.MARK_ART}${m.MARK_BEADS}</svg><div><h1>Mala</h1><p>Japa · Zikr · Simran · Rosary<br>One touch, one bead</p></div>`);
-  writeFileSync(out + 'feature.jpg', await g.screenshot({ type: 'jpeg', quality: 92 })); await g.close(); writeFileSync(out + 'icon-512.png', readFileSync('web/icon-512.png')); });
+  ['7-simran', 'sikh', P('a', 'waheguru', { ml: 'moti', t: 'ਵਾਹਿਗੁਰੂ' }), 'japa'], ['8-journey', 'hindu', P('a', 'krishna', { ml: 'tulsi' }), 'journey'] ].forEach((a, i) => { jobs.push(() => shot(s + '/' + a[0], l, a[1], a[2], a[3]));
+    jobs.push(() => shot('ios-' + l + '/iphone-' + a[0], l, a[1], a[2], a[3], [430, 932, 3]));                       // 6.9 inch: 1290x2796
+    if (l === 'en' && i < 5) jobs.push(() => shot('ios-en/ipad-' + a[0], l, a[1], a[2], a[3], [1032, 1376, 2])); }); }   // 13 inch: 2064x2752
+const wide = (w, h, file) => jobs.push(async () => {
+  const g = await b.newPage({ viewport: { width: w, height: h } }); await g.goto(U);   // the app's own page lends its font
+  await g.setContent(`<style>@font-face{font-family:T;src:url(${U}fonts/tiro.woff2)}body{margin:0;width:${w}px;height:${h}px;display:flex;align-items:center;justify-content:center;gap:34px;background:linear-gradient(120deg,#FFF6E6,#FBE3C2);color:#5A2E14;font-family:T,serif}svg{width:${h * .84}px;height:${h * .84}px;overflow:visible}h1{font-size:${h * .17}px;line-height:1.1;margin:0 0 16px;font-weight:400}p{font-size:${h * .064}px;margin:0;line-height:1.45}</style><svg viewBox="0 0 108 108">${m.MARK_ART}${m.MARK_BEADS}</svg><div><h1>Mala<br>Counter</h1><p>Japa · Zikr · Simran · Rosary<br>One touch, one bead</p></div>`);
+  await g.evaluate(() => document.fonts.ready); writeFileSync(file, await g.screenshot({ type: 'jpeg', quality: 90 })); await g.close(); });
+wide(1024, 500, out + 'feature.jpg'); wide(1200, 630, 'web/og.jpg'); writeFileSync(out + 'icon-512.png', readFileSync('web/icon-512.png'));
 await Promise.all([0, 1, 2, 3].map(async () => { for (let j; (j = jobs.shift());) await j(); }));
 await b.close(); srv.close();

@@ -1,14 +1,19 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Mala</title>
-<meta name="description" content="Mala · माला · মালা · માળા · மாலை · మాల · تسبیح">
-<meta name="theme-color" content="#fff3e2">
+<title>Mala Counter</title>
+<meta name="description" content="Count japa, zikr, simran and the rosary on a mala that looks real. 15 languages, offline, no ads, no account.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mala Counter"><meta property="og:title" content="Mala Counter: Japa &amp; Tasbih">
+<meta property="og:description" content="One touch, one bead. Japa, zikr, simran and rosary in 15 languages. Offline, no ads, no account.">
+<!--SITE-->
+<meta name="theme-color" content="#fff6e6">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Mala">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Mala Counter">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
-<script type="text/css" id="css">/*CSS*/</script><style>html,body{background:#fff3e2}</style><style id="theme"></style></head>
+<script type="text/css" id="css">/*CSS*/</script><style>html,body{background:#fff6e6}#app,#toast{visibility:hidden}#dark,#dlg{display:none}#splash{position:fixed;left:50%;top:44%;width:112px;height:112px;margin:-56px 0 0 -56px}</style><style id="theme"></style>
+<script defer src="data.js"></script><script defer src="app.js"></script></head>
 <body>
+<!--SPLASH-->
 <div id="app">
   <div id="japa">
     <div class="top"><button class="tb" id="close" data-a="go:"></button><h1 id="title"></h1><button class="tb" id="amb" aria-label="♪"></button></div>
@@ -24,6 +29,5 @@
   <div id="nav"></div>
 </div>
 <div id="dark"><div id="dnum"></div><div id="dhint"></div></div>
-<div id="dlg"></div><div id="toast" role="status"></div>
-<script src="data.js"></script><script src="app.js"></script>
+<div id="dlg" role="dialog" aria-modal="true"></div><div id="toast" role="status"></div>
 </body></html>

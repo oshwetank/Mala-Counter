@@ -3,7 +3,7 @@ plugins { id 'com.android.application' }
 android {
     namespace 'app.mala'
     compileSdk 36
-    defaultConfig { applicationId 'app.mala'; minSdk 21; targetSdk 36; versionCode 6; versionName '1.0.0' }
+    defaultConfig { applicationId 'app.mala'; minSdk 21; targetSdk 36; versionCode 7; versionName '1.1.0' }
     signingConfigs {
         release {
             def ks = System.getenv('MALA_KEYSTORE')
@@ -16,6 +16,6 @@ android {
     testOptions { unitTests.includeAndroidResources = true; unitTests.all { systemProperty 'robolectric.dependency.repo.url', 'https://maven-central.storage-download.googleapis.com/maven2/' } }
 }
 dependencies { testImplementation 'junit:junit:4.13.2'; testImplementation 'org.robolectric:robolectric:4.16' }
-tasks.register('web', Copy) { from '../../dist'; into 'src/main/assets/www'; exclude 'sw.js', 'icon-*', 'manifest.webmanifest'
+tasks.register('web', Copy) { from '../../dist'; into 'src/main/assets/www'; exclude 'sw.js', 'icon-*', 'manifest.webmanifest', 'og.jpg'
     doFirst { if (!file('../../dist/index.html').exists()) throw new GradleException('Run "npm run build" first') } }
 preBuild.dependsOn 'web'
