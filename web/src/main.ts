@@ -357,14 +357,14 @@ function vEdit(): string {
     '<div class="step">' + btn('vd:-1', 'rd', IC.minus, '-') + '<div><b>' + num(d) + '</b><small>' + t('ndays') + '</small></div>' + btn('vd:1', 'rd', IC.plus, '+') + '</div><div class="row mid">' + chips([11, 21, 40, 90, 108, 365], d, 'vd0') + '</div>' +
     '<div class="sum"><b>' + f('perd', num(per)) + '</b><span>' + mins(sec * per) + ' · ' + f('until', date(new Date().setHours(12) + (d - 1) * sky.DAY, { day: 'numeric', month: 'long', year: 'numeric' })) + '</span>' + ladder(p.v, p.v - left) + '</div>';
   return top(esc(pname(p)), isNew ? '' : btn('del', 'tb', IC.bin, t('del'))) +
-    '<div class="who">' + p.d.map((x, i) => btn(i ? 'drop:' + i : 'photo', '', arch(x, i ? '' : p.im, true) + (i ? '<em>' + IC.minus + '</em>' : ''))).join('') + '</div>' +
+    '<div class="who">' + p.d.map((x, i) => btn(i ? 'drop:' + i : 'photo', '', arch(x, i ? '' : p.im, true) + (i ? '<em>' + IC.minus + '</em>' : ''), i ? nameOf(ent(x)) + ' −' : t('photo'))).join('') + '</div>' +
     '<h2 class="hd">' + (R.i === 'hindu' || R.i === 'jain' || R.i === 'buddhist' ? t('mantra') : term(R)) + '</h2><div class="ms">' + e.m.map((m, i) => m[0] ? mline(e, i, 'mantra:' + i, false, p.ph ? p.ph === i + 1 : !m[4] && m[0] === p.t, !i && e.m.length > 1) : '').join('') +
     '<textarea id="own" class="m' + (own1 ? ' on' : '') + '" rows="' + (own1 ? 2 : 1) + '" maxlength="600" placeholder="' + t('own') + ' ✎">' + (own1 ? esc(p.t) : '') + '</textarea></div>' + btn('mants', 'wide', IC.search + ' ' + t('mans')) +
     '<h2 class="hd">' + t('mala') + '</h2><div class="show">' + beadImg(p.ml, 'xl') + '<b>' + esc(nameOf(bead(p.ml))) + '</b></div><div class="sc beads">' + ids.map(b => btn('ml:' + b, 'bd' + (b === p.ml ? ' on' : ''), beadImg(b) + esc(nameOf(bead(b))))).join('') + (allBeads ? '' : btn('allb', 'bd', '<span class="bead more0">' + IC.plus + '</span>' + t('allb'))) + '</div>' +
     '<h2 class="hd">' + t('howm') + '</h2><div class="card pad">' + '<div class="seg">' + btn('mode:0', p.v ? '' : 'on', t('aday')) + btn('mode:1', p.v ? 'on' : '', t('vow')) + '</div>' + much + '</div>' +
     (extra ? '<div class="card pad">' + (p.ph ? '' : '<h3>' + t('beads') + '</h3><div class="row">' + chips(sizes, p.n, 'n') + '<input class="chip" id="cn" type="number" inputmode="numeric" min="1" max="1008" placeholder="…"></div>') +
-      '<label class="fld">' + t('name') + '<input id="nm" maxlength="40" value="' + esc(p.nm || '') + '" placeholder="' + esc(pname(p)) + '"></label><h3>' + t('photo') + ' · ' + t('deity') + '</h3><div class="row">' + btn('photo', 'chip', IC.photo + ' ' + t('photo')) + (p.im ? btn('nophoto', 'chip', IC.bin) : '') + (p.d[0] && p.d.length < 4 ? btn('adddeity', 'chip', IC.plus + ' ' + t('deity')) : '') + '</div>' +
-      '<h3>' + t('folder') + '</h3><div class="row">' + btn('f:', 'chip' + (p.f ? '' : ' on'), '–') + st.S.fs.map(x => btn('f:' + x.id, 'chip' + (x.id === p.f ? ' on' : ''), IC['f' + x.ic] + ' ' + esc(x.nm))).join('') + btn('newf', 'chip', IC.plus) + (p.f ? btn('delf', 'chip', IC.bin, t('del')) : '') + '</div></div>' : btn('extra', 'wide', IC.edit + ' ' + t('more'))) +
+      '<label class="fld">' + t('name') + '<input id="nm" maxlength="40" value="' + esc(p.nm || '') + '" placeholder="' + esc(pname(p)) + '"></label><h3>' + t('photo') + ' · ' + t('deity') + '</h3><div class="row">' + btn('photo', 'chip', IC.photo + ' ' + t('photo')) + (p.im ? btn('nophoto', 'chip', IC.bin, t('del')) : '') + (p.d[0] && p.d.length < 4 ? btn('adddeity', 'chip', IC.plus + ' ' + t('deity')) : '') + '</div>' +
+      '<h3>' + t('folder') + '</h3><div class="row">' + btn('f:', 'chip' + (p.f ? '' : ' on'), '–') + st.S.fs.map(x => btn('f:' + x.id, 'chip' + (x.id === p.f ? ' on' : ''), IC['f' + x.ic] + ' ' + esc(x.nm), t('folder') + ' ' + x.nm)).join('') + btn('newf', 'chip', IC.plus, t('folder') + ' +') + (p.f ? btn('delf', 'chip', IC.bin, t('del')) : '') + '</div></div>' : btn('extra', 'wide', IC.edit + ' ' + t('more'))) +
     '<div class="foot">' + btn('save', 'go', isNew ? IC.mala + ' ' + t('begin') : t('save')) + '</div><input id="file" type="file" accept="image/*" hidden>';
 }
 /** The way to a large number, as stepping stones. */
@@ -582,7 +582,7 @@ const ACT: { [k: string]: (a: string) => void } = {
   edit: a => { const p = a ? st.byId(a) : st.cur(); if (!p) return; E = JSON.parse(JSON.stringify(p)); p0 = p.p; isNew = false; go('edit'); },
   newf: () => {
     keepFields(); ficon = st.S.fs.length % 8;
-    dialog('<h2>' + t('newf') + '</h2><div class="row fi">' + [0, 1, 2, 3, 4, 5, 6, 7].map(i => btn('fi:' + i, 'chip' + (i === ficon ? ' on' : ''), IC['f' + i])).join('') + '</div><input id="fn" maxlength="24" placeholder="' + t('name') + '">', () => {
+    dialog('<h2>' + t('newf') + '</h2><div class="row fi">' + [0, 1, 2, 3, 4, 5, 6, 7].map(i => btn('fi:' + i, 'chip' + (i === ficon ? ' on' : ''), IC['f' + i], t('folder') + ' ' + (i + 1))).join('') + '</div><input id="fn" maxlength="24" placeholder="' + t('name') + '">', () => {
       const x = { id: st.newId(), nm: ($('fn') as HTMLInputElement).value.trim(), ic: ficon }; st.S.fs.push(x); st.saveS(); if (E) E.f = x.id; render(true);
     });
   },
