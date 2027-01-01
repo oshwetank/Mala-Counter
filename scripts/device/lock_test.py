@@ -69,7 +69,8 @@ def look():
     for i in range(6):
         n = number()
         if n is not None: return n
-        print('nothing to read yet', i); time.sleep(3)
+        x = screen(); print('nothing to read yet', i, '| nodes', x.count('<node'), '| texts', re.findall(r'(?:text|content-desc)="([^"]+)"', x)[:6]); time.sleep(3)
+        if i == 2 and blank(x): print('EMPTY TREE for three looks: out of the app and back'); shell('input keyevent KEYCODE_HOME'); time.sleep(3); shell('am start -n app.mala/.MainActivity'); time.sleep(5)      # the picture on the screen was right all along (Android 15, 1 Jan 2027, run 53213452106); the count must still be exact
 DEV = find_keys(); sdk = shell('getprop ro.build.version.sdk').strip(); print('keys on', DEV); print('SDK', sdk, shell('dumpsys package com.google.android.webview | grep versionName').strip()[:60])
 shell('settings put global heads_up_notifications_enabled 0'); shell('settings put global hide_error_dialogs 1'); shell('am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS'); shell('am start -n app.mala/.MainActivity'); time.sleep(8)
 for i, word in enumerate(['हिन्दी', '[^"]*हिंदू धर्म[^"]*', '[^"]*सभी रूप[^"]*', '[^"]*शिव[^"]*', '[^"]*छोड़ें[^"]*']): shot('welcome%d' % i); tap(find(word)); time.sleep(2)
