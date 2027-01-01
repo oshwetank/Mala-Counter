@@ -11,6 +11,7 @@ The product is now called **Mala Counter**. Prepared for the App Store as well.
 - Pictures load when they come near the screen; their own colours hold the place. Sharper tiles on dense screens.
 - Link previews for the web version, when it is built with its address.
 - A wrong backup file is refused with a sentence instead of a cross; "Remove" is written on the button that removes; buttons answer to the touch; switches that are off can be seen better.
+- Fixed on iPhone: every build called itself version 1.0.
 - Fixed on tablets: cut temple tops, a thin line beside the picture.
 
 ## 1.0.0 (28 December 2026)

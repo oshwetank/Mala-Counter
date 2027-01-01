@@ -78,7 +78,7 @@ jobs:
           xcrun simctl install $D out/Build/Products/Debug-iphonesimulator/Mala.app && xcrun simctl launch $D app.mala && sleep 12 && xcrun simctl io $D screenshot ../ios.png
           # What the store gets: a release build for real phones, here without a signature. The privacy manifest must be inside.
           xcodebuild build -project Mala.xcodeproj -scheme Mala -configuration Release -destination generic/platform=iOS -derivedDataPath rel CODE_SIGNING_ALLOWED=NO -quiet
-          A=rel/Build/Products/Release-iphoneos/Mala.app; test -f $A/PrivacyInfo.xcprivacy && plutil -p $A/Info.plist | grep -E 'DisplayName|ShortVersion|DTXcode|DTSDKName|CameraUsage|SceneDelegate'
+          A=rel/Build/Products/Release-iphoneos/Mala.app; test -f $A/PrivacyInfo.xcprivacy && test "$(plutil -extract CFBundleShortVersionString raw $A/Info.plist)" = "$(grep -m1 -oE '"version": "[0-9.]+' ../package.json | grep -oE '[0-9.]+$')" && plutil -p $A/Info.plist | grep -E 'DisplayName|ShortVersion|BundleVersion|DTXcode|DTSDKName|CameraUsage|SceneDelegate'
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: ios-shot, path: ios.png }
