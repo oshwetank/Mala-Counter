@@ -24,6 +24,7 @@ for (const s in SETS) { const l = SETS[s]; for (const d of [s, 'ios-' + l]) mkdi
   ['1-count', 'hindu', P('a', 'shiva', { t: 'ॐ नमः शिवाय', la: 'Om Namah Shivaya' }), 'japa'], ['2-today', 'hindu', P('a', 'krishna', { ml: 'tulsi' }), ''], ['3-explore', 'hindu', P('a', 'krishna', { ml: 'tulsi' }), 'explore'],
   ['4-calendar', 'hindu', P('a', 'ganesha', {}), 'cal'], ['5-tasbih', 'islam', P('a', 'tasbih-fatimah', { ml: 'agate', p: 20, n: 100, ph: 1 }), 'japa'], ['6-rosary', 'christian', P('a', 'holy-rosary', { ml: 'olive-wood', p: 9, n: 59, ph: 1 }), 'japa'],
   ['7-simran', 'sikh', P('a', 'waheguru', { ml: 'moti', t: 'ਵਾਹਿਗੁਰੂ' }), 'japa'], ['8-journey', 'hindu', P('a', 'krishna', { ml: 'tulsi' }), 'journey'] ].forEach((a, i) => { jobs.push(() => shot(s + '/' + a[0], l, a[1], a[2], a[3]));
+    for (const [d, v] of [['tab7', [594, 1056, 2]], ['tab10', [810, 1440, 2]], ['desktop', [1280, 720, 1.5]]]) jobs.push(() => shot(s + '/' + d + '-' + a[0], l, a[1], a[2], a[3], v));   // 1188x2112, 1620x2880, 1920x1080
     jobs.push(() => shot('ios-' + l + '/iphone-' + a[0], l, a[1], a[2], a[3], [430, 932, 3]));                       // 6.9 inch: 1290x2796
     if (l === 'en' && i < 5) jobs.push(() => shot('ios-en/ipad-' + a[0], l, a[1], a[2], a[3], [1032, 1376, 2])); });   // 13 inch: 2064x2752
   // Foldables for Google Play: unfolded 1:1 and 4:3, folded 10:16
