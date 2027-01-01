@@ -11,10 +11,15 @@ const HAND = '<svg viewBox="0 0 48 60"><path d="M17 4a5 5 0 0 1 10 0v20l12 3c4 1
 export function start(steps: Step[], o: { say: (s: string) => void; where: () => string; flip: () => number; muted: () => boolean; end: (all: boolean) => void }): void {
   S = steps.filter(x => !x.if || x.if()); say = o.say; where = o.where; flip = o.flip; fin = o.end; muted = o.muted; box = document.getElementById('tour'); at = -1; if (!timer) timer = window.setInterval(place, 250); next();
 }
-export function next(): void { at++; said = -1; last = ''; if (at >= S.length) { stop(true); return; } place(); }
+export function next(): void { const s0 = S[at]; calm(); if (s0 && s0.w === 'dark' && where() !== 'dark' && S[at + 1] && S[at + 1].v === 'dark') at++;            // the black screen was passed over, so there is no way out of it to show
+  at++; said = -1; last = ''; if (at >= S.length) { stop(true); return; } place(); }
 export function stop(all: boolean): void { if (at < 0) return; at = -1; clearInterval(timer); timer = 0; off('')(); if (box) box.innerHTML = ''; say(''); fin(all); }
 /** The person did something; if it is what the step asks for, the next one comes after a moment to see what happened. */
 export function did(w: string): void { const s = S[at]; if (at < 0 || !s || s.w !== w) return; const a = at; if (box) box.className = 'ok1'; setTimeout(() => { if (at === a) next(); }, 650); s.w = '-'; }
+/** A quick second touch on "Next" must not fall on a bead that has just come to lie under the finger. */
+let calmT = 0; function calm(): void { const e = box; if (!e || at < 0) return; e.style.pointerEvents = 'auto'; clearTimeout(calmT); calmT = window.setTimeout(() => { e.style.pointerEvents = ''; }, 400); }
+/** On a page, touching the thing that is pointed at is the step itself. */
+export function hit(el: HTMLElement): void { const s = S[at]; if (at >= 0 && s && !s.w && s.v !== 'japa' && s.v !== 'dark' && q(s) === el) next(); }
 export const again = () => { said = -1; last = ''; place(); };
 /** Follows the thing it points at; the screen may scroll, turn or be drawn anew. */
 function place(): void {

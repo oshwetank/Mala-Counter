@@ -43,8 +43,9 @@ const walk = async ([seed, STEPS, lang, faith]) => {
     const gone = a === 'dyes' && /^pdel/.test(prev) || /^addr/.test(a) && sum() > n || a === 'unadd' && sum() <= n; let add = a === 'bead' ? 1 : a === 'undo' ? (c0 > 0 ? -1 : 0) : 0; const m = sum();
     if (gone) n = m; else if (m !== n + add) { say('COUNT: ' + n + ' and ' + a + ' gave ' + m + ', expected ' + (n + add)); n = m; } else n = m; if (a !== 'dyes') prev = a;
   }
-  const J = Object.keys(localStorage).some(k => /p\./.test(k)); for (let i = 0; J && i < 25 && !(vis($('nav')) && /^#?(today)?$/.test(location.hash.replace(/^#\/?/, '')) && !vis($('dlg')) && !vis($('dark')) && !vis($('japa'))); i++) { history.back(); await wait(60); }
-  if (J && !vis($('nav'))) say('NO WAY BACK from ' + location.hash); if (sum() !== n) say('COUNT CHANGED ON THE WAY BACK'); return bad;
+  const J = Object.keys(localStorage).some(k => /p\./.test(k)); const atFirst = () => document.querySelector('.steps') && document.querySelector('[data-a^="wb:"]');   // the welcome shows its own arrow
+  for (let i = 0; J && !atFirst() && i < 25 && !(vis($('nav')) && /^#?(today)?$/.test(location.hash.replace(/^#\/?/, '')) && !vis($('dlg')) && !vis($('dark')) && !vis($('japa'))); i++) { history.back(); await wait(60); }
+  if (J && !atFirst() && !vis($('nav'))) say('NO WAY BACK from ' + location.hash); if (sum() !== n) say('COUNT CHANGED ON THE WAY BACK'); return bad;
 };
 const all = {}; let next = FROM, steps = 0; const t0 = Date.now();
 await Promise.all([...Array(6)].map(async () => {

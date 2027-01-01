@@ -19,11 +19,11 @@ export function plan(p: Practice, log: Log, today: string): Plan | null {
 }
 /** Resting places on the way: round numbers people already count in, never more than nine. */
 export function ladder(v: number): number[] {
-  const o: number[] = [], c = [108, 1008, 5000, 11000, 21000, 51000, 100000, 125000, 250000, 500000, 700000, 1000000, 2400000, 5000000, 10000000, 35000000, 130000000];
+  const o: number[] = [], c = [108, 1008, 5000, 11000, 25000, 50000, 75000, 100000, 125000, 250000, 500000, 700000, 1000000, 2400000, 5000000, 10000000, 35000000, 130000000];
   for (let i = 0; i < c.length; i++) if (c[i] < v * .95) o.push(c[i]);
   while (o.length > 8) o.shift(); o.push(v); return o;
 }
 /** Seconds for one repetition: the user's own pace once it is known, until then a guess from the length of the text. */
-export function pace(p: Practice): number { return p.sp ? p.sp / 1000 : Math.max(.8, Math.min(60, .5 + p.t.replace(/[\s\u0300-\u036f\u093e-\u094d।॥•]/g, '').length * .17)); }
+export function pace(p: Practice): number { return p.sp && p.sp > 0 ? p.sp / 1000 : Math.max(.8, Math.min(60, .5 + p.t.replace(/[\s\u0300-\u036f\u093e-\u094d।॥•]/g, '').length * .17)); }
 /** Learns the pace from the gap between two beads; pauses are left out. */
 export function learn(p: Practice, gap: number): void { if (gap < 250 || gap > 45000) return; const s = p.sp || pace(p) * 1000; if (gap < s * 4) p.sp = Math.round(s + (gap - s) * .06); }

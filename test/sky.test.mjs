@@ -3,7 +3,7 @@ process.env.TZ = 'Asia/Kolkata';
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'fs'; import os from 'os'; import path from 'path'; import { build } from 'esbuild';
 globalThis.window = {}; globalThis.__DATA__ = { E: [{ i: 'durga' }], T: [], B: [] }; globalThis.localStorage = { getItem: () => null, setItem() { }, removeItem() { }, length: 0, key: () => null };
 const load = async f => { const r = await build({ stdin: { contents: f, resolveDir: 'web/src', loader: 'ts' }, bundle: true, write: false, format: 'esm', target: 'es2020' }); const t = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'mala-')), 'x.mjs'); fs.writeFileSync(t, r.outputFiles[0].text); return import(t); };
-const { cal, sky, S, CITY, FEST, STAR, guide } = await load("export * as cal from './cal'; export * as sky from './sky'; export { S } from './store'; export { CITY } from './names'; export { FEST, STAR } from './days'; export * as guide from './guide';");
+const { cal, sky, S, CITY, FEST, STAR, guide, setLang } = await load("export * as cal from './cal'; export * as sky from './sky'; export { S } from './store'; export { setLang } from './i18n'; export { CITY } from './names'; export { FEST, STAR } from './days'; export * as guide from './guide';");
 const F = JSON.parse(fs.readFileSync('test/panchang-fixtures.json', 'utf8')); S.city = 'delhi';
 const at = d => sky.noonOf(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8)), iso = n => { const x = new Date(n); return x.getFullYear() + '-' + ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2); };
 const mins = (d, hm) => { const [h, m] = hm.split(':').map(Number); return at(d) + ((h - 12) * 60 + m) * 6e4; };
@@ -25,6 +25,11 @@ test('Hindu festivals 2025-2027 as Drik Panchang prints them', () => {
   const NAME = { 'gudi-padwa': 'Chaitra Navaratri · New Year', 'hanuman-jayanti': 'Hanuman Janmotsav', 'janmashtami-smarta': 'Janmashtami', 'kali-chaudas': '', 'narak-chaturdashi': 'Naraka Chaturdashi', 'vat-savitri-amavasya': 'Vat Savitri', 'dattatreya-jayanti': 'Datta Jayanti', 'maha-shivaratri': 'Maha Shivaratri' }, bad = []; let n = 0;
   for (const f of F.festivals) { const nm = NAME[f.id] === undefined ? FEST.map(x => x.e).find(e => e.toLowerCase().replace(/[^a-z]+/g, '-') === f.id) : NAME[f.id]; if (!nm) continue; for (const y of ['2025', '2026', '2027']) { n++; const g = all('hindu', y)[nm] || []; if (g.indexOf(f.drik[y]) < 0) bad.push(f.id + ' ' + f.drik[y] + ' got ' + g); } }
   assert.ok(n > 100, 'only ' + n); assert.deepEqual(bad, []);
+});
+test('sankranti after sunset is kept on the next day, as Drik Panchang prints 2025, 2026 and 2027', () => {
+  const on = (y, m, d) => cal.fests('hindu', sky.noonOf(y, m - 1, d)).some(f => /^Makar/.test(f.e)); setLang('hi');
+  for (const [y, d] of [[2025, 14], [2026, 14], [2027, 15]]) for (let k = 13; k < 17; k++) assert.equal(on(y, 1, k), k === d, y + '-01-' + k);
+  setLang('bn'); assert.ok(on(2027, 1, 14)); setLang('ta'); assert.ok(on(2027, 1, 15)); setLang('hi');
 });
 test('Ekadashi and the monthly vows', () => {
   const E = []; for (const y of ['2025', '2026', '2027']) { const a = all('hindu', y); for (const k in a) if (/Ekadashi|Gita/.test(k)) E.push(...a[k]); } const bad = F.ekadashi.smarta.filter(x => x[0] >= '2025' && x[0] < '2028' && E.indexOf(x[0]) < 0).map(x => x.join(' '));

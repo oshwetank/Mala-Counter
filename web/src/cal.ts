@@ -135,14 +135,16 @@ export function season(noon: number): number {
 /** What is kept on this day, the greatest first. */
 export function fests(T: string, noon: number): Fest[] {
   const ta = T === 'hindu' && (S.path === 'kaumara' || lang() === 'ta');
-  return memo('f' + T + S.hij + (ta ? 'k' : '') + tag(noon), () => {
+  return memo('f' + T + S.hij + (ta ? 'k' : '') + 'ml bn'.indexOf(lang()) + tag(noon), () => {
     let o: Fest[] = T === 'hindu' || T === 'jain' || T === 'buddhist' || T === 'sikh' ? lunar(noon, T.charAt(0)).slice() : []; const x = new Date(noon), md = (x.getMonth() + 1) * 100 + x.getDate();
     if (T === 'islam') { const h = hijri(noon); o = HFEST.filter(f => f.t === (h.m + 1) * 100 + h.d); }
     if (T === 'christian') { const g = gap(noon, easter(x.getFullYear())); o = EASTER.filter(f => f.t === g); }
     if (T === 'sikh') { const h = nanak(noon); o = o.concat(NFEST.filter(f => f.t === (h.m + 1) * 100 + h.d || (f.t === 0 && h.d === 1))); }
     o = o.concat(GREG.filter(f => f.T.indexOf(T.charAt(0)) >= 0 && f.t === md));
     if (ta) o = o.concat(stars(noon)); else o = o.map(f => f.e === 'Soorasamharam' ? FEST.filter(x => x.e === 'Skanda Shashthi')[0] : f);
-    if (T === 'hindu') { const a = sky.solar(noon - DAY / 2), b = sky.solar(noon + DAY / 2); if (a[0] !== b[0]) GREG.forEach(f => { if (f.t === -1 - b[0]) o.push(f); }); }
+    if (T === 'hindu') { // The day of a sankranti: after sunset it is the next one (Makar Sankranti and Pongal 2027: 15 January); Kerala has its own hour; Bengal keeps the last day of the old month, and Vishwakarma's day stays with the date
+      const e = sky.solar(noon + DAY / 2), x1 = new Date(e[1]), civil = sky.noonOf(x1.getFullYear(), x1.getMonth(), x1.getDate()), l = lang(); GREG.forEach(f => { if (f.t === -1 - e[0] && (f.t === -6 || l === 'bn' ? civil : opens(l === 'ml' ? 'ml' : 'ta', e[1])) === noon) o.push(f); });
+    }
     return o.sort((a, b) => b.big - a.big);
   });
 }

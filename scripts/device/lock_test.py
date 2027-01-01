@@ -144,11 +144,11 @@ tap(find('[^"]* 27 / 108')); time.sleep(3); want = 27; shell('dumpsys battery un
 for v in (0, top):
     music(v); at = level(); lock(); print('deep sleep:', shell('dumpsys deviceidle force-idle').strip()[:80]); time.sleep(40)
     for k in ['VOLUMEUP'] * 4 + ['VOLUMEDOWN']: key(k)
-    want += 3; time.sleep(1); shell('dumpsys deviceidle unforce'); unlock(); n = number(); print(f'volume {at}/{top}, unplugged, 40 s asleep, 4 up 1 down -> {n}, volume after {level()}'); assert n == want, (n, want); time.sleep(2); assert level() == at, 'the volume was not given back: %d' % level()
+    want += 3; time.sleep(1); shell('dumpsys deviceidle unforce'); unlock(); n = look(); print(f'volume {at}/{top}, unplugged, 40 s asleep, 4 up 1 down -> {n}, volume after {level()}'); assert n == want, (n, want); time.sleep(2); assert level() == at, 'the volume was not given back: %d' % level()
 lock()
 for _ in range(108 - want): key('VOLUMEUP')
 t = time.time(); key('VOLUMEUP'); key('VOLUMEUP'); time.sleep(1); buzz = shell('dumpsys vibrator_manager' if int(sdk) >= 31 else 'dumpsys vibrator'); lines = [l.strip()[:260] for l in buzz.splitlines() if 'app.mala' in l][-6:]; print('vibrations:', *lines, sep='\n  ')
-unlock(); n = number(); shot('round'); print('mala completed in the dark, 2 beads into the next ->', n); assert n == 2, n
+unlock(); n = look(); shot('round'); print('mala completed in the dark, 2 beads into the next ->', n); assert n == 2, n
 shell('dumpsys battery reset')
 # The locked test in the settings: it must number the presses and leave the count alone.
 shell('input keyevent KEYCODE_BACK'); time.sleep(2); tap(find('सेटिंग')); time.sleep(2); shot('settings')
