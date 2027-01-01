@@ -1,5 +1,5 @@
 // What people ran into when they used the app (docs/testing.md), each as a check that stays. Needs `npm run serve -- 8099`.
-import { createRequire } from 'module'; const { chromium } = createRequire(import.meta.url)('playwright'); const b = await chromium.launch(), URL0 = process.argv[2] || 'http://localhost:8099/'; let bad = 0;
+import { createRequire } from 'module'; import { execSync } from 'child_process'; let chromium; try { chromium = createRequire(import.meta.url)('playwright').chromium; } catch { chromium = createRequire(execSync('npm root -g').toString().trim() + '/')('playwright').chromium; } const b = await chromium.launch(), URL0 = process.argv[2] || 'http://localhost:8099/'; let bad = 0;
 const ok = (n, c, x) => { console.log((c ? 'ok  ' : 'BAD ') + n + (c ? '' : '   ' + JSON.stringify(x))); if (!c) bad++; };
 const phone = async (acts, w = 360, h = 640) => {
   const x = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, serviceWorkers: 'block' }), p = await x.newPage(); p.setDefaultTimeout(5000); p.on('pageerror', e => ok('no error', false, e.message)); await p.goto(URL0);
