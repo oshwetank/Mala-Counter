@@ -41,7 +41,7 @@ Multi-faith japa / tasbih / rosary counter. `README.md` = what it is and how to 
 ## State, 1 Jan 2027 (version 1.2.0: new design, both lists of wishes)
 | Part | State |
 |---|---|
-| Web | Works. Seen in current Chromium from 320x480 to 1366x768, upright and sideways. About 35,000 random touches in 780 routes without a wrong count (`scripts/routes.mjs`). Script memory 2.5 MB, page process about 105 MB |
+| Web | Works. Seen in current Chromium from 320x480 to 1366x768, upright and sideways. About 60,000 random touches in 1,300 routes without a wrong count (`scripts/routes.mjs`). Script memory 2.5 MB, page process about 105 MB |
 | Android | CI builds app and bundle. The result of the locked test for 1.2.0: see the newest CI run; 1.0.0 passed it on API 29, 31, 33, 34 (two images), 35, 36 |
 | Real phones | The owner reported that 0.2.0 did not count while locked; model and maker unknown. 0.3.0 and later were changed for this but are NOT tested on a real phone. Settings has a locked test that shows the facts of the phone: ask for that screenshot. Compass, location, spoken help and voice search: NOT tested on any real phone |
 | iPhone | Built and unit-tested by CI only. Locked counting, compass and location NOT tested |

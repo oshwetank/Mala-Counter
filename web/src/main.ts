@@ -270,7 +270,7 @@ function altar(p: Practice): string {
   const s = share(p), v = pl.plan(p, st.LOG, today()), part = s[1] ? (s[0] + p.p / p.n) / s[1] : p.p / p.n, over = s[1] && s[0] >= s[1], left = Math.max(1, (s[1] || 1) * p.n - s[0] * p.n - p.p);
   return '<div class="altar">' + btn('japa:' + p.id, 'face0', stands(p), pname(p)) + '<div class="say"><h2>' + esc(pname(p)) + '</h2><p class="mt' + (/[\u0600-\u06ff]/.test(p.t) ? ' ar' : '') + '">' + esc(clip(script((phases(p) || [{ t: p.t, n: 0 }])[0].t), 44)) + '</p>' +
     tally(s[0], s[1], p.p, p.n) + bar(part) + '<small>' + (v && !v.left ? t('vdone') : over ? '<i class="ok">' + IC.check + '</i> ' + t('done') : (v && v.of ? f('dayof', num(v.day), num(v.of)) + ' · ' : '') + mins(pl.pace(p) * left)) + '</small></div>' +
-    btn('japa:' + p.id, 'go', IC.mala + ' ' + (p.p || s[0] ? t('cont') : t('begin')), pname(p) + ' ' + p.p + ' / ' + p.n) + btn('edit:' + p.id, 'tb pen', IC.edit, t('edit')) + '</div>';
+    btn('japa:' + p.id, 'go', IC.mala + ' ' + (p.p || s[0] ? t('cont') : t('begin')), (p.p || s[0] ? t('cont') : t('begin')) + ': ' + pname(p) + ' ' + p.p + ' / ' + p.n) + btn('edit:' + p.id, 'tb pen', IC.edit, t('edit')) + '</div>';
 }
 /** On the first page (`p` given) the tiles speak of the mala in hand: which beads custom gives to its deity, and which way to sit. The deity of the day stands in `specials` there. */
 function good(noon: number, p?: Practice): string {

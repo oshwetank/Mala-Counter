@@ -18,7 +18,7 @@ A new design, and the two lists of wishes of 1 January 2027.
 - Yantras, drawn after the texts.
 
 **Direction**
-- A compass from the phone's own sensors, corrected to the true north, on the first page and while counting. The qibla, the direction of custom, or the main temples of your deity. Your location only if you tap the button ([how exact](docs/research/compass.md)).
+- A compass from the phone's own sensors, corrected to the true north, on the first page and while counting. The qibla, the direction of custom, or the main temples of your deity (104 deities so far). Your location only if you tap the button ([how exact](docs/research/compass.md)).
 
 **Look**
 - New design with one font family, one set of sizes and new icons. The date card is small; your mala comes first.

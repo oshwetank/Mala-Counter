@@ -18,7 +18,7 @@ Android 5 to 16 · iPhone with iOS 14 or later · web. Version 1.2.0. No account
 - **Count** by tapping, by pulling one bead (one pull is always one bead), with the volume keys (up = forward, down = back), or with earphone buttons. On Android the volume keys also count while the phone is locked. A long buzz tells you that a mala is complete.
 - **Any goal.** So many malas a day, or a sankalp such as 1,50,000, cut into days and steps. A missed day is spread over the rest.
 - **The day.** Tithi, nakshatra, festivals and fasts, sunrise, the direction to face, and the customs of the day; Hijri, Nanakshahi, Jain, Buddhist and Christian calendars for the others. All worked out on the phone, without internet.
-- **Which way.** A compass on the first page and while counting: the qibla, the direction of custom, or the main temple of your deity. Your location is asked for only when you tap the button, and stays on the phone.
+- **Which way.** A compass on the first page and while counting: the qibla, the direction of custom, or one of the main temples of 104 deities. Your location is asked for only when you tap the button, and stays on the phone.
 - **Your picture, your colour.** The deity, the yantra, a photo of the holy place or your own picture, each with the colour you choose behind the mala.
 - **Several people, one phone.** Each with their own malas and counts.
 - **Help that speaks**, and a search by voice where the phone offers one.

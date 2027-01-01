@@ -11,7 +11,7 @@ CI ([`ci.yml`](../.github/workflows/ci.yml)) runs all of this on every push. A w
 | Crash | The browser is killed in mid-count | `node scripts/crash_test.mjs` |
 | Busy phone | Presses made while the page hangs all count | `node scripts/stall_test.mjs` |
 | What people ran into | Seven scenes from test users, kept as about 30 checks | `node scripts/people_test.mjs` |
-| Hundreds of ways through the app | Random routes in 15 languages, all faiths and six sizes. After every touch: the count is exact, nothing hangs over the side or lies under something else, and "back" leads home | `node scripts/routes.mjs` |
+| Hundreds of ways through the app | Random routes in 15 languages, all faiths and nine sizes. After every touch: the count is exact, nothing hangs over the side or lies under something else, and "back" leads home | `node scripts/routes.mjs` |
 | Android rules and service | Unit tests and lint | `gradle testDebugUnitTest lintRelease` in `android/` |
 | Locked phone | Real key presses on seven emulators, below | `python3 scripts/device/lock_test.py` |
 | iPhone rules | Unit tests in the simulator, then the app is opened | see `ci.yml` |
