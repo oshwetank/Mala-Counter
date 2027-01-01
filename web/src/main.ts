@@ -45,7 +45,7 @@ const faiths = (): string[] => { const a = st.S.trads ? st.S.trads.split(',').fi
 /** How much, in words a child understands: so many malas, so many beads. */
 const malas = (n: number, of?: number) => '<span dir="ltr">' + num(n) + (of ? ' / ' + num(of) : '') + '</span> ' + t('mala');
 const unitOf = () => lang() === 'en' ? t('beads').toLowerCase() : t('beads');
-const tally = (m: number, goal: number, b: number, n: number) => '<div class="tal"><span><b>' + num(m) + '</b>' + (goal ? '<i> / ' + num(goal) + '</i>' : '') + '<small>' + t('mala') + '</small></span><span><b>' + num(b) + '</b><i> / ' + num(n) + '</i><small>' + unitOf() + '</small></span></div>';
+const tally = (m: number, goal: number, b: number, n: number) => '<div class="tal" role="img" aria-label="' + num(m) + (goal ? ' / ' + num(goal) : '') + ' ' + t('mala') + ', ' + b + ' / ' + n + '"><span><b>' + num(m) + '</b>' + (goal ? '<i> / ' + num(goal) + '</i>' : '') + '<small>' + t('mala') + '</small></span><span><b>' + num(b) + '</b><i> / ' + num(n) + '</i><small>' + unitOf() + '</small></span></div>';
 const dir = (p: Practice) => (tr(p).rev && p.r % 2 ? -1 : 1);
 const today = () => dayKey(Date.now()), dayOf = (p: Practice) => (st.LOG[today()] || {})[p.id] || [0, 0];
 const noonNow = () => { const d = new Date(); return sky.noonOf(d.getFullYear(), d.getMonth(), d.getDate()); };
