@@ -47,6 +47,7 @@ const ev = (e: any) => {
 export function watch(at: { la: number; lo: number }, cb: (x: Head) => void, asked?: boolean): void {
   const W: any = window; want = cb; last = -999; if (place.la !== at.la || place.lo !== at.lo || !dec) { place = { la: at.la, lo: at.lo }; dec = declination(at.la, at.lo, Date.now()); }
   if (nat.heading(true)) return; const on = () => { W.addEventListener('deviceorientationabsolute', ev); W.addEventListener('deviceorientation', ev); }, D = W.DeviceOrientationEvent;
-  if (!D) return; if (!D.requestPermission || grant) on(); else if (asked) D.requestPermission().then((x: string) => { if (x === 'granted') { grant = true; if (want) on(); } }, () => { });
+  if (!D) return; on();       // adding a listener twice is one listener; where a permission is missing it simply hears nothing
+  if (asked && D.requestPermission && !grant) try { D.requestPermission().then((x: string) => { if (x === 'granted') { grant = true; if (want) on(); } }, () => { }); } catch (e) { /* not after a touch */ }
 }
 export function stop(): void { if (!want) return; want = null; if (!nat.heading(false)) { window.removeEventListener('deviceorientationabsolute', ev); window.removeEventListener('deviceorientation', ev); } }
