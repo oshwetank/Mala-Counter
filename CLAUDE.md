@@ -48,6 +48,7 @@ Multi-faith japa / tasbih / rosary counter. `README.md` = what it is and how to 
 CI runs on every push (`[skip ci]` in the message skips it; a new push cancels a running one). On API 33 and 34 the emulator program often dies ("EMULATOR DIED") and the job passes on a later try; a red mark there may be that, so read the log. A wrong count is never retried.
 
 ## Open work
+0. **Start here: `docs/handoff/README.md`.** The owner's requests of 1 Jan 2027 (counting screen, profiles, Hindu traditions, first-time guide, voice, yantras, route testing, then new videos in `film/`), with research and a design plan. None of it is built.
 1. Owner's real-phone result with 1.1.0: the locked test in the settings. If a maker freezes the app, the row "allow in background" opens that maker's page; pocket mode (moon button) works on every phone.
 2. Signing: every CI build has a different debug key, so a new APK will not install over an old one, and uninstalling erases counts (save a backup first). CI is ready for one permanent key (`scripts/ci-sign.sh`); the owner must make it and add the repository secrets: `docs/signing.md`.
 3. Pictures: the owner will look through the 1.0.0 set and ask for changes. 20 shrines share the picture of their parent form (`same_as`), five have none, and gayatri has weak rights: lists in `docs/research/art.md`. Islamic entries and Sikh aniconic ones never get a picture. Chhinnamasta is shown as in her temple.

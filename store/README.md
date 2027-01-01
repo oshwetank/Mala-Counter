@@ -10,6 +10,8 @@ Everything the Play Console asks for, with the answers. Rules checked on 28 Dece
 | `graphics/icon-512.png` | App icon, 512 x 512 |
 | `graphics/feature.jpg` | Feature graphic, 1024 x 500 |
 | `graphics/en-IN/`, `graphics/hi-IN/` | Eight phone screenshots each, 1080 x 1920. `node scripts/store.mjs` draws them again from the app |
+| `graphics/*/fold-*.jpg` | Six foldable screenshots each: 1:1 and 4:3 unfolded, 10:16 folded. Optional. `node scripts/store.mjs fold` |
+| `graphics/*/tab7-*.jpg`, `tab10-*.jpg`, `desktop-*.jpg` | Eight each for 7-inch tablets (1188 x 2112), 10-inch tablets (1620 x 2880) and Chromebooks (1920 x 1080). Optional |
 | `PRIVACY.md` (top of the repository) | Privacy policy |
 
 ## How long it takes

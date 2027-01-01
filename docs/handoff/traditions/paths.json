@@ -1,0 +1,1517 @@
+[
+ {
+  "id": "shaiva",
+  "sa": "शैव",
+  "en": "Shaiva",
+  "ur": "شیو",
+  "main": [
+   "shiva",
+   "mahakal",
+   "kashi-vishwanath",
+   "nataraja",
+   "kala-bhairava",
+   "dakshinamurti",
+   "parvati",
+   "ganesha",
+   "kartikeya",
+   "ardhanarishvara"
+  ],
+  "groups": [
+   "shiva",
+   "jyotirlinga"
+  ],
+  "ids": [
+   "batuk-bhairav",
+   "virabhadra",
+   "nandi",
+   "naga-devata",
+   "pashupatinath",
+   "somnath",
+   "mallikarjuna",
+   "omkareshwar",
+   "kedarnath",
+   "bhimashankar",
+   "trimbakeshwar",
+   "vaidyanath",
+   "nageshwar",
+   "rameshwaram",
+   "grishneshwar",
+   "khandoba",
+   "jyotiba",
+   "mangeshi",
+   "manjunatha",
+   "gorakhnath",
+   "muthappan",
+   "ayyappa",
+   "adi-shankaracharya",
+   "ramana-maharshi",
+   "om"
+  ],
+  "symbol": "trishula; tripundra (three lines of ash)",
+  "tile": "shiva",
+  "days": [
+   {
+    "when": {
+     "wd": 1
+    },
+    "sa": "सोमवार",
+    "en": "Monday",
+    "ids": [
+     "shiva"
+    ],
+    "src": "https://www.drikpanchang.com/vrats/weekdays/deities-weekdays-fasting.html",
+    "checked": "page"
+   },
+   {
+    "when": {
+     "fest": "Pradosh"
+    },
+    "sa": "प्रदोष",
+    "en": "Pradosh",
+    "ids": [
+     "shiva"
+    ],
+    "src": "https://www.drikpanchang.com/vrats/pradoshdates.html",
+    "checked": "page",
+    "ti": [
+     13,
+     28
+    ],
+    "note": "decided after sunset"
+   },
+   {
+    "when": {
+     "fest": "Masik Shivaratri"
+    },
+    "sa": "मासिक शिवरात्रि",
+    "en": "Masik Shivaratri",
+    "ids": [
+     "shiva"
+    ],
+    "src": "https://www.drikpanchang.com/vrats/masik-shivaratri-dates.html",
+    "checked": "page",
+    "ti": [
+     29
+    ],
+    "note": "decided at midnight"
+   },
+   {
+    "when": {
+     "ti": [
+      23
+     ]
+    },
+    "sa": "कालाष्टमी",
+    "en": "Kalashtami",
+    "ids": [
+     "kala-bhairava"
+    ],
+    "src": "https://www.drikpanchang.com/vrats/masik-kalashtami-dates.html",
+    "checked": "page",
+    "note": "ashtami must prevail at night, so it may fall on saptami"
+   },
+   {
+    "when": {
+     "fest": "Maha Shivaratri"
+    },
+    "sa": "महाशिवरात्रि",
+    "en": "Maha Shivaratri",
+    "ids": [
+     "shiva"
+    ],
+    "src": "https://www.drikpanchang.com/vrats/masik-shivaratri-dates.html",
+    "checked": "page"
+   },
+   {
+    "when": {
+     "fest": "Kala Bhairava Jayanti"
+    },
+    "sa": "कालभैरव जयंती",
+    "en": "Kala Bhairava Jayanti",
+    "ids": [
+     "kala-bhairava"
+    ],
+    "src": "https://www.drikpanchang.com/vrats/masik-kalashtami-dates.html",
+    "checked": "page"
+   },
+   {
+    "when": {
+     "wd": 0
+    },
+    "sa": "रविवार",
+    "en": "Sunday",
+    "ids": [
+     "kala-bhairava"
+    ],
+    "src": "https://www.drikpanchang.com/vrats/weekdays/deities-weekdays-fasting.html",
+    "checked": "page"
+   },
+   {
+    "when": {
+     "fest": "Kartika Purnima"
+    },
+    "sa": "कार्तिक पूर्णिमा",
+    "en": "Kartika Purnima",
+    "ids": [
+     "shiva"
+    ],
+    "src": "",
+    "checked": "no"
+   }
+  ],
+  "src": [
+   "https://en.wikipedia.org/wiki/Hindu_denominations",
+   "https://en.wikipedia.org/wiki/Shaivism",
+   "https://en.wikipedia.org/wiki/Tilaka"
+  ]
+ },
+ {
+  "id": "shakta",
+  "sa": "शाक्त",
+  "en": "Shakta",
+  "ur": "شاکت",
+  "main": [
+   "durga",
+   "kali",
+   "lakshmi",
+   "saraswati",
+   "tripura-sundari",
+   "parvati",
+   "ambika",
+   "chamunda",
+   "bagalamukhi",
+   "kamakhya"
+  ],
+  "groups": [
+   "navadurga",
+   "mahavidya",
+   "shakti",
+   "ashtalakshmi"
+  ],
+  "ids": [
+   "shailaputri",
+   "brahmacharini",
+   "chandraghanta",
+   "kushmanda",
+   "skandamata",
+   "katyayani",
+   "kalaratri",
+   "mahagauri",
+   "siddhidatri",
+   "tara",
+   "bhuvaneshwari",
+   "chhinnamasta",
+   "tripura-bhairavi",
+   "dhumavati",
+   "matangi",
+   "kamalatmika",
+   "adi-lakshmi",
+   "dhanya-lakshmi",
+   "dhairya-lakshmi",
+   "gaja-lakshmi",
+   "santana-lakshmi",
+   "vijaya-lakshmi",
+   "vidya-lakshmi",
+   "dhana-lakshmi",
+   "annapurna",
+   "santoshi",
+   "bhadrakali",
+   "varahi",
+   "pratyangira",
+   "bala-tripura-sundari",
+   "sheetala",
+   "manasa",
+   "shashthi",
+   "jagaddhatri",
+   "meenakshi",
+   "kamakshi",
+   "vishalakshi",
+   "vaishno-devi",
+   "naina-devi",
+   "jwala-devi",
+   "chintpurni",
+   "kheer-bhavani",
+   "nanda-devi",
+   "vindhyavasini",
+   "sharda-maihar",
+   "danteshwari",
+   "bamleshwari",
+   "karni-mata",
+   "kaila-devi",
+   "hinglaj",
+   "sachiya-mata",
+   "jeen-mata",
+   "tanot-mata",
+   "bahuchara",
+   "khodiyar",
+   "ashapura",
+   "meldi",
+   "umiya",
+   "tulja-bhavani",
+   "renuka",
+   "ekvira",
+   "yogeshwari",
+   "kolhapur-mahalakshmi",
+   "saptashrungi",
+   "mumbadevi",
+   "shantadurga",
+   "mahalasa",
+   "chamundeshwari",
+   "banashankari",
+   "mookambika",
+   "sharadamba",
+   "padmavathi",
+   "vasavi",
+   "kanaka-durga",
+   "mariamman",
+   "angalamman",
+   "akhilandeshwari",
+   "abirami",
+   "kanyakumari",
+   "samaleswari",
+   "tarini",
+   "biraja",
+   "mangala",
+   "gayatri",
+   "ramakrishna",
+   "sarada-devi",
+   "kala-bhairava"
+  ],
+  "symbol": "Shri Yantra (Shri Chakra, Srikula); red dot on the forehead",
+  "tile": "durga",
+  "days": [
+   {
+    "when": {
+     "ti": [
+      8
+     ]
+    },
+    "sa": "मासिक दुर्गाष्टमी",
+    "en": "Masik Durgashtami",
+    "ids": [
+     "durga"
+    ],
+    "src": "https://www.drikpanchang.com/vrats/masik-durgashtami-dates.html",
+    "checked": "page"
+   },
+   {
+    "when": {
+     "ti": [
+      8,
+      23
+     ]
+    },
+    "sa": "अष्टमी",
+    "en": "Ashtami",
+    "ids": [
+     "durga"
+    ],
+    "src": "https://vishvasa.github.io/kalpAntaram/dharmaH/nibandhaH/en/kANe/history/v5p1/1_Vratas_and_Utsavas/03_vratAdhikArin_and_related_topics/",
+    "checked": "repo"
+   },
+   {
+    "when": {
+     "ti": [
+      9,
+      24
+     ]
+    },
+    "sa": "नवमी",
+    "en": "Navami",
+    "ids": [
+     "durga"
+    ],
+    "src": "https://vishvasa.github.io/kalpAntaram/dharmaH/nibandhaH/en/kANe/history/v5p1/1_Vratas_and_Utsavas/03_vratAdhikArin_and_related_topics/",
+    "checked": "repo"
+   },
+   {
+    "when": {
+     "wd": 5
+    },
+    "sa": "शुक्रवार",
+    "en": "Friday",
+    "ids": [
+     "lakshmi",
+     "santoshi"
+    ],
+    "src": "https://www.drikpanchang.com/vrats/weekdays/deities-weekdays-fasting.html",
+    "checked": "page",
+    "note": "source names Santoshi and Vaibhava Lakshmi; Friday for Lalita or Devi in general was not verified"
+   },
+   {
+    "when": {
+     "wd": 2
+    },
+    "sa": "मंगलवार",
+    "en": "Tuesday",
+    "ids": [
+     "kali",
+     "durga"
+    ],
+    "src": "https://www.wisdomlib.org/hinduism/book/shiva-purana-english/d/doc225559.html",
+    "checked": "repo"
+   },
+   {
+    "when": {
+     "wd": 6
+    },
+    "sa": "शनिवार",
+    "en": "Saturday",
+    "ids": [
+     "kali"
+    ],
+    "src": "https://www.drikpanchang.com/vrats/weekdays/deities-weekdays-fasting.html",
+    "checked": "page",
+    "note": "east-Indian custom probable, region not stated by the source"
+   },
+   {
+    "when": {
+     "fest": "Sharad Navaratri"
+    },
+    "sa": "शारदीय नवरात्रि",
+    "en": "Sharad Navaratri",
+    "ids": [
+     "durga"
+    ],
+    "src": "https://en.wikipedia.org/wiki/Shaktism",
+    "checked": "page"
+   },
+   {
+    "when": {
+     "fest": "Chaitra Navaratri · New Year"
+    },
+    "sa": "चैत्र नवरात्रि",
+    "en": "Chaitra Navaratri · New Year",
+    "ids": [
+     "durga"
+    ],
+    "src": "",
+    "checked": "no"
+   },
+   {
+    "when": {
+     "fest": "Durga Ashtami"
+    },
+    "sa": "दुर्गा अष्टमी",
+    "en": "Durga Ashtami",
+    "ids": [
+     "durga"
+    ],
+    "src": "",
+    "checked": "no"
+   },
+   {
+    "when": {
+     "fest": "Maha Navami"
+    },
+    "sa": "महा नवमी",
+    "en": "Maha Navami",
+    "ids": [
+     "durga"
+    ],
+    "src": "",
+    "checked": "no"
+   },
+   {
+    "when": {
+     "fest": "Diwali"
+    },
+    "sa": "काली पूजा",
+    "en": "Kali Puja (night of Diwali)",
+    "ids": [
+     "kali"
+    ],
+    "src": "https://en.wikipedia.org/wiki/Kali_Puja",
+    "checked": "page",
+    "note": "eastern India: Bengal, Assam, Odisha (region from general knowledge); elsewhere Lakshmi"
+   },
+   {
+    "when": {
+     "fest": "Vasant Panchami"
+    },
+    "sa": "वसंत पंचमी",
+    "en": "Vasant Panchami",
+    "ids": [
+     "saraswati"
+    ],
+    "src": "",
+    "checked": "no"
+   },
+   {
+    "when": {
+     "fest": "Sheetala Ashtami"
+    },
+    "sa": "शीतला अष्टमी",
+    "en": "Sheetala Ashtami",
+    "ids": [
+     "sheetala"
+    ],
+    "src": "",
+    "checked": "no",
+    "note": "mostly north and west India"
+   }
+  ],
+  "src": [
+   "https://en.wikipedia.org/wiki/Hindu_denominations",
+   "https://en.wikipedia.org/wiki/Shaktism",
+   "https://en.wikipedia.org/wiki/Tilaka"
+  ]
+ },
+ {
+  "id": "vaishnava",
+  "sa": "वैष्णव",
+  "en": "Vaishnava",
+  "ur": "ویشنو",
+  "main": [
+   "vishnu",
+   "krishna",
+   "rama",
+   "radha-krishna",
+   "hanuman",
+   "lakshmi-narayan",
+   "venkateswara",
+   "jagannath",
+   "vitthal",
+   "narasimha"
+  ],
+  "groups": [
+   "vishnu",
+   "avatar"
+  ],
+  "ids": [
+   "radha",
+   "sita",
+   "sita-ram",
+   "satyanarayan",
+   "shrinathji",
+   "khatu-shyam",
+   "dwarkadhish",
+   "guruvayurappan",
+   "padmanabha",
+   "matsya",
+   "kurma",
+   "varaha",
+   "vamana",
+   "parashurama",
+   "balarama",
+   "kalki",
+   "dhanvantari",
+   "hayagriva",
+   "sudarshana",
+   "ranganatha",
+   "badrinath",
+   "bal-gopal",
+   "banke-bihari",
+   "andal",
+   "rukmini",
+   "lakshmana",
+   "subhadra",
+   "tulsi-devi",
+   "garuda",
+   "shesha",
+   "lakshmi",
+   "padmavathi",
+   "raghavendra",
+   "chaitanya",
+   "ramanuja",
+   "swaminarayan",
+   "dnyaneshwar",
+   "tukaram",
+   "jalaram",
+   "neem-karoli-baba",
+   "mahalasa",
+   "yamuna"
+  ],
+  "symbol": "shankha and chakra; urdhva pundra (upright mark)",
+  "tile": "vishnu",
+  "days": [
+   {
+    "when": {
+     "fest": "Ekadashi"
+    },
+    "sa": "एकादशी",
+    "en": "Ekadashi",
+    "ids": [
+     "vishnu"
+    ],
+    "src": "https://www.drikpanchang.com/vrats/ekadashidates.html",
+    "checked": "page",
+    "ti": [
+     11,
+     26
+    ],
+    "note": "days.ts uses the Smarta rule; Vaishnava lineages sometimes keep the next day (docs/research/calendars.md)"
+   },
+   {
+    "when": {
+     "wd": 4
+    },
+    "sa": "गुरुवार",
+    "en": "Thursday",
+    "ids": [
+     "vishnu"
+    ],
+    "src": "https://www.drikpanchang.com/vrats/weekdays/deities-weekdays-fasting.html",
+    "checked": "page"
+   },
+   {
+    "when": {
+     "fest": "Janmashtami"
+    },
+    "sa": "जन्माष्टमी",
+    "en": "Janmashtami",
+    "ids": [
+     "krishna"
+    ],
+    "src": "https://en.wikipedia.org/wiki/Ashtami",
+    "checked": "page",
+    "note": "Smarta and Vaishnava dates can differ by a day"
+   },
+   {
+    "when": {
+     "fest": "Rama Navami"
+    },
+    "sa": "राम नवमी",
+    "en": "Rama Navami",
+    "ids": [
+     "rama"
+    ],
+    "src": "",
+    "checked": "no"
+   },
+   {
+    "when": {
+     "fest": "Devshayani Ekadashi"
+    },
+    "sa": "देवशयनी एकादशी",
+    "en": "Devshayani Ekadashi",
+    "ids": [
+     "vitthal",
+     "vishnu"
+    ],
+    "src": "",
+    "checked": "no"
+   },
+   {
+    "when": {
+     "fest": "Dev Uthani Ekadashi"
+    },
+    "sa": "देवउठनी एकादशी",
+    "en": "Dev Uthani Ekadashi",
+    "ids": [
+     "vishnu"
+    ],
+    "src": "",
+    "checked": "no"
+   },
+   {
+    "when": {
+     "fest": "Nirjala Ekadashi"
+    },
+    "sa": "निर्जला एकादशी",
+    "en": "Nirjala Ekadashi",
+    "ids": [
+     "vishnu"
+    ],
+    "src": "",
+    "checked": "no"
+   },
+   {
+    "when": {
+     "fest": "Gita Jayanti"
+    },
+    "sa": "गीता जयंती",
+    "en": "Gita Jayanti",
+    "ids": [
+     "krishna"
+    ],
+    "src": "",
+    "checked": "no"
+   },
+   {
+    "when": {
+     "fest": "Radha Ashtami"
+    },
+    "sa": "राधा अष्टमी",
+    "en": "Radha Ashtami",
+    "ids": [
+     "radha"
+    ],
+    "src": "",
+    "checked": "no"
+   },
+   {
+    "when": {
+     "fest": "Narasimha Jayanti"
+    },
+    "sa": "नृसिंह जयंती",
+    "en": "Narasimha Jayanti",
+    "ids": [
+     "narasimha"
+    ],
+    "src": "",
+    "checked": "no"
+   },
+   {
+    "when": {
+     "fest": "Rath Yatra"
+    },
+    "sa": "रथ यात्रा",
+    "en": "Rath Yatra",
+    "ids": [
+     "jagannath"
+    ],
+    "src": "",
+    "checked": "no"
+   },
+   {
+    "when": {
+     "fest": "Govardhan Puja"
+    },
+    "sa": "गोवर्धन पूजा",
+    "en": "Govardhan Puja",
+    "ids": [
+     "krishna"
+    ],
+    "src": "",
+    "checked": "no"
+   },
+   {
+    "when": {
+     "fest": "Purnima"
+    },
+    "sa": "पूर्णिमा",
+    "en": "Purnima",
+    "ids": [
+     "satyanarayan"
+    ],
+    "src": "https://www.drikpanchang.com/vrats/purnimasidates.html",
+    "checked": "page",
+    "ti": [
+     15
+    ],
+    "note": "Satyanarayan puja may fall a day earlier"
+   },
+   {
+    "when": {
+     "wd": 2
+    },
+    "sa": "मंगलवार",
+    "en": "Tuesday",
+    "ids": [
+     "hanuman"
+    ],
+    "src": "https://www.drikpanchang.com/vrats/weekdays/deities-weekdays-fasting.html",
+    "checked": "page"
+   },
+   {
+    "when": {
+     "fest": "Hanuman Janmotsav"
+    },
+    "sa": "हनुमान जन्मोत्सव",
+    "en": "Hanuman Janmotsav",
+    "ids": [
+     "hanuman"
+    ],
+    "src": "",
+    "checked": "no",
+    "note": "other dates in parts of the south"
+   }
+  ],
+  "src": [
+   "https://en.wikipedia.org/wiki/Hindu_denominations",
+   "https://en.wikipedia.org/wiki/Vaishnavism",
+   "https://en.wikipedia.org/wiki/Tilaka"
+  ]
+ },
+ {
+  "id": "smarta",
+  "sa": "स्मार्त",
+  "en": "Smarta",
+  "ur": "سمارت",
+  "main": [
+   "shiva",
+   "vishnu",
+   "durga",
+   "surya",
+   "ganesha",
+   "kartikeya",
+   "gayatri",
+   "adi-shankaracharya"
+  ],
+  "groups": [
+   "main"
+  ],
+  "ids": [
+   "krishna",
+   "rama",
+   "hanuman",
+   "lakshmi",
+   "saraswati",
+   "kali",
+   "om",
+   "sharadamba",
+   "kamakshi",
+   "dakshinamurti",
+   "dattatreya",
+   "parvati",
+   "lakshmi-narayan"
+  ],
+  "symbol": "Panchayatana: five deities, one in the centre",
+  "tile": "adi-shankaracharya",
+  "days": [
+   {
+    "when": {
+     "wd": 0
+    },
+    "sa": "रविवार",
+    "en": "Sunday",
+    "ids": [
+     "surya"
+    ],
+    "src": "https://www.wisdomlib.org/hinduism/book/shiva-purana-english/d/doc225559.html",
+    "checked": "repo"
+   },
+   {
+    "when": {
+     "wd": 1
+    },
+    "sa": "सोमवार",
+    "en": "Monday",
+    "ids": [
+     "shiva"
+    ],
+    "src": "https://www.drikpanchang.com/vrats/weekdays/deities-weekdays-fasting.html",
+    "checked": "page"
+   },
+   {
+    "when": {
+     "wd": 3
+    },
+    "sa": "बुधवार",
+    "en": "Wednesday",
+    "ids": [
+     "ganesha"
+    ],
+    "src": "https://www.drikpanchang.com/vrats/weekdays/deities-weekdays-fasting.html",
+    "checked": "page"
+   },
+   {
+    "when": {
+     "wd": 4
+    },
+    "sa": "गुरुवार",
+    "en": "Thursday",
+    "ids": [
+     "vishnu"
+    ],
+    "src": "https://www.drikpanchang.com/vrats/weekdays/deities-weekdays-fasting.html",
+    "checked": "page"
+   },
+   {
+    "when": {
+     "fest": "Ekadashi"
+    },
+    "sa": "एकादशी",
+    "en": "Ekadashi",
+    "ids": [
+     "vishnu"
+    ],
+    "src": "https://www.drikpanchang.com/vrats/ekadashidates.html",
+    "checked": "page",
+    "ti": [
+     11,
+     26
+    ],
+    "note": "days.ts uses the Smarta rule; Vaishnava lineages sometimes keep the next day (docs/research/calendars.md)"
+   },
+   {
+    "when": {
+     "fest": "Pradosh"
+    },
+    "sa": "प्रदोष",
+    "en": "Pradosh",
+    "ids": [
+     "shiva"
+    ],
+    "src": "https://www.drikpanchang.com/vrats/pradoshdates.html",
+    "checked": "page",
+    "ti": [
+     13,
+     28
+    ],
+    "note": "decided after sunset"
+   },
+   {
+    "when": {
+     "fest": "Masik Shivaratri"
+    },
+    "sa": "मासिक शिवरात्रि",
+    "en": "Masik Shivaratri",
+    "ids": [
+     "shiva"
+    ],
+    "src": "https://www.drikpanchang.com/vrats/masik-shivaratri-dates.html",
+    "checked": "page",
+    "ti": [
+     29
+    ],
+    "note": "decided at midnight"
+   },
+   {
+    "when": {
+     "ti": [
+      4
+     ]
+    },
+    "sa": "विनायक चतुर्थी",
+    "en": "Vinayaka Chaturthi",
+    "ids": [
+     "ganesha"
+    ],
+    "src": "https://www.drikpanchang.com/vrats/vinayaka-chaturthi-dates.html",
+    "checked": "page",
+    "note": "decided at midday"
+   },
+   {
+    "when": {
+     "fest": "Sankashti Chaturthi"
+    },
+    "sa": "संकष्टी चतुर्थी",
+    "en": "Sankashti Chaturthi",
+    "ids": [
+     "ganesha"
+    ],
+    "src": "https://www.drikpanchang.com/vrats/sankashti-chaturthi-dates.html",
+    "checked": "page",
+    "ti": [
+     19
+    ],
+    "note": "decided at moonrise; mostly western and southern India"
+   },
+   {
+    "when": {
+     "ti": [
+      8
+     ]
+    },
+    "sa": "मासिक दुर्गाष्टमी",
+    "en": "Masik Durgashtami",
+    "ids": [
+     "durga"
+    ],
+    "src": "https://www.drikpanchang.com/vrats/masik-durgashtami-dates.html",
+    "checked": "page"
+   },
+   {
+    "when": {
+     "ti": [
+      7,
+      22
+     ]
+    },
+    "sa": "सप्तमी",
+    "en": "Saptami",
+    "ids": [
+     "surya"
+    ],
+    "src": "https://vishvasa.github.io/kalpAntaram/dharmaH/nibandhaH/en/kANe/history/v5p1/1_Vratas_and_Utsavas/03_vratAdhikArin_and_related_topics/",
+    "checked": "repo"
+   },
+   {
+    "when": {
+     "ti": [
+      6
+     ]
+    },
+    "sa": "षष्ठी",
+    "en": "Shashthi",
+    "ids": [
+     "kartikeya"
+    ],
+    "src": "https://www.drikpanchang.com/vrats/skanda-sashti-dates.html",
+    "checked": "page"
+   },
+   {
+    "when": {
+     "fest": "Ratha Saptami"
+    },
+    "sa": "रथ सप्तमी",
+    "en": "Ratha Saptami",
+    "ids": [
+     "surya"
+    ],
+    "src": "",
+    "checked": "no",
+    "note": "named as the chief sun festival in a search result only"
+   },
+   {
+    "when": {
+     "fest": "Maha Shivaratri"
+    },
+    "sa": "महाशिवरात्रि",
+    "en": "Maha Shivaratri",
+    "ids": [
+     "shiva"
+    ],
+    "src": "https://www.drikpanchang.com/vrats/masik-shivaratri-dates.html",
+    "checked": "page"
+   },
+   {
+    "when": {
+     "fest": "Ganesh Chaturthi"
+    },
+    "sa": "गणेश चतुर्थी",
+    "en": "Ganesh Chaturthi",
+    "ids": [
+     "ganesha"
+    ],
+    "src": "https://www.drikpanchang.com/vrats/vinayaka-chaturthi-dates.html",
+    "checked": "page"
+   },
+   {
+    "when": {
+     "fest": "Janmashtami"
+    },
+    "sa": "जन्माष्टमी",
+    "en": "Janmashtami",
+    "ids": [
+     "krishna"
+    ],
+    "src": "https://en.wikipedia.org/wiki/Ashtami",
+    "checked": "page",
+    "note": "Smarta and Vaishnava dates can differ by a day"
+   },
+   {
+    "when": {
+     "fest": "Sharad Navaratri"
+    },
+    "sa": "शारदीय नवरात्रि",
+    "en": "Sharad Navaratri",
+    "ids": [
+     "durga"
+    ],
+    "src": "https://en.wikipedia.org/wiki/Shaktism",
+    "checked": "page"
+   },
+   {
+    "when": {
+     "fest": "Rama Navami"
+    },
+    "sa": "राम नवमी",
+    "en": "Rama Navami",
+    "ids": [
+     "rama"
+    ],
+    "src": "",
+    "checked": "no"
+   }
+  ],
+  "src": [
+   "https://en.wikipedia.org/wiki/Hindu_denominations",
+   "https://en.wikipedia.org/wiki/Panchayatana_puja",
+   "https://en.wikipedia.org/wiki/Shanmata",
+   "https://en.wikipedia.org/wiki/Smarta_tradition"
+  ]
+ },
+ {
+  "id": "ganapatya",
+  "sa": "गाणपत्य",
+  "en": "Ganapatya",
+  "ur": "گانپتیہ",
+  "main": [
+   "ganesha",
+   "shiva",
+   "parvati",
+   "vishnu",
+   "surya",
+   "durga"
+  ],
+  "groups": [],
+  "ids": [
+   "kartikeya"
+  ],
+  "symbol": "modaka and elephant face (not verified as sect sign); red mark of sandal paste on the forehead",
+  "tile": "ganesha",
+  "days": [
+   {
+    "when": {
+     "wd": 3
+    },
+    "sa": "बुधवार",
+    "en": "Wednesday",
+    "ids": [
+     "ganesha"
+    ],
+    "src": "https://www.drikpanchang.com/vrats/weekdays/deities-weekdays-fasting.html",
+    "checked": "page"
+   },
+   {
+    "when": {
+     "ti": [
+      4
+     ]
+    },
+    "sa": "विनायक चतुर्थी",
+    "en": "Vinayaka Chaturthi",
+    "ids": [
+     "ganesha"
+    ],
+    "src": "https://www.drikpanchang.com/vrats/vinayaka-chaturthi-dates.html",
+    "checked": "page",
+    "note": "decided at midday"
+   },
+   {
+    "when": {
+     "fest": "Sankashti Chaturthi"
+    },
+    "sa": "संकष्टी चतुर्थी",
+    "en": "Sankashti Chaturthi",
+    "ids": [
+     "ganesha"
+    ],
+    "src": "https://www.drikpanchang.com/vrats/sankashti-chaturthi-dates.html",
+    "checked": "page",
+    "ti": [
+     19
+    ],
+    "note": "decided at moonrise; mostly western and southern India"
+   },
+   {
+    "when": {
+     "fest": "Ganesh Chaturthi"
+    },
+    "sa": "गणेश चतुर्थी",
+    "en": "Ganesh Chaturthi",
+    "ids": [
+     "ganesha"
+    ],
+    "src": "https://www.drikpanchang.com/vrats/vinayaka-chaturthi-dates.html",
+    "checked": "page"
+   },
+   {
+    "when": {
+     "fest": "Ganesh Jayanti"
+    },
+    "sa": "गणेश जयंती",
+    "en": "Ganesh Jayanti",
+    "ids": [
+     "ganesha"
+    ],
+    "src": "",
+    "checked": "no",
+    "note": "mostly Maharashtra"
+   },
+   {
+    "when": {
+     "fest": "Sakat Chauth"
+    },
+    "sa": "सकट चौथ",
+    "en": "Sakat Chauth",
+    "ids": [
+     "ganesha"
+    ],
+    "src": "",
+    "checked": "no",
+    "note": "north India"
+   }
+  ],
+  "src": [
+   "https://en.wikipedia.org/wiki/Hindu_denominations",
+   "https://en.wikipedia.org/wiki/Ganapatya",
+   "https://en.wikipedia.org/wiki/Tilaka"
+  ]
+ },
+ {
+  "id": "kaumara",
+  "sa": "कौमार",
+  "en": "Kaumara",
+  "ur": "کومار",
+  "main": [
+   "kartikeya",
+   "shiva",
+   "parvati",
+   "ganesha",
+   "meenakshi",
+   "dakshinamurti"
+  ],
+  "groups": [],
+  "ids": [
+   "kamakshi",
+   "abirami",
+   "muneeswaran",
+   "karuppasamy",
+   "ayyanar"
+  ],
+  "symbol": "vel (spear) and peacock (general knowledge, page not checked)",
+  "tile": "kartikeya",
+  "days": [
+   {
+    "when": {
+     "wd": 2
+    },
+    "sa": "मंगलवार",
+    "en": "Tuesday",
+    "ids": [
+     "kartikeya"
+    ],
+    "src": "https://www.drikpanchang.com/vrats/weekdays/deities-weekdays-fasting.html",
+    "checked": "page",
+    "note": "mainly Tamil custom"
+   },
+   {
+    "when": {
+     "ti": [
+      6
+     ]
+    },
+    "sa": "षष्ठी",
+    "en": "Skanda Shashthi",
+    "ids": [
+     "kartikeya"
+    ],
+    "src": "https://www.drikpanchang.com/vrats/skanda-sashti-dates.html",
+    "checked": "page",
+    "note": "preferred on the day panchami and shashthi meet, so it may be a day early"
+   }
+  ],
+  "src": [
+   "https://en.wikipedia.org/wiki/Hindu_denominations",
+   "https://en.wikipedia.org/wiki/Kaumaram",
+   "https://en.wikipedia.org/wiki/Shanmata"
+  ]
+ },
+ {
+  "id": "all",
+  "sa": "सभी",
+  "en": "All / not sure",
+  "ur": "سب",
+  "main": [
+   "ganesha",
+   "shiva",
+   "vishnu",
+   "krishna",
+   "rama",
+   "hanuman",
+   "durga",
+   "lakshmi",
+   "saraswati",
+   "kali",
+   "surya",
+   "kartikeya"
+  ],
+  "groups": [
+   "ashtalakshmi",
+   "avatar",
+   "deva",
+   "graha",
+   "guru",
+   "jyotirlinga",
+   "mahavidya",
+   "main",
+   "navadurga",
+   "regional",
+   "river",
+   "shakti",
+   "shiva",
+   "vishnu"
+  ],
+  "ids": [
+   "om",
+   "gayatri",
+   "radha",
+   "radha-krishna",
+   "sita",
+   "sita-ram",
+   "lakshmi-narayan",
+   "satyanarayan",
+   "venkateswara",
+   "jagannath",
+   "vitthal",
+   "shrinathji",
+   "khatu-shyam",
+   "dwarkadhish",
+   "guruvayurappan",
+   "padmanabha",
+   "narasimha",
+   "matsya",
+   "kurma",
+   "varaha",
+   "vamana",
+   "parashurama",
+   "balarama",
+   "kalki",
+   "dhanvantari",
+   "hayagriva",
+   "sudarshana",
+   "ranganatha",
+   "badrinath",
+   "bal-gopal",
+   "banke-bihari",
+   "andal",
+   "rukmini",
+   "lakshmana",
+   "subhadra",
+   "tulsi-devi",
+   "garuda",
+   "shesha",
+   "parvati",
+   "kala-bhairava",
+   "batuk-bhairav",
+   "mahakal",
+   "nataraja",
+   "dakshinamurti",
+   "ardhanarishvara",
+   "virabhadra",
+   "nandi",
+   "naga-devata",
+   "pashupatinath",
+   "somnath",
+   "mallikarjuna",
+   "omkareshwar",
+   "kedarnath",
+   "bhimashankar",
+   "kashi-vishwanath",
+   "trimbakeshwar",
+   "vaidyanath",
+   "nageshwar",
+   "rameshwaram",
+   "grishneshwar",
+   "chandra",
+   "mangal",
+   "budha",
+   "brihaspati",
+   "shukra",
+   "rahu",
+   "ketu",
+   "shani",
+   "navagraha",
+   "shailaputri",
+   "brahmacharini",
+   "chandraghanta",
+   "kushmanda",
+   "skandamata",
+   "katyayani",
+   "kalaratri",
+   "mahagauri",
+   "siddhidatri",
+   "tara",
+   "tripura-sundari",
+   "bhuvaneshwari",
+   "chhinnamasta",
+   "tripura-bhairavi",
+   "dhumavati",
+   "matangi",
+   "kamalatmika",
+   "bagalamukhi",
+   "adi-lakshmi",
+   "dhanya-lakshmi",
+   "dhairya-lakshmi",
+   "gaja-lakshmi",
+   "santana-lakshmi",
+   "vijaya-lakshmi",
+   "vidya-lakshmi",
+   "dhana-lakshmi",
+   "annapurna",
+   "santoshi",
+   "chamunda",
+   "bhadrakali",
+   "varahi",
+   "pratyangira",
+   "bala-tripura-sundari",
+   "sheetala",
+   "manasa",
+   "shashthi",
+   "jagaddhatri",
+   "ambika",
+   "ganga",
+   "yamuna",
+   "narmada",
+   "kaveri",
+   "kamakhya",
+   "meenakshi",
+   "kamakshi",
+   "vishalakshi",
+   "vaishno-devi",
+   "naina-devi",
+   "jwala-devi",
+   "chintpurni",
+   "kheer-bhavani",
+   "nanda-devi",
+   "golu-devta",
+   "baba-balak-nath",
+   "vindhyavasini",
+   "sharda-maihar",
+   "danteshwari",
+   "bamleshwari",
+   "karni-mata",
+   "kaila-devi",
+   "hinglaj",
+   "sachiya-mata",
+   "jeen-mata",
+   "tanot-mata",
+   "ramdevji",
+   "gogaji",
+   "tejaji",
+   "bahuchara",
+   "khodiyar",
+   "ashapura",
+   "meldi",
+   "umiya",
+   "jhulelal",
+   "khandoba",
+   "tulja-bhavani",
+   "renuka",
+   "ekvira",
+   "yogeshwari",
+   "kolhapur-mahalakshmi",
+   "saptashrungi",
+   "jyotiba",
+   "mumbadevi",
+   "shantadurga",
+   "mangeshi",
+   "mahalasa",
+   "chamundeshwari",
+   "banashankari",
+   "mookambika",
+   "sharadamba",
+   "manjunatha",
+   "padmavathi",
+   "vasavi",
+   "kanaka-durga",
+   "mariamman",
+   "angalamman",
+   "akhilandeshwari",
+   "abirami",
+   "kanyakumari",
+   "muneeswaran",
+   "karuppasamy",
+   "ayyanar",
+   "ayyappa",
+   "muthappan",
+   "samaleswari",
+   "tarini",
+   "biraja",
+   "mangala",
+   "brahma",
+   "kubera",
+   "vishwakarma",
+   "chitragupta",
+   "indra",
+   "agni",
+   "varuna",
+   "vayu",
+   "kamadhenu",
+   "dattatreya",
+   "shirdi-sai-baba",
+   "swami-samarth",
+   "gajanan-maharaj",
+   "swaminarayan",
+   "neem-karoli-baba",
+   "raghavendra",
+   "ramakrishna",
+   "sarada-devi",
+   "chaitanya",
+   "gorakhnath",
+   "ramana-maharshi",
+   "lokenath",
+   "adi-shankaracharya",
+   "ramanuja",
+   "dnyaneshwar",
+   "tukaram",
+   "jalaram"
+  ],
+  "symbol": "Om",
+  "tile": "ganesha",
+  "days": [
+   {
+    "when": {
+     "wd": 0
+    },
+    "sa": "रविवार",
+    "en": "Sunday",
+    "ids": [
+     "surya"
+    ],
+    "src": "https://www.wisdomlib.org/hinduism/book/shiva-purana-english/d/doc225559.html",
+    "checked": "repo"
+   },
+   {
+    "when": {
+     "wd": 1
+    },
+    "sa": "सोमवार",
+    "en": "Monday",
+    "ids": [
+     "shiva"
+    ],
+    "src": "https://www.drikpanchang.com/vrats/weekdays/deities-weekdays-fasting.html",
+    "checked": "page"
+   },
+   {
+    "when": {
+     "wd": 2
+    },
+    "sa": "मंगलवार",
+    "en": "Tuesday",
+    "ids": [
+     "hanuman"
+    ],
+    "src": "https://www.drikpanchang.com/vrats/weekdays/deities-weekdays-fasting.html",
+    "checked": "page"
+   },
+   {
+    "when": {
+     "wd": 3
+    },
+    "sa": "बुधवार",
+    "en": "Wednesday",
+    "ids": [
+     "ganesha"
+    ],
+    "src": "https://www.drikpanchang.com/vrats/weekdays/deities-weekdays-fasting.html",
+    "checked": "page"
+   },
+   {
+    "when": {
+     "wd": 4
+    },
+    "sa": "गुरुवार",
+    "en": "Thursday",
+    "ids": [
+     "vishnu"
+    ],
+    "src": "https://www.drikpanchang.com/vrats/weekdays/deities-weekdays-fasting.html",
+    "checked": "page"
+   },
+   {
+    "when": {
+     "wd": 5
+    },
+    "sa": "शुक्रवार",
+    "en": "Friday",
+    "ids": [
+     "lakshmi"
+    ],
+    "src": "https://www.drikpanchang.com/vrats/weekdays/deities-weekdays-fasting.html",
+    "checked": "page"
+   },
+   {
+    "when": {
+     "wd": 6
+    },
+    "sa": "शनिवार",
+    "en": "Saturday",
+    "ids": [
+     "shani"
+    ],
+    "src": "https://vishvasa.github.io/kalpAntaram/dharmaH/nibandhaH/en/kANe/history/v5p1/1_Vratas_and_Utsavas/13_List_of_Vratas_and_Utsavas/",
+    "checked": "repo"
+   }
+  ],
+  "src": [
+   "https://en.wikipedia.org/wiki/Hindu_denominations"
+  ],
+  "note": "days: also every h-line of web/src/days.ts"
+ }
+]
