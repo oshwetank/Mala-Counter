@@ -1,5 +1,741 @@
 [
-{"id": "makkah", "T": "islam", "sa": "मक्का मुकर्रमा", "en": "Makkah al-Mukarramah", "ur": "مکہ مکرمہ", "names": {"en": "Makkah", "hi": "मक्का", "sa": "मक्का", "mr": "मक्का", "ne": "मक्का", "bn": "মক্কা", "as": "মক্কা", "gu": "મક્કા", "pa": "ਮੱਕਾ", "or": "ମକ୍କା", "ta": "மக்கா", "te": "మక్కా", "kn": "ಮಕ್ಕಾ", "ml": "മക്ക", "ur": "مکہ مکرمہ"}, "y": 0.4, "title": "صحن الطواف خلال إحدى الصلوات في المسجد الحرام", "artist": "Saudi Press Agency (SPA)", "date": "2025-01-01", "place": "The Kaaba, al-Masjid al-Haram, Makkah, during a prayer", "license": "CC BY-SA 4.0", "source_url": "https://commons.wikimedia.org/wiki/File:صحن_الطواف_خلال_إحدى_الصلوات_في_المسجد_الحرام.jpg"},
-{"id": "madinah", "T": "islam", "sa": "मदीना मुनव्वरा", "en": "Madinah al-Munawwarah", "ur": "مدینہ منورہ", "names": {"en": "Madinah", "hi": "मदीना", "sa": "मदीना", "mr": "मदीना", "ne": "मदिना", "bn": "মদিনা", "as": "মদিনা", "gu": "મદીના", "pa": "ਮਦੀਨਾ", "or": "ମଦିନା", "ta": "மதீனா", "te": "మదీనా", "kn": "ಮದೀನಾ", "ml": "മദീന", "ur": "مدینہ منورہ"}, "y": 0.4, "title": "Masjid Nabwi 06", "artist": "Tahir mq", "date": "2017-06-29 13:40:45", "place": "Al-Masjid an-Nabawi with the Green Dome, Madinah", "license": "CC BY-SA 4.0", "source_url": "https://commons.wikimedia.org/wiki/File:Masjid_Nabwi_06.jpg"},
-{"id": "harmandir-sahib", "T": "sikh", "sa": "श्री हरिमंदर साहिब", "en": "Sri Harmandir Sahib", "ur": "شری ہرمندر صاحب", "names": {"en": "Sri Harmandir Sahib", "hi": "श्री हरिमंदिर साहिब", "sa": "श्री हरिमन्दिर साहिब", "mr": "श्री हरिमंदिर साहिब", "ne": "श्री हरिमन्दिर साहिब", "bn": "শ্রী হরিমন্দির সাহিব", "as": "শ্ৰী হৰিমন্দিৰ চাহিব", "gu": "શ્રી હરિમંદિર સાહિબ", "pa": "ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ", "or": "ଶ୍ରୀ ହରିମନ୍ଦିର ସାହିବ", "ta": "ஸ்ரீ ஹர்மந்திர் சாஹிப்", "te": "శ్రీ హర్మందిర్ సాహిబ్", "kn": "ಶ್ರೀ ಹರ್ಮಂದಿರ್ ಸಾಹಿಬ್", "ml": "ശ്രീ ഹർമന്ദിർ സാഹിബ്", "ur": "شری ہرمندر صاحب"}, "y": 0.35, "title": "Golden Temple in the night", "artist": "Jeremy Vandel", "date": "2006-02-05 22:28:07", "place": "Sri Harmandir Sahib and the Amrit Sarovar, Amritsar", "license": "CC BY 2.0", "source_url": "https://commons.wikimedia.org/wiki/File:Golden_Temple_in_the_night.jpg"}
+ {
+  "id": "makkah",
+  "T": "islam",
+  "sa": "मक्का मुकर्रमा",
+  "en": "Makkah al-Mukarramah",
+  "ur": "مکہ مکرمہ",
+  "names": {
+   "en": "Makkah",
+   "hi": "मक्का",
+   "sa": "मक्का",
+   "mr": "मक्का",
+   "ne": "मक्का",
+   "bn": "মক্কা",
+   "as": "মক্কা",
+   "gu": "મક્કા",
+   "pa": "ਮੱਕਾ",
+   "or": "ମକ୍କା",
+   "ta": "மக்கா",
+   "te": "మక్కా",
+   "kn": "ಮಕ್ಕಾ",
+   "ml": "മക്ക",
+   "ur": "مکہ مکرمہ"
+  },
+  "y": 0.4,
+  "title": "صحن الطواف خلال إحدى الصلوات في المسجد الحرام",
+  "artist": "Saudi Press Agency (SPA)",
+  "date": "2025-01-01",
+  "place": "The Kaaba, al-Masjid al-Haram, Makkah, during a prayer",
+  "license": "CC BY-SA 4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:صحن_الطواف_خلال_إحدى_الصلوات_في_المسجد_الحرام.jpg"
+ },
+ {
+  "id": "madinah",
+  "T": "islam",
+  "sa": "मदीना मुनव्वरा",
+  "en": "Madinah al-Munawwarah",
+  "ur": "مدینہ منورہ",
+  "names": {
+   "en": "Madinah",
+   "hi": "मदीना",
+   "sa": "मदीना",
+   "mr": "मदीना",
+   "ne": "मदिना",
+   "bn": "মদিনা",
+   "as": "মদিনা",
+   "gu": "મદીના",
+   "pa": "ਮਦੀਨਾ",
+   "or": "ମଦିନା",
+   "ta": "மதீனா",
+   "te": "మదీనా",
+   "kn": "ಮದೀನಾ",
+   "ml": "മദീന",
+   "ur": "مدینہ منورہ"
+  },
+  "y": 0.4,
+  "title": "Masjid Nabwi 06",
+  "artist": "Tahir mq",
+  "date": "2017-06-29 13:40:45",
+  "place": "Al-Masjid an-Nabawi with the Green Dome, Madinah",
+  "license": "CC BY-SA 4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Masjid_Nabwi_06.jpg"
+ },
+ {
+  "id": "harmandir-sahib",
+  "T": "sikh",
+  "sa": "श्री हरिमंदर साहिब",
+  "en": "Sri Harmandir Sahib",
+  "ur": "شری ہرمندر صاحب",
+  "names": {
+   "en": "Sri Harmandir Sahib",
+   "hi": "श्री हरिमंदिर साहिब",
+   "sa": "श्री हरिमन्दिर साहिब",
+   "mr": "श्री हरिमंदिर साहिब",
+   "ne": "श्री हरिमन्दिर साहिब",
+   "bn": "শ্রী হরিমন্দির সাহিব",
+   "as": "শ্ৰী হৰিমন্দিৰ চাহিব",
+   "gu": "શ્રી હરિમંદિર સાહિબ",
+   "pa": "ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ",
+   "or": "ଶ୍ରୀ ହରିମନ୍ଦିର ସାହିବ",
+   "ta": "ஸ்ரீ ஹர்மந்திர் சாஹிப்",
+   "te": "శ్రీ హర్మందిర్ సాహిబ్",
+   "kn": "ಶ್ರೀ ಹರ್ಮಂದಿರ್ ಸಾಹಿಬ್",
+   "ml": "ശ്രീ ഹർമന്ദിർ സാഹിബ്",
+   "ur": "شری ہرمندر صاحب"
+  },
+  "y": 0.35,
+  "title": "Golden Temple in the night",
+  "artist": "Jeremy Vandel",
+  "date": "2006-02-05 22:28:07",
+  "place": "Sri Harmandir Sahib and the Amrit Sarovar, Amritsar",
+  "license": "CC BY 2.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Golden_Temple_in_the_night.jpg"
+ },
+ {
+  "id": "badrinath",
+  "T": "hindu",
+  "sa": "बदरीनाथ",
+  "en": "Badrinath",
+  "ur": "بدری ناتھ",
+  "names": {
+   "ta": "பத்ரிநாத்",
+   "hi": "बद्रीनाथ"
+  },
+  "y": 0.5,
+  "for": [
+   "badrinath"
+  ],
+  "title": "Sri Badrinath- spirituality transcends religion",
+  "artist": "Shikharsaxena1618",
+  "date": "2011-07-08 18:19:14",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Sri_Badrinath-_spirituality_transcends_religion.jpg",
+  "license": "CC BY-SA 3.0",
+  "place": "Main gate, Badrinath, Uttarakhand"
+ },
+ {
+  "id": "bhimashankar",
+  "T": "hindu",
+  "sa": "भीमाशङ्कर",
+  "en": "Bhimashankar",
+  "ur": "بھیماشنکر",
+  "names": {
+   "ta": "பீமாசங்கர்",
+   "hi": "भीमाशंकर"
+  },
+  "y": 0.55,
+  "for": [
+   "bhimashankar"
+  ],
+  "title": "BhimaShankar - panoramio (6)",
+  "artist": "Udaykumar PR",
+  "date": "7 January 2012 (original upload date)",
+  "source_url": "https://commons.wikimedia.org/wiki/File:BhimaShankar_-_panoramio_(6).jpg",
+  "license": "CC BY 3.0",
+  "place": "Bhimashankar, Maharashtra"
+ },
+ {
+  "id": "chamundeshwari",
+  "T": "hindu",
+  "sa": "मैसूरु",
+  "en": "Mysuru",
+  "ur": "میسور",
+  "names": {
+   "ta": "மைசூரு"
+  },
+  "y": 0.5,
+  "for": [
+   "chamundeshwari"
+  ],
+  "title": "Mysore - Chamundeshwari Temple 2",
+  "artist": "Venkygrams",
+  "date": "2015-09-24",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Mysore_-_Chamundeshwari_Temple_2.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Chamundi Hills, Mysuru, Karnataka"
+ },
+ {
+  "id": "grishneshwar",
+  "T": "hindu",
+  "sa": "वेरुल",
+  "en": "Verul",
+  "ur": "ویرول",
+  "names": {
+   "ta": "வேருள்"
+  },
+  "y": 0.5,
+  "for": [
+   "grishneshwar"
+  ],
+  "title": "Ghrishneshwar Jyotirling",
+  "artist": "Pr1delhi",
+  "date": "Taken on 23 July 2012, 18:09:34",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Ghrishneshwar_Jyotirling.JPG",
+  "license": "CC BY-SA 3.0",
+  "place": "Verul (Ellora), Maharashtra"
+ },
+ {
+  "id": "kamakhya",
+  "T": "hindu",
+  "sa": "कामाख्या",
+  "en": "Kamakhya",
+  "ur": "کاماکھیا",
+  "names": {
+   "ta": "காமாக்யா"
+  },
+  "y": 0.4,
+  "for": [
+   "kamakhya"
+  ],
+  "title": "Kamakhya Temple Assam India",
+  "artist": "Prof Ranga Sai",
+  "date": "2012-05-13 02:26:26",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Kamakhya_Temple_Assam_India.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Guwahati, Assam"
+ },
+ {
+  "id": "kedarnath",
+  "T": "hindu",
+  "sa": "केदारनाथ",
+  "en": "Kedarnath",
+  "ur": "کیدارناتھ",
+  "names": {
+   "ta": "கேதார்நாத்"
+  },
+  "y": 0.5,
+  "for": [
+   "kedarnath"
+  ],
+  "title": "Kedarnath temple in uttarakhand",
+  "artist": "Nehasnaps0306",
+  "date": "2022-10-03 08:27:01",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Kedarnath_temple_in_uttarakhand.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Kedarnath, Uttarakhand, October"
+ },
+ {
+  "id": "mahalasa",
+  "T": "hindu",
+  "sa": "मार्दोल",
+  "en": "Mardol",
+  "ur": "مردول",
+  "names": {
+   "ta": "மார்டோல்"
+  },
+  "y": 0.5,
+  "for": [
+   "mahalasa"
+  ],
+  "title": "Entrance Gate of the Mahalasa Mandir as viewed from backside - panoramio",
+  "artist": "Deepak Patil",
+  "date": "Taken on 1 June 2013",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Entrance_Gate_of_the_Mahalasa_Mandir_as_viewed_from_backside_-_panoramio.jpg",
+  "license": "CC BY-SA 3.0",
+  "place": "Entrance gate of the temple, Mardol, Goa"
+ },
+ {
+  "id": "mangeshi",
+  "T": "hindu",
+  "sa": "मङ्गेशी",
+  "en": "Mangeshi",
+  "ur": "منگیشی",
+  "names": {
+   "ta": "மங்கேஷி",
+   "hi": "मंगेशी"
+  },
+  "y": 0.5,
+  "for": [
+   "mangeshi"
+  ],
+  "title": "Mangeshi Temple- Goa -Goa -Img001",
+  "artist": "Phadke09",
+  "date": "2010-02-19 12:20:06",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Mangeshi_Temple-_Goa_-Goa_-Img001.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Mangeshi, Goa"
+ },
+ {
+  "id": "mookambika",
+  "T": "hindu",
+  "sa": "कोल्लूर",
+  "en": "Kollur",
+  "ur": "کولور",
+  "names": {
+   "ta": "கொல்லூர்"
+  },
+  "y": 0.55,
+  "for": [
+   "mookambika"
+  ],
+  "title": "Kollur Sri Mookambika Temple (4465798056)",
+  "artist": "Ashok Prabhakaran from Chennai, India",
+  "date": "2010-03-21 18:32",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Kollur_Sri_Mookambika_Temple_(4465798056).jpg",
+  "license": "CC BY-SA 2.0",
+  "place": "Kollur, Karnataka"
+ },
+ {
+  "id": "omkareshwar",
+  "T": "hindu",
+  "sa": "ओङ्कारेश्वर",
+  "en": "Omkareshwar",
+  "ur": "اومکاریشور",
+  "names": {
+   "ta": "ஓங்காரேஸ்வர்",
+   "hi": "ओंकारेश्वर"
+  },
+  "y": 0.5,
+  "for": [
+   "omkareshwar",
+   "narmada"
+  ],
+  "title": "Omkareshwar jyotirlinga",
+  "artist": "Assassin's Chow",
+  "date": "2025-12-26",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Omkareshwar_jyotirlinga.jpg",
+  "license": "CC BY 4.0",
+  "place": "On the Narmada, Omkareshwar, Madhya Pradesh"
+ },
+ {
+  "id": "rameshwaram",
+  "T": "hindu",
+  "sa": "रामेश्वरम्",
+  "en": "Rameswaram",
+  "ur": "رامیشورم",
+  "names": {
+   "ta": "ராமேஸ்வரம்",
+   "hi": "रामेश्वरम"
+  },
+  "y": 0.5,
+  "for": [
+   "rameshwaram"
+  ],
+  "title": "Rameswaram Temple Corridor",
+  "artist": "Jyothis",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Rameswaram_Temple_Corridor.jpg",
+  "license": "CC BY-SA 3.0",
+  "place": "The great corridor, Rameswaram, Tamil Nadu"
+ },
+ {
+  "id": "sharda-maihar",
+  "T": "hindu",
+  "sa": "मैहर",
+  "en": "Maihar",
+  "ur": "میہر",
+  "names": {
+   "ta": "மைஹர்"
+  },
+  "y": 0.5,
+  "for": [
+   "sharda-maihar"
+  ],
+  "title": "Maihar in Satna",
+  "artist": "Imakanksha",
+  "date": "2025-02-03",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Maihar_in_Satna.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Maihar, Madhya Pradesh"
+ },
+ {
+  "id": "trimbakeshwar",
+  "T": "hindu",
+  "sa": "त्र्यम्बकेश्वर",
+  "en": "Trimbakeshwar",
+  "ur": "ترمبکیشور",
+  "names": {
+   "ta": "திரியம்பகேஸ்வர்",
+   "hi": "त्र्यंबकेश्वर"
+  },
+  "y": 0.55,
+  "for": [
+   "trimbakeshwar"
+  ],
+  "title": "Religious 1 (380) 14",
+  "artist": "AmanAgrahari01",
+  "date": "2024-03-10",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Religious_1_(380)_14.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Trimbak, Maharashtra"
+ },
+ {
+  "id": "yogeshwari",
+  "T": "hindu",
+  "sa": "अम्बाजोगाई",
+  "en": "Ambajogai",
+  "ur": "امباجوگائی",
+  "names": {
+   "ta": "அம்பாஜோகாய்",
+   "hi": "अंबाजोगाई"
+  },
+  "y": 0.45,
+  "for": [
+   "yogeshwari"
+  ],
+  "title": "Ambajogai Yogeshwari Temple",
+  "artist": "Mahajandeepakv",
+  "date": "2014-12-04",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Ambajogai_Yogeshwari_Temple.jpg",
+  "license": "CC BY-SA 3.0",
+  "place": "Ambajogai, Maharashtra"
+ },
+ {
+  "id": "ayodhya",
+  "T": "hindu",
+  "sa": "अयोध्या",
+  "en": "Ayodhya",
+  "ur": "ایودھیا",
+  "names": {
+   "ta": "அயோத்தி"
+  },
+  "y": 0.55,
+  "for": [
+   "rama",
+   "sita-ram",
+   "sita"
+  ],
+  "title": "Shri Ram Janambhoomi Mandir Mandapa and Sikhara",
+  "artist": "Prime Minister's Office",
+  "date": "2025-11-25",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Shri_Ram_Janambhoomi_Mandir_Mandapa_and_Sikhara.jpg",
+  "license": "GODL-India",
+  "place": "Ayodhya, Uttar Pradesh, November 2025"
+ },
+ {
+  "id": "biraja",
+  "T": "hindu",
+  "sa": "विरजा मन्दिर",
+  "en": "Biraja Temple",
+  "ur": "بیرجا مندر",
+  "names": {
+   "ta": "பிரஜா கோயில்",
+   "hi": "बिरजा मंदिर"
+  },
+  "y": 0.45,
+  "for": [
+   "biraja"
+  ],
+  "title": "Front view from left side of Viraja(also named as Biraja) Temple as per list of State Protected Monuments in Odisha. Serial Number S-OR-105",
+  "artist": "Pratap555",
+  "date": "2019-09-04 15:19:41",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Front_view_from_left_side_of_Viraja(also_named_as_Biraja)_Temple_as_per_list_of_State_Protected_Monuments_in_Odisha._Serial_Number_S-OR-105.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Jajpur, Odisha"
+ },
+ {
+  "id": "dakshineswar",
+  "T": "hindu",
+  "sa": "दक्षिणेश्वर",
+  "en": "Dakshineswar",
+  "ur": "دکشنیشور",
+  "names": {
+   "ta": "தட்சிணேசுவரம்"
+  },
+  "y": 0.28,
+  "for": [
+   "kali",
+   "ramakrishna",
+   "sarada-devi"
+  ],
+  "title": "Kolkata@",
+  "artist": "Purushottam Priyadarshi",
+  "date": "2024-12-30 16:52:57",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Kolkata@.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Dakshineswar, Kolkata, across the tank"
+ },
+ {
+  "id": "dwarka",
+  "T": "hindu",
+  "sa": "द्वारका",
+  "en": "Dwarka",
+  "ur": "دوارکا",
+  "names": {
+   "ta": "துவாரகை"
+  },
+  "y": 0.4,
+  "for": [
+   "dwarkadhish",
+   "krishna",
+   "rukmini"
+  ],
+  "title": "Dwarka temple Gomati ghat",
+  "artist": "Njoy deep",
+  "date": "2019-10-11 08:00:21",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Dwarka_temple_Gomati_ghat.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Seen from the Gomti ghat, Dwarka, Gujarat"
+ },
+ {
+  "id": "gangotri",
+  "T": "hindu",
+  "sa": "गङ्गोत्री",
+  "en": "Gangotri",
+  "ur": "گنگوتری",
+  "names": {
+   "ta": "கங்கோத்ரி",
+   "hi": "गंगोत्री"
+  },
+  "y": 0.5,
+  "for": [
+   "ganga"
+  ],
+  "title": "Gangotri temple 2007",
+  "artist": "envybalki",
+  "date": "2007-06-26",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Gangotri_temple_2007.jpg",
+  "license": "CC BY 2.0",
+  "place": "Gangotri, Uttarakhand"
+ },
+ {
+  "id": "kashi-vishwanath",
+  "T": "hindu",
+  "sa": "काशी",
+  "en": "Kashi",
+  "ur": "کاشی",
+  "names": {
+   "ta": "காசி"
+  },
+  "y": 0.6,
+  "for": [
+   "kashi-vishwanath",
+   "annapurna",
+   "vishalakshi"
+  ],
+  "title": "Ganga Dwar, Gateway of Corridor of Kashi Vishwanath Temple, Varanasi",
+  "artist": "Ashvin Kaitabhya, clicked by Abhishek Pandey",
+  "date": "2023-08-16",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Ganga_Dwar,_Gateway_of_Corridor_of_Kashi_Vishwanath_Temple,_Varanasi.webp",
+  "license": "CC BY-SA 4.0",
+  "place": "Ganga Dwar with the golden spire, Varanasi"
+ },
+ {
+  "id": "mahakal",
+  "T": "hindu",
+  "sa": "उज्जयिनी",
+  "en": "Ujjain",
+  "ur": "اجین",
+  "names": {
+   "ta": "உஜ்ஜைன்",
+   "hi": "उज्जैन"
+  },
+  "y": 0.5,
+  "for": [
+   "mahakal"
+  ],
+  "title": "Mahakal Temple, Ujjain, India",
+  "artist": "Hardanddeeps",
+  "date": "2016-04-29 19:22:32",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Mahakal_Temple,_Ujjain,_India.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Ujjain, Madhya Pradesh, at night"
+ },
+ {
+  "id": "mallikarjuna",
+  "T": "hindu",
+  "sa": "श्रीशैल",
+  "en": "Srisailam",
+  "ur": "سری سیلم",
+  "names": {
+   "ta": "ஸ்ரீசைலம்"
+  },
+  "y": 0.42,
+  "for": [
+   "mallikarjuna"
+  ],
+  "title": "Mallikarjuna Temple of Sri sailam",
+  "artist": "Arpita Tripathy",
+  "date": "2017-09-28 12:08:19",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Mallikarjuna_Temple_of_Sri_sailam.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Srisailam, Andhra Pradesh"
+ },
+ {
+  "id": "meenakshi",
+  "T": "hindu",
+  "sa": "मदुरै",
+  "en": "Madurai",
+  "ur": "مدورئی",
+  "names": {
+   "ta": "மதுரை"
+  },
+  "y": 0.22,
+  "for": [
+   "meenakshi"
+  ],
+  "title": "Meenakshi Temple, Gopuram, Madurai, India",
+  "artist": "Vyacheslav Argenberg",
+  "date": "2009-12-30 16:30:15",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Meenakshi_Temple,_Gopuram,_Madurai,_India.jpg",
+  "license": "CC BY 4.0",
+  "place": "Golden lotus tank and gopuram, Madurai, Tamil Nadu"
+ },
+ {
+  "id": "nageshwar",
+  "T": "hindu",
+  "sa": "नागेश्वर",
+  "en": "Nageshwar",
+  "ur": "ناگیشور",
+  "names": {
+   "ta": "நாகேஸ்வரம்"
+  },
+  "y": 0.45,
+  "for": [
+   "nageshwar"
+  ],
+  "title": "Nageshwar",
+  "artist": "Bkjit",
+  "date": "2015-01-19 10:35:01",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Nageshwar.JPG",
+  "license": "CC BY-SA 4.0",
+  "place": "Near Dwarka, Gujarat"
+ },
+ {
+  "id": "puri",
+  "T": "hindu",
+  "sa": "पुरी",
+  "en": "Puri",
+  "ur": "پوری",
+  "names": {
+   "ta": "பூரி"
+  },
+  "y": 0.5,
+  "for": [
+   "jagannath",
+   "subhadra",
+   "balarama"
+  ],
+  "title": "Lord Jagannath temple at night",
+  "artist": "Kalyanpuranand",
+  "date": "2022-09-08 18:15:58",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Lord_Jagannath_temple_at_night.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "Puri, Odisha, in the evening"
+ },
+ {
+  "id": "siddhivinayak",
+  "T": "hindu",
+  "sa": "सिद्धिविनायक",
+  "en": "Siddhivinayak",
+  "ur": "سدھی ونایک",
+  "names": {
+   "ta": "சித்திவிநாயகர் கோயில்"
+  },
+  "y": 0.5,
+  "for": [
+   "ganesha"
+  ],
+  "title": "The Famous SiddhiVinayak Temple",
+  "artist": "Swaminathan",
+  "date": "2007-06-02 15:09:37",
+  "source_url": "https://commons.wikimedia.org/wiki/File:The_Famous_SiddhiVinayak_Temple.jpg",
+  "license": "CC BY 2.0",
+  "place": "Prabhadevi, Mumbai"
+ },
+ {
+  "id": "somnath",
+  "T": "hindu",
+  "sa": "सोमनाथ",
+  "en": "Somnath",
+  "ur": "سومناتھ",
+  "names": {
+   "ta": "சோமநாதம்"
+  },
+  "y": 0.5,
+  "for": [
+   "somnath"
+  ],
+  "title": "Moonset at Somnath Temple",
+  "artist": "Manishgarg57",
+  "date": "2021-10-21 06:28:57",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Moonset_at_Somnath_Temple.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "The Moon setting beside the temple, Prabhas Patan, Gujarat"
+ },
+ {
+  "id": "srirangam",
+  "T": "hindu",
+  "sa": "श्रीरङ्गम्",
+  "en": "Srirangam",
+  "ur": "سری رنگم",
+  "names": {
+   "ta": "ஸ்ரீரங்கம்",
+   "hi": "श्रीरंगम"
+  },
+  "y": 0.55,
+  "for": [
+   "ranganatha"
+  ],
+  "title": "South of India. Seringham. Town-Gate. LCCN2017657629",
+  "artist": "Photoglob Co., publisher",
+  "date": "1890",
+  "source_url": "https://commons.wikimedia.org/wiki/File:South_of_India._Seringham._Town-Gate._LCCN2017657629.jpg",
+  "license": "Public domain",
+  "place": "The unfinished great gate, Srirangam, Tamil Nadu, photochrom print of about 1890-1900"
+ },
+ {
+  "id": "tirupati",
+  "T": "hindu",
+  "sa": "तिरुमला",
+  "en": "Tirumala",
+  "ur": "تروملا",
+  "names": {
+   "ta": "திருமலை",
+   "hi": "तिरुमला"
+  },
+  "y": 0.55,
+  "for": [
+   "venkateswara",
+   "padmavathi"
+  ],
+  "title": "Tirumala Anand nilayam 34534",
+  "artist": "Phanidharvaranasi",
+  "date": "2025-03-18",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Tirumala_Anand_nilayam_34534.jpg",
+  "license": "CC BY-SA 4.0",
+  "place": "The golden Ananda Nilayam vimana, Tirumala, Andhra Pradesh"
+ },
+ {
+  "id": "vaishno-devi",
+  "T": "hindu",
+  "sa": "वैष्णवीदेवीभवनम्",
+  "en": "Vaishno Devi Bhawan",
+  "ur": "ویشنو دیوی بھون",
+  "names": {
+   "ta": "வைஷ்ணவ தேவி பவன்",
+   "hi": "वैष्णो देवी भवन"
+  },
+  "y": 0.5,
+  "for": [
+   "vaishno-devi"
+  ],
+  "title": "Maa Vaishno Devi 3",
+  "artist": "Erdeepakjangra",
+  "date": "2025-04-11 16:58:59",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Maa_Vaishno_Devi_3.jpg",
+  "license": "CC0",
+  "place": "The Bhawan on the Trikuta hill, Jammu and Kashmir"
+ },
+ {
+  "id": "vrindavan",
+  "T": "hindu",
+  "sa": "वृन्दावन",
+  "en": "Vrindavan",
+  "ur": "ورنداون",
+  "names": {
+   "ta": "பிருந்தாவனம்",
+   "hi": "वृंदावन"
+  },
+  "y": 0.45,
+  "for": [
+   "radha-krishna",
+   "radha"
+  ],
+  "title": "A Hindu temple Prem Mandir Love temple sights culture India",
+  "artist": "Parfen Rogozhin",
+  "date": "Taken on 15 March 2015",
+  "source_url": "https://commons.wikimedia.org/wiki/File:A_Hindu_temple_Prem_Mandir_Love_temple_sights_culture_India.jpg",
+  "license": "CC BY 2.0",
+  "place": "Vrindavan, Uttar Pradesh, evening light"
+ }
 ]

@@ -24,5 +24,5 @@ test('no deity twice among the weekday and the day of the Moon', () => { for (co
 test('temples and places: real entries, real coordinates, two sources, a licence', async () => {
   const fs = await import('node:fs'), R = f => JSON.parse(fs.readFileSync(new URL('../data/' + f, import.meta.url), 'utf8')), t = R('temples.json'), p = R('places.json');
   for (const id in t) for (const x of t[id]) { const w = id + ' ' + x.e; assert.ok(x.s && x.p && x.ps && /[\u0900-\u097f]/.test(x.ps), w); assert.ok(x.la > -60 && x.la < 75 && x.lo > -180 && x.lo < 180, w); assert.ok(x.src.length >= 2, w + ' needs two sources'); }
-  const all = (Array.isArray(p) ? p : Object.values(p)); assert.equal(all.length, 3); for (const x of all) assert.ok(x.artist && x.license && x.source_url, x.id);
+  const all = (Array.isArray(p) ? p : Object.values(p)); assert.ok(all.length >= 20); const E = new Set(R('deities/hindu.json').map(e => e.id)); for (const x of all.filter(x => x.T === 'hindu')) { assert.ok(x.for.length, x.id); for (const i of x.for) assert.ok(E.has(i), x.id + ' ' + i); } for (const x of all) assert.ok(x.artist && x.license && x.source_url, x.id);
 });

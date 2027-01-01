@@ -1,7 +1,7 @@
 // Filled in by scripts/build.mjs from data/*.json (see data/SCHEMA.md).
 import { Phase } from './engine';
 import { Named, setNames } from './i18n';
-export interface Entity extends Named { i: string; T: string; a: string; k: number; g: string; c: string; b: string[]; A?: 1; m: [string, string, number, string?, Phase[]?][]; art?: number[]; p?: string; q?: string; Y?: string; mean?: string }
+export interface Entity extends Named { i: string; T: string; a: string; k: number; g: string; c: string; b: string[]; A?: 1; m: [string, string, number, string?, Phase[]?][]; art?: number[]; p?: string; q?: string; x?: [string, number[], string][]; Y?: string; mean?: string }
 export interface Trad extends Named { i: string; y: string; c: string; w: { [l: string]: string }; b: string; n: number; ns: number[]; A?: 1; rev: number }
 export interface Bead extends Named { i: string; th: string }
 /** A tradition within a faith (T): whom it puts first (m), who else belongs to it (o), and its days: w weekday, t lunar days 0..29 at sunrise, f name of a festival in days.ts. */

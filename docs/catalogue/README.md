@@ -1,7 +1,7 @@
 <!-- Made by scripts/catalogue.mjs from data/. Do not edit: change the data and run "npm run catalogue". -->
 # Catalogue: everything the app holds
 
-**411 entries, 472 mantras and prayers (416 with a source), 245 pictures shown for 274 entries, 25 bead materials.**
+**411 entries, 472 mantras and prayers (416 with a source), 261 pictures shown for 274 entries, 25 bead materials.**
 
 | Tradition | Entries | Mantras and prayers | With a source | Entries with a picture |
 |---|---|---|---|---|

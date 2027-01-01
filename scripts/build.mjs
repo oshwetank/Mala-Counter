@@ -5,7 +5,7 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), at =
 const dist = at('dist'); fs.rmSync(dist, { recursive: true, force: true }); fs.mkdirSync(at('dist/deity/s'), { recursive: true });
 const credits = fs.existsSync(at('assets/deity/CREDITS.json')) ? read('assets/deity/CREDITS.json') : {};
 // ---- data
-const YAN = fs.existsSync(at('data/yantra.json')) ? read('data/yantra.json').filter(y => fs.existsSync(at('assets/yantra', y.id + '.svg'))) : [], BLUR = read('data/blur.json'), FOCUS = read('data/focus.json'), T = read('data/traditions.json'), E = [], ids = new Set(), art = JSON.parse(fs.existsSync(at('data/art-map.json')) ? fs.readFileSync(at('data/art-map.json')) : '{}');
+const YAN = fs.existsSync(at('data/yantra.json')) ? read('data/yantra.json').filter(y => fs.existsSync(at('assets/yantra', y.id + '.svg'))) : [], BLUR = read('data/blur.json'), FOCUS = read('data/focus.json'), MORE = read('data/pictures-more.json'), T = read('data/traditions.json'), E = [], ids = new Set(), art = JSON.parse(fs.existsSync(at('data/art-map.json')) ? fs.readFileSync(at('data/art-map.json')) : '{}');
 for (const tr of T) for (const e of read(`data/deities/${tr.id}.json`)) {
   if (ids.has(e.id)) throw Error('duplicate id ' + e.id); ids.add(e.id);
   for (const b of e.malas || []) if (!MAT[b]) throw Error(e.id + ': unknown bead ' + b);
@@ -15,6 +15,7 @@ for (const tr of T) for (const e of read(`data/deities/${tr.id}.json`)) {
   const same = credits[e.id] && credits[e.id].same_as; if (same) { o.p = same; o.art = credits[same].focus || [.5, .3]; } else
   if (fs.existsSync(at('assets/deity', e.id + '.jpg'))) { const c = credits[e.id]; if (c && c.license && c.source_url && fs.existsSync(at('assets/deity/s', e.id + '.webp'))) o.art = c.focus || [.5, .3]; else console.warn('left out, no licence record or thumbnail:', e.id); }
   if (o.art) { o.art = FOCUS[o.p || o.i]; if (!o.art) throw Error(e.id + ': no face point in data/focus.json'); o.q = BLUR[o.p || o.i]; if (!o.q) throw Error(e.id + ': no placeholder colours, run scripts/thumbs.py'); }
+  if (MORE[e.id]) o.x = MORE[e.id].map(i => { if (!credits[i] || credits[i].same_as || !FOCUS[i] || !BLUR[i] || !fs.existsSync(at('assets/deity/s', i + '.webp'))) throw Error(i + ': no picture, licence, face point or colours'); return [i, FOCUS[i], BLUR[i]]; });
   const yn = YAN.find(y => y.id === e.id || (y.for || []).includes(e.id)); if (yn) o.Y = yn.id;
   E.push(o);
 }
@@ -28,8 +29,9 @@ const shr = fs.existsSync(at('data/temples.json')) ? read('data/temples.json') :
 const PL = fs.existsSync(at('data/places.json')) ? read('data/places.json') : []; for (const p of PL) if (!p.source_url || !p.license || !fs.existsSync(at('assets/places', p.id + '.webp'))) throw Error(p.id + ': no picture or no licence record');
 fs.writeFileSync(at('dist/data.js'), 'var __DATA__=' + JSON.stringify({ E, T: trads, B: beads, H: paths, W: NAMES, G, L: PL.map(p => ({ i: p.id, T: p.T, s: p.sa, e: p.en, u: p.ur, N: p.names || {}, y: p.y, ...(p.x ? { x: p.x } : {}), ...(p.for ? { f: p.for } : {}) })) }) + ';');
 // ---- who made each picture: [title, maker, licence, page, licence text, place]
-const cc = l => { const m = /^CC (BY(?:-SA)?) (\d\.\d)( \w\w)?$/.exec(l); return m ? `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/${m[3] ? m[3].trim().toLowerCase() + '/' : ''}` : /^CC0/.test(l) ? 'https://creativecommons.org/publicdomain/zero/1.0/' : ''; };
-fs.writeFileSync(at('dist/credits.js'), 'window.__CREDITS__=' + JSON.stringify(Object.fromEntries([...E.filter(e => e.art).map(e => [e.i, credits[e.p || e.i]]), ...PL.map(p => ['places/' + p.id, p])].map(([k, c]) => { if (/^CC BY/.test(c.license) && !(c.artist && !/unknown/i.test(c.artist) && cc(c.license))) throw Error(k + ': this licence needs a name and a known licence text'); return [k, [c.title, c.artist || '', c.license, c.source_url, cc(c.license), ...(c.place ? [c.place] : [])]]; }))) + ';');
+const cc = l => { const m = /^CC (BY(?:-SA)?) (\d\.\d)( \w\w)?$/.exec(l); return m ? `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/${m[3] ? m[3].trim().toLowerCase() + '/' : ''}` : /^GODL/.test(l) ? 'https://data.gov.in/government-open-data-license-india' : /^CC0/.test(l) ? 'https://creativecommons.org/publicdomain/zero/1.0/' : ''; };
+const XP = [...new Set(E.flatMap(e => (e.x || []).map(x => x[0])))].filter(i => !ids.has(i));
+fs.writeFileSync(at('dist/credits.js'), 'window.__CREDITS__=' + JSON.stringify(Object.fromEntries([...E.filter(e => e.art).map(e => [e.i, credits[e.p || e.i]]), ...XP.map(i => ['x/' + i, credits[i]]), ...PL.map(p => ['places/' + p.id, p])].map(([k, c]) => { if (/^CC BY/.test(c.license) && !(c.artist && !/unknown/i.test(c.artist) && cc(c.license))) throw Error(k + ': this licence needs a name and a known licence text'); return [k, [c.title, c.artist || '', c.license, c.source_url, cc(c.license), ...(c.place ? [c.place] : [])]]; }))) + ';');
 // ---- script: TypeScript lowers to ES5 for the WebViews of 2015, esbuild bundles and minifies
 await build({ entryPoints: [at('web/src/main.ts')], bundle: true, minify: true, target: 'es5', charset: 'utf8', outfile: at('dist/app.js'), legalComments: 'none',
   plugins: [{ name: 'es5', setup(b) { b.onLoad({ filter: /\.ts$/ }, a => ({ loader: 'js', contents: ts.transpileModule(fs.readFileSync(a.path, 'utf8'), { compilerOptions: { target: 'ES5', module: 'ESNext' } }).outputText.replace('__VERSION__', read('package.json').version) })); } }] });
@@ -42,6 +44,7 @@ fs.writeFileSync(at('dist/index.html'), fs.readFileSync(at('web/index.html'), 'u
 // ---- pictures
 const cp = (a, b) => fs.existsSync(at(a)) && fs.cpSync(at(a), at(b), { recursive: true, filter: f => !/\.(json|md)$/.test(f) });
 cp('web/beads', 'dist/beads'); cp('web/fonts', 'dist/fonts'); cp('web/audio', 'dist/audio');
+for (const i of XP) cp(`assets/deity/w/${i}.webp`, `dist/deity/${i}.webp`), cp(`assets/deity/s/${i}.webp`, `dist/deity/s/${i}.webp`);
 for (const e of E) if (e.art && !e.p) { cp(`assets/deity/w/${e.i}.webp`, `dist/deity/${e.i}.webp`); cp(`assets/deity/s/${e.i}.webp`, `dist/deity/s/${e.i}.webp`); }
 for (const p of PL) cp(`assets/places/${p.id}.webp`, `dist/places/${p.id}.webp`);
 for (const y of YAN) cp(`assets/yantra/${y.id}.svg`, `dist/yantra/${y.id}.svg`);
