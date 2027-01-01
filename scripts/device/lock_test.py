@@ -19,7 +19,7 @@ def shell(c): return sh('shell', c)
 def screen(): return shell('rm -f /sdcard/u.xml; uiautomator dump /sdcard/u.xml; cat /sdcard/u.xml')
 def blank(x): return len(re.findall(r'(?:text|content-desc)="([^"]+)"', x)) <= 1
 # The WebView of the Android 12 image (91) shows its page but gives uiautomator an empty tree after a few pages; the one of Android 10 (74) names a row but gives its place from before the scroll. Only then these places are touched, as parts of width and height, and the count is read from the phone's storage.
-SPOT = {'शिव': (.5, .26), 'आरंभ': (.5, .755), '/ 108': (.5, .617), 'सेटिंग': (.893, .07), 'लॉक में': (.4, .335)}   # the last one moves when a row is added to the settings below it: measure it on shot-scrolled.png
+SPOT = {'या पता': (.5, .288), 'शिव': (.5, .281), 'छोड़ें': (.141, .777), '/ 108': (.5, .617), 'सेटिंग': (.893, .07), 'लॉक में': (.4, .335)}   # the last one moves when a row is added to the settings below it: measure it on shot-scrolled.png
 def find(text, tries=20):
     """The smallest thing on screen that says `text`, once it has stood still for two looks: right after a change a page reports old places."""
     last = None
@@ -72,7 +72,7 @@ def look():
         print('nothing to read yet', i); time.sleep(3)
 DEV = find_keys(); sdk = shell('getprop ro.build.version.sdk').strip(); print('keys on', DEV); print('SDK', sdk, shell('dumpsys package com.google.android.webview | grep versionName').strip()[:60])
 shell('settings put global heads_up_notifications_enabled 0'); shell('settings put global hide_error_dialogs 1'); shell('am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS'); shell('am start -n app.mala/.MainActivity'); time.sleep(8)
-for i, word in enumerate(['हिन्दी', '[^"]*सनातन धर्म[^"]*', '[^"]*शिव[^"]*', '[^"]*आरंभ करें[^"]*']): shot('welcome%d' % i); tap(find(word)); time.sleep(2)
+for i, word in enumerate(['हिन्दी', '[^"]*सनातन धर्म[^"]*', '[^"]*या पता नहीं[^"]*', '[^"]*शिव[^"]*', '[^"]*छोड़ें[^"]*']): shot('welcome%d' % i); tap(find(word)); time.sleep(2)
 w, h = map(int, re.search(r'(\d+)x(\d+)', shell('wm size')).groups())
 for _ in range(5): tap((w // 2, int(h * .45))); time.sleep(.3)
 time.sleep(1); shot('count')

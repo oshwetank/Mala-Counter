@@ -112,7 +112,7 @@ function showCount(): void {
     mala.set({ n: p.n, ml: p.ml, thread: bead(p.ml).th, big: bigs, sep, end: R.i === 'islam' ? 'imam' : R.i === 'christian' ? 'cross' : 'meru', ground: c });
   }
   if (shownFor !== p.id) { shownFor = p.id; mala.jump(p.p, dir(p)); }
-  text(p);
+  text(p); const ya = $('yan'); if (ya.style.display === 'block') { const a = $('pips'), y0 = a.offsetTop + a.offsetHeight; ya.style.top = y0 + 'px'; ya.style.height = Math.max(90, $('txt').offsetTop - y0 - 8) + 'px'; }   // the yantra fills what the arrows and the number leave free
 }
 /** Where there is no picture (or none may be shown) the name itself is the image. */
 function seat(e: Entity, c: string): string {
@@ -432,7 +432,7 @@ function vSet(): string {
     '<div class="card">' + sw('vib', 'vib', t('vib'), S.vib) + (S.vib ? go1('tryv', IC.mala, t('tryv')) : '') + sw('snd', 'sound', t('sound'), S.snd) + '<div class="set nb">' + IC.f2 + '<span>' + ['', 'tanpura', 'rain'].map(a => btn('amb:' + a, 'chip' + (S.amb === a ? ' on' : ''), a ? t(a) : t('silent'))).join('') + '</span></div></div>' +
     '<div class="card">' + sw('mute', 'speak', t('talk'), !S.mute) + sw('h1', 'f7', t('spec'), !S.h1) + (T() === 'hindu' && S.path && S.path !== 'all' ? sw('h2', 'f1', t('spec2'), !S.h2) : '') + '</div>' +
     (native ? '<h2 class="hd">' + t('locked') + '</h2><div class="card">' + sw('vol', 'vol', t('vol'), S.vol) + (S.vol ? sw('swap', 'swap', t('swap'), S.swap) + sw('lock', 'lock', t('lock'), S.lock) + (S.lock ? go1('test', IC.check, t('test')) + (nat.shell === 'android' ? go1('bg', IC.gear, t('bg')) : '') : '') : '') + '</div>' : '<p class="note">' + t('webl') + '</p>') +
-    '<div class="card">' + go1('how', IC.f5, t('how')) + go1('export', IC.up, t('backup')) + go1('import', IC.down, t('restore')) + (ENT.some(e => e.T === T() && !!e.art) ? go1('go:src', IC.photo, t('pics')) : '') + go1('go:priv', IC.shield, t('priv')) + '</div><input id="file" type="file" accept=".json,application/json,text/plain" hidden><p class="note">' + '__VERSION__' + '</p>';
+    '<div class="card">' + go1('how', IC.help, t('how')) + go1('export', IC.up, t('backup')) + go1('import', IC.down, t('restore')) + (ENT.some(e => e.T === T() && !!e.art) ? go1('go:src', IC.photo, t('pics')) : '') + go1('go:priv', IC.shield, t('priv')) + '</div><input id="file" type="file" accept=".json,application/json,text/plain" hidden><p class="note">' + '__VERSION__' + '</p>';
 }
 
 /** Who made each picture, and the licence it is shared under. The list is loaded only when someone opens it. */
@@ -693,7 +693,7 @@ document.addEventListener('keydown', e => {
   if (d && on) { e.preventDefault(); count(d, e.timeStamp); }
 });
 window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (trail.length > 1 && trail[trail.length - 2] === h) trail.pop(); else trail.push(h); stopC(); $('dlg').style.display = 'none'; render(); });
-let rz = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = window.setTimeout(() => { unit(); if (view === 'japa') mala.resize(); }, 80); });
+let rz = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = window.setTimeout(() => { unit(); if (view === 'japa') { mala.resize(); showCount(); } }, 80); });
 window.addEventListener('storage', ev => { if (ev.key && ev.key.indexOf('m.')) return; st.load(); if (st.S.lang) setLang(st.S.lang, st.S.dig); shownFor = ''; if (view !== 'edit') render(true); });   // counted in another tab
 function unit(): void { document.documentElement.style.setProperty('--u', Math.min($('app').clientWidth, $('app').clientHeight) / 100 + 'px'); }
 

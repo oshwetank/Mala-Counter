@@ -5,10 +5,10 @@ const cog = (() => { let p = ''; for (let i = 0; i < 8; i++) [[-.3, 6.600], [-.1
 export const IC: { [k: string]: string } = {
   mala: s(ring, 'fill="currentColor"'),
   shelf: s('<path d="M4 11V8a3.5 3.5 0 0 1 7 0v3zM13 11V8a3.5 3.5 0 0 1 7 0v3zM4 21v-3a3.5 3.5 0 0 1 7 0v3zM13 21v-3a3.5 3.5 0 0 1 7 0v3z"/>'),
-  days: s('<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/><circle cx="8.5" cy="14" r="1" fill="currentColor"/><circle cx="12" cy="14" r="1" fill="currentColor"/><circle cx="12" cy="17" r="1" fill="currentColor"/>'),
+  days: s('<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/><path d="M8 13.500h.1M12 13.500h.1M16 13.500h.1M8 17h.1M12 17h.1" stroke-width="2.200"/>'),
   undo: s('<path d="M9 14 4 9l5-5M4 9h10.500a5.500 5.500 0 0 1 0 11H11"/>'),
   moon: s('<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/>'),
-  edit: s('<path d="M5 7h9M18 7h1M5 12h2M11 12h8M5 17h7M16 17h3"/><circle cx="16" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="14" cy="17" r="2"/>'),
+  edit: s('<path d="M4 20l1-4.500L16 4.500a2.100 2.100 0 0 1 3 0l.5.5a2.100 2.100 0 0 1 0 3L8.500 19zM14 6.500l3.500 3.500"/>'),
   sound: s('<path d="M4 10v4h4l5 4V6L8 10zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/>'),
   mute: s('<path d="M4 10v4h4l5 4V6L8 10zM17 10l4 4M21 10l-4 4"/>'),
   speak: s('<path d="M9.500 21v-3.300H7.300a1.800 1.800 0 0 1-1.800-1.800v-2.400L3.300 12.300l2.200-3.200C5.500 5.500 8 3 11.300 3c1.900 0 3.400.7 4.500 1.900M15 21v-3"/><path d="M15 9.500a4 4 0 0 1 0 5M18 7.500a7 7 0 0 1 0 9"/><path d="M9.500 13.800h-3" stroke-width="1.500"/>'),
@@ -51,16 +51,19 @@ export const SIGN: { [k: string]: string } = {
   all: '<span class="ic tx mk">ॐ</span>'
 };
 export const MARK: { [k: string]: string } = {
-  hindu: '<span class="ic tx mk">ॐ</span>', sikh: '<span class="ic tx mk">ੴ</span>',
+  hindu: '<span class="ic tx mk">ॐ</span>', 
+  // the Khanda: the two-edged sword, the ring, and two curved swords that cross below
+  sikh: s('<path d="M12 .8c1.700 1.800 2.100 3.900 1.300 6.200l-.3 7.800h-2l-.3-7.800C9.900 4.700 10.300 2.600 12 .8zM10.200 15.500h3.600v1.200h-3.600zM11.400 16.700h1.200v4h-1.200z"/><circle cx="12" cy="21.700" r="1.200"/><circle cx="12" cy="9.800" r="4.100" fill="none" stroke="currentColor" stroke-width="1.500"/><path d="M6.300 2.800C1.500 7 1.200 13.500 6.500 17c2.300 1.500 5 2 7.200 3.300l.8-1.300C12.500 17.600 9.500 17.300 7.600 15.500 4.300 12.400 4.200 7 6.300 2.800z"/><path d="M17.700 2.800c4.800 4.200 5.100 10.700-.2 14.200-2.300 1.500-5 2-7.200 3.300L9.500 19c2-1.400 5-1.700 6.900-3.500 3.300-3.100 3.400-8.500 1.300-12.700z"/>', 'fill="currentColor"'),
+ 
   islam: s('<path d="M15.500 4.500a8 8 0 1 0 0 15 6.500 6.500 0 1 1 0-15z"/><path d="M18 8.200l1 2.300 2.500.2-1.900 1.600.6 2.500-2.200-1.300-2.200 1.300.6-2.500-1.900-1.600 2.500-.2z"/>', 'fill="currentColor"'),
   jain: s('<path d="M7 21v-6l-2.500-4a1.200 1.200 0 0 1 2-1.200L8 12V5.500a1.200 1.200 0 0 1 2.400 0V4a1.200 1.200 0 0 1 2.400 0v1a1.200 1.200 0 0 1 2.400 0v1.500a1.200 1.200 0 0 1 2.300 0V16l-1.500 5z"/><circle cx="12.300" cy="15" r="2.300"/>'),
   buddhist: s('<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="2"/><path d="M12 3.500V10M12 14v6.500M3.500 12H10M14 12h6.500M6 6l4.600 4.600M13.400 13.400 18 18M18 6l-4.600 4.600M10.600 13.400 6 18"/>'),
   christian: s('<path d="M12 3v18M6.500 8.500h11"/>', 'fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="square"'),
   other: s('<circle cx="12" cy="12" r="7.500"/><circle cx="12" cy="12" r="2" fill="currentColor"/>')
 };
-IC.home = s('<path d="M4 20V11a8 8 0 0 1 16 0v9zM9.500 20v-6a2.500 2.500 0 0 1 5 0v6"/>');
+IC.home = IC.f3;
 IC.deity = s('<path d="M12 20c-5 0-9-3-9-7 2 0 4 .6 5 2-1-3.500.5-7.500 4-11 3.500 3.500 5 7.500 4 11 1-1.400 3-2 5-2 0 4-4 7-9 7z"/>');
-IC.path = s('<path d="M6 20c0-4 12-3 12-8S8 9 8 4"/><circle cx="6" cy="20" r="1.700" fill="currentColor"/><circle cx="8" cy="4" r="1.700" fill="currentColor"/>');
+IC.path = s('<path d="M6 20v-6M12 20V9M18 20V4" stroke-width="3.200"/>');
 IC.pin = s('<path d="M12 21s-7-6-7-11.500a7 7 0 0 1 14 0C19 15 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>');
 IC.chev = s('<path d="M5 9l7 7 7-7"/>');
 IC.arrow = s('<path d="M12 3l6 17-6-4-6 4z" fill="currentColor"/>');
