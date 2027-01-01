@@ -10,6 +10,12 @@ What the platforms allow, checked on 1 January 2027, and what follows for this a
 4. iPhone, first version: a search field and the microphone key of Apple's keyboard. No new permission.
 5. Everything can also be found by pictures and by typing. Voice is never the only way.
 
+**Built on 1 January 2027, in place of Sarvam's paid clips (section 6):** the sentences are spoken by the open model [Maya 2 Native](https://huggingface.co/maya-research/maya2-native), built-in voice "Vaidehi" (Apache 2.0; its codec [Kyutai Mimi](https://huggingface.co/kyutai/mimi) is CC BY 4.0; both read on the model pages). The voice is a synthetic persona, not a copy of a person, and the app says under "Pictures" that a computer made it. It runs on an ordinary computer, costs nothing and sends nothing anywhere.
+
+- A clip goes in only if speech recognition hears the sentence, every key word is heard (जप, मुख, beads ...), and its pitch (median 165 to 245 Hz) fits the same person. **No person has listened to them: native listeners should.**
+- `node scripts/voice/list.mjs` shows what is recorded. A clip is named after its sentence, so a changed sentence is never read by an old clip, and a language ships only when it is complete; until then the phone's own voice speaks.
+- The page plays them (`voice.ts`); on the iPhone the shell does, so that the ring switch does not silence them. Android carries the `.ogg`, the iPhone the `.m4a`.
+
 ## 2. Android: speaking
 
 - The WebView has no `speechSynthesis` ([MDN data](https://github.com/mdn/browser-compat-data/blob/main/api/SpeechSynthesis.json), read; [Chromium issue](https://issues.chromium.org/40417848), excerpt). A Java bridge to [`TextToSpeech`](https://developer.android.com/reference/android/speech/tts/TextToSpeech) is needed.
