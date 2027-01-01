@@ -1,6 +1,6 @@
 import { t, f, num, setFaith, setLang, lang, LANGS, guess, nameOf, hasDigits, digitsOn, twelve, Named } from './i18n';
 import { translit } from './translit';
-import { ENT, TRAD, BEADS, PATHS, SHRINES, PLACES, Entity, ent, trad, bead } from './data';
+import { ENT, TRAD, BEADS, PATHS, SHRINES, PLACES, Place0, Entity, ent, trad, bead } from './data';
 import { path, offers, chosen, inside, special, coming, Special } from './paths';
 import { Practice, step, dayKey, phaseAt, sum, Phase } from './engine';
 import * as pl from './plan';
@@ -98,17 +98,19 @@ const beadImg = (id: string, c?: string) => '<span class="bead ' + (c || '') + '
 
 /* ---------- the pictures of one mala: the deity, the yantra, the person's own ---------- */
 interface Slide { k: string; u: string; e: Entity; own?: 1; y?: 1; pl?: number; px?: number; nm?: string }
+/** In these faiths the photo of a holy place stands first and belongs to everyone; elsewhere a place follows the picture of its own deity. */
+const ONLYPL = (T0: string) => T0 === 'islam' || T0 === 'sikh';
 /** Islamic entries never show a being, only the holy places themselves; the words on a plain ground are an equal choice. */
 function slides(p: Practice): Slide[] {
-  const o: Slide[] = [], e9 = ent(p.d[0]), at9 = PLACES.filter(x => x.T === e9.T).sort((a, b) => (b.f && b.f.indexOf(e9.i) >= 0 ? 1 : 0) - (a.f && a.f.indexOf(e9.i) >= 0 ? 1 : 0)); at9.forEach(x => o.push({ k: 'l-' + x.i, u: 'places/' + x.i + '.webp', e: e9, pl: x.y, px: x.x, nm: nameOf(x) }));
+  const o: Slide[] = [], e9 = ent(p.d[0]), its = (x: Place0) => x.f ? x.f.indexOf(e9.i) + 1 : 0, all = ONLYPL(e9.T), at9 = PLACES.filter(x => x.T === e9.T && (all || its(x))).sort((a, b) => (its(a) || 99) - (its(b) || 99)), put9 = () => at9.forEach(x => o.push({ k: 'l-' + x.i, u: 'places/' + x.i + '.webp', e: e9, pl: x.y, px: x.x, nm: nameOf(x) })); if (all) put9();
   if (e9.T === 'islam' && !e9.art) { o.push({ k: 'd0', u: '', e: e9 }); return o; }
   p.d.forEach((d, i) => { const e = ent(d); if (!i || e.art) o.push({ k: 'd' + i, u: e.art ? 'deity/' + (e.p || e.i) + '.webp' : '', e }); });
   p.d.forEach((d, i) => { const e = ent(d); if (e.Y && !o.some(x => x.u === 'yantra/' + e.Y + '.svg')) o.push({ k: 'y' + i, u: 'yantra/' + e.Y + '.svg', e, y: 1 }); });
-  (p.ims || (p.im ? [p.im] : [])).forEach(k => { const u = st.pic(k); if (u) o.push({ k, u, e: ent(p.d[0]), own: 1 }); }); return o;
+  (p.ims || (p.im ? [p.im] : [])).forEach(k => { const u = st.pic(k); if (u) o.push({ k, u, e: ent(p.d[0]), own: 1 }); }); if (!all) put9(); return o;
 }
 function slideAt(p: Practice, a: Slide[]): number { const k = p.sl || p.im || (a[0] && a[0].pl !== undefined ? a[0].k : 'd0'); for (let i = 0; i < a.length; i++) if (a[i].k === k) return i; return 0; }
 /** An own picture or the deity then also stands for this mala in the lists; a yantra does not. */
-function choose(p: Practice, x: Slide): void { if (x.own) { p.im = x.k; delete p.sl; } else { if (!x.y) delete p.im; if (x.k === 'd0' && !PLACES.some(y => y.T === x.e.T)) delete p.sl; else p.sl = x.k; } }
+function choose(p: Practice, x: Slide): void { if (x.own) { p.im = x.k; delete p.sl; } else { if (!x.y) delete p.im; if (x.k === 'd0' && !ONLYPL(x.e.T)) delete p.sl; else p.sl = x.k; } }
 function addOwn(p: Practice, id: string): void { p.ims = (p.ims || (p.im ? [p.im] : [])).concat(id); p.im = id; delete p.sl; }
 function dropOwn(p: Practice, id: string): void { p.ims = (p.ims || []).filter(x => x !== id); if (p.im === id) delete p.im; }
 function turnPic(d: number): void {

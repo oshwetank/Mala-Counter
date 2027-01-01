@@ -4,7 +4,7 @@
 
 A japa, simran, zikr and rosary counter for phones. You see your deity, you hold a real-looking mala, and each touch moves one bead.
 
-Android 5 to 16 · iPhone with iOS 14 or later · web. Version 1.2.0. No account, no ads, no internet permission.
+Android 5 to 16 · iPhone with iOS 14 or later · web. Version 1.3.0. No account, no ads, no internet permission.
 
 | | | | |
 |---|---|---|---|

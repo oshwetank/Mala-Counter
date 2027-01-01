@@ -2,6 +2,18 @@
 
 Newest first. Dates are of the merge into the main branch.
 
+## 1.3.0 (not merged yet)
+
+The [third list of wishes](docs/handoff/owner-request-3.md), after the owner had seen 1.2.0.
+
+- **The deity stands exactly in the middle of the mala.** The picture, the yantra or the name fills the whole inside. Each face was measured by hand, so that it is the face that is centred and not the photo.
+- **One mala, one button** on the first page. Your other malas are round pictures below it. The date stays small at the top.
+- **Dark mode**: as the phone is set, or always light, or always dark. New colours, a fine paper grain and an ornament of its own for each faith, by day and by night ([why these](docs/research/design-2.md)).
+- **The guide goes where you go.** Touching something else no longer cuts it off: it explains the page you went to, and takes up the old one when you come back. A speaker button stands on every page.
+- **Gentle movement**: pages slide in, the ring of beads fills up, a soft light answers each bead. None of it for those who have switched movement off in their phone.
+- Repaired: on wide screens every second mala was drawn over the words; the buttons of a long window were below the edge.
+- New check `scripts/layout_test.mjs`: 231 pages in 8 sizes are measured for centre, size of touch, overflow and jumps.
+
 ## 1.2.0 (not merged yet)
 
 A new design, and the two lists of wishes of 1 January 2027.
