@@ -75,3 +75,13 @@ test('solar months of Tamil Nadu, Kerala, Bengal and Odisha as the government al
   assert.equal(n, 120); assert.deepEqual(bad, ['ml 2024-04-13', 'bn 2026-12-16', 'as 2026-12-16']);
   assert.equal(cal.region('bn', at('2026-04-15')).y, 1433); assert.equal(cal.region('bn', at('2027-03-20')).y, 1433); assert.equal(cal.region('ml', at('2026-08-17')).y, 1202); assert.equal(cal.region('ml', at('2027-05-01')).y, 1202); assert.equal(cal.region('ml', at('2026-08-16')).y, 1201);
 });
+test('days that only some within a faith keep', () => {
+  const on = (T, ps, d) => { S.ps = { [T]: ps }; return cal.fests(T, at(d)).map(f => f.e); }, has = (T, ps, d, e, yes = true) => assert.equal(on(T, ps, d).includes(e), yes, [T, ps, d, e, on(T, ps, d)].join(' '));
+  for (const d of ['2025-09-08', '2026-09-27', '2027-09-16']) { has('jain', 'digambar', d, 'Kshamavani'); has('jain', 'terapanth', d, 'Kshamavani', false); }      // vedictithi.com, galaxyoftools.com, jain.nidarshanavedh.com
+  for (const d of ['2026-09-16', '2027-09-05']) { has('jain', 'sthanakvasi', d, 'Samvatsari (Panchami custom)'); has('jain', 'all', d, 'Samvatsari (Panchami custom)', false); has('jain', 'all', d, 'Das Lakshan'); }
+  for (const d of ['2026-09-15', '2027-09-04']) { has('jain', 'murtipujak', d, 'Samvatsari'); has('jain', 'digambar', d, 'Samvatsari', false); }
+  for (const d of ['2025-10-02', '2026-10-20']) { has('buddhist', 'ambedkarite', d, 'Dhammachakra Pravartan Din'); has('buddhist', 'theravada', d, 'Dhammachakra Pravartan Din', false); }
+  has('buddhist', 'all', '2027-04-14', 'Dr Babasaheb Ambedkar Jayanti'); has('buddhist', 'ambedkarite', '2027-12-06', 'Mahaparinirvan Din · Dr Babasaheb Ambedkar'); has('christian', 'protestant', '2027-08-15', 'Assumption of Mary', false);
+  for (let i = 0, n = at('2027-01-01'), seen = { sunni: 0, shia: 0 }; i <= 365; i++, n += 864e5) for (const k of ['sunni', 'shia']) { S.ps = { islam: k }; const l = cal.fests('islam', n).map(f => f.e); if (l.includes('Eid al-Ghadir')) { assert.equal(k, 'shia'); seen[k]++; } if (i === 365) assert.equal(seen[k], k === 'shia' ? 1 : 0, k); }
+  S.ps = {};
+});

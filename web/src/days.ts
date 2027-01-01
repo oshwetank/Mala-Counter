@@ -75,6 +75,9 @@ j|1|2|k||rishabhanatha|2|अक्षय तृतीया · वर्षी�
 j|3|13|r|||1|चातुर्मास आरंभ|Chaturmas begins|چاترماس
 j|5|3|r|2<7||3|पर्युषण|Paryushan|پریوشن
 j|5|3|r|2||3|संवत्सरी|Samvatsari|سموتسری
+j|5|4|r|2<7||3|पर्युषण · पंचमी परंपरा|Paryushan (Panchami custom)|پریوشن (پنچمی)
+j|5|4|r|2||3|संवत्सरी · पंचमी परंपरा|Samvatsari (Panchami custom)|سموتسری (پنچمی)
+j|5|15|r|2||3|क्षमावाणी|Kshamavani|کشماوانی
 j|5|4|r|2||3|दशलक्षण पर्व|Das Lakshan|دش لکشن
 j|5|13|r|||2|अनंत चतुर्दशी|Anant Chaturdashi|اننت چتردشی
 j|6|6|r|2|siddhachakra|2|नवपद ओली|Navpad Oli|نوپد اولی
@@ -88,6 +91,7 @@ b|*|7|r|x0||1|अष्टमी|Eighth day|اشٹمی
 b|*|22|r|x0||1|अष्टमी|Eighth day|اشٹمی
 b|1|14|r||shakyamuni|3|बुद्ध पूर्णिमा|Vesak · Buddha Purnima|بدھ پورنیما
 b|3|14|r||shakyamuni|2|आषाढ़ पूर्णिमा · धम्मचक्र|Asalha · Dhammachakka|آساڑھ پورنیما
+b|6|9|a|||3|धम्मचक्र प्रवर्तन दिन|Dhammachakra Pravartan Din|دھما چکر پرورتن دن
 b|6|14|r|||1|पवारणा|Pavarana|پوارنا
 b|10|14|r|||2|माघ पूर्णिमा|Magha Puja|ماگھ پورنیما
 s|6|29|p|||2|बंदी छोड़ दिवस|Bandi Chhor Divas|بندی چھوڑ دیوس
@@ -117,6 +121,9 @@ const D = (s: string): Dated[] => s.split('\n').map(l => { const p = l.split('|'
 /** Common calendar, month * 100 + day; a negative number -1-s = the day the Sun enters sign s. */
 export const GREG = D(`h|-1|surya|2|मेष संक्रांति · वैसाखी · विषु|Mesha Sankranti · Baisakhi · Vishu|میش سنکرانتی
 h|-10|surya|3|मकर संक्रांति · पोंगल|Makar Sankranti · Pongal|مکر سنکرانتی
+b|414||3|डॉ. बाबासाहेब आंबेडकर जयंती|Dr Babasaheb Ambedkar Jayanti|ڈاکٹر بابا صاحب امبیڈکر جینتی
+b|1014||2|धम्मदीक्षा स्मृति, 1956|Dhamma Diksha of 1956|دھما دیکشا، ۱۹۵۶ کی یاد
+b|1206||2|महापरिनिर्वाण दिन · डॉ. बाबासाहेब आंबेडकर|Mahaparinirvan Din · Dr Babasaheb Ambedkar|مہاپری نروان دن · ڈاکٹر بابا صاحب امبیڈکر
 h|-6|vishwakarma|1|विश्वकर्मा पूजा|Vishwakarma Puja|وشوکرما پوجا
 c|1225|jesus|3|क्रिसमस|Christmas|کرسمس
 c|1224||2|क्रिसमस की पूर्वसंध्या|Christmas Eve|کرسمس کی شام
@@ -152,14 +159,30 @@ c|68|sacred-heart|2|येसु का पवित्र हृदय|Sacred H
 /** Hijri month * 100 + day. The three nights stand on the day whose evening opens them. */
 export const HFEST = D(`i|101||2|इस्लामी नया साल|Islamic New Year|اسلامی نیا سال
 i|110||3|आशूरा|Ashura|عاشورہ
+i|220||2|अरबईन · चेहलुम|Arbaeen · Chehlum|اربعین · چہلم
 i|312||3|मीलादुन्नबी ﷺ|Milad un-Nabi ﷺ|میلاد النبی ﷺ
+i|317||3|मीलादुन्नबी ﷺ · 17 रबीउल अव्वल|Milad un-Nabi ﷺ · 17 Rabi al-Awwal|میلاد النبی ﷺ · ۱۷ ربیع الاول
 i|726||2|शबे मेराज|Shab-e-Meraj|شب معراج
 i|814||2|शबे बरात|Shab-e-Barat|شب برات
 i|901||3|रमज़ान आरंभ|Ramadan begins|آغاز رمضان
+i|918||2|शबे क़द्र · 19 रमज़ान|Laylat al-Qadr · 19 Ramadan|شب قدر · ۱۹ رمضان
+i|920||2|शबे क़द्र · 21 रमज़ान|Laylat al-Qadr · 21 Ramadan|شب قدر · ۲۱ رمضان
+i|922||2|शबे क़द्र · 23 रमज़ान|Laylat al-Qadr · 23 Ramadan|شب قدر · ۲۳ رمضان
 i|926||2|शबे क़द्र|Laylat al-Qadr|شب قدر
 i|1001||3|ईदुल फ़ित्र|Eid al-Fitr|عید الفطر
 i|1209||2|यौमे अरफ़ा|Day of Arafah|یوم عرفہ
-i|1210||3|ईदुल अज़हा|Eid al-Adha|عید الاضحیٰ`);
+i|1210||3|ईदुल अज़हा|Eid al-Adha|عید الاضحیٰ
+i|1218||3|ईदे ग़दीर|Eid al-Ghadir|عید غدیر`);
+/**
+ * Days that only some within a faith keep, by their English name: the traditions that do. Whoever chose others, or only others, does not see them; whoever chose "all" does.
+ * A leading ! = only for those who chose that tradition by name, because "all" already has the same day by the more common count. Sources: docs/research/sects.md, calendars.md
+ */
+export const ONLY: { [e: string]: string } = {
+  'Milad un-Nabi ﷺ': 'sunni,sufi', 'Laylat al-Qadr': 'sunni,sufi', 'Milad un-Nabi ﷺ · 17 Rabi al-Awwal': 'shia', 'Arbaeen · Chehlum': 'shia', 'Eid al-Ghadir': 'shia', 'Laylat al-Qadr · 19 Ramadan': '!shia', 'Laylat al-Qadr · 21 Ramadan': '!shia', 'Laylat al-Qadr · 23 Ramadan': '!shia',
+  Paryushan: 'murtipujak', Samvatsari: 'murtipujak', 'Paryushan (Panchami custom)': '!sthanakvasi,terapanth', 'Samvatsari (Panchami custom)': '!sthanakvasi,terapanth', 'Das Lakshan': 'digambar', 'Anant Chaturdashi': 'digambar', Kshamavani: 'digambar', 'Navpad Oli': 'murtipujak,sthanakvasi,terapanth',
+  'Dr Babasaheb Ambedkar Jayanti': 'ambedkarite', 'Dhamma Diksha of 1956': 'ambedkarite', 'Dhammachakra Pravartan Din': 'ambedkarite', 'Mahaparinirvan Din · Dr Babasaheb Ambedkar': 'ambedkarite',
+  'Mary, Mother of God': 'catholic,orthodox', Annunciation: 'catholic,orthodox', 'Assumption of Mary': 'catholic,orthodox', 'Birth of Mary · Velankanni': 'catholic,orthodox', 'Our Lady of the Rosary': 'catholic', 'Immaculate Conception': 'catholic', 'Divine Mercy Sunday': 'catholic', 'Corpus Christi': 'catholic', 'Sacred Heart of Jesus': 'catholic', 'Saint Anthony': 'catholic', 'Saint Francis Xavier': 'catholic', 'Saint Joseph': 'catholic'
+};
 /** Nanakshahi month * 100 + day; 0 = the first of every month. */
 export const NFEST = D(`s|0||1|संगरांद|Sangrand|سنگراند
 s|201||3|वैसाखी · ख़ालसा साजना|Vaisakhi · Khalsa Sajna|ویساکھی`);

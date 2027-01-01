@@ -2,6 +2,34 @@
 
 Newest first. Dates are of the merge into the main branch.
 
+## 1.2.0 (not merged yet)
+
+A new design, and the two lists of wishes of 1 January 2027.
+
+**Who you are**
+- One faith, several or all. Inside each faith one tradition, several or all: six Hindu sampradayas; Sunni, Shia and Sufi; Theravada, Mahayana, Vajrayana and Dr Ambedkar's path; Digambar, Murtipujak, Sthanakvasi and Terapanth; Catholic, Orthodox and Protestant. Sikhs are not asked ([why](docs/research/sects.md)).
+- The days follow the tradition: Ghadir and Arbaeen, both dates of Milad and of Samvatsari, Kshamavani, Dr Ambedkar's days.
+- Several people on one phone, each with their own malas.
+- Every sentence reviewed in 15 languages, so that none offends ([wording](docs/research/wording.md)). Names of deities and days written properly in each script.
+
+**Counting**
+- A bead button, a clear "one back", a black screen, and the finished malas always in sight.
+- Choose the picture (deity, yantra, your own, or a photo of Makkah, Madinah or Sri Harmandir Sahib) and the colour behind the mala. The beads have a rim of light, so they stand out on any colour.
+- Yantras, drawn after the texts.
+
+**Direction**
+- A compass from the phone's own sensors, corrected to the true north, on the first page and while counting. The qibla, the direction of custom, or the main temples of your deity. Your location only if you tap the button ([how exact](docs/research/compass.md)).
+
+**Look**
+- New design with one font family, one set of sizes and new icons. The date card is small; your mala comes first.
+- Built for each screen: small and large phones, sideways, tablets, desktop.
+- 10 MB instead of 14.
+
+**Help**
+- A first-time guide that can speak, voice search and a search for mantras that forgives spelling.
+
+Not tested: real phones (compass, location, voice, counting while locked), and no native reader has checked the new words.
+
 ## 1.1.0 (1 January 2027)
 
 The product is now called **Mala Counter**. Prepared for the App Store as well.

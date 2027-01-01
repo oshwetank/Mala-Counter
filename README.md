@@ -4,7 +4,7 @@
 
 A japa, simran, zikr and rosary counter for phones. You see your deity, you hold a real-looking mala, and each touch moves one bead.
 
-Android 5 to 16 · iPhone with iOS 14 or later · web. Version 1.1.0. No account, no ads, no internet permission.
+Android 5 to 16 · iPhone with iOS 14 or later · web. Version 1.2.0. No account, no ads, no internet permission.
 
 | | | | |
 |---|---|---|---|
@@ -14,10 +14,15 @@ Android 5 to 16 · iPhone with iOS 14 or later · web. Version 1.1.0. No account
 
 ## What it does
 
-- **One faith at a time.** Four short steps at the first start: language, path, deity, how it works. After that only your own tradition is shown: its names, malas, colours and calendar.
+- **Your faith, several, or all.** Short steps at the first start: language, faith, tradition within it, deity. "All" always comes first. Then you see your own names, malas, colours and calendar.
 - **Count** by tapping, by pulling one bead (one pull is always one bead), with the volume keys (up = forward, down = back), or with earphone buttons. On Android the volume keys also count while the phone is locked. A long buzz tells you that a mala is complete.
 - **Any goal.** So many malas a day, or a sankalp such as 1,50,000, cut into days and steps. A missed day is spread over the rest.
 - **The day.** Tithi, nakshatra, festivals and fasts, sunrise, the direction to face, and the customs of the day; Hijri, Nanakshahi, Jain, Buddhist and Christian calendars for the others. All worked out on the phone, without internet.
+- **Which way.** A compass on the first page and while counting: the qibla, the direction of custom, or the main temple of your deity. Your location is asked for only when you tap the button, and stays on the phone.
+- **Your picture, your colour.** The deity, the yantra, a photo of the holy place or your own picture, each with the colour you choose behind the mala.
+- **Several people, one phone.** Each with their own malas and counts.
+- **Help that speaks**, and a search by voice where the phone offers one.
+- **Made for each screen:** small phones, phones held sideways, tablets and the desktop.
 - Follows real practice: the mala turns at the meru (guru) bead instead of crossing it; tasbih runs 33 · 33 · 34; the rosary follows its own prayers.
 - **411** deities, names and prayers in 7 traditions, **25** bead materials, **15** languages. The name under the icon follows the language of the phone.
 - Every bead is saved twice at once, so a crash or a closed app does not lose it (on iPhone: once).

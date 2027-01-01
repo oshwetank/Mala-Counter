@@ -4,7 +4,7 @@
 
 | You are | Start with |
 |---|---|
-| Continuing the work | [handoff](handoff/README.md): what the owner asked for on 1 Jan 2027, research and plan. Not built yet |
+| Continuing the work | [handoff](handoff/README.md): what the owner asked for on 1 Jan 2027, research and plan. Built in 1.2.0, except the videos |
 | New here | [README](../README.md) |
 | Reviewing the app for a store | [For reviewers](#for-reviewers) below, then [PRIVACY](../PRIVACY.md) and [store/README](../store/README.md) |
 | Reviewing the code | [architecture](architecture.md), [testing](testing.md), then [CLAUDE.md](../CLAUDE.md) for the rules and known traps |
@@ -18,7 +18,7 @@
 | Question | Answer | Where to see it |
 |---|---|---|
 | Does it send data? | No. The Android app has no internet permission | [AndroidManifest.xml](../android/app/src/main/AndroidManifest.xml) |
-| Which permissions? | Vibration, wake lock, foreground service, foreground service for media playback | the same file |
+| Which permissions? | Vibration, wake lock, foreground service, foreground service for media playback; rough location, asked only after a tap on "Use my location" and never sent | the same file |
 | Why a media service? | It plays the sound chosen for prayer while the phone is locked, and the volume keys then move the beads. Without a chosen sound it plays a silent track, so that Android goes on handing over the keys | [architecture](architecture.md#counting-while-the-phone-is-locked) |
 | Can the user stop it? | Yes: with the × in the notification, or the switches in the settings. Without a chosen sound it also ends by itself when the user goes to another app | [CountService.java](../android/app/src/main/java/app/mala/CountService.java) |
 | Third-party code? | None in the app. Only build and test tools | [package.json](../package.json), [build.gradle](../android/app/build.gradle) |
@@ -33,6 +33,9 @@ Each file gives its sources and its doubts.
 |---|---|
 | [hindu.md](research/hindu.md) | Hindu deities and mantras; which ones have no source |
 | [traditions.md](research/traditions.md) | The paths within Hinduism: whom they worship, on which days, their signs |
+| [sects.md](research/sects.md) | Traditions within the other faiths; pictures of holy places; why Sikhs are not asked |
+| [wording.md](research/wording.md) | Words that respect everyone, and what was changed for that |
+| [compass.md](research/compass.md) | The compass: how it works, how exact it is, location, temples |
 | [yantra.md](research/yantra.md) | The yantras: which are drawn, from which sources, what was turned down |
 | [faiths.md](research/faiths.md) | Sikh, Islamic, Jain, Buddhist, Christian and neutral entries |
 | [malas.md](research/malas.md) | Beads, counts and handling customs |

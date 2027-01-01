@@ -3,7 +3,7 @@ import * as sky from './sky';
 import { Named, lang, t } from './i18n';
 import { dayKey } from './engine';
 import { TITHI, MASA, HIJRI, NANAK, CITY, City, SOLAR } from './names';
-import { FEST, Lunar, STAR, GREG, HFEST, NFEST, WEEK, EASTER } from './days';
+import { FEST, Lunar, STAR, GREG, HFEST, NFEST, WEEK, EASTER, ONLY } from './days';
 import { S } from './store';
 
 const hit: { [k: string]: any } = {}; let hits = 0;
@@ -136,7 +136,7 @@ export function season(noon: number): number {
 /** What is kept on this day, the greatest first. */
 export function fests(T: string, noon: number): Fest[] {
   const ta = T === 'hindu' && (((S.ps && S.ps.hindu) || '').indexOf('kaumara') >= 0 || lang() === 'ta');
-  return memo('f' + T + S.hij + (ta ? 'k' : '') + 'ml bn'.indexOf(lang()) + tag(noon), () => {
+  const mine = (S.ps && S.ps[T]) || 'all'; return memo('f' + T + mine + S.hij + (ta ? 'k' : '') + 'ml bn'.indexOf(lang()) + tag(noon), () => {
     let o: Fest[] = T === 'hindu' || T === 'jain' || T === 'buddhist' || T === 'sikh' ? lunar(noon, T.charAt(0)).slice() : []; const x = new Date(noon), md = (x.getMonth() + 1) * 100 + x.getDate();
     if (T === 'islam') { const h = hijri(noon); o = HFEST.filter(f => f.t === (h.m + 1) * 100 + h.d); }
     if (T === 'christian') { const g = gap(noon, easter(x.getFullYear())); o = EASTER.filter(f => f.t === g); }
@@ -146,7 +146,7 @@ export function fests(T: string, noon: number): Fest[] {
     if (T === 'hindu') { // The day of a sankranti: after sunset it is the next one (Makar Sankranti and Pongal 2027: 15 January); Kerala has its own hour; Bengal keeps the last day of the old month, and Vishwakarma's day stays with the date
       const e = sky.solar(noon + DAY / 2), x1 = new Date(e[1]), civil = sky.noonOf(x1.getFullYear(), x1.getMonth(), x1.getDate()), l = lang(); GREG.forEach(f => { if (f.t === -1 - e[0] && (f.t === -6 || l === 'bn' ? civil : opens(l === 'ml' ? 'ml' : 'ta', e[1])) === noon) o.push(f); });
     }
-    return o.sort((a, b) => b.big - a.big);
+    return o.filter(f => { const k = ONLY[f.e]; if (!k) return true; if (mine === 'all') return k.charAt(0) !== '!'; return k.replace('!', '').split(',').some(i => mine.split(',').indexOf(i) >= 0); }).sort((a, b) => b.big - a.big);
   });
 }
 /** The next few observances after this day; one that returns every fortnight is named once. */

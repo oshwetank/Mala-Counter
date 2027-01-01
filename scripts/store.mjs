@@ -15,7 +15,7 @@ async function shot(name, lang, trad, p, view, [width, height, deviceScaleFactor
   if (!name.includes(only)) return;
   const x = await b.newContext({ viewport: { width, height }, deviceScaleFactor, hasTouch: true, timezoneId: 'Asia/Kolkata', serviceWorkers: 'block' }), g = await x.newPage();
   g.on('pageerror', e => { console.log('ERROR', name, e.message); process.exitCode = 1; }); await g.clock.setFixedTime(now); await g.goto(U);
-  await g.evaluate(s => { for (const k in s) localStorage.setItem(k, JSON.stringify(s[k])); }, { 'm.s': { lang, trad, cur: p.id, seen: 1, dig: -1, vib: 1, vol: 1, lock: 1, fs: [] }, ['m.p.' + p.id]: p, ...days(p.id) });
+  await g.evaluate(s => { for (const k in s) localStorage.setItem(k, JSON.stringify(s[k])); }, { 'm.s': { lang, trad, cur: p.id, seen: 1, dig: -1, vib: 1, vol: 1, lock: 1, tour: 9, fs: [] }, ['m.p.' + p.id]: p, ...days(p.id) });
   await g.reload(); await g.waitForTimeout(500); if (view) { await g.evaluate(v => { location.hash = v; }, view); await g.waitForTimeout(900); }
   await g.screenshot({ path: out + name + '.jpg', type: 'jpeg', quality: 86 }); await x.close();
 }

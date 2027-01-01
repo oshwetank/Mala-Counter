@@ -1,6 +1,6 @@
 # Mala Counter
 
-> A japa, tasbih, simran and rosary counter for Android, iPhone and web, in 15 languages. Version 1.1.0. Offline: no account, no ads, no internet permission. 411 entries: six faiths and a neutral set, with sources for most mantras and prayers and a licence record for each picture.
+> A japa, tasbih, simran and rosary counter for Android, iPhone and web, in 15 languages. Version 1.2.0. Offline: no account, no ads, no internet permission. 411 entries: six faiths and a neutral set, with sources for most mantras and prayers and a licence record for each picture.
 
 Not yet on Google Play or the App Store. Counting while the phone is locked is tested on Android emulators only. Texts are researched, not certified by scholars. The code has no licence yet: all rights reserved.
 
@@ -32,6 +32,9 @@ Not yet on Google Play or the App Store. Counting while the phone is locked is t
 - [Google Play texts and answers](store/README.md)
 - [App Store texts and answers](store/appstore/README.md)
 - [Signing](docs/signing.md)
+- [Traditions within each faith](docs/research/sects.md)
+- [Compass, location and temples](docs/research/compass.md)
+- [Words that respect everyone](docs/research/wording.md)
 - [Practice: direction, days, customs](docs/research/practice.md)
 - [Calendars](docs/research/calendars.md)
 - [Pictures: method and doubts](docs/research/art.md)

@@ -264,6 +264,8 @@ html,body{font-size:18px}.today1{max-width:480px;height:160px}.in{padding:0 28px
 #bar{height:120px;max-width:760px;width:100%;margin:0 auto}#bead{height:88px;border-radius:44px}#bead .bead{width:72px;height:72px}#bead b{font-size:30px}.cb{height:96px}.cb .ic{width:34px;height:34px}.cb span{font-size:15px}.p1{max-width:540px;padding:28px}}
 
 /* ==== wide screens: the tabs stand at the side, the page has two columns ==== */
+/* an unfolded phone: nearly square, so the buttons share the right half with the mala */
+@media (min-aspect-ratio:1/1) and (min-width:600px) and (min-height:520px){#bar{width:auto;max-width:none;margin:0;height:100px}#bead{height:76px;border-radius:38px}#bead .bead{width:60px;height:60px}#beads{height:calc(100% - 100px)}#txt{bottom:calc(100px + 22%)}}
 @media (min-width:900px) and (min-height:520px){
 #nav{top:0;bottom:0;right:auto;width:104px;height:auto;display:block;padding:20px 0;border-top:0;border-right:1px solid var(--line)}[dir=rtl] #nav{left:auto;right:0;border-right:0;border-left:1px solid var(--line)}#nav button{display:block;width:100%;height:84px;font-size:15px}#nav .lgo{display:block;width:52px;height:52px;margin:4px auto 20px}
 #view{left:104px;bottom:0}[dir=rtl] #view{left:0;right:104px}.nonav #view{left:0!important;right:0!important}.v-today .bar0>.lg{position:absolute;left:-9999px}

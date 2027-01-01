@@ -23,8 +23,17 @@ The app shows little text and ships offline, so data is compact. All JSON is UTF
     // n = customary count per round
   ]
 }
-## data/paths.json : the traditions within Hinduism, array of
-`id`, `sa`, `en`, `ur`, `tile` (whose picture stands for it), `main` (shown first, best known first), `ids` (also belong to it), `days`. A day has `sa`, `en`, optional `ur`, `ids` (whose day), `src` (required) and exactly one of: `wd` weekday 0 = Sunday · `ti` lunar days 1..30 that rule at sunrise · `fest` the English name of a festival in `web/src/days.ts`. Why and from where: `docs/research/traditions.md`.
+## data/paths.json : the traditions within each faith, array of
+`id`, `T` (the faith; missing = hindu), `names` (the 15 languages), `sa`, `en`, `ur`, `tile` (whose picture stands for it), `main` (shown first, best known first), `ids` (also belong to it), `days`. A day has `sa`, `en`, optional `ur`, `ids` (whose day), `src` (required) and exactly one of: `wd` weekday 0 = Sunday · `ti` lunar days 1..30 that rule at sunrise · `fest` the English name of a festival in `web/src/days.ts`. Why and from where: `docs/research/traditions.md`, `docs/research/sects.md`. Days of other faiths that only some keep: `ONLY` in `web/src/days.ts`.
+
+## data/names.json : names in the languages where spelling by rule is not good enough
+`{ "<Devanagari name>": { "ta": "...", ... } }`. Read before the letter-by-letter conversion in `i18n.ts`. Doubtful ones: `docs/research/wording.md`.
+
+## data/temples.json : the main temples of a deity
+`{ "<entity id>": [{ "s": Devanagari, "e": English, "p": place, "ps": place in Devanagari, "la", "lo", "src": [pages] }] }`. Leave out what two sources do not agree on. `docs/research/compass.md`.
+
+## data/places.json : photos of holy places behind the words of a faith
+`id` (= `assets/places/<id>.webp`), `T`, `sa`, `en`, `ur`, `names`, `y` (how far down the building stands, 0 to 1), and the licence record `title artist license source_url`. The build stops without it.
 
 ## Mala material ids (data/malas.json)
 rudraksha tulsi chandan rakta-chandan sphatik kamalgatta haldi moti moonga vaijayanti
