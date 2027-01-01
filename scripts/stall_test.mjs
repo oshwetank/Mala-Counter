@@ -1,7 +1,7 @@
 // Five real taps while the phone is stuck must be five beads; a bouncing contact must be one; one pull, long or quick, is one bead. Needs Playwright and "npm run serve -- 8099" running.
 import { createRequire } from 'module'; import { execSync } from 'child_process';
 const { chromium } = createRequire(execSync('npm root -g').toString().trim() + '/')('playwright'); const b = await chromium.launch(), x = await b.newContext({ hasTouch: true, viewport: { width: 360, height: 720 }, serviceWorkers: 'block' }), p = await x.newPage();
-await p.goto('http://localhost:8099/'); for (const a of ['lang:hi', 'trad:hindu', 'deity:shiva', 'start']) await p.click(`[data-a="${a}"]`); await p.waitForTimeout(500);
+await p.goto('http://localhost:8099/'); for (const a of ['lang:hi', 'trad:hindu', 'sect:all', 'deity:shiva', 'start']) await p.click(`[data-a="${a}"]`); await p.waitForTimeout(500);
 const c = await x.newCDPSession(p), n = () => p.evaluate(() => { for (const k in localStorage) if (k.startsWith('m.p.')) return JSON.parse(localStorage[k]).c; return 0; });
 const tap = () => { const a = c.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 180, y: 250 }] }), z = c.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); return Promise.all([a, z]); };
 p.evaluate(() => { setTimeout(() => { const t = Date.now(); while (Date.now() - t < 1500); }, 50); }); await new Promise(r => setTimeout(r, 200));

@@ -3,7 +3,7 @@ import { createRequire } from 'module'; import { execSync, spawnSync } from 'chi
 const { chromium } = createRequire(execSync('npm root -g').toString().trim() + '/')('playwright'), D = fs.mkdtempSync(path.join(os.tmpdir(), 'mala-crash-')); let bad = 0;
 const is = (name, got, want) => { const ok = JSON.stringify(got) === JSON.stringify(want); if (!ok) bad++; console.log(ok ? 'ok  ' : 'BAD ', name, '->', got, ok ? '' : 'wanted ' + want); };
 const total = p => p.evaluate(() => { for (const k in localStorage) if (k.startsWith('m.p.')) return JSON.parse(localStorage[k]).c; return 'none'; }), wait = ms => new Promise(r => setTimeout(r, ms));
-const first = async p => { await p.goto('http://localhost:8099/'); for (const a of ['lang:hi', 'trad:hindu', 'deity:shiva', 'start']) await p.click(`[data-a="${a}"]`); await wait(400); }, id = p => p.evaluate(() => JSON.parse(localStorage['m.s']).cur);
+const first = async p => { await p.goto('http://localhost:8099/'); for (const a of ['lang:hi', 'trad:hindu', 'sect:all', 'deity:shiva', 'start']) await p.click(`[data-a="${a}"]`); await wait(400); }, id = p => p.evaluate(() => JSON.parse(localStorage['m.s']).cur);
 const O = { hasTouch: true, viewport: { width: 360, height: 720 }, serviceWorkers: 'block' };
 async function killed() {
   const open = () => chromium.launchPersistentContext(D, O); let x = await open(), p = x.pages()[0]; await first(p); await wait(6000);
@@ -31,6 +31,11 @@ async function rest() {
     for (const a of ['go:people', 'pnew', 'psave', 'trad:sikh', 'deity:waheguru', 'start']) await p.click(`[data-a="${a}"]`); await wait(300); const two = await p.evaluate(() => { const u = JSON.parse(localStorage['m.u']); return JSON.parse(localStorage['m.u' + u.cur + '.s']).cur; });
     await p.evaluate(me => { MalaKey(1); const t = Date.now(); MalaJournal(me, [t + 1, t + 2, t + 3].map(x => x + ':+').join()); MalaKey(1); }, me); is('locked beads of the other person', [await c(me), await c(two)], [4, 2]);
     await p.reload(); await wait(500); is('after a restart nothing has moved', [await c(me), await c(two)], [4, 2]);
+  }, async () => {                                                   // several gods: the first page offers the next one, but never while the phone is locked
+    const p = await page(), me = await id(p), cur = () => p.evaluate(() => JSON.parse(localStorage['m.s']).cur), T = new Date().getDay();
+    await p.evaluate(([me, T]) => { const q = JSON.parse(localStorage['m.p.' + me]); [['zz1', 1 << (T + 1) % 7], ['zz2', 1 << T]].forEach(([i, wd]) => { localStorage['m.p.' + i] = JSON.stringify({ ...q, id: i, d: ['rama'], wd, n: 27 }); }); localStorage.mseq = +localStorage.mseq + 9e6; }, [me, T]);
+    await p.reload(); await wait(500); await p.click('#close'); await wait(300); is('the mala in hand stays', await cur(), me); await p.evaluate(me => { const t = Date.now(); MalaJournal(me, Array.from({ length: 108 }, (_, i) => t + i + ':+').join()); }, me); is('locked beads finish it and nothing is switched', await cur(), me);
+    await p.click('.altar .go'); await wait(200); await p.click('#close'); await wait(300); is('home then offers the one that is due today', await cur(), 'zz2'); is('and the day off is not offered', await p.locator('.li.off').count(), 1);
   }].map(f => f())); await b.close();
 }
 await Promise.all([killed(), rest()]); fs.rmSync(D, { recursive: true, force: true }); process.exit(bad ? 1 : 0);

@@ -14,6 +14,7 @@ export interface Practice {
   c: number;                        // counts, lifetime
   nm?: string; im?: string;         // own name, own picture key (the one that stands for this mala in lists)
   ims?: string[]; sl?: string;      // all own pictures; what the counting screen shows when it is neither `im` nor the deity: 'y0' = yantra of the first deity, 'd1' = second deity
+  wd?: number;                      // weekdays it is offered on, bit 0 = Sunday; 0 or none = every day
   x?: number;                       // 1 = removed from the shelf; history is kept
   u: number;                        // last used, ms
 }

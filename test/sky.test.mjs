@@ -3,7 +3,7 @@ process.env.TZ = 'Asia/Kolkata';
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'fs'; import os from 'os'; import path from 'path'; import { build } from 'esbuild';
 globalThis.window = {}; globalThis.__DATA__ = { E: [{ i: 'durga' }], T: [], B: [] }; globalThis.localStorage = { getItem: () => null, setItem() { }, removeItem() { }, length: 0, key: () => null };
 const load = async f => { const r = await build({ stdin: { contents: f, resolveDir: 'web/src', loader: 'ts' }, bundle: true, write: false, format: 'esm', target: 'es2020' }); const t = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'mala-')), 'x.mjs'); fs.writeFileSync(t, r.outputFiles[0].text); return import(t); };
-const { cal, sky, S, CITY, FEST, guide } = await load("export * as cal from './cal'; export * as sky from './sky'; export { S } from './store'; export { CITY } from './names'; export { FEST } from './days'; export * as guide from './guide';");
+const { cal, sky, S, CITY, FEST, STAR, guide } = await load("export * as cal from './cal'; export * as sky from './sky'; export { S } from './store'; export { CITY } from './names'; export { FEST, STAR } from './days'; export * as guide from './guide';");
 const F = JSON.parse(fs.readFileSync('test/panchang-fixtures.json', 'utf8')); S.city = 'delhi';
 const at = d => sky.noonOf(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8)), iso = n => { const x = new Date(n); return x.getFullYear() + '-' + ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2); };
 const mins = (d, hm) => { const [h, m] = hm.split(':').map(Number); return at(d) + ((h - 12) * 60 + m) * 6e4; };
@@ -31,6 +31,20 @@ test('Ekadashi and the monthly vows', () => {
   assert.deepEqual(bad, []);
   const a = all('hindu', '2026'), has = (k, ds, also = []) => ds.filter(d => (a[k] || []).concat(...also.map(x => a[x] || [])).indexOf(d) < 0);
   assert.deepEqual(has('Sankashti Chaturthi', F.vrat2026.sankashti.dates, ['Karwa Chauth', 'Sakat Chauth']), []); assert.deepEqual(has('Pradosh', F.vrat2026.pradoshJanJun.dates), []); assert.deepEqual(has('Masik Shivaratri', F.vrat2026.masikShivaratri.dates, ['Maha Shivaratri', 'Naraka Chaturdashi']), []);
+});
+test('monthly vows of Ganesha, Bhairava and Skanda; Murugan\'s days by the star', () => {
+  const a = all('hindu', '2026'), lack = (o, k, ds) => ds.split(' ').map(x => '2026-' + x).filter(x => (o[k] || []).indexOf(x) < 0).map(x => k + ' ' + x + ' got ' + o[k]);
+  assert.deepEqual(lack(a, 'Vinayaka Chaturthi', '02-21 03-22 04-20 05-20 06-18 07-17 10-14 12-13').concat(lack(a, 'Ganesh Chaturthi', '09-14'), lack(a, 'Kalashtami', '04-10 05-09 06-08 09-04 10-03 11-01'), lack(a, 'Kala Bhairava Jayanti', '12-01')), []);
+  assert.ok(!a.Thaipusam && !a.Soorasamharam);                       // not in the almanacs of the north
+  S.city = 'chennai'; S.path = 'kaumara'; const Z = {}; for (const y of ['2025', '2026', '2027', '2028']) Z[y] = year('hindu', y);
+  const sk = lack(Z['2026'], 'Skanda Shashthi', '02-22 03-24 04-22 05-21 06-19 07-19 08-17 09-16 10-16 12-15').concat(lack(Z['2026'], 'Krittika', '01-27 02-23 03-23 04-19 05-16 06-13 07-10 08-07 09-03 09-30 10-27 12-21')); assert.deepEqual(sk, []);
+  const one = { Thaipusam: '2025-02-11 2026-02-01 2027-01-22 2028-02-09', 'Panguni Uthiram': '2025-04-11 2026-04-01 2027-03-22 2028-04-08', 'Vaikasi Visakam': '2025-06-09 2026-05-30 2027-05-20 2028-06-05', 'Karthigai Deepam': '2025-12-03 2026-11-24 2027-12-11 2028-12-01', Soorasamharam: '2025-10-27 2026-11-15 2027-11-04' };
+  for (const k in one) assert.deepEqual([].concat(...Object.keys(Z).map(y => Z[y][k] || [])).filter(d => k !== 'Soorasamharam' || d < '2028'), one[k].split(' '), k);
+  S.city = 'delhi'; S.path = '';
+});
+test('every day named in the traditions exists in the calendar, and every deity in the data', () => {
+  const E = new Set(); for (const f of fs.readdirSync('data/deities')) JSON.parse(fs.readFileSync('data/deities/' + f)).forEach(e => E.add(e.id)); const names = new Set(FEST.map(f => f.e).concat(STAR.map(f => f.e)));
+  for (const p of JSON.parse(fs.readFileSync('data/paths.json'))) { p.main.concat(p.ids, p.tile, ...p.days.map(d => d.ids)).forEach(i => assert.ok(E.has(i), p.id + ' ' + i)); p.days.forEach(d => { assert.ok(d.wd !== undefined || d.ti || names.has(d.fest), p.id + ' ' + d.fest); assert.ok(d.src, p.id + ' ' + d.en + ' has no source'); }); }
 });
 test('Islamic months: what India announced, and the almanac', () => {
   const bad = F.islamic.announced.filter(a => { const h = cal.hijri(at(a.date)); return h.y !== a.h[0] || h.m !== a.h[1] || h.d !== a.h[2]; }).map(a => a.day + ' ' + a.date + ' ' + JSON.stringify(cal.hijri(at(a.date)))); assert.deepEqual(bad, []);

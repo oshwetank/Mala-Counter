@@ -11,6 +11,7 @@ export const IC: { [k: string]: string } = {
   edit: s('<path d="M5 7h9M18 7h1M5 12h2M11 12h8M5 17h7M16 17h3"/><circle cx="16" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="14" cy="17" r="2"/>'),
   sound: s('<path d="M4 10v4h4l5 4V6L8 10zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/>'),
   mute: s('<path d="M4 10v4h4l5 4V6L8 10zM17 10l4 4M21 10l-4 4"/>'),
+  cross: s('<path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/>'),
   plus: s('<path d="M12 5v14M5 12h14"/>'), minus: s('<path d="M5 12h14"/>'),
   back: s('<path d="M20 12H5M11.500 5.500 5 12l6.500 6.500"/>'), prev: s('<path d="M15 5l-7 7 7 7"/>'), next: s('<path d="M9 5l7 7-7 7"/>'),
   gear: s(cog + '<circle cx="12" cy="12" r="3"/>'),
@@ -37,6 +38,16 @@ export const IC: { [k: string]: string } = {
   f6: s('<path d="M3 19c4 0 4-5 8-5s4-6 10-6M17 4l4 4-4 4"/>'), f7: s('<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 1-3-1-5 1-9zM6 21h12"/>')
 };
 /** Marks of the traditions, drawn rather than typed so every old phone shows the same shape. */
+/** Signs of the traditions within Hinduism: docs/research/traditions.md, section 5. The five dots and the elephant face are ours, not marks that people wear. */
+export const SIGN: { [k: string]: string } = {
+  shaiva: s('<path d="M4 8.500q8-2.600 16 0M4 13q8-2.600 16 0M4 17.500q8-2.600 16 0" stroke-width="2"/><circle cx="12" cy="11.700" r="2.300" fill="currentColor" stroke="none"/>'),
+  shakta: s('<circle cx="12" cy="12" r="10"/><path d="M12 4.500l6.300 11H5.700zM12 19.500l-6.300-11h12.600z" stroke-width="1.500"/><circle cx="12" cy="12" r="1.200" fill="currentColor" stroke="none"/>'),
+  vaishnava: s('<path d="M6.500 3v11.500c0 3 2 5 5.500 7 3.500-2 5.500-4 5.500-7V3" stroke-width="2.200"/><path d="M12 5v11.500" stroke-width="2"/>'),
+  smarta: s('<circle cx="12" cy="12" r="3.600"/><circle cx="5" cy="5" r="2.100"/><circle cx="19" cy="5" r="2.100"/><circle cx="5" cy="19" r="2.100"/><circle cx="19" cy="19" r="2.100"/>', 'fill="currentColor"'),
+  ganapatya: s('<path d="M7.500 7C4.500 4.500 2 6.500 2.300 10c.3 3.400 2.700 5.300 5.500 4.300M16.500 7c3-2.500 5.500-.5 5.200 3-.3 3.400-2.700 5.300-5.500 4.300M7.800 14.300C7 11 7 9 7.500 7c.8-2.300 2.500-3.500 4.500-3.500S15.700 4.700 16.500 7c.5 2 .5 4-.3 7.300-.7 2-1.400 2.500-1.400 4.200 0 1.300 1.700 1.500 2 .2M7.800 14.300c.9 1.700 2.200 2.300 2.500 4.400.3 2 1.700 2.800 3.200 2.800"/><path d="M9.700 9.800h.1M14.200 9.800h.1" stroke-width="2.200"/>'),
+  kaumara: s('<path d="M12 1.500c3 3.500 4.800 6 4.800 8.700 0 2.500-2 3.800-4.800 4.300-2.800-.5-4.800-1.800-4.800-4.300C7.200 7.500 9 5 12 1.500zM12 14.500v8M9.500 17h5"/><path d="M12 5v6.500" stroke-width="1.300"/>'),
+  all: '<span class="ic tx mk">ॐ</span>'
+};
 export const MARK: { [k: string]: string } = {
   hindu: '<span class="ic tx mk">ॐ</span>', sikh: '<span class="ic tx mk">ੴ</span>',
   islam: s('<path d="M15.500 4.500a8 8 0 1 0 0 15 6.500 6.500 0 1 1 0-15z"/><path d="M18 8.200l1 2.300 2.500.2-1.900 1.600.6 2.500-2.200-1.300-2.200 1.300.6-2.500-1.900-1.600 2.500-.2z"/>', 'fill="currentColor"'),

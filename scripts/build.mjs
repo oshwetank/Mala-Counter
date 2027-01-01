@@ -20,7 +20,9 @@ for (const tr of T) for (const e of read(`data/deities/${tr.id}.json`)) {
 }
 const trads = T.map(t => ({ i: t.id, s: t.sa, e: t.en, u: t.ur, N: t.names, y: t.symbol, c: t.color, w: t.terms.count, b: t.defaultMala, n: t.defaultBeads, ns: t.counts, rev: t.rounds === 'reverse' ? 1 : 0, ...(t.aniconic ? { A: 1 } : {}) }));
 const beads = read('data/malas.json').filter(b => MAT[b.id]).map(b => ({ i: b.id, s: b.sa, e: b.en, u: b.ur, N: b.names || {}, th: MAT[b.id].thread }));
-fs.writeFileSync(at('dist/data.js'), 'var __DATA__=' + JSON.stringify({ E, T: trads, B: beads }) + ';');
+const paths = read('data/paths.json').map(p => ({ i: p.id, s: p.sa, e: p.en, u: p.ur, p: p.tile, m: p.main, o: p.ids, d: p.days.map(d => ({ s: d.sa, e: d.en, ...(d.ur ? { u: d.ur } : {}), d: d.ids, ...(d.wd !== undefined ? { w: d.wd } : d.ti ? { t: d.ti.map(x => x - 1) } : { f: d.fest }) })) }));
+for (const p of paths) for (const i of p.m.concat(p.o, p.p, ...p.d.map(d => d.d))) if (!ids.has(i)) throw Error('paths.json: no such deity ' + i);
+fs.writeFileSync(at('dist/data.js'), 'var __DATA__=' + JSON.stringify({ E, T: trads, B: beads, H: paths }) + ';');
 // ---- who made each picture: [title, maker, licence, page, licence text, place]
 const cc = l => { const m = /^CC (BY(?:-SA)?) (\d\.\d)( \w\w)?$/.exec(l); return m ? `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/${m[3] ? m[3].trim().toLowerCase() + '/' : ''}` : /^CC0/.test(l) ? 'https://creativecommons.org/publicdomain/zero/1.0/' : ''; };
 fs.writeFileSync(at('dist/credits.js'), 'window.__CREDITS__=' + JSON.stringify(Object.fromEntries(E.filter(e => e.art).map(e => { const c = credits[e.p || e.i]; if (/^CC BY/.test(c.license) && !(c.artist && !/unknown/i.test(c.artist) && cc(c.license))) throw Error(e.i + ': this licence needs a name and a known licence text'); return [e.i, [c.title, c.artist || '', c.license, c.source_url, cc(c.license), ...(c.place ? [c.place] : [])]]; }))) + ';');

@@ -23,6 +23,9 @@ The app shows little text and ships offline, so data is compact. All JSON is UTF
     // n = customary count per round
   ]
 }
+## data/paths.json : the traditions within Hinduism, array of
+`id`, `sa`, `en`, `ur`, `tile` (whose picture stands for it), `main` (shown first, best known first), `ids` (also belong to it), `days`. A day has `sa`, `en`, optional `ur`, `ids` (whose day), `src` (required) and exactly one of: `wd` weekday 0 = Sunday · `ti` lunar days 1..30 that rule at sunrise · `fest` the English name of a festival in `web/src/days.ts`. Why and from where: `docs/research/traditions.md`.
+
 ## Mala material ids (data/malas.json)
 rudraksha tulsi chandan rakta-chandan sphatik kamalgatta haldi moti moonga vaijayanti
 lava rose-quartz tiger-eye amethyst turquoise bodhi rosewood lotus-seed agate olive-wood glass-green ivory-white navaratna silver knotted-wool

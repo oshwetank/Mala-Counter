@@ -2,13 +2,16 @@
 import { Fest } from './cal';
 /**
  * One line each: faiths | lunar month (0 = Chaitra, counted new moon to new moon; * = every month) | tithi 0..29 | hour that decides | flags | deity | weight 1..3 | Devanagari | English | Urdu
- * hours: r sunrise, e sunrise by the Ekadashi rule, d before dawn, v forenoon, k forenoon by the Akshaya rule, m midday, a afternoon, s sunset, p dusk, n midnight, c moonrise. flags: 2 = the later of two days, + = the day after, <7 = seven days before, 0 = only when nothing greater falls on it, x = also in the extra month
+ * hours: r sunrise, e sunrise by the Ekadashi rule, d before dawn, v forenoon, k forenoon by the Akshaya rule, m midday, a afternoon, s sunset, p dusk, n midnight, c moonrise. flags: 2 = the later of two days, + = the day after, <7 = seven days before, 0 = only when nothing greater falls on it, y = with 0: only a greater day of the same deity hides it, x = also in the extra month
  */
 const F = `h|*|10|e|x0|vishnu|2|एकादशी|Ekadashi|ایکادشی
 h|*|25|e|x0|vishnu|2|एकादशी|Ekadashi|ایکادشی
 h|*|12|p|x0|shiva|1|प्रदोष|Pradosh|پردوش
 h|*|27|p|x0|shiva|1|प्रदोष|Pradosh|پردوش
 h|*|18|c|x0|ganesha|1|संकष्टी चतुर्थी|Sankashti Chaturthi|سنکشٹی چترتھی
+h|*|3|m|x0y|ganesha|1|विनायक चतुर्थी|Vinayaka Chaturthi|ونایک چترتھی
+h|*|5|s|x0y|kartikeya|1|स्कन्द षष्ठी|Skanda Shashthi|اسکند ششٹھی
+h|*|22|p|x0y|kala-bhairava|1|कालाष्टमी|Kalashtami|کالاشٹمی
 h|*|28|n|x0|shiva|1|मासिक शिवरात्रि|Masik Shivaratri|ماسک شیوراتری
 hj|*|14|r|x0|satyanarayan|1|पूर्णिमा|Purnima|پورنیما
 hj|*|29|r|x0||1|अमावस्या|Amavasya|اماوسیہ
@@ -48,6 +51,7 @@ h|6|28|d|2|krishna|1|नरक चतुर्दशी|Naraka Chaturdashi|نر�
 h|6|29|p||lakshmi|3|दीपावली|Diwali|دیوالی
 h|7|0|r|2|krishna|2|गोवर्धन पूजा|Govardhan Puja|گووردھن پوجا
 h|7|1|a|||1|भाई दूज|Bhai Dooj|بھائی دوج
+h|7|5|s||kartikeya|2|सूरसंहारम|Soorasamharam|سورسمہارم
 h|7|5|s|2|surya|2|छठ पूजा|Chhath Puja|چھٹھ پوجا
 h|7|10|e||vishnu|3|देवउठनी एकादशी|Dev Uthani Ekadashi|دیو اٹھنی ایکادشی
 h|7|14|r|2|shiva|2|कार्तिक पूर्णिमा|Kartika Purnima|کارتک پورنیما
@@ -93,8 +97,20 @@ s|2|3|r|2||3|गुरु अर्जन देव शहीदी|Martyrdom of
 s|5|0|r|2||2|गुरु ग्रंथ साहिब पहला प्रकाश|First Parkash of Guru Granth Sahib|گرو گرنتھ صاحب پرکاش
 s|8|4|r|2||3|गुरु तेग़ बहादुर शहीदी|Martyrdom of Guru Tegh Bahadur|شہادت گرو تیغ بہادر
 s|9|6|r|||3|गुरु गोबिंद सिंह गुरपुरब|Guru Gobind Singh Gurpurab|گرو گوبند سنگھ گرپورب`;
-export interface Lunar extends Fest { T: string; m: number; t: number; h: string; two: boolean; next: number; low: boolean; adh: boolean }
-export const FEST: Lunar[] = F.split('\n').map(l => { const p = l.split('|'), f = p[4]; return { T: p[0], m: p[1] === '*' ? -1 : +p[1], t: +p[2], h: p[3], two: f.indexOf('2') >= 0, next: f.indexOf('+') >= 0 ? 1 : f.indexOf('<') >= 0 ? -7 : 0, low: f.indexOf('0') >= 0, adh: f.indexOf('x') >= 0, d: p[5], big: +p[6], s: p[7], e: p[8], u: p[9] }; });
+export interface Lunar extends Fest { T: string; m: number; t: number; h: string; two: boolean; next: number; low: boolean; adh: boolean; its: boolean }
+export const FEST: Lunar[] = F.split('\n').map(l => { const p = l.split('|'), f = p[4]; return { T: p[0], m: p[1] === '*' ? -1 : +p[1], t: +p[2], h: p[3], two: f.indexOf('2') >= 0, next: f.indexOf('+') >= 0 ? 1 : f.indexOf('<') >= 0 ? -7 : 0, low: f.indexOf('0') >= 0, its: f.indexOf('y') >= 0, adh: f.indexOf('x') >= 0, d: p[5], big: +p[6], s: p[7], e: p[8], u: p[9] }; });
+
+/**
+ * Murugan's days, ruled by the Moon's star while the Sun stands in a sign: star 0..26 | sign 0..11, * = every month | rule | weight | Devanagari | English | Urdu | Tamil.
+ * Rules: s = the day whose sunset has the star; m = the day on which star and full moon meet. Worked out and compared in docs/research/traditions.md, section 4.
+ * Only Tamil readers and the Kaumara path see them: elsewhere these days are not in the almanacs people use.
+ */
+export interface Star extends Fest { k: number; z: number; r: string }
+export const STAR: Star[] = `2|7|s|2|कार्तिगै दीपम|Karthigai Deepam|کارتیگئی دیپم|கார்த்திகை தீபம்
+2|*|s|1|कृत्तिका|Krittika|کرتیکا|கார்த்திகை
+7|9|m|2|तै पूसम|Thaipusam|تھائی پوسم|தைப்பூசம்
+11|11|m|2|पंगुनि उत्तिरम|Panguni Uthiram|پنگونی اتھیرم|பங்குனி உத்திரம்
+15|1|m|1|वैकासि विशाखम|Vaikasi Visakam|ویکاسی وساکم|வைகாசி விசாகம்`.split('\n').map(l => { const p = l.split('|'); return { k: +p[0], z: p[1] === '*' ? -1 : +p[1], r: p[2], big: +p[3], s: p[4], e: p[5], u: p[6], N: { ta: p[7] }, d: 'kartikeya' }; });
 
 export interface Dated extends Fest { T: string; t: number }
 const D = (s: string): Dated[] => s.split('\n').map(l => { const p = l.split('|'); return { T: p[0], t: +p[1], d: p[2], big: +p[3], s: p[4], e: p[5], u: p[6] }; });

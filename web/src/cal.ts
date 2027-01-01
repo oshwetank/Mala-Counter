@@ -3,7 +3,7 @@ import * as sky from './sky';
 import { Named, lang } from './i18n';
 import { dayKey } from './engine';
 import { TITHI, MASA, HIJRI, NANAK, CITY, City, SOLAR } from './names';
-import { FEST, Lunar, GREG, HFEST, NFEST, WEEK, EASTER } from './days';
+import { FEST, Lunar, STAR, GREG, HFEST, NFEST, WEEK, EASTER } from './days';
 import { S } from './store';
 
 const hit: { [k: string]: any } = {}; let hits = 0;
@@ -61,7 +61,23 @@ function lunar(noon: number, T: string): Fest[] {
         const mo = sky.month((q.a + q.b) / 2); if (f.m >= 0 ? mo[0] === f.m && !mo[1] : f.adh || !mo[1]) o.push(f);
       });
     });
-    return o.filter(f => !f.low || !o.some(g => !g.low && g.t === f.t && !g.next));
+    return o.filter(f => !f.low || !o.some(g => !g.low && g.t === f.t && !g.next && (!f.its || g.d === f.d)));
+  });
+}
+
+/* ---- days of the Moon's star, for Murugan ---- */
+/** The day of one passage of the Moon through a star. */
+function starDay(a: number, b: number, rule: string): number {
+  const x = new Date(a), d0 = sky.noonOf(x.getFullYear(), x.getMonth(), x.getDate()), days = [-1, 0, 1, 2].map(k => plus(d0, k)), has = (at: number) => at >= a && at < b, first = (ok: (d: number) => boolean) => days.filter(ok)[0];
+  const began = first(d => pan(d).rise <= a && a < pan(d).next);
+  if (rule === 's') return first(d => has(pan(d).set)) || began;
+  return first(d => { const p = pan(d); return p.tithi[0].i === 14 && a < p.set && b > p.rise; }) || first(d => has(pan(d).rise)) || began;
+}
+function stars(noon: number): Fest[] {
+  return memo('s' + tag(noon), () => {
+    const Q: Tithi[] = []; for (let k = -3; k < 3; k++) pan(plus(noon, k)).nak.forEach(q => { const l = Q[Q.length - 1]; if (!l || l.i !== q.i) Q.push({ i: q.i, a: l ? l.b : 0, b: q.end }); }); Q.shift(); const o: Fest[] = [];
+    const sign = (q: Tithi, turn: number) => Math.floor(sky.sunSid((q.a + q.b) / 2 + turn * 27.32 * DAY) / 30);
+    STAR.forEach(f => Q.forEach(q => { if (q.i === f.k && !o.some(x => x.d === f.d) && (f.z < 0 || (sign(q, 0) === f.z && sign(q, 1) !== f.z)) && starDay(q.a, q.b, f.r) === noon) o.push(f); })); return o;
   });
 }
 
@@ -118,12 +134,14 @@ export function season(noon: number): number {
 
 /** What is kept on this day, the greatest first. */
 export function fests(T: string, noon: number): Fest[] {
-  return memo('f' + T + S.hij + tag(noon), () => {
+  const ta = T === 'hindu' && (S.path === 'kaumara' || lang() === 'ta');
+  return memo('f' + T + S.hij + (ta ? 'k' : '') + tag(noon), () => {
     let o: Fest[] = T === 'hindu' || T === 'jain' || T === 'buddhist' || T === 'sikh' ? lunar(noon, T.charAt(0)).slice() : []; const x = new Date(noon), md = (x.getMonth() + 1) * 100 + x.getDate();
     if (T === 'islam') { const h = hijri(noon); o = HFEST.filter(f => f.t === (h.m + 1) * 100 + h.d); }
     if (T === 'christian') { const g = gap(noon, easter(x.getFullYear())); o = EASTER.filter(f => f.t === g); }
     if (T === 'sikh') { const h = nanak(noon); o = o.concat(NFEST.filter(f => f.t === (h.m + 1) * 100 + h.d || (f.t === 0 && h.d === 1))); }
     o = o.concat(GREG.filter(f => f.T.indexOf(T.charAt(0)) >= 0 && f.t === md));
+    if (ta) o = o.concat(stars(noon)); else o = o.map(f => f.e === 'Soorasamharam' ? FEST.filter(x => x.e === 'Skanda Shashthi')[0] : f);
     if (T === 'hindu') { const a = sky.solar(noon - DAY / 2), b = sky.solar(noon + DAY / 2); if (a[0] !== b[0]) GREG.forEach(f => { if (f.t === -1 - b[0]) o.push(f); }); }
     return o.sort((a, b) => b.big - a.big);
   });
