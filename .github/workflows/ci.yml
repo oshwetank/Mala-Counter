@@ -65,17 +65,20 @@ jobs:
         with: { name: 'shots-${{ matrix.api }}-${{ matrix.image }}', path: 'shot-*.png' }
   ios:
     needs: web
-    runs-on: macos-15
+    runs-on: macos-26   # the App Store takes only builds made with Xcode 26 or later
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { name: web, path: ios/www }
       - run: brew install xcodegen
       - run: |
-          cd ios && xcodegen && D=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone 1[56][^(]*\([0-9A-F-]{36}\)' | grep -oE '[0-9A-F-]{36}')
+          cd ios && xcodegen && D=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone 1[67][^(]*\([0-9A-F-]{36}\)' | grep -oE '[0-9A-F-]{36}')
           xcrun simctl boot $D || true
           xcodebuild test -project Mala.xcodeproj -scheme Mala -destination "id=$D" -derivedDataPath out CODE_SIGNING_ALLOWED=NO -quiet
           xcrun simctl install $D out/Build/Products/Debug-iphonesimulator/Mala.app && xcrun simctl launch $D app.mala && sleep 12 && xcrun simctl io $D screenshot ../ios.png
+          # What the store gets: a release build for real phones, here without a signature. The privacy manifest must be inside.
+          xcodebuild build -project Mala.xcodeproj -scheme Mala -configuration Release -destination generic/platform=iOS -derivedDataPath rel CODE_SIGNING_ALLOWED=NO -quiet
+          A=rel/Build/Products/Release-iphoneos/Mala.app; test -f $A/PrivacyInfo.xcprivacy && plutil -p $A/Info.plist | grep -E 'DisplayName|ShortVersion|DTXcode|DTSDKName|CameraUsage|SceneDelegate'
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: ios-shot, path: ios.png }

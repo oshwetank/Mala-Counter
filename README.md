@@ -1,10 +1,10 @@
-# Mala
+# Mala Counter
 
 [![ci](https://github.com/oshwetank/mala-counter/actions/workflows/ci.yml/badge.svg)](https://github.com/oshwetank/mala-counter/actions/workflows/ci.yml)
 
 A japa, simran, zikr and rosary counter for phones. You see your deity, you hold a real-looking mala, and each touch moves one bead.
 
-Android 5 to 16 · iPhone with iOS 14 or later · web. Version 1.0.0. No account, no ads, no internet permission.
+Android 5 to 16 · iPhone with iOS 14 or later · web. Version 1.1.0. No account, no ads, no internet permission.
 
 | | | | |
 |---|---|---|---|
@@ -30,7 +30,7 @@ Android 5 to 16 · iPhone with iOS 14 or later · web. Version 1.0.0. No account
 | Web | Works. Seen in current Chromium and in Chromium 38 of 2014 |
 | Android | Works. Counting while locked passes on emulators of Android 10, 12, 13, 14, 15 and 16. **Not yet confirmed on a real phone** |
 | iPhone | Builds and opens in the simulator. **Counting while locked is not tested** |
-| Google Play | Everything is prepared in [`store/`](store/README.md); not published yet |
+| Stores | Texts, pictures and answers are in [`store/`](store/README.md) for Google Play and [`store/appstore/`](store/appstore/README.md) for the App Store; not published yet |
 | Texts | Researched, not certified. Native readers and scholars have not checked them yet |
 
 What is still open: [CLAUDE.md, "Open work"](CLAUDE.md#open-work). What changed: [CHANGELOG.md](CHANGELOG.md).
@@ -46,7 +46,7 @@ scripts/   build, bead rendering, tests that need a browser or emulator
 android/   Java shell, Android 5 to 16, no libraries
 ios/       Swift shell, iOS 14+
 docs/      research with sources
-store/     texts, graphics and answers for Google Play
+store/     texts, graphics and answers for Google Play and the App Store
 test/      unit tests, with days from printed almanacs
 ```
 
@@ -67,6 +67,8 @@ npm ci && npm run check && npm test && npm run build
 npm run serve
 ```
 
+For a public website, give the address, so that shared links show a picture: `SITE_URL=https://example.org/ npm run build`.
+
 Android (needs JDK 21, Gradle 8.14, Android SDK 36), after the web build:
 
 ```bash
@@ -75,7 +77,7 @@ cd android && gradle testDebugUnitTest lintRelease assembleRelease
 
 For Google Play, set `MALA_KEYSTORE`, `MALA_KEYSTORE_PASS` and `MALA_KEY_ALIAS` first. Without them the APK carries a debug key: fine for your own phone, not for the store. [Signing](docs/signing.md) explains how to make one permanent key, so that updates keep the counts.
 
-iPhone (needs a Mac with Xcode and `xcodegen`), after the web build:
+iPhone (needs a Mac with Xcode 26 or later and `xcodegen`), after the web build:
 
 ```bash
 cp -R dist ios/www && cd ios && xcodegen && open Mala.xcodeproj

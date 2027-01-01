@@ -1,0 +1,18 @@
+NAME (max 30)
+Mala Counter: Japa & Tasbih
+
+SUBTITLE (max 30)
+Zikr, simran and rosary beads
+
+PROMOTIONAL TEXT (max 170)
+One touch, one bead. Choose your path once and see only your own prayers, malas and calendar. 15 languages, offline, no ads, no account.
+
+KEYWORDS (max 100, commas, no spaces)
+jap,naam,mantra,108,tasbeeh,dhikr,rudraksha,tulsi,meditation,prayer,sankalp,panchang,chant,hindu
+
+DESCRIPTION (max 4000)
+Use the FULL text of ../listing/en-IN.txt, with this line in place of "Count with the phone locked ...":
+• Count with the volume keys; with the phone locked, use the volume keys or the earphone buttons
+
+WHAT'S NEW
+First version.

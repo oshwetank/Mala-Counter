@@ -1,1 +1,3 @@
-CFBundleDisplayName = "जपमाला";
+CFBundleDisplayName = "माला काउंटर";
+
+NSCameraUsageDescription = "अपनी माला के लिए चित्र लेने हेतु। चित्र केवल आपके फ़ोन में रहता है।";

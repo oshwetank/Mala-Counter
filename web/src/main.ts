@@ -52,9 +52,18 @@ const mins = (sec: number): string => { const m = Math.max(1, Math.round(sec / 6
 
 /* ---------- pictures ---------- */
 function firstLetter(s: string): string { const m = /^[^\u0300-\u036f\s](?:[\u093c\u09bc\u0a3c\u0abc\u0b3c\u0cbc]?[\u094d\u09cd\u0acd\u0b4d\u0c4d\u0ccd\u0d4d]\u200d?[\u0904-\u0939\u0985-\u09b9\u09f0\u09f1\u0a85-\u0ab9\u0b05-\u0b39\u0c05-\u0c39\u0c85-\u0cb9\u0d05-\u0d39])*[\u0900-\u0903\u093c\u093e-\u094c\u0951-\u0957\u0980-\u0983\u09bc-\u09cc\u0a01-\u0a03\u0a3c-\u0a4c\u0a81-\u0a83\u0abc-\u0acc\u0b01-\u0b03\u0b3c-\u0b4c\u0b56\u0b57\u0bbe-\u0bcd\u0c00-\u0c03\u0c3e-\u0c4c\u0c81-\u0c83\u0cbc-\u0ccc\u0d02\u0d03\u0d3e-\u0d4c]*/.exec(s); return m ? m[0] : s.charAt(0); }
+/** Pictures are fetched when they come near the screen. Until then their own colours hold the place. WebViews before 51 have no observer and fetch all. */
+const W0: any = window, got: { [u: string]: 1 } = {}, sharp = (window.devicePixelRatio || 1) >= 2;
+const eye = W0.IntersectionObserver ? new W0.IntersectionObserver((a: any[]) => a.forEach(x => { if (x.isIntersecting) { const e = x.target, u = e.getAttribute('data-bg'); eye.unobserve(e); got[u] = 1; e.style.backgroundImage = u; } }), { rootMargin: '400px' }) : null;
+function look(): void { if (!eye) return; eye.disconnect(); const a = document.querySelectorAll('[data-bg]'); for (let i = 0; i < a.length; i++) if (!got[a[i].getAttribute('data-bg')!]) eye.observe(a[i]); }
+const blur = (e: Entity) => e.q ? 'linear-gradient(#' + e.q.split(' ').join(',#') + ')' : 'none';
 function arch(id: string, im?: string, big?: boolean): string {
-  const e = ent(id), src = im ? st.pic(im) : e.art ? 'deity/' + (big ? '' : 's/') + (e.p || id) + '.jpg' : '';
-  if (src) return '<span class="arch" style="background-image:url(' + src + ')"></span>';
+  const e = ent(id);
+  if (im && st.pic(im)) return '<span class="arch" style="background-image:url(' + st.pic(im) + ')"></span>';
+  if (e.art && !im) {
+    const f = (e.p || id) + '.jpg', u = (big ? 'url(deity/' + f + '),' : '') + 'url(deity/s/' + f + '),' + blur(e);
+    return '<span class="arch" data-bg="' + u + '" style="background-image:' + (eye && !got[u] ? blur(e) : u) + '"></span>';
+  }
   const own = e.T === 'islam' && e.m[0] ? e.m[0][0] : '', c = id ? e.c : ground(null);
   return '<span class="arch name" style="background-color:' + c + '">' + ORN[id ? e.T : T()] + (own ? '<b class="ar" dir="rtl">' + esc(own.split('•')[0]) + '</b>' : '<b>' + esc(firstLetter(nameOf(e))) + '</b>') + '</span>';
 }
@@ -69,7 +78,7 @@ function showCount(): void {
   if (key !== gkey) {
     gkey = key; paint(T(), view === 'japa' ? c : '');
     const src = p.im ? st.pic(p.im) : e.art ? 'deity/' + (e.p || e.i) + '.jpg' : '', a = $('art');
-    a.className = src ? '' : 'plain'; a.style.backgroundImage = src ? 'url(' + src + ')' + (p.im ? '' : ',url(deity/s/' + (e.p || e.i) + '.jpg)') : 'none';   // the small one stands in until the large one arrives
+    a.className = src ? '' : 'plain'; a.style.backgroundImage = src ? 'url(' + src + ')' + (p.im ? '' : ',url(deity/s/' + (e.p || e.i) + '.jpg),' + blur(e)) : 'none';   // the small one stands in until the large one arrives
     a.style.backgroundPosition = e.art && !p.im ? '50% ' + Math.round(e.art[1] * 100) + '%' : '50% 30%';
     a.innerHTML = src ? '' : seat(e, c);
     $('fade').style.background = src ? 'linear-gradient(' + rgba(c, .55) + ' 0,' + rgba(c, 0) + ' 18%,' + rgba(c, 0) + ' 44%,' + rgba(c, .84) + ' 60%,' + rgba(c, 1) + ' 72%)' : 'none';
@@ -155,7 +164,7 @@ const btn = (a: string, cls: string, html: string, label?: string) => '<button c
 const top = (title: string, right?: string, noBack?: boolean) => '<div class="top">' + (noBack ? '' : btn('back', 'tb flip', IC.back, t('cancel'))) + '<h1' + (noBack ? ' class="big"' : '') + '>' + title + '</h1>' + (right || '<span class="tb"></span>') + '</div>';
 const chips = (a: number[], v: number, act: string, g?: (n: number) => string) => a.map(n => btn(act + ':' + n, 'chip' + (n === v ? ' on' : ''), g ? g(n) : num(n))).join('');
 const bar = (x: number) => '<span class="bar"><i style="width:' + Math.round(Math.max(0, Math.min(1, x)) * 100) + '%"></i></span>';
-function tile(e: Entity, cls: string): string { return btn('deity:' + e.i, 'tile ' + cls, arch(e.i) + '<span>' + esc(nameOf(e)) + '</span>'); }
+function tile(e: Entity, cls: string): string { return btn('deity:' + e.i, 'tile ' + cls, arch(e.i, '', sharp && !cls) + '<span>' + esc(nameOf(e)) + '</span>'); }
 /** What the faith itself calls it: japa, zikr, simran ... */
 const term = (x: { w: { [l: string]: string } }) => esc(x.w[lang()] || script(x.w.hi || x.w.en));
 const steps = (n: number) => '<div class="steps">' + [0, 1, 2, 3].map(i => '<u' + (i === n ? ' class="on"' : '') + '></u>').join('') + '</div>';
@@ -213,7 +222,7 @@ function vToday(): string {
   const all = shelf(), c = st.cur(), p = c && mine(c) ? c : all[0], rest = all.filter(x => x !== p), noon = noonNow(); let list = '';
   const F = st.S.fs.filter(x => rest.some(y => y.f === x.id)); rest.filter(x => !F.some(y => y.id === x.f)).forEach(x => { list += row(x); });
   F.forEach(x => { list += '<h3>' + IC['f' + x.ic] + ' ' + esc(x.nm) + '</h3>' + rest.filter(y => y.f === x.id).map(row).join(''); });
-  return '<div class="bar0"><span class="lg">' + logo() + '</span><h1>' + t(T() === 'islam' || T() === 'christian' ? 'h_' + T() : 'mala') + '</h1>' + btn('go:set', 'tb', IC.gear, t('settings')) + '</div>' + skyCard() + (p ? altar(p) : '') + good(noon) + words(noon) +
+  return '<div class="bar0"><span class="lg">' + logo() + '</span><h1>' + t(T() === 'islam' || T() === 'christian' ? 'h_' + T() : 'app') + '</h1>' + btn('go:set', 'tb', IC.gear, t('settings')) + '</div>' + skyCard() + (p ? altar(p) : '') + good(noon) + words(noon) +
     (rest.length ? '<h2 class="hd">' + t('shelf') + '</h2><div class="card">' + list + '</div>' : '') + btn('go:explore', 'wide', IC.plus + ' ' + t('newm'));
 }
 
@@ -347,7 +356,7 @@ function vPriv(): string {
 
 /* ---------- welcome ---------- */
 function vLang(): string {
-  return (st.S.lang && !first ? top(t('lang')) : steps(0) + '<div class="hero"><span class="lg">' + logo() + '</span><h1>Mala</h1><p class="scr">माला · মালা · માળા · ਮਾਲਾ · மாலை · మాల · ಮಾಲೆ · മാല · ମାଳା · تسبیح</p></div>') + '<div class="grid g3 cells">' + LANGS.map(l => btn('lang:' + l[0], 'cell' + (l[0] === st.S.lang ? ' on' : ''), l[1])).join('') + '</div>';
+  return (st.S.lang && !first ? top(t('lang')) : steps(0) + '<div class="hero"><span class="lg">' + logo() + '</span><h1>Mala Counter</h1><p class="scr">माला · মালা · માળા · ਮਾਲਾ · மாலை · మాల · ಮಾಲೆ · മാല · ମାଳା · تسبیح</p></div>') + '<div class="grid g3 cells">' + LANGS.map(l => btn('lang:' + l[0], 'cell' + (l[0] === st.S.lang ? ' on' : ''), l[1])).join('') + '</div>';
 }
 function vPath(): string {
   return (first ? steps(1) : top(t('path0'))) + (first ? '<h1 class="ask">' + t('path') + '</h1><p class="note">' + t('path2') + '</p>' : '') + '<div class="paths">' + TRAD.map(x => { const L = LOOK[x.i]; return '<button class="path' + (x.i === st.S.trad ? ' on' : '') + '" data-a="trad:' + x.i + '" style="color:' + L.ink + ';background-color:' + L.bg2 + ';background-image:linear-gradient(120deg,' + L.bg + ',' + L.bg2 + ')"><span class="orn" style="color:' + L.gold + '">' + ORN[x.i] + '</span><span class="mk0" style="color:' + L.acc + '">' + MARK[x.i] + '</span><b>' + esc(nameOf(x)) + '</b><small>' + term(x) + '</small></button>'; }).join('') + '</div>';
@@ -369,13 +378,13 @@ function render(keep?: boolean): void {
   if (v !== 'explore') { q = ''; group = ''; if (v !== 'edit') adding = false; } if (v !== 'edit') { allBeads = extra = false; }
   if (v === 'journey' && !keep) { sel = today(); mon = sel.slice(0, 6); } if (v === 'cal' && !keep) { csel = noonNow(); const d = new Date(csel); cmon = sky.noonOf(d.getFullYear(), d.getMonth(), 1); full = false; }
   view = v; const o = $('view'), y = o.scrollTop, tab = v === 'today' ? '' : v, nav = !first && TABS.some(x => x[0] === tab) && !adding;
-  const D = document.documentElement; D.lang = lang(); D.dir = lang() === 'ur' ? 'rtl' : 'ltr'; document.title = t('mala');
+  const D = document.documentElement; D.lang = lang(); D.dir = lang() === 'ur' ? 'rtl' : 'ltr'; document.title = t('app');
   $('nav').innerHTML = TABS.map(n => btn('go:' + n[0], tab === n[0] ? 'on' : '', IC[n[1]] + '<span>' + n[2]() + '</span>')).join('');
   document.body.className = (v === 'japa' ? 'injapa' : 'inview v-' + v) + (nav ? '' : ' nonav');
   $('hint').textContent = t('tap'); $('hint').style.display = st.S.seen ? 'none' : ''; $('dhint').textContent = t('hold');
   $('undo').setAttribute('aria-label', t('undo')); $('pocket').setAttribute('aria-label', t('dark')); $('close').setAttribute('aria-label', t('today'));
   const p = st.cur();
-  if (v !== 'japa') { paint(T()); o.innerHTML = '<div class="in">' + VIEWS[v]() + '</div>'; o.scrollTop = keep ? y : 0; }
+  if (v !== 'japa') { paint(T()); o.innerHTML = '<div class="in">' + VIEWS[v]() + '</div>'; o.scrollTop = keep ? y : 0; look(); }
   else if (p) { $('title').textContent = pname(p); $('amb').innerHTML = st.S.amb ? IC.sound : IC.mute; gkey = ''; lastM = ''; showCount(); mala.resize(); }
   session();
 }
@@ -384,7 +393,7 @@ const go = (h: string) => { if (location.hash.slice(1) === h) render(); else loc
 const swap = (h: string) => { history.replaceState(null, '', location.pathname + location.search + (h ? '#' + h : '')); render(); };
 let undoAdd = () => { };
 function toast(s: string, un?: boolean): void { const e = $('toast'); e.innerHTML = esc(s) + (un ? ' <button data-a="unadd">' + IC.undo + t('undo') + '</button>' : ''); e.className = un ? 'on un' : 'on'; clearTimeout(toastT); toastT = window.setTimeout(() => { e.className = ''; }, un ? 6000 : 3200); }
-function dialog(html: string, yes: (() => void) | null): void { const d = $('dlg'); d.innerHTML = '<div class="p1">' + html + '<div class="row end">' + (yes ? btn('dno', 'chip', t('cancel')) : '') + btn('dyes', 'chip on', IC.check) + '</div></div>'; d.style.display = 'block'; dyes = yes || (() => { }); const i = d.querySelector('input'); if (i && i.id === 'fn') i.focus(); }
+function dialog(html: string, yes: (() => void) | null, verb?: string): void { const d = $('dlg'); d.innerHTML = '<div class="p1">' + html + '<div class="row end">' + (yes ? btn('dno', 'chip', t('cancel')) : '') + btn('dyes', 'chip on', verb ? esc(verb) : IC.check, verb ? '' : 'OK') + '</div></div>'; d.style.display = 'block'; dyes = yes || (() => { }); const i = d.querySelector('input'); if (i && i.id === 'fn') i.focus(); }
 let dyes: () => void = () => { }, ficon = 0, p0 = 0;
 function keepFields(): void {
   if (!E || view !== 'edit') return; const has = (i: string) => !!$(i), v = (i: string) => (($(i) as HTMLInputElement) || { value: '' }).value.trim();
@@ -436,7 +445,7 @@ const ACT: { [k: string]: (a: string) => void } = {
     st.S.cur = p.id; st.saveP(p); st.saveS(); shownFor = ''; E = null; isNew = false;
     if (wasNew) { history.replaceState(null, '', location.pathname + location.search); location.hash = 'japa'; } else swap('');
   },
-  del: () => dialog('<p>' + t('delq') + '</p>', () => { const p = st.byId(E!.id)!; p.x = 1; st.saveP(p); if (st.S.cur === p.id) { const s = shelf()[0]; st.S.cur = s ? s.id : ''; st.saveS(); } E = null; shownFor = ''; swap(''); }),
+  del: () => dialog('<p>' + t('delq') + '</p>', () => { const p = st.byId(E!.id)!; p.x = 1; st.saveP(p); if (st.S.cur === p.id) { const s = shelf()[0]; st.S.cur = s ? s.id : ''; st.saveS(); } E = null; shownFor = ''; swap(''); }, t('del')),
   edit: a => { const p = a ? st.byId(a) : st.cur(); if (!p) return; E = JSON.parse(JSON.stringify(p)); p0 = p.p; isNew = false; go('edit'); },
   newf: () => {
     keepFields(); ficon = st.S.fs.length % 8;
@@ -445,7 +454,7 @@ const ACT: { [k: string]: (a: string) => void } = {
     });
   },
   fi: a => { ficon = +a; const b = document.querySelectorAll('.fi .chip'); for (let i = 0; i < b.length; i++) b[i].className = 'chip' + (i === ficon ? ' on' : ''); },
-  delf: () => { keepFields(); const x = E!.f; dialog('<p>' + t('folder') + ' · ' + t('del') + '?</p>', () => { st.S.fs = st.S.fs.filter(y => y.id !== x); st.P.forEach(p => { if (p.f === x) { p.f = ''; st.saveP(p); } }); E!.f = ''; st.saveS(); render(true); }); },
+  delf: () => { keepFields(); const x = E!.f; dialog('<p>' + t('folder') + ' · ' + t('del') + '?</p>', () => { st.S.fs = st.S.fs.filter(y => y.id !== x); st.P.forEach(p => { if (p.f === x) { p.f = ''; st.saveP(p); } }); E!.f = ''; st.saveS(); render(true); }, t('del')); },
   dno: () => { stopC(); $('dlg').style.display = 'none'; }, dyes: () => { stopC(); $('dlg').style.display = 'none'; dyes(); },
   day: a => { sel = a; render(true); }, who: a => { who = a; render(true); },
   cday: a => { csel = +a; const d = new Date(csel); cmon = sky.noonOf(d.getFullYear(), d.getMonth(), 1); render(true); }, cmon: a => { const d = new Date(cmon); cmon = sky.noonOf(d.getFullYear(), d.getMonth() + +a, 1); const n = new Date(), here = n.getFullYear() === new Date(cmon).getFullYear() && n.getMonth() === new Date(cmon).getMonth(); csel = here ? noonNow() : cmon; render(true); },
@@ -478,10 +487,10 @@ document.addEventListener('click', ev => {
   if (el!.id === 'close' && Date.now() < busyTill) return;            // a stray touch while counting must not leave the mala
   const i = a.indexOf(':'), k = i < 0 ? a : a.slice(0, i); if (ACT[k]) ACT[k](i < 0 ? '' : a.slice(i + 1));
 });
-document.addEventListener('input', ev => { const e = ev.target as HTMLInputElement; if (e.id === 'q') { q = e.value; $('res').innerHTML = results([]); } });
+document.addEventListener('input', ev => { const e = ev.target as HTMLInputElement; if (e.id === 'q') { q = e.value; $('res').innerHTML = results([]); look(); } });
 document.addEventListener('change', ev => {
   const e = ev.target as HTMLInputElement; if (e.id === 'cv' || e.id === 'cn') { again(() => { }); return; } if (e.id !== 'file' || !e.files || !e.files[0]) return; const r = new FileReader();
-  if (view === 'set') { r.onload = () => { if (st.importAll(r.result as string)) { setLang(st.S.lang, st.S.dig); shownFor = ''; gkey = ''; toast(t('restore') + ' ✓'); render(); } else toast('✕'); }; r.readAsText(e.files[0]); return; }
+  if (view === 'set') { r.onload = () => { if (st.importAll(r.result as string)) { setLang(st.S.lang, st.S.dig); shownFor = ''; gkey = ''; toast(t('restore') + ' ✓'); render(); } else toast(t('badf')); }; r.readAsText(e.files[0]); return; }
   r.onload = () => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = 420; c.height = 560; const k = Math.max(420 / im.width, 560 / im.height); c.getContext('2d')!.drawImage(im, (420 - im.width * k) / 2, (560 - im.height * k) * .3, im.width * k, im.height * k); if (E) { const id = st.newId(); st.savePic(id, c.toDataURL('image/jpeg', .74)); if (st.failed) toast('✕'); else E.im = id; render(true); } }; im.onerror = () => toast('✕'); im.src = r.result as string; };
   r.readAsDataURL(e.files[0]);
 });
