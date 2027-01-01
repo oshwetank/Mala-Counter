@@ -1,0 +1,16 @@
+{
+  "status": "UNFINISHED: research had only started. No SVG was drawn; nothing here is ready to ship.",
+  "delivered": [],
+  "leads_not_yet_verified": [
+    {"id": "tripura-sundari", "figure": "Sri Yantra: 9 interlocking triangles making 43 small ones, bindu, 8 and 16 petals, 3 circles, bhupura with 4 gates (from the task and search summaries; coordinates not obtained)",
+     "to_read": ["https://texample.net/sri-yantra/ (page fetched, not read)", "https://hal.sorbonne-universite.fr/hal-03293505v1/document (Chiodo 2021; the download was a 12 KB file, probably not the PDF)", "Huet, Sri Yantra Geometry, TCS 281 (2002) 609-628 (INRIA copy answered 403)"],
+     "confidence": "none yet"},
+    {"ids": ["chhinnamasta", "kali", "tara", "bagalamukhi", "durga"],
+     "to_read": ["https://www.shivashakti.com/cchinna.htm", "https://www.shivashakti.com/kali.htm", "https://www.shivashakti.com/tara.htm", "https://www.shivashakti.com/bagala.htm", "https://www.shivashakti.com/durga.htm", "https://www.shivashakti.com/yantra.htm"],
+     "note": "Pages exist (HTTP 200), fetched but not read. One source only: a second independent one is needed for each.", "confidence": "none yet"},
+    {"id": "kali", "reference_pictures": ["Wikimedia Commons File:Kali yantra.svg", "File:Kali Yantra.jpg"], "note": "Titles seen in a search; licence and figure not checked."}
+  ],
+  "not_started": ["bhuvaneshwari", "tripura-bhairavi", "dhumavati", "matangi", "kamalatmika", "ganesha", "shiva", "navagraha", "vishnu", "sudarshana", "hanuman", "saraswati", "siddhachakra"],
+  "diksha": "Not researched.",
+  "traps": "Wikimedia Commons API rate-limited this machine after a few queries: wait, or open single file pages."
+}

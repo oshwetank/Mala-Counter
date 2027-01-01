@@ -1,0 +1,31 @@
+# Handoff: what to do next (written 1 Jan 2027)
+
+Read `CLAUDE.md` first, then this file. The owner asked for the work below; **none of it is built yet**. Version 1.1.0 in the code is the last finished state.
+Order the owner set: **first the app, then the videos.** They want finished work, not stage-by-stage questions. They explicitly allowed running many agents for research and testing.
+
+| File | What it holds |
+|---|---|
+| `owner-request.md` | The owner's own words, in short numbered points. The measure of "done" |
+| `plan.md` | Design decisions and traps, worked out against the code. Not built |
+| `voice.md` | Spoken help, voice search, own photos: what each platform allows, with code |
+| `ux-research.md` | Usability for every age and literacy level, with sources |
+| `traditions/` | Hindu traditions: which deities, which days |
+| `yantra/` | Yantra drawings and their sources |
+| `../../film/README.md` | The videos: state, feedback, how to rebuild |
+
+## Tasks
+1. Finish what the research files mark as open; move the lasting parts to `docs/research/`.
+2. Counting screen: back, bead button, undo, black screen, picture/yantra/own photo.
+3. Profiles for several people on one phone.
+4. Hindu traditions, and a home screen for several deities.
+5. First-time guide, spoken help, voice search, mantra search.
+6. Icons, symbols of the faiths, own pictures, yantras.
+7. Test hundreds of routes automatically and with agents playing different people; fix what they find.
+8. Afterwards: new videos with the feedback in `film/README.md`.
+
+Then: new version number, `CHANGELOG.md`, `README.md`, `llms.txt`, `npm run catalogue`, new store pictures (`scripts/store.mjs`), `PRIVACY.md` and the in-app privacy text if voice search ships, and a new bundle signed with the owner's upload key.
+
+## State of the stores
+- Google Play: account paid and verified. The owner had uploaded 1.1.0 and met two screens: the AI-content declaration, and an automatic-protection error that says SDK 24 is needed. Advice given: switch automatic protection off for the release, then upload the bundle again. Result unknown.
+- The **upload key** (`mala-counter-upload-key.p12`) and its password were sent to the owner privately. They are not here and must never be committed. Ask the owner for them when a new bundle has to be signed.
+- Apple: needs a Mac and a developer account; see `store/appstore/README.md`.

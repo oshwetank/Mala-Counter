@@ -4,6 +4,7 @@
 
 | You are | Start with |
 |---|---|
+| [handoff/](handoff/README.md) | **Next work**: what the owner asked for on 1 Jan 2027, research and design plan. Not built yet |
 | New here | [README](../README.md) |
 | Reviewing the app for a store | [For reviewers](#for-reviewers) below, then [PRIVACY](../PRIVACY.md) and [store/README](../store/README.md) |
 | Reviewing the code | [architecture](architecture.md), [testing](testing.md), then [CLAUDE.md](../CLAUDE.md) for the rules and known traps |
