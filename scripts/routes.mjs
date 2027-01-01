@@ -56,7 +56,7 @@ const walk = async ([seed, STEPS, lang, faith]) => {
 const all = {}; let next = FROM, steps = 0; const t0 = Date.now();
 await Promise.all([...Array(6)].map(async () => {
   while (next < FROM + N) {
-    const k = next++, lang = LANG[k % 15], faith = FAITH[k % 9], [width, height] = SIZE[(k + Math.floor(k / 9)) % SIZE.length], x = await b.newContext({ viewport: { width, height }, serviceWorkers: 'block' }), p = await x.newPage(); let R;
+    const k = next++, lang = LANG[k % 15], faith = FAITH[k % 9], [width, height] = SIZE[(k + Math.floor(k / 9)) % SIZE.length], x = await b.newContext({ viewport: { width, height }, serviceWorkers: 'block', reducedMotion: 'reduce' /* a page sliding in is not a button over the side */ }), p = await x.newPage(); let R;
     try { await p.goto(URL0 + '#'); R = await Promise.race([p.evaluate(walk, [k, STEPS, lang, faith]), new Promise((_, n) => setTimeout(() => n(Error('the route hung')), 60000))]); } catch (e) { R = ['ROUTE BROKE ' + e.message.slice(0, 200) + ' now at ' + p.url()]; }
     steps += STEPS; R.forEach(s => { const [m, w] = s.split('   <- '); (all[m] = all[m] || []).push(k + ' ' + lang + '/' + faith + ' ' + width + 'x' + height + (w ? ': ' + w : '')); }); await x.close();
   }

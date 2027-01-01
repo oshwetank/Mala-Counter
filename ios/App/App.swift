@@ -15,13 +15,15 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 }
 
 /// One full-screen page served from inside the app. Everything visible lives in web/; this class only lends it hardware.
-final class Page: UIViewController, WKScriptMessageHandler, WKURLSchemeHandler, WKNavigationDelegate {
+final class Page: UIViewController, AVAudioPlayerDelegate, WKScriptMessageHandler, WKURLSchemeHandler, WKNavigationDelegate {
     private var web: WKWebView!, keys = Keys(), counter: Counter?, wantVolume = false, wantLock = false, here = false, loaded = false, back = false
     /// The voice of the guide. It has a sound session of its own, so that the one read by the volume keys is left alone.
     private let voice: AVSpeechSynthesizer = { let v = AVSpeechSynthesizer(); v.usesApplicationAudioSession = false; return v }()
+    /// A recorded sentence of the guide. Web Audio would fall silent with the ring switch.
+    private var clip: AVAudioPlayer?
     private lazy var sense = Sense(view: { [weak self] in self?.view }, js: { [weak self] s in self?.js(s) })
     private let light = UIImpactFeedbackGenerator(style: .medium), done = UINotificationFeedbackGenerator()
-    private let ground = UIColor(red: 1, green: 0.965, blue: 0.902, alpha: 1)
+    private let ground = UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.118, green: 0.067, blue: 0.055, alpha: 1) : UIColor(red: 1, green: 0.965, blue: 0.902, alpha: 1) }
     private var darkBar = false, dimmed: CGFloat?, quiet: Int64 = 0, testing = false, tested = 0
 
     override func loadView() {
@@ -46,7 +48,7 @@ final class Page: UIViewController, WKScriptMessageHandler, WKURLSchemeHandler, 
     // MARK: life cycle. The volume keys are borrowed only while this app is on screen or the phone is locked.
     @objc private func front() { back = false; sense.front(true); keys.keepAwake(false); keys.show(nil); if wantVolume && here && counter != nil { keys.start() } else { keys.stop() }; hand(); answer() }
     @objc private func gone() {
-        back = true; sense.front(false); voice.stopSpeaking(at: .immediate); pocket(false); let screenOff = UIScreen.main.brightness == 0 || !UIApplication.shared.isProtectedDataAvailable
+        back = true; sense.front(false); voice.stopSpeaking(at: .immediate); clip?.stop(); clip = nil; pocket(false); let screenOff = UIScreen.main.brightness == 0 || !UIApplication.shared.isProtectedDataAvailable
         guard Keys.countWhenLocked && (testing || (wantLock && wantVolume && counter != nil)) else { keys.stop(); return }
         if screenOff { locked() } else { keys.stop(); let t = UIApplication.shared.beginBackgroundTask(); DispatchQueue.main.asyncAfter(deadline: .now() + 14) { UIApplication.shared.endBackgroundTask(t) } } // time to learn that it was a lock
     }
@@ -98,6 +100,8 @@ final class Page: UIViewController, WKScriptMessageHandler, WKURLSchemeHandler, 
     private func quote(_ s: String) -> String { let d = (try? JSONSerialization.data(withJSONObject: [s])) ?? Data("[\"\"]".utf8); return String(String(decoding: d, as: UTF8.self).dropFirst().dropLast()) }
     private func js(_ s: String) { web.evaluateJavaScript(s, completionHandler: nil) }
 
+    func audioPlayerDidFinishPlaying(_ p: AVAudioPlayer, successfully ok: Bool) { if p === clip { clip = nil; js("MalaClip(1)") } }
+
     // MARK: messages from the page
     func userContentController(_ u: WKUserContentController, didReceive m: WKScriptMessage) {
         guard let b = m.body as? [String: Any], let fn = b["fn"] as? String else { return }; let a = b["a"] as? [Any] ?? []; let s = a.first as? String ?? ""
@@ -113,6 +117,12 @@ final class Page: UIViewController, WKScriptMessageHandler, WKURLSchemeHandler, 
             voice.stopSpeaking(at: .immediate); guard !back, a.count > 1, let t = a[1] as? String, !t.isEmpty else { return }
             guard let v = AVSpeechSynthesisVoice.speechVoices().first(where: { $0.language.hasPrefix(s.prefix(2) + "-") }) else { return }   // never another language's voice
             let u = AVSpeechUtterance(string: t); u.voice = v; u.rate = AVSpeechUtteranceDefaultSpeechRate * 0.92; voice.speak(u)
+        case "clip":
+            clip?.setVolume(0, fadeDuration: 0.18); let old = clip; clip = nil; DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { old?.stop() }
+            guard !back, s.range(of: "^voice/[a-z]{2}/[0-9a-f]{8}\\.m4a$", options: .regularExpression) != nil else { return }
+            clip = try? AVAudioPlayer(contentsOf: Bundle.main.resourceURL!.appendingPathComponent("www").appendingPathComponent(s)); clip?.delegate = self
+            if clip?.play() != true { clip = nil; js("MalaClip(0)") }
+        case "soften": keys.soften(!s.isEmpty)
         case "heading": sense.want(!s.isEmpty)
         case "locate": sense.locate()
         case "awake": pocket(!s.isEmpty)

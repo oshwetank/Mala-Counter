@@ -29,6 +29,10 @@ export function say(l: string, text: string): void {
   if (shell !== 'web') { send('say', [tag(l), text]); return; } if (!syn || !w.SpeechSynthesisUtterance) return;
   try { syn.cancel(); if (!text) return; const V = syn.getVoices(), v = V.filter((x: any) => x.lang.replace('_', '-').slice(0, 2).toLowerCase() === l)[0]; if (V.length && !v) return; const u = new w.SpeechSynthesisUtterance(text); u.lang = tag(l); if (v) u.voice = v; u.rate = .92; syn.speak(u); } catch (e) { /* no voice on this phone */ }
 }
+/** iPhone only: plays one file of the app, '' = stop. */
+export const clip = (file: string) => { if (shell === 'ios') send('clip', [file]); };
+/** The tanpura of the shell gives way while a recorded sentence is heard. */
+export const soften = (on: boolean) => { if (shell !== 'web') send('soften', [on ? '1' : '']); };
 /** Can this phone turn speech into words without a permission of ours? On the iPhone the keyboard has its own microphone key. */
 export const hears = (): boolean => { if (A) try { return !!A.hears && !!A.hears(); } catch (e) { return false; } return shell === 'web' && !!(w.webkitSpeechRecognition || w.SpeechRecognition); };
 /** Opens the phone's own speech window. The words come to MalaHeard in main.ts; null = nothing heard. */

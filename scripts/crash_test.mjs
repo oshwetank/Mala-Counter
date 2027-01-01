@@ -35,7 +35,7 @@ async function rest() {
     const p = await page(), me = await id(p), cur = () => p.evaluate(() => JSON.parse(localStorage['m.s']).cur), T = new Date().getDay();
     await p.evaluate(([me, T]) => { const q = JSON.parse(localStorage['m.p.' + me]); [['zz1', 1 << (T + 1) % 7], ['zz2', 1 << T]].forEach(([i, wd]) => { localStorage['m.p.' + i] = JSON.stringify({ ...q, id: i, d: ['rama'], wd, n: 27 }); }); localStorage.mseq = +localStorage.mseq + 9e6; }, [me, T]);
     await p.reload(); await wait(500); await p.click('#close'); await wait(300); is('the mala in hand stays', await cur(), me); await p.evaluate(me => { const t = Date.now(); MalaJournal(me, Array.from({ length: 108 }, (_, i) => t + i + ':+').join()); }, me); is('locked beads finish it and nothing is switched', await cur(), me);
-    await p.click('.altar .go'); await wait(200); await p.click('#close'); await wait(300); is('home then offers the one that is due today', await cur(), 'zz2'); is('and the day off is not offered', await p.locator('.li.off').count(), 1);
+    await p.click('.altar .go'); await wait(200); await p.click('#close'); await wait(300); is('home then offers the one that is due today', await cur(), 'zz2'); is('and the day off is not offered', await p.locator('.kin.off').count(), 1);
   }].map(f => f())); await b.close();
 }
 await Promise.all([killed(), rest()]); fs.rmSync(D, { recursive: true, force: true }); process.exit(bad ? 1 : 0);

@@ -9,8 +9,8 @@ const phone = async (acts, w = 360, h = 640) => {
   await p.do(...acts); return p;
 };
 const all = [
-  async () => { const p = await phone(['lang:en', 'trad:hindu', 'sect:all', 'deity:ganesha', 'tskip']); await p.beads(5); const t = await p.locator('#txt').boundingBox(), k = () => p.js(() => document.querySelector('#pips span').innerHTML), k0 = await k();
-    await p.swipe(300, t.y - 12, 80, t.y - 12); ok('a swipe low on the picture turns it and keeps the count', await p.n() === 5 && await k() !== k0, [await p.n(), await k()]);
+  async () => { const p = await phone(['lang:en', 'trad:hindu', 'sect:all', 'deity:ganesha', 'tskip']); await p.beads(5); const t = await p.locator('#art').boundingBox(), k = () => p.js(() => document.querySelector('#pips span').innerHTML), k0 = await k();
+    await p.swipe(t.x + t.width * .75, t.y + t.height * .7, t.x + 30, t.y + t.height * .7); ok('a swipe on the picture turns it and keeps the count', await p.n() === 5 && await k() !== k0, [await p.n(), await k()]);
     await p.do('dark'); await p.back(); ok('back in the black screen lights it and stays', await p.at() === '#japa' && await p.js(() => document.getElementById('dark').style.display !== 'block'), await p.at());
     await p.do('pics'); await p.back(); ok('back closes the pictures only', await p.at() === '#japa' && await p.js(() => document.getElementById('dlg').style.display === 'none'), await p.at()); await p.do('back'); ok('and then leaves', await p.at() === '', await p.at()); },
   async () => { const p = await phone(['lang:en', 'trad:hindu', 'sect:all', 'deity:shiva', 'tskip']); await p.beads(3); await p.waitForTimeout(400); await p.do('back'); await p.locator('.altar .pen').click(); await p.do('g0:5'); await p.fill('#own', 'Jai Mata Di'); await p.do('mantra:1'); ok('own words stay when another mantra is tried', await p.js(() => document.getElementById('own').value) === 'Jai Mata Di');

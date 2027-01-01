@@ -1,7 +1,7 @@
 // Filled in by scripts/build.mjs from data/*.json (see data/SCHEMA.md).
 import { Phase } from './engine';
 import { Named, setNames } from './i18n';
-export interface Entity extends Named { i: string; T: string; a: string; k: number; g: string; c: string; b: string[]; A?: 1; m: [string, string, number, string?, Phase[]?][]; art?: [number, number]; p?: string; q?: string; Y?: string; mean?: string }
+export interface Entity extends Named { i: string; T: string; a: string; k: number; g: string; c: string; b: string[]; A?: 1; m: [string, string, number, string?, Phase[]?][]; art?: number[]; p?: string; q?: string; Y?: string; mean?: string }
 export interface Trad extends Named { i: string; y: string; c: string; w: { [l: string]: string }; b: string; n: number; ns: number[]; A?: 1; rev: number }
 export interface Bead extends Named { i: string; th: string }
 /** A tradition within a faith (T): whom it puts first (m), who else belongs to it (o), and its days: w weekday, t lunar days 0..29 at sunrise, f name of a festival in days.ts. */
@@ -10,7 +10,7 @@ export interface Path extends Named { i: string; T: string; p: string; m: string
 /** The main temple of a deity: its name and where it stands (data/temples.json). */
 export interface Shrine extends Named { p: Named; la: number; lo: number }
 /** A photo of a holy place that may stand behind the words of a whole faith (data/places.json). */
-export interface Place0 extends Named { i: string; T: string; y: number; f?: string[] }
+export interface Place0 extends Named { i: string; T: string; y: number; x?: number; f?: string[] }
 declare const __DATA__: { E: Entity[]; T: Trad[]; B: Bead[]; H?: Path[]; W?: any; G?: { [id: string]: Shrine[] }; L?: Place0[] };
 const X = __DATA__; if (X.W) setNames(X.W);
 export const ENT = X.E, TRAD = X.T, BEADS = X.B, PATHS = X.H || [], SHRINES = X.G || {}, PLACES = X.L || [];

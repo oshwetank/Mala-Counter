@@ -96,7 +96,7 @@ public class MainActivity extends Activity {
 
     private WebResourceResponse serve(Uri u) {
         String p = u.getPath() == null ? "" : u.getPath(); String e = p.substring(p.lastIndexOf('.') + 1);
-        String type = e.equals("html") ? "text/html" : e.equals("js") ? "text/javascript" : e.equals("webp") ? "image/webp" : e.equals("svg") ? "image/svg+xml" : e.equals("jpg") ? "image/jpeg" : e.equals("woff2") ? "font/woff2" : e.equals("mp3") ? "audio/mpeg" : "application/octet-stream";
+        String type = e.equals("html") ? "text/html" : e.equals("js") ? "text/javascript" : e.equals("webp") ? "image/webp" : e.equals("svg") ? "image/svg+xml" : e.equals("jpg") ? "image/jpeg" : e.equals("woff2") ? "font/woff2" : e.equals("mp3") ? "audio/mpeg" : e.equals("ogg") ? "audio/ogg" : e.equals("png") ? "image/png" : "application/octet-stream";
         if (HOST.equals(u.getHost()) && !p.contains("..")) try { return new WebResourceResponse(type, "utf-8", getAssets().open("www" + p)); } catch (IOException x) { /* 404 below */ }
         return new WebResourceResponse("text/plain", "utf-8", 404, "Not found", Collections.<String, String>emptyMap(), new ByteArrayInputStream(new byte[0]));
     }
@@ -118,6 +118,8 @@ public class MainActivity extends Activity {
         if (CountService.running || !ambient.isEmpty()) { if (ambient.isEmpty()) CountService.tell(this, CountService.OFF); else CountService.start(this, CountService.AMBIENT); }
         pocket(pocket); hand(); left = false;
     }
+    static boolean dark(android.content.res.Configuration c) { return (c.uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES; }
+    @Override public void onConfigurationChanged(android.content.res.Configuration c) { super.onConfigurationChanged(c); js("window.MalaNight&&MalaNight()"); }
     @Override protected void onPause() {
         sense.front(false);
         lastSeen = SystemClock.elapsedRealtime();
@@ -228,6 +230,10 @@ public class MainActivity extends Activity {
             return all.toString();
         }
         @JavascriptInterface public void say(String tag, String text) { runOnUiThread(() -> MainActivity.this.say(tag, text)); }
+        /** Is the phone set to dark? A page in a WebView is not told. */
+        @JavascriptInterface public boolean night() { return dark(getResources().getConfiguration()); }
+        /** A recorded sentence of the guide is heard in the page: our own tanpura gives way. */
+        @JavascriptInterface public void soften(String on) { runOnUiThread(() -> CountService.soften(!on.isEmpty())); }
         @JavascriptInterface public boolean hears() { return listen("hi-IN", "").resolveActivity(getPackageManager()) != null; }
         @JavascriptInterface public void hear(String tag, String ask) { runOnUiThread(() -> { try { startActivityForResult(listen(tag, ask), 3); } catch (RuntimeException e) { js("MalaHeard(null)"); } }); }
         @JavascriptInterface public void heading(String on) { runOnUiThread(() -> sense.want(!on.isEmpty())); }

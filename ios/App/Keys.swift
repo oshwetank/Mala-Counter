@@ -46,6 +46,8 @@ final class Keys: NSObject {
         guard name != playing else { return }; playing = name; player?.stop(); player = nil
         guard !name.isEmpty else { return }; play(name, volume: 0.5)
     }
+    /// The tanpura gives way while the guide speaks.
+    func soften(_ on: Bool) { if !playing.isEmpty { player?.setVolume(on ? 0.12 : 0.5, fadeDuration: 0.2) } }
     /// iOS suspends an app that makes no sound, so a locked phone needs something playing. Uses the chosen sound, or silence.
     func keepAwake(_ yes: Bool) {
         if yes { if player == nil { play("rain", volume: 0) } } else if playing.isEmpty { player?.stop(); player = nil }

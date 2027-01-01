@@ -1,6 +1,6 @@
 # Handoff (written 1 Jan 2027)
 
-**Update for 1.2.0: tasks 1 to 7 below and the [second list](owner-request-2.md) are built.** What is open stands in [CLAUDE.md](../../CLAUDE.md#open-work). Task 8, the videos, waits until the owner has approved the app. The rest of this page is kept as it was written.
+**Update for 1.2.0: tasks 1 to 7 below and the [second list](owner-request-2.md) are built.** The [third list](owner-request-3.md) came after that and goes before older points. What is open stands in [CLAUDE.md](../../CLAUDE.md#open-work). Task 8, the videos, waits until the owner has approved the app. The rest of this page is kept as it was written.
 
 Read `CLAUDE.md` first, then this file. The owner asked for the work below; at the time of writing none of it was built.
 Order the owner set: **first the app, then the videos.** They want finished work, not stage-by-stage questions. They explicitly allowed running many agents for research and testing.
