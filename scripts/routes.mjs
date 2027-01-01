@@ -2,8 +2,9 @@
 //   node scripts/routes.mjs [routes=300] [steps=45] [first number=1]
 // After every touch it checks: no error; the count is exactly what the touches add up to; something is on the screen; nothing hangs over the side;
 // no button lies under something else; no button without a name. At the end of each route: the first page can be reached with "back" alone.
-import fs from 'fs'; import http from 'http'; import path from 'path'; import { createRequire } from 'module';
-const { chromium } = createRequire(import.meta.url)('playwright'), N = +process.argv[2] || 300, STEPS = +process.argv[3] || 45, FROM = +process.argv[4] || 1;
+import fs from 'fs'; import http from 'http'; import path from 'path'; import { createRequire } from 'module'; import { execSync } from 'child_process';
+let chromium; try { chromium = createRequire(import.meta.url)('playwright').chromium; } catch { chromium = createRequire(execSync('npm root -g').toString().trim() + '/')('playwright').chromium; }
+const N = +process.argv[2] || 300, STEPS = +process.argv[3] || 45, FROM = +process.argv[4] || 1;
 const TY = { html: 'text/html', js: 'text/javascript', svg: 'image/svg+xml', jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp', json: 'application/json' };
 const srv = http.createServer((q, r) => { const f = path.join('dist', q.url.split('?')[0] === '/' ? 'index.html' : decodeURIComponent(q.url.split('?')[0])); fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': TY[f.split('.').pop()] || 'application/octet-stream' }); r.end(d); }); }); await new Promise(k => srv.listen(0, k));
 const URL0 = 'http://localhost:' + srv.address().port + '/', b = await chromium.launch();
