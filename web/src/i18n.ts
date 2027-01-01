@@ -37,7 +37,7 @@ export const twelve = () => { const z = DIG[cur] ? DIG[cur][0] : 48; return Stri
 export const digitsOn = () => native;
 export const t = (k: string): string => tab[k] || (WORD[k] ? nameOf(WORD[k]) : k);
 /** A string with its {0} and {1} filled in. */
-export const f = (k: string, a: string, b?: string) => t(k).replace('{0}', a).replace('{1}', b || '');
+export const f = (k: string, a: string, b?: string) => t(k).split('{0}').join(a).replace('{1}', b || '');
 /** Indian grouping (12,34,567) in the reader's numerals. */
 export function num(n: number, plain?: boolean): string {
   let s = '' + Math.round(n);

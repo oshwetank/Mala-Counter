@@ -17,6 +17,10 @@ export const IC: { [k: string]: string } = {
   // a phone with its screen black, and with its screen lit
   black: s('<rect x="6.500" y="2.500" width="11" height="19" rx="2.500"/><path d="M8.700 5.500h6.600v11H8.700z" fill="#000" stroke-width="1"/><path d="M11.300 19h1.400"/>'),
   lit: s('<rect x="7.500" y="4.500" width="9" height="15" rx="2"/><path d="M4 8 2.500 7M4 12H2M4 16l-1.500 1M20 8l1.500-1M20 12h2M20 16l1.500 1"/>'),
+  person: s('<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c0-4 3.300-6.500 7.500-6.500s7.500 2.500 7.500 6.500"/>'),
+  star: s('<path d="M12 3l2.700 5.900 6.300.7-4.700 4.300 1.300 6.300L12 17l-5.600 3.200 1.300-6.300L3 9.600l6.300-.7z"/>'),
+  bloom: s([0, 1, 2, 3, 4].map(i => '<ellipse cx="12" cy="6.500" rx="2.700" ry="3.500" transform="rotate(' + i * 72 + ' 12 12)"/>').join('') + '<circle cx="12" cy="12" r="1.800"/>'),
+  bird: s('<path d="M3 13.500c3 0 5-1.500 7-4.500 1-2 3-3 5-3a4 4 0 0 1 4 3.500l2 1.500-2 1c0 4-3 7-8 7H6.500l3-3c-3 0-5.500-.5-6.500-2.500zM15.500 9h.1"/>'),
   pics: s('<path d="M7 7h13.500v11.500H7z"/><path d="M4 15.500V4h13M7.500 17l4-4.500 3 3 2-2 3.500 3.500"/><circle cx="16.300" cy="10.300" r="1.200"/>'),
   search: s('<circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5 5"/>'),
   bin: s('<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>'), check: s('<path d="M5 12.500l4.500 4.500L19 7.500"/>'),

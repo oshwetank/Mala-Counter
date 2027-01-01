@@ -135,7 +135,7 @@ function text(p: Practice): void {
   $('stage').setAttribute('aria-label', pname(p) + ' ' + big + ' / ' + of);
 }
 function session(): void {
-  const p = st.cur(); if (!p || p.x) { nat.session(null); return; }
+  const p = st.cur(); if (!p || p.x || ask) { nat.session(null); return; }
   const ph = phases(p), marks: number[] = []; let s = 0; if (ph) ph.forEach(x => { s += x.n; if (s < p.n) marks.push(s); });
   nat.session({ id: p.id, name: pname(p), sub: script(p.t).slice(0, 80), n: p.n, p: p.p, today: dayOf(p)[0], marks, vol: st.S.vol, swap: st.S.swap, lock: st.S.lock, vib: st.S.vib, jr: st.S.jr, at: Date.now(), here: view === 'japa' ? 1 : 0 });
 }
@@ -206,6 +206,24 @@ function own(x: string, noon: number): Own {
 const topDate = (ms: number) => date(ms, T() === 'christian' || T() === 'other' ? { weekday: 'long' } : { weekday: 'long', day: 'numeric', month: 'long' });
 const lunarish = (x: string) => x !== 'christian' && x !== 'sikh' && x !== 'other';
 
+/* ---------- several people on one phone ---------- */
+const FACES: [string, string][] = [['deity', '#b3261e'], ['star', '#25396f'], ['f4', '#1b6b4a'], ['f1', '#a55208'], ['bird', '#1f6a6a'], ['bloom', '#9c2c6b'], ['f7', '#8f3b1b'], ['mala', '#5b3a8c'], ['f5', '#a3264f'], ['f2', '#33427a'], ['f0', '#7a5a00'], ['home', '#4f5a2a']];
+let ask = false, PE: { x: st.Person | null; nm: string; s: number; im: string } | null = null;
+const faceOf = (x: { s: number }, im: string) => { const q1 = FACES[x.s % FACES.length]; return im ? '<span class="pf" style="background-image:url(' + im + ')"></span>' : '<span class="pf" style="background-color:' + q1[1] + '">' + IC[q1[0]] + '</span>'; };
+const called = (x: st.Person) => x.nm || f('pers', num(st.U.l.indexOf(x) + 1));
+function vPeople(): string {
+  return (ask ? '<div class="hero sml"><span class="lg">' + logo() + '</span></div>' : top(t('people'))) + '<h1 class="ask">' + t('whop') + '</h1><div class="grid g2 ppl">' +
+    st.U.l.slice().sort((a, b) => (b.id === st.U.cur ? 1 : 0) - (a.id === st.U.cur ? 1 : 0)).map(x => '<div>' + btn('as:' + x.id, 'pp', faceOf(x, st.face(x)) + '<b>' + esc(called(x)) + '</b>') + (ask ? '' : btn('pedit:' + x.id, 'px', IC.edit, t('edit') + ' ' + called(x))) + '</div>').join('') +
+    (st.U.l.length < 8 ? '<div>' + btn('pnew', 'pp', '<span class="pf add">' + IC.plus + '</span><b>' + t('addp') + '</b>') + '</div>' : '') + '</div>';
+}
+function vPerson(): string {
+  const q1 = PE!; return top(q1.x ? esc(called(q1.x)) : t('addp'), q1.x && st.U.l.length > 1 ? btn('pdel', 'tb', IC.bin, t('del')) : '') + '<div class="pbig">' + faceOf(q1, q1.im) + '</div><label class="fld">' + t('name') + '<input id="pn" maxlength="24" autocomplete="off" value="' + esc(q1.nm) + '"></label><div class="faces0">' +
+    FACES.map((_, i) => btn('pface:' + i, 'pfb' + (!q1.im && i === q1.s ? ' on' : ''), faceOf({ s: i }, ''), '' + (i + 1))).join('') + '</div>' + btn('pphoto', 'wide', IC.photo + ' ' + t('photo')) + '<input id="ffile" type="file" accept="image/*" hidden><div class="foot">' + btn('psave', 'go', IC.check + ' ' + t('save')) + '</div>';
+}
+const keepName = () => { const e = $('pn') as HTMLInputElement; if (e && PE) PE.nm = e.value.trim(); };
+/** Another person's malas, language and faith, from here on. */
+function fresh(): void { shownFor = gkey = lastM = who = q = group = ''; E = null; isNew = adding = first = ask = false; PE = null; if (st.S.lang) setLang(st.S.lang, st.S.dig); if (st.S.amb) ambLast = st.S.amb; st.S.amb = ''; snd.setAmbient(''); }
+
 /* ---------- today ---------- */
 /** The sky as it is outside now: its colour, and the Sun or Moon where it stands. */
 function skyCard(): string {
@@ -243,7 +261,7 @@ function vToday(): string {
   const all = shelf(), c = st.cur(), p = c && mine(c) ? c : all[0], rest = all.filter(x => x !== p), noon = noonNow(); let list = '';
   const F = st.S.fs.filter(x => rest.some(y => y.f === x.id)); rest.filter(x => !F.some(y => y.id === x.f)).forEach(x => { list += row(x); });
   F.forEach(x => { list += '<h3>' + IC['f' + x.ic] + ' ' + esc(x.nm) + '</h3>' + rest.filter(y => y.f === x.id).map(row).join(''); });
-  return '<div class="bar0"><span class="lg">' + logo() + '</span><h1>' + t(T() === 'islam' || T() === 'christian' ? 'h_' + T() : 'app') + '</h1>' + btn('go:set', 'tb', IC.gear, t('settings')) + '</div>' + skyCard() + (p ? altar(p) : '') + good(noon) + words(noon) +
+  return '<div class="bar0"><span class="lg">' + logo() + '</span><h1>' + t(T() === 'islam' || T() === 'christian' ? 'h_' + T() : 'app') + '</h1>' + btn('go:people', 'tb', st.U.l.length > 1 || st.me().im ? faceOf(st.me(), st.face(st.me())) : IC.person, t('people')) + btn('go:set', 'tb', IC.gear, t('settings')) + '</div>' + skyCard() + (p ? altar(p) : '') + good(noon) + words(noon) +
     (rest.length ? '<h2 class="hd">' + t('shelf') + '</h2><div class="card">' + list + '</div>' : '') + btn('go:explore', 'wide', IC.plus + ' ' + t('newm'));
 }
 
@@ -356,7 +374,7 @@ function vJourney(): string {
 function vSet(): string {
   const S = st.S, sw = (k: string, ic: string, l: string, on: any) => '<button class="set" role="switch" aria-checked="' + !!on + '" data-a="tog:' + k + '">' + IC[ic] + '<span>' + l + '</span><i class="sw' + (on ? ' on' : '') + '"></i></button>', go1 = (a: string, ic: string, l: string, v?: string) => btn(a, 'set', ic + '<span>' + l + '</span>' + (v ? '<b>' + v + '</b>' : ''));
   const native = nat.shell !== 'web', C = cal.city();
-  return top(t('settings')) + '<div class="card">' + go1('go:path', MARK[T()], t('path0'), esc(nameOf(trad(T())))) + go1('go:lang', IC.lang, t('lang'), LANGS.filter(l => l[0] === lang())[0][1]) + go1('city', IC.pin, t('city'), esc(C.i ? nameOf(C) : '')) + (hasDigits() ? sw('dig', 'dig', t('dig'), digitsOn()).replace('१२', twelve()) : '') + '</div>' +
+  return top(t('settings')) + '<div class="card">' + go1('go:people', IC.person, t('people'), st.U.l.length > 1 ? esc(called(st.me())) : '') + go1('go:path', MARK[T()], t('path0'), esc(nameOf(trad(T())))) + go1('go:lang', IC.lang, t('lang'), LANGS.filter(l => l[0] === lang())[0][1]) + go1('city', IC.pin, t('city'), esc(C.i ? nameOf(C) : '')) + (hasDigits() ? sw('dig', 'dig', t('dig'), digitsOn()).replace('१२', twelve()) : '') + '</div>' +
     '<div class="card">' + sw('vib', 'vib', t('vib'), S.vib) + (S.vib ? go1('tryv', IC.mala, t('tryv')) : '') + sw('snd', 'sound', t('sound'), S.snd) + '<div class="set nb">' + IC.f2 + '<span>' + ['', 'tanpura', 'rain'].map(a => btn('amb:' + a, 'chip' + (S.amb === a ? ' on' : ''), a ? t(a) : t('silent'))).join('') + '</span></div></div>' +
     (native ? '<h2 class="hd">' + t('locked') + '</h2><div class="card">' + sw('vol', 'vol', t('vol'), S.vol) + (S.vol ? sw('swap', 'swap', t('swap'), S.swap) + sw('lock', 'lock', t('lock'), S.lock) + (S.lock ? go1('test', IC.check, t('test')) + (nat.shell === 'android' ? go1('bg', IC.gear, t('bg')) : '') : '') : '') + '</div>' : '<p class="note">' + t('webl') + '</p>') +
     '<div class="card">' + go1('how', IC.f5, t('how')) + go1('export', IC.up, t('backup')) + go1('import', IC.down, t('restore')) + (ENT.some(e => e.T === T() && !!e.art) ? go1('go:src', IC.photo, t('pics')) : '') + go1('go:priv', IC.shield, t('priv')) + '</div><input id="file" type="file" accept=".json,application/json,text/plain" hidden><p class="note">' + '__VERSION__' + '</p>';
@@ -389,12 +407,13 @@ function how(): string {
 }
 const vHow = () => steps(3) + '<h1 class="ask">' + t('how') + '</h1><div class="card pad">' + how() + '</div><div class="foot">' + btn('start', 'go', IC.mala + ' ' + t('begin')) + '</div>';
 
-const VIEWS: { [k: string]: () => string } = { lang: vLang, path: vPath, who: vWho, how: vHow, edit: vEdit, today: vToday, explore: vExplore, cal: vCal, journey: vJourney, set: vSet, src: vSrc, priv: vPriv };
+const VIEWS: { [k: string]: () => string } = { lang: vLang, path: vPath, who: vWho, how: vHow, edit: vEdit, today: vToday, explore: vExplore, cal: vCal, journey: vJourney, set: vSet, src: vSrc, priv: vPriv, people: vPeople, person: vPerson };
 const TABS: [string, string, () => string][] = [['', 'home', () => t('today')], ['explore', 'deity', () => t('x_' + T())], ['cal', 'days', () => t('cal')], ['journey', 'path', () => t('jour')]];
 
 function render(keep?: boolean): void {
   const h = location.hash.slice(1); let v = h === 'japa' ? 'japa' : VIEWS[h] ? h : 'today';
   if (!st.S.lang) { v = 'lang'; first = true; } else if (!st.S.trad) { v = 'path'; first = true; } else if (!shelf().length && (v === 'japa' || v === 'today')) { v = 'who'; first = !st.shelf().length || first; }
+  if (v === 'person' && !PE) v = 'people'; if (ask && v !== 'person') v = 'people';
   if (v === 'edit' && !E) v = 'today'; if (v === 'japa' && !st.cur()) v = 'today';
   if (v !== 'explore') { q = ''; group = ''; if (v !== 'edit') adding = false; } if (v !== 'edit') { allBeads = extra = false; }
   if (v === 'journey' && !keep) { sel = today(); mon = sel.slice(0, 6); } if (v === 'cal' && !keep) { csel = noonNow(); const d = new Date(csel); cmon = sky.noonOf(d.getFullYear(), d.getMonth(), 1); full = false; }
@@ -503,6 +522,15 @@ const ACT: { [k: string]: (a: string) => void } = {
     const k = sel, n = st.byId(a)!.n, add = (s: number) => { const p = st.byId(a), d = st.LOG[k] || (st.LOG[k] = {}), v = d[a] || (d[a] = [0, 0]); if (!p) return; v[0] = Math.max(0, v[0] + s * n); v[1] = Math.max(0, v[1] + s); p.c = Math.max(0, p.c + s * n); if (!v[0]) delete d[a]; st.saveCount(p, k); if (view === 'journey') render(true); };
     add(1); undoAdd = () => add(-1); toast('+' + num(n), true);
   },
+  as: a => { ask = false; if (a !== st.me().id) { st.open(a); fresh(); } swap(''); },
+  pnew: () => { PE = { x: null, nm: '', s: st.U.l.length % FACES.length, im: '' }; go('person'); },
+  pedit: a => { const x = st.U.l.filter(y => y.id === a)[0]; if (!x) return; PE = { x, nm: x.nm, s: x.s, im: st.face(x) }; go('person'); },
+  pface: a => { keepName(); PE!.s = +a; PE!.im = ''; render(true); }, pphoto: () => ($('ffile') as HTMLInputElement).click(),
+  psave: () => {
+    keepName(); const q1 = PE!; let x = q1.x; const neu = !x; if (x) { x.nm = q1.nm; x.s = q1.s; if (!q1.im) delete x.im; st.savePeople(); } else x = st.addPerson(q1.nm, q1.s);
+    if (q1.im && q1.im !== st.face(x)) { st.saveFace(x, st.newId(), q1.im); if (st.failed) toast('✕ ' + t('photo')); } st.tidy(); if (neu) { fresh(); first = true; swap(''); } else { PE = null; goBack(); }
+  },
+  pdel: () => { const x = PE!.x!; dialog('<p>' + f('delp', esc(called(x))) + '</p>', () => { const mine1 = x.id === st.me().id; st.dropPerson(x.id); if (mine1) fresh(); PE = null; if (st.U.l.length > 1) goBack(); else swap(''); }, t('del')); },
   unadd: () => { undoAdd(); undoAdd = () => { }; $('toast').className = ''; },
   mon: a => { const d = new Date(+mon.slice(0, 4), +mon.slice(4) - 1 + +a, 1); mon = dayKey(d.getTime()).slice(0, 6); render(true); },
   tog: a => { const S = st.S as any; S[a] = a === 'dig' ? (digitsOn() ? 0 : 1) : S[a] ? 0 : 1; if (a === 'dig') setLang(S.lang, S.dig); if (a === 'vib' && S.vib) nat.buzz([30]); if (a === 'snd' && S.snd) snd.bell(); st.saveS(); render(true); },
@@ -527,15 +555,16 @@ document.addEventListener('click', ev => {
 });
 document.addEventListener('input', ev => { const e = ev.target as HTMLInputElement; if (e.id === 'q') { q = e.value; $('res').innerHTML = results([]); look(); } });
 document.addEventListener('change', ev => {
-  const e = ev.target as HTMLInputElement; if (e.id === 'cv' || e.id === 'cn') { again(() => { }); return; } if (e.id === 'pfile' && e.files && e.files[0]) { const p = st.cur(); photo(e.files[0], id => { if (p) { addOwn(p, id); st.saveP(p); gkey = ''; if (view === 'japa') showCount(); } ACT.dno(''); }); return; } if (e.id !== 'file' || !e.files || !e.files[0]) return; const r = new FileReader();
-  if (view === 'set') { r.onload = () => { if (st.importAll(r.result as string)) { setLang(st.S.lang, st.S.dig); shownFor = ''; gkey = ''; toast(t('restore') + ' ✓'); render(); } else toast(t('badf')); }; r.readAsText(e.files[0]); return; }
-  photo(e.files[0], id => { if (E) { addOwn(E, id); render(true); } });
+  const e = ev.target as HTMLInputElement; if (e.id === 'cv' || e.id === 'cn') { again(() => { }); return; } if (e.id === 'pfile' && e.files && e.files[0]) { const p = st.cur(); ownPhoto(e.files[0], id => { if (p) { addOwn(p, id); st.saveP(p); gkey = ''; if (view === 'japa') showCount(); } ACT.dno(''); }); return; } if (e.id === 'ffile' && e.files && e.files[0]) { keepName(); photo(e.files[0], 240, 240, url => { if (PE) { PE.im = url; render(true); } }); return; } if (e.id !== 'file' || !e.files || !e.files[0]) return; const r = new FileReader();
+  if (view === 'set') { const fl = e.files[0]; e.value = ''; r.onload = () => dialog('<h2>' + t('restore') + '</h2><p>' + t('restq') + '</p>', () => { if (st.importAll(r.result as string)) { fresh(); toast(t('added') + ' ✓'); render(); } else toast(t('badf')); }, t('restore')); r.readAsText(fl); return; }
+  ownPhoto(e.files[0], id => { if (E) { addOwn(E, id); render(true); } });
 });
+/** One of the person's own pictures for a mala. */
+function ownPhoto(file: File, done: (id: string) => void): void { photo(file, 420, 560, url => { const id = st.newId(); st.savePic(id, url); if (st.failed) toast('✕ ' + t('photo')); else done(id); }); }
 /** An own picture, made small enough for the phone's store. */
-function photo(file: File, done: (id: string) => void): void {
+function photo(file: File, W1: number, H1: number, done: (url: string) => void): void {
   const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => {
-    const c = document.createElement('canvas'); c.width = 420; c.height = 560; const k = Math.max(420 / im.width, 560 / im.height); c.getContext('2d')!.drawImage(im, (420 - im.width * k) / 2, (560 - im.height * k) * .3, im.width * k, im.height * k);
-    const id = st.newId(); st.savePic(id, c.toDataURL('image/jpeg', .74)); if (st.failed) toast('✕ ' + t('photo')); else done(id);
+    const c = document.createElement('canvas'); c.width = W1; c.height = H1; const k = Math.max(W1 / im.width, H1 / im.height); c.getContext('2d')!.drawImage(im, (W1 - im.width * k) / 2, (H1 - im.height * k) * .3, im.width * k, im.height * k); done(c.toDataURL('image/jpeg', .74));
   }; im.onerror = () => toast('✕ ' + t('photo')); im.src = r.result as string; }; r.readAsDataURL(file);
 }
 /** When a finger or mouse last let go of a counting surface. The browser's own "click" may still follow it and must not count again. */
@@ -596,17 +625,19 @@ w.MalaBack = () => { if (dark) { setDark(false); return true; } if ($('dlg').sty
 
 $('pocket').innerHTML = IC.black; $('close').innerHTML = IC.back;
 $('amb').onclick = () => { if (st.S.amb) ambLast = st.S.amb; else if (tr(st.cur()!).A) ambLast = 'rain'; ACT.amb(st.S.amb ? '' : ambLast); };
-const nv: any = navigator; let shown = '';
+const nv: any = navigator; let shown = '', hid = 0;
 st.recover(() => {
-  st.load(); st.tidy(); setLang(st.S.lang || guess((navigator as any).languages || [navigator.language || 'en']), st.S.dig);
+  st.begin(); setLang(st.S.lang || guess((navigator as any).languages || [navigator.language || 'en']), st.S.dig);
   if (!st.S.trad && st.shelf().length) { const p = st.cur() || st.shelf()[0]; st.S.trad = p.d[0] ? ent(p.d[0]).T : 'other'; st.saveS(); }        // came from 0.2, which had no home faith
+  ask = st.U.l.length > 1 && !st.P.some(p => Date.now() - p.u < 180000);       // the page may have been rebuilt in the middle of counting: then nobody is asked
   if (st.S.amb) { ambLast = st.S.amb; st.S.amb = ''; st.saveS(); }             // a fresh start is silent; the icon must say so
-  nat.ambient(''); shown = sel = today(); mon = sel.slice(0, 6); if (/^#(edit|how|who|path)$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); trail[0] = location.hash.slice(1); unit(); render(); nat.ready();
+  nat.ambient(''); shown = sel = today(); mon = sel.slice(0, 6); if (/^#(edit|how|who|path|person)$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); trail[0] = location.hash.slice(1); unit(); render(); nat.ready();
   if (nv.storage && nv.storage.persist && st.P.length) nv.storage.persist();
 });
 /** Back on screen: a new day may have begun, and browsers drop the "stay awake" lock whenever the page is hidden. */
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden || !st.S.lang) return; if (dark) setDark(true);
+  if (document.hidden) { hid = Date.now(); return; } if (!st.S.lang) return; if (dark) setDark(true);
+  if (st.U.l.length > 1 && hid && Date.now() - hid > 18e5 && view !== 'japa' && view !== 'edit' && view !== 'person') { ask = true; swap(''); return; }      // put away for half an hour: somebody else may have picked it up
   const k = today(); if (k !== shown) { shown = k; if (view !== 'edit') render(); else session(); } else if (view === 'today') render(true);
 });
 if (nat.shell === 'web' && nv.serviceWorker && location.protocol === 'https:' || location.hostname === 'localhost' && nv.serviceWorker) nv.serviceWorker.register('sw.js');

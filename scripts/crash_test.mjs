@@ -11,7 +11,7 @@ async function killed() {
   x = await open(); p = x.pages()[0]; await p.goto('http://localhost:8099/'); await wait(600); is('20 beads, then the browser is killed', await total(p), 20); is('and the first screen shows them', /20 \/ 108/.test(await p.innerHTML('#view')), true); await x.close();
 }
 async function rest() {
-  const b = await chromium.launch(), page = async () => { const p = await (await b.newContext(O)).newPage(); p.on('pageerror', e => { bad++; console.log('BAD  page error', e.message); }); await first(p); return p; };
+  const b = await chromium.launch(), page = async () => { const p = await (await b.newContext(O)).newPage(); p.setDefaultTimeout(6000); p.on('pageerror', e => { bad++; console.log('BAD  page error', e.message); }); await first(p); return p; };
   await Promise.all([async () => {
     const p = await page(), me = await id(p); await p.evaluate(() => { MalaKey(1); }); await wait(3500); await p.click('#close'); await p.click('.pen'); await wait(300); if (!await p.isVisible('#nm')) await p.click('[data-a="extra"]'); await p.fill('#nm', 'abc');
     await p.evaluate(me => { const t = Date.now(), j = []; for (let i = 1; i <= 20; i++) j.push((t + i) + ':+'); MalaJournal(me, j.join()); }, me);
@@ -24,8 +24,13 @@ async function rest() {
     const p = await page(); await p.evaluate(() => { MalaKey(1); location.hash = 'journey'; }); await wait(300); await p.click('[data-a^="addr:"]'); is('a mala added by hand', await total(p), 109); await p.click('[data-a=unadd]'); is('and taken back', await total(p), 1);
   }, async () => {
     const p = await page(), t = await p.evaluate(() => { MalaKey(1); localStorage['m.i.old'] = 'data:image/png;base64,AA=='; const o = { app: 'mala', v: 1 }; for (const k in localStorage) if (k.startsWith('m.') && k !== 'm.i.old') o[k.slice(2)] = localStorage[k]; return JSON.stringify(o); });
-    await p.evaluate(() => { MalaKey(1); location.hash = 'set'; }); await wait(300); await p.setInputFiles('#file', { name: 'b.json', mimeType: 'application/json', buffer: Buffer.from(t) }); await wait(400); is('restored backup', await total(p), 1);
+    await p.evaluate(() => { MalaKey(1); location.hash = 'set'; }); await wait(300); await p.setInputFiles('#file', { name: 'b.json', mimeType: 'application/json', buffer: Buffer.from(t) }); await wait(300); await p.click('[data-a=dyes]'); await wait(300); is('restored backup', await total(p), 1);
     await p.reload(); await wait(500); is('restored backup after a restart', await total(p), 1); is('unused pictures are cleared', await p.evaluate(() => localStorage['m.i.old'] || ''), '');
+  }, async () => {                                                   // two people: what the first one counted while locked must reach the first one
+    const p = await page(), me = await id(p), c = k => p.evaluate(k => { for (const x in localStorage) if (x.endsWith('p.' + k)) return JSON.parse(localStorage[x]).c; return 'none'; }, k); await p.evaluate(() => { MalaKey(1); }); await wait(500); await p.click('#close');
+    for (const a of ['go:people', 'pnew', 'psave', 'trad:sikh', 'deity:waheguru', 'start']) await p.click(`[data-a="${a}"]`); await wait(300); const two = await p.evaluate(() => { const u = JSON.parse(localStorage['m.u']); return JSON.parse(localStorage['m.u' + u.cur + '.s']).cur; });
+    await p.evaluate(me => { MalaKey(1); const t = Date.now(); MalaJournal(me, [t + 1, t + 2, t + 3].map(x => x + ':+').join()); MalaKey(1); }, me); is('locked beads of the other person', [await c(me), await c(two)], [4, 2]);
+    await p.reload(); await wait(500); is('after a restart nothing has moved', [await c(me), await c(two)], [4, 2]);
   }].map(f => f())); await b.close();
 }
 await Promise.all([killed(), rest()]); fs.rmSync(D, { recursive: true, force: true }); process.exit(bad ? 1 : 0);

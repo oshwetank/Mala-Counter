@@ -32,6 +32,7 @@ Each file gives its sources and its doubts.
 | File | About |
 |---|---|
 | [hindu.md](research/hindu.md) | Hindu deities and mantras; which ones have no source |
+| [traditions.md](research/traditions.md) | The paths within Hinduism: whom they worship, on which days, their signs |
 | [faiths.md](research/faiths.md) | Sikh, Islamic, Jain, Buddhist, Christian and neutral entries |
 | [malas.md](research/malas.md) | Beads, counts and handling customs |
 | [practice.md](research/practice.md) | Direction, time, vows, days and customs |
