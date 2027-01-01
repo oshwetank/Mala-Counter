@@ -301,3 +301,14 @@ button:hover{opacity:.86}.chip:hover,.li:hover .rw,.day:hover{opacity:.8}#japa .
 
 /* a small phone held sideways: a month needs the whole width, or its days are too small to touch */
 @media (min-aspect-ratio:1/1) and (max-height:519px) and (max-width:720px){.v-cal .two,.v-journey .two{display:block}.v-cal .two>.a,.v-journey .two>.a{margin:0}}
+
+/* the answer buttons of a window are always in sight */
+.p1>.row.end{position:sticky;bottom:-20px;background:var(--card);margin:8px -18px -20px;padding:8px 18px 16px;border-radius:0 0 24px 24px}
+input::-webkit-search-cancel-button{-webkit-filter:grayscale(1);filter:grayscale(1);opacity:.7}
+/* a finished mala: the number stands in front of the tassel, and the message takes the place of the small labels */
+#txt{z-index:3;pointer-events:none}#way{pointer-events:auto}#japa .top{z-index:4}#num,#mantra{text-shadow:0 1px 6px rgba(20,8,2,.55)}#rounds{transition:opacity .2s}.toasting #rounds{opacity:0}
+@media (min-width:600px) and (min-height:520px){.p1>.row.end{margin:8px -28px -28px;bottom:-28px;padding:8px 28px 20px}}
+/* light or dark: the sign above the word, so that the longest language fits */
+.halo{overflow:hidden;border-radius:50%}
+.thm .seg{border-radius:18px}.thm .seg button{height:62px;border-radius:14px;font-size:14px;line-height:1.25;padding:2px 4px}.thm .seg svg,[dir=rtl] .thm .seg svg{display:block;width:24px;height:24px;margin:0 auto 2px}.thm .seg span{display:block}
+.tal{white-space:normal}.tal>span{display:inline-block;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}

@@ -611,11 +611,13 @@ const go = (h: string) => { if (location.hash.slice(1) === h) render(); else loc
 /** The pages behind this one, as far as this app opened them itself. The browser's own history may hold a stranger's page. */
 const trail: string[] = [];
 /** Back to where the person came from. From one of the four main pages, and after a restart, that is the first page. */
-function goBack(): void { adding = false; if (trail.length > 1 && !(TABS.some(x => x[0] === view) && view)) history.back(); else swap(''); }
+/** Two quick touches on the arrow are one way back: the second must not leave the app while the first is still under way. */
+let backT = 0;
+function goBack(): void { adding = false; if (Date.now() - backT < 500) return; if (trail.length > 1 && !(TABS.some(x => x[0] === view) && view)) { backT = Date.now(); history.back(); } else swap(''); }
 /** Leaves no step behind that the back button would return to. */
 const swap = (h: string) => { trail[Math.max(0, trail.length - 1)] = h; history.replaceState(null, '', location.pathname + location.search + (h ? '#' + h : '')); render(); };
 let undoAdd = () => { };
-function toast(s: string, un?: string): void { const e = $('toast'); e.innerHTML = esc(s) + (un ? ' <button data-a="unadd">' + IC.undo + un + '</button>' : ''); e.className = un ? 'on un' : 'on'; clearTimeout(toastT); toastT = window.setTimeout(() => { e.className = ''; }, un ? 12000 : 3200); }
+function toast(s: string, un?: string): void { const e = $('toast'); e.innerHTML = esc(s) + (un ? ' <button data-a="unadd">' + IC.undo + un + '</button>' : ''); e.className = un ? 'on un' : 'on'; $('japa').className = 'toasting'; clearTimeout(toastT); toastT = window.setTimeout(() => { e.className = $('japa').className = ''; }, un ? 12000 : 3200); }
 function dialog(html: string, yes: (() => void) | null, verb?: string): void { const d = $('dlg'); d.innerHTML = '<div class="p1">' + html + '<div class="row end">' + (yes ? btn('dno', 'chip', t('cancel')) : '') + btn('dyes', 'chip on', verb ? esc(verb) : IC.check, verb ? '' : 'OK') + '</div></div>'; d.style.display = 'block'; look(); dyes = yes || (() => { }); const i = d.querySelector('input'); if (i && i.id === 'fn') i.focus(); }
 let dyes: () => void = () => { }, ficon = 0, p0 = 0;
 /** The person's own words stay in their field when another mantra is tried. */
@@ -858,7 +860,7 @@ document.addEventListener('keydown', e => {
   if (c === 27) { if (dark) setDark(false); else if ($('dlg').style.display === 'block') ACT.dno(''); else if (location.hash) goBack(); return; }
   if (d && on) { e.preventDefault(); count(d, e.timeStamp); }
 });
-window.addEventListener('hashchange', () => {
+window.addEventListener('hashchange', () => { backT = 0;
   const h = location.hash.slice(1), was = trail[trail.length - 1] || '';
   if (trail.length > 1 && trail[trail.length - 2] === h && ($('dlg').style.display === 'block' || dark)) { history.pushState(null, '', location.pathname + location.search + (was ? '#' + was : '')); if (dark) setDark(false); else ACT.dno(''); return; }      // "back" puts away what lies on top, nothing else
   if (view === 'edit' && h !== 'mants' && h !== 'edit' && !adding) keepEdits();

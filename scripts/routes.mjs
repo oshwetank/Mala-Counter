@@ -37,7 +37,7 @@ const walk = async ([seed, STEPS, lang, faith]) => {
   for (let i = 0; i < STEPS; i++) {
     const box = look(), tip = document.querySelector('#tour .tip'), L = Array.from((box === document.body ? document : box).querySelectorAll('[data-a]')).concat(tip && vis(tip) && !vis($('dlg')) ? Array.from(tip.querySelectorAll('[data-a]')) : []).filter(e => vis(e) && !/^(import|photo|pphoto|addpic|export)/.test(label(e)) && (label(e) !== 'unadd' || $('toast').className));
     if (!L.length) { say('NOTHING TO TOUCH ' + location.hash); break; }
-    if (rnd() < .06 && location.hash.length > 1 && location.hash !== '#lang') { history.back(); way.push('BACK'); await wait(70); if (sum() !== n) { say('COUNT CHANGED BY BACK'); n = sum(); } continue; }
+    if (rnd() < .06 && location.hash.length > 1 && location.hash !== '#lang') { await wait(/^(back|BACK|wb|save|close|mp)/.test(way[way.length - 1] || '') ? 150 : 0); if (location.hash === '#lang' || !location.hash) continue; let went = 0; addEventListener('hashchange', () => { went = 1; }, { once: true }); history.back(); way.push('BACK'); for (let k = 0; k < 10 && !went; k++) await wait(50); await wait(70); if (sum() !== n) { say('COUNT CHANGED BY BACK'); n = sum(); } continue; }
     if (rnd() < .08) { const t = Array.from(box.querySelectorAll('input,textarea')).filter(vis)[0]; if (t) { t.value = pick(['शिव', 'om', '0', '-5', '999999999', '<b>x</b>', "'\"&", '108', 'x'.repeat(200), '🙏']); t.dispatchEvent(new Event('input', { bubbles: true })); t.dispatchEvent(new Event('change', { bubbles: true })); way.push('TYPE ' + t.value.slice(0, 12)); await wait(30); continue; } }
     let e = pick(L); const kinds = {}; L.forEach(x => { kinds[label(x).replace(/:.*/, '')] = x; }); if (rnd() < .6) e = pick(L.filter(x => label(x).replace(/:.*/, '') === pick(Object.keys(kinds))).concat(rnd() < .3 ? [kinds[pick(Object.keys(kinds))]] : [])) || e;
     e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, top = document.elementFromPoint(x, y), a = label(e);
@@ -50,7 +50,7 @@ const walk = async ([seed, STEPS, lang, faith]) => {
     if (gone) n = m; else if (m !== n + add) { say('COUNT: ' + n + ' and ' + a + ' gave ' + m + ', expected ' + (n + add)); n = m; } else n = m; if (a !== 'dyes') prev = a;
   }
   const J = Object.keys(localStorage).some(k => /p\./.test(k)); const atFirst = () => document.querySelector('.steps') && document.querySelector('[data-a^="wb:"]');   // the welcome shows its own arrow
-  for (let i = 0; J && !atFirst() && i < 25 && !(vis($('nav')) && /^#?(today)?$/.test(location.hash.replace(/^#\/?/, '')) && !vis($('dlg')) && !vis($('dark')) && !vis($('japa'))); i++) { history.back(); await wait(60); }
+  for (let i = 0; J && !atFirst() && i < 25 && !(vis($('nav')) && /^#?(today)?$/.test(location.hash.replace(/^#\/?/, '')) && !vis($('dlg')) && !vis($('dark')) && !vis($('japa'))); i++) { let went = 0; addEventListener('hashchange', () => { went = 1; }, { once: true }); history.back(); for (let k = 0; k < 20 && !went; k++) await wait(25); await wait(60); }      // on a busy machine the page may need longer than the next step back
   if (J && !atFirst() && !vis($('nav'))) say('NO WAY BACK from ' + location.hash); if (sum() !== n) say('COUNT CHANGED ON THE WAY BACK'); return bad;
 };
 const all = {}; let next = FROM, steps = 0; const t0 = Date.now();
