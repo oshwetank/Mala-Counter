@@ -8,9 +8,9 @@ Order the owner set: **first the app, then the videos.** They want finished work
 | `owner-request.md` | The owner's own words, in short numbered points. The measure of "done" |
 | `plan.md` | Design decisions and traps, worked out against the code. Not built |
 | `voice.md` | Spoken help, voice search, own photos: what each platform allows, with code |
-| `ux-research.md` | Usability for every age and literacy level, with sources |
-| `traditions/` | Hindu traditions: which deities, which days |
-| `yantra/` | Yantra drawings and their sources |
+| `ux-research.md` | Usability for every age and literacy level: 12 ranked rules, sources, what is unfinished |
+| `traditions/` | Hindu traditions: which deities, which days (`paths.json`), sources and doubts |
+| `yantra/` | Only leads; **no yantra is drawn yet**, and which ones need initiation is not researched |
 | `../../film/README.md` | The videos: state, feedback, how to rebuild |
 
 ## Tasks
