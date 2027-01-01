@@ -8,7 +8,7 @@ p.evaluate(() => { setTimeout(() => { const t = Date.now(); while (Date.now() - 
 const all = []; for (let i = 0; i < 5; i++) { all.push(tap()); await new Promise(r => setTimeout(r, 200)); } await Promise.all(all); await p.waitForTimeout(400);
 console.log('5 taps 200 ms apart during a 1.5 s stall ->', await n());
 await p.evaluate(() => { MalaKey(1); MalaKey(1); MalaKey(1); }); console.log('+3 queued keys ->', await n());
-await p.waitForTimeout(300); await tap(); await tap(); const last = await n(); console.log('+ a bouncing double contact ->', last); 
+await p.waitForTimeout(300); await p.evaluate(() => { window.__t = []; document.addEventListener('touchend', e => __t.push(e.timeStamp), true); }); await Promise.all([tap(), tap()]); await p.waitForTimeout(150); const last = await n(), gap = await p.evaluate(() => Math.round(__t[1] - __t[0])); console.log('the two contacts were ' + gap + ' ms apart'); console.log('+ a bouncing double contact ->', last); 
 const pull = async (from, to, steps, y) => { await p.waitForTimeout(260); const q = await n(), t = (type, x) => c.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] }); await t('touchStart', from); for (let i = 1; i <= steps; i++) await t('touchMove', from + (to - from) * i / steps); await t('touchEnd'); await p.waitForTimeout(80); return await n() - q; };
 const got = [];   // all below the picture: above the count a swipe turns the picture (tested further down)
  for (const a of [[40, 330, 3, 600], [40, 330, 40, 600], [40, 350, 2, 460], [150, 200, 8, 600], [330, 40, 5, 600], [175, 185, 3, 600]]) got.push(await pull(...a));
