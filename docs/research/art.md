@@ -39,6 +39,15 @@ The owner asked for pictures of Somnath, Kedarnath and the other shrines instead
 - Not the main shrine's murti, and said so in the credits: Vaishno Devi, Vishalakshi, Vitthal, Padmanabha, Banke Bihari, Chintpurni.
 - Open: Satyanarayan and Vishnu show the same print. No better free picture yet for Yamuna, Kaveri, Umiya, Karni Mata, Ghantakarna, Banashankari, Kaila Devi, Sachiya Mata, Naga Devata, Kheer Bhavani. Batuk Bhairav: the only one found is fierce, and the owner asked for calm, so none is shown. Commons often refused searches, so better ones may exist.
 
+### Places of the other faiths (1.3.0)
+
+- The owner (third list) wants Muslim pictures to differ from one dhikr to another, and more pictures for Waheguru. `for` in `data/places.json` says which entry a place belongs to, the first named first; a place without `for` belongs to all entries of Islam or of the Sikh faith. **No being is shown in any Islamic picture**; crowds are far below and tiny.
+- `only` = the traditions a place is shown to. Karbala and Najaf: Shia, or whoever chose all. Jain temples: Murtipujak (Girnar also Digambar), because Sthanakvasi and Terapanth do not worship in temples. St Peter's and Velankanni: Catholic.
+- **Waheguru: gurdwaras only, never a picture of a Guru.** The [Sikh Rehat Maryada](https://sgpc.net) calls bowing before pictures of the Gurus contrary to gurmat (read by our helper, not by a Sikh scholar).
+- Left out on purpose: the Potala (a flag on its roof), a close view of Harmandir Sahib whose maker sets conditions beyond the licence, a dim old photo of Bethlehem, Lourdes (patients can be recognised), a dome with Quranic text cut by the frame, the door of the Kaaba (hands, cut text).
+- Doubts: Makkah from above is of 2010 and by night of 2012, before the mosque was enlarged; Girnar names no maker, so the uploader is credited. Not found or not reached: Ajmer Sharif, Patna Sahib, Bangla Sahib, Shikharji, Shravanabelagola, Sanchi, Deekshabhoomi, Santhome.
+- The names of the places in all scripts are written by hand and wait for native readers.
+
 ### Turned down for their rights
 - Scans of posters or cards uploaded as "own work": `Shri_Mangesh.jpg`, `Devi_Kanyakumari_-_Laminated_Poster.jpg`, `Khodiyaar_Ji.jpg`, `Abirami_Ma.jpg`, `Lord_Shiv_Shanker_-_panoramio.jpg`, `Shri.Rameshwar-01.jpg`.
 - `Goddess_Akilandeswari.jpg` ("free to use without commercial purposes"), `Shakambaridevi.jpg` (from a website), `Kollur_Mookambika_painting.jpg` (age of the painting not shown).

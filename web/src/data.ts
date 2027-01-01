@@ -10,7 +10,7 @@ export interface Path extends Named { i: string; T: string; p: string; m: string
 /** The main temple of a deity: its name and where it stands (data/temples.json). */
 export interface Shrine extends Named { p: Named; la: number; lo: number }
 /** A photo of a holy place that may stand behind the words of a whole faith (data/places.json). */
-export interface Place0 extends Named { i: string; T: string; y: number; x?: number; f?: string[] }
+export interface Place0 extends Named { i: string; T: string; y: number; x?: number; f?: string[]; o?: string }
 declare const __DATA__: { E: Entity[]; T: Trad[]; B: Bead[]; H?: Path[]; W?: any; G?: { [id: string]: Shrine[] }; L?: Place0[] };
 const X = __DATA__; if (X.W) setNames(X.W);
 export const ENT = X.E, TRAD = X.T, BEADS = X.B, PATHS = X.H || [], SHRINES = X.G || {}, PLACES = X.L || [];

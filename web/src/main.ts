@@ -102,7 +102,7 @@ interface Slide { k: string; u: string; e: Entity; own?: 1; y?: 1; pl?: number; 
 const ONLYPL = (T0: string) => T0 === 'islam' || T0 === 'sikh';
 /** Islamic entries never show a being, only the holy places themselves; the words on a plain ground are an equal choice. */
 function slides(p: Practice): Slide[] {
-  const o: Slide[] = [], e9 = ent(p.d[0]), its = (x: Place0) => x.f ? x.f.indexOf(e9.i) + 1 : 0, all = ONLYPL(e9.T), at9 = PLACES.filter(x => x.T === e9.T && (all || its(x))).sort((a, b) => (its(a) || 99) - (its(b) || 99)), put9 = () => at9.forEach(x => o.push({ k: 'l-' + x.i, u: 'places/' + x.i + '.webp', e: e9, pl: x.y, px: x.x, nm: nameOf(x) })); if (all) put9();
+  const o: Slide[] = [], e9 = ent(p.d[0]), its = (x: Place0) => x.f ? x.f.indexOf(e9.i) + 1 : 0, all = ONLYPL(e9.T), at9 = PLACES.filter(x => x.T === e9.T && (its(x) || (all && !x.f)) && (!x.o || !chosen(x.T).length || chosen(x.T).some(k => x.o!.split(',').indexOf(k) >= 0))).sort((a, b) => (its(a) || 99) - (its(b) || 99)), put9 = () => at9.forEach(x => o.push({ k: 'l-' + x.i, u: 'places/' + x.i + '.webp', e: e9, pl: x.y, px: x.x, nm: nameOf(x) })); if (all) put9();
   if (e9.T === 'islam' && !e9.art) { o.push({ k: 'd0', u: '', e: e9 }); return o; }
   p.d.forEach((d, i) => { const e = ent(d); if (!i || e.art) o.push({ k: 'd' + i, u: e.art ? 'deity/' + (e.p || e.i) + '.webp' : '', e }); });
   p.d.forEach(d => { const e = ent(d); (e.x || []).forEach(a => { const v: any = {}; for (const k in e) v[k] = (e as any)[k]; v.p = a[0]; v.art = a[1]; v.q = a[2]; o.push({ k: 'm-' + a[0], u: 'deity/' + a[0] + '.webp', e: v }); }); });
@@ -127,7 +127,7 @@ function showCount(): void {
   const S0 = slides(p), sn = slideAt(p, S0), x0 = S0[sn], key = [p.id, x0.k, S0.length, p.ml, p.n, p.ph, c, p.d.join(), lang(), wide() ? 1 : 0].join();
   if (key !== gkey) {
     gkey = key; paint(T(), view === 'japa' ? c : '');
-    $('pips').innerHTML = S0.length > 1 ? btn('turn:-1', '', IC.prev, t('picts') + ' −') + '<span>' + S0.map((_, i) => '<u' + (i === sn ? ' class="on"' : '') + '></u>').join('') + '</span>' + btn('turn:1', '', IC.next, t('picts') + ' +') : '';
+    $('pips').innerHTML = S0.length > 1 ? btn('turn:-1', '', IC.prev, t('picts') + ' −') + (S0.length > 6 ? '<span class="no" dir="ltr">' + num(sn + 1) + ' / ' + num(S0.length) : '<span>' + S0.map((_, i) => '<u' + (i === sn ? ' class="on"' : '') + '></u>').join('')) + '</span>' + btn('turn:1', '', IC.next, t('picts') + ' +') : '';
     $('bead').innerHTML = beadImg(p.ml) + '<b dir="ltr">+' + num(1) + '</b>';
     let sep: number[] = [], bigs: number[] = [], s = 0;
     if (ph) ph.forEach((x, i) => { if (i && x.n > 1 && ph[i - 1].n > 1) sep.push(s); if (x.n === 1 && R.i === 'christian') bigs.push(s); s += x.n; });
