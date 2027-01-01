@@ -36,7 +36,7 @@ Multi-faith japa / tasbih / rosary counter. `README.md` = what it is and how to 
 - `store/` texts, graphics and answers for Google Play, with the steps for the owner · `PRIVACY.md` the public privacy policy, linked from the settings (`vPriv`).
 - `ios/App/Keys.swift` volume keys; `Keys.countWhenLocked` switches the locked part off if App Review objects.
 - `docs/catalogue/` is made from `data/` by `npm run catalogue`: run it after every change of data or pictures, or `npm test` fails. It also checks numbers and links in the documents. A new version needs `CHANGELOG.md`, `README.md` and `llms.txt`.
-- `scripts/`: `build.mjs`, `bake-beads.mjs [ids]` (renders beads from `bead.glsl`), `device/lock_test.py`, `icons.mjs` (all icon files from the mark in `icons.ts`), `store.mjs` (Google Play graphics), `dev/shots.mjs` (screenshots), `dev/ci-phones.sh <run>` (phone results), `dev/artifact-page.sh` (private preview page).
+- `scripts/`: `build.mjs`, `bake-beads.mjs [ids]` (renders beads from `bead.glsl`), `device/lock_test.py`, `icons.mjs` (all icon files from the mark in `icons.ts`), `store.mjs` (Google Play graphics), `dev/shots.mjs` (screenshots), `dev/ci-phones.sh <run>` (phone results), `dev/artifact-page.mjs <folder>` (private preview page).
 
 ## State, 1 Jan 2027 (version 1.2.0: new design, both lists of wishes)
 | Part | State |
