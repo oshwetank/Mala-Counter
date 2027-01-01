@@ -1,1 +1,2 @@
 CFBundleDisplayName = "માળા કાઉન્ટર";
+NSLocationWhenInUseUsageDescription = "દિશા અને સમય ચોક્કસ મળશે. આપનું સ્થાન આ ફોનમાં જ રહે છે.";

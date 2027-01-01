@@ -1,1 +1,2 @@
 CFBundleDisplayName = "మాలా కౌంటర్";
+NSLocationWhenInUseUsageDescription = "దిశ, సమయాలు కచ్చితంగా ఉంటాయి. మీ స్థానం ఈ ఫోన్‌లోనే ఉంటుంది.";

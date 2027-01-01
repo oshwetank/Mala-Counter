@@ -33,11 +33,11 @@ public class MainActivity extends Activity {
     static final String HOST = "mala.invalid";                                // reserved name: can never reach a real server
     static boolean visible; static long lastSeen; static String ambient = "";
     private static MainActivity self;
-    private WebView web; private ValueCallback<Uri[]> picker; private String saving; private boolean volume, lock, loaded, here, pocket, left; private PowerManager.WakeLock near;
+    private Sense sense; private WebView web; private ValueCallback<Uri[]> picker; private String saving; private boolean volume, lock, loaded, here, pocket, left; private PowerManager.WakeLock near;
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override protected void onCreate(Bundle b) {
-        super.onCreate(b); self = this;
+        super.onCreate(b); self = this; sense = new Sense(this, this::js);
         web = new WebView(this); web.setBackgroundColor(getResources().getColor(R.color.ground)); web.setOverScrollMode(View.OVER_SCROLL_NEVER); setContentView(web);
         if (Build.VERSION.SDK_INT >= 36) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::back);   // Android 16 no longer calls onBackPressed
         if (Build.VERSION.SDK_INT >= 30) web.setOnApplyWindowInsetsListener((v, in) -> { android.graphics.Insets s = in.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime()); v.setPadding(0, 0, 0, 0); android.view.ViewGroup.MarginLayoutParams p = (android.view.ViewGroup.MarginLayoutParams) v.getLayoutParams(); p.setMargins(s.left, s.top, s.right, s.bottom); v.setLayoutParams(p); return WindowInsets.CONSUMED; });
@@ -114,11 +114,12 @@ public class MainActivity extends Activity {
     private void back() { if (web == null) moveTaskToBack(true); else web.evaluateJavascript("MalaBack()", r -> { if (!"true".equals(r)) moveTaskToBack(true); }); }
 
     @Override protected void onResume() {
-        super.onResume(); visible = true; if (web == null) { web = new WebView(this); recreate(); return; } web.onResume();
+        super.onResume(); visible = true; sense.front(true); if (web == null) { web = new WebView(this); recreate(); return; } web.onResume();
         if (CountService.running || !ambient.isEmpty()) { if (ambient.isEmpty()) CountService.tell(this, CountService.OFF); else CountService.start(this, CountService.AMBIENT); }
         pocket(pocket); hand(); left = false;
     }
     @Override protected void onPause() {
+        sense.front(false);
         lastSeen = SystemClock.elapsedRealtime();
         // Must start while we still count as visible (Android 12+). The service listens only once the screen is really off.
         if ((CountService.testing || (lock && volume && CountService.counter != null)) && !isChangingConfigurations()) CountService.start(this, CountService.ON);
@@ -191,6 +192,7 @@ public class MainActivity extends Activity {
         if (c.length() > 0) web.evaluateJavascript(c.toString(), r -> { if ("true".equals(r) && j.equals(CountService.prefs(this).getString("j", ""))) { CountService.prefs(this).edit().remove("j").commit(); if (CountService.counter != null) CountService.counter.carry = ""; } });
     }
 
+    @Override public void onRequestPermissionsResult(int code, String[] p, int[] g) { if (code == Sense.ASKED) sense.allowed(g); }
     @Override protected void onActivityResult(int code, int res, Intent d) {
         Uri u = res == RESULT_OK && d != null ? d.getData() : null;
         if (code == 1 && picker != null) { picker.onReceiveValue(u == null ? null : new Uri[]{u}); picker = null; }
@@ -228,6 +230,8 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void say(String tag, String text) { runOnUiThread(() -> MainActivity.this.say(tag, text)); }
         @JavascriptInterface public boolean hears() { return listen("hi-IN", "").resolveActivity(getPackageManager()) != null; }
         @JavascriptInterface public void hear(String tag, String ask) { runOnUiThread(() -> { try { startActivityForResult(listen(tag, ask), 3); } catch (RuntimeException e) { js("MalaHeard(null)"); } }); }
+        @JavascriptInterface public void heading(String on) { runOnUiThread(() -> sense.want(!on.isEmpty())); }
+        @JavascriptInterface public void locate() { runOnUiThread(sense::locate); }
         /** The bars above and below take the colour of the page; dark signs on light paper. */
         @JavascriptInterface public void bar(String hex) { runOnUiThread(() -> bars(Color.parseColor(hex))); }
         @JavascriptInterface public void awake(String on) { runOnUiThread(() -> pocket(!on.isEmpty())); }

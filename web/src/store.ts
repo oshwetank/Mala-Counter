@@ -93,7 +93,9 @@ export function takeJournal(id: string, journal: string): number {
   return n;
 }
 /** The whole phone when several people use it; a single person's copy looks as it always did. */
-export function exportAll(): string { const o: any = { app: 'mala', v: 1 }, l = ls()!; if (U.l.length > 1) every().forEach(k => { o[k] = l.getItem('m.' + k); }); else keys('').forEach(k => { o[k] = l.getItem('m.' + pre + k); }); return JSON.stringify(o); }
+/** The saved file may be passed on, so the exact place is left out of it. */
+const noPlace = (k: string, v: string | null) => { if (!v || !/(^|\.)s$/.test(k)) return v; try { const s = JSON.parse(v); delete s.la; delete s.lo; if (s.city === 'here') delete s.city; return JSON.stringify(s); } catch (e) { return v; } };
+export function exportAll(): string { const o: any = { app: 'mala', v: 1 }, l = ls()!; if (U.l.length > 1) every().forEach(k => { o[k] = noPlace(k, l.getItem('m.' + k)); }); else keys('').forEach(k => { o[k] = noPlace(k, l.getItem('m.' + pre + k)); }); return JSON.stringify(o); }
 const WORD = /^[\w-]{0,60}$/, LIST = /^[\w,-]{0,400}$/, KEY = /^m\.(u|(?:u[A-Za-z0-9]{1,20}\.)?(?:s|p\.[\w-]{1,60}|l\.\d{6}|i\.[\w-]{1,60}))$/;
 /** A backup is a file from outside: anything that is not exactly our own shape is refused, because parts of it end up in the page. */
 function sound(k: string, v: any): boolean {

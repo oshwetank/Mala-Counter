@@ -28,7 +28,7 @@ Rules checked on 1 January 2027. If a form differs, answer what is true of the a
 
 ## Answers
 
-- **App Privacy:** Data Not Collected. Privacy policy: `https://github.com/oshwetank/mala-counter/blob/HEAD/PRIVACY.md`.
+- **App Privacy:** Data Not Collected. The rough location, asked only after a tap, is used on the phone alone; Apple counts data as collected only when it is sent off the device. Privacy policy: `https://github.com/oshwetank/mala-counter/blob/HEAD/PRIVACY.md`.
 - **Encryption:** none (already answered in the app's Info.plist).
 - **Age rating:** some traditional pictures show weapons, and a few (Chhinnamasta, Tara) show blood or severed heads. Say so where the form asks about violence. No for the rest: no web access, chat, gambling, purchases or user content that others see.
 - **Content rights:** the app contains third-party pictures, and you have the rights: each has a licence record in `assets/deity/CREDITS.json`. Settle the doubt about `gayatri` first (`docs/research/art.md`).

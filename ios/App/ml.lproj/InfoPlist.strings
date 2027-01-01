@@ -1,1 +1,2 @@
 CFBundleDisplayName = "മാലാ കൗണ്ടർ";
+NSLocationWhenInUseUsageDescription = "ദിശയും സമയവും കൃത്യമാകും. താങ്കളുടെ സ്ഥലം ഈ ഫോണിൽ തന്നെ ഇരിക്കും.";

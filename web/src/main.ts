@@ -468,7 +468,7 @@ function vSrc(): string {
 
 /** Google Play wants the policy in the app as well as on the web. PRIVACY.md is the page behind the link. */
 function vPriv(): string {
-  return top(t('priv')) + '<div class="card pad"><p>' + t('privn') + '</p><p><a href="https://github.com/oshwetank/mala-counter/blob/HEAD/PRIVACY.md" target="_blank" rel="noopener">' + t('privf') + '</a></p>' + (nat.hears() ? '<p>' + t('privs') + '</p>' : '') + '</div>';
+  return top(t('priv')) + '<div class="card pad"><p>' + t('privn') + '</p><p><a href="https://github.com/oshwetank/mala-counter/blob/HEAD/PRIVACY.md" target="_blank" rel="noopener">' + t('privf') + '</a></p>' + (nat.hears() ? '<p>' + t('privs') + '</p>' : '') + (nat.canLocate() ? '<p>' + t('locn') + '</p>' : '') + '</div>';
 }
 
 /* ---------- welcome ---------- */

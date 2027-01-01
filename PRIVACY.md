@@ -8,10 +8,16 @@ Mala Counter collects nothing, sends nothing and shares nothing itself. Voice se
 
 ## What stays on your phone
 
-- The names and pictures of the people who share the phone, if you add any, and for each person: malas, counts, goals, folders and settings, such as the language, the faith, the tradition and the city you choose for the calendar.
+- The names and pictures of the people who share the phone, if you add any, and for each person: malas, counts, goals, folders and settings, such as the language, the faith, the tradition and the city you choose for the calendar, or your rough place if you let the app use it.
 - A photo, if you add one of your own. The app sees only the picture you pick.
 
 This information is kept in the app's own storage on your phone. The makers of Mala Counter never receive it and cannot see it.
+
+## Where you are
+
+- This is asked only when you tap "Use my location", and the app works without it: choosing a city is enough. It is used for the direction of Makkah or of a temple, and for the times of sunrise, sunset and the calendar.
+- Only the rough place is asked for. It is kept, rounded to about 100 metres, in the app's own storage on your phone, never sent, and left out of the file that "Save a copy" writes. Choosing a city again stops its use; you can take the permission back in the phone's settings.
+- The compass reads the phone's own motion and magnetic sensors while it is on the screen. Nothing of it is kept.
 
 ## Voice
 
@@ -21,7 +27,7 @@ This information is kept in the app's own storage on your phone. The makers of M
 
 ## Internet and permissions
 
-- On Android the app does not ask for the internet permission, so it cannot send anything. It never asks for your location, contacts, camera, microphone or files.
+- On Android the app does not ask for the internet permission, so it cannot send anything. It never asks for your contacts, camera, microphone or files.
 - On iPhone, if you take a new photo for a mala, iOS asks for the camera first. The photo stays on your phone.
 - It uses vibration, and a service with a visible notification that counts and plays the sound you chose while the phone is locked. The locked test in the settings notes technical facts, such as the maker and model of the phone, and shows them only to you.
 - Links to the sources of the pictures and to this page open in your browser. The websites behind them have their own policies.

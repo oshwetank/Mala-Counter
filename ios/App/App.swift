@@ -19,6 +19,7 @@ final class Page: UIViewController, WKScriptMessageHandler, WKURLSchemeHandler, 
     private var web: WKWebView!, keys = Keys(), counter: Counter?, wantVolume = false, wantLock = false, here = false, loaded = false, back = false
     /// The voice of the guide. It has a sound session of its own, so that the one read by the volume keys is left alone.
     private let voice: AVSpeechSynthesizer = { let v = AVSpeechSynthesizer(); v.usesApplicationAudioSession = false; return v }()
+    private lazy var sense = Sense(view: { [weak self] in self?.view }, js: { [weak self] s in self?.js(s) })
     private let light = UIImpactFeedbackGenerator(style: .medium), done = UINotificationFeedbackGenerator()
     private let ground = UIColor(red: 1, green: 0.965, blue: 0.902, alpha: 1)
     private var darkBar = false, dimmed: CGFloat?, quiet: Int64 = 0, testing = false, tested = 0
@@ -43,9 +44,9 @@ final class Page: UIViewController, WKScriptMessageHandler, WKURLSchemeHandler, 
     }
 
     // MARK: life cycle. The volume keys are borrowed only while this app is on screen or the phone is locked.
-    @objc private func front() { back = false; keys.keepAwake(false); keys.show(nil); if wantVolume && here && counter != nil { keys.start() } else { keys.stop() }; hand(); answer() }
+    @objc private func front() { back = false; sense.front(true); keys.keepAwake(false); keys.show(nil); if wantVolume && here && counter != nil { keys.start() } else { keys.stop() }; hand(); answer() }
     @objc private func gone() {
-        back = true; voice.stopSpeaking(at: .immediate); pocket(false); let screenOff = UIScreen.main.brightness == 0 || !UIApplication.shared.isProtectedDataAvailable
+        back = true; sense.front(false); voice.stopSpeaking(at: .immediate); pocket(false); let screenOff = UIScreen.main.brightness == 0 || !UIApplication.shared.isProtectedDataAvailable
         guard Keys.countWhenLocked && (testing || (wantLock && wantVolume && counter != nil)) else { keys.stop(); return }
         if screenOff { locked() } else { keys.stop(); let t = UIApplication.shared.beginBackgroundTask(); DispatchQueue.main.asyncAfter(deadline: .now() + 14) { UIApplication.shared.endBackgroundTask(t) } } // time to learn that it was a lock
     }
@@ -112,6 +113,8 @@ final class Page: UIViewController, WKScriptMessageHandler, WKURLSchemeHandler, 
             voice.stopSpeaking(at: .immediate); guard !back, a.count > 1, let t = a[1] as? String, !t.isEmpty else { return }
             guard let v = AVSpeechSynthesisVoice.speechVoices().first(where: { $0.language.hasPrefix(s.prefix(2) + "-") }) else { return }   // never another language's voice
             let u = AVSpeechUtterance(string: t); u.voice = v; u.rate = AVSpeechUtteranceDefaultSpeechRate * 0.92; voice.speak(u)
+        case "heading": sense.want(!s.isEmpty)
+        case "locate": sense.locate()
         case "awake": pocket(!s.isEmpty)
         case "test": testing = !s.isEmpty; tested = 0
         case "background": if let u = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(u) }

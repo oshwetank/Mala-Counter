@@ -1,1 +1,2 @@
 CFBundleDisplayName = "মালা কাউণ্টাৰ";
+NSLocationWhenInUseUsageDescription = "দিশ আৰু সময় সঠিক হ’ব। আপোনাৰ স্থান এই ফোনতেই থাকে।";

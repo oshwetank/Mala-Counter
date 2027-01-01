@@ -13,6 +13,9 @@ targets:
         CFBundleDisplayName: Mala Counter
         # The photo picker of a mala offers the camera; without this text iOS ends the app there.
         NSCameraUsageDescription: To take a picture for your mala. It stays on your phone.
+        # Asked only after a touch on "use my location"; the other languages are in <lang>.lproj. Rough is enough.
+        NSLocationWhenInUseUsageDescription: The direction and the times become exact. Your place stays on this device.
+        NSLocationDefaultAccuracyReduced: true
         LSApplicationCategoryType: public.app-category.lifestyle
         UIApplicationSceneManifest: { UIApplicationSupportsMultipleScenes: false, UISceneConfigurations: { UIWindowSceneSessionRoleApplication: [{ UISceneConfigurationName: Main, UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).SceneDelegate }] } }
         CFBundleDevelopmentRegion: en
