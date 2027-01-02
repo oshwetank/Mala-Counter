@@ -184,12 +184,13 @@ def end():        # from above: the round closes and leaves room for the name
 SC=dict(bead=bead_,track=track,crane=crane,rows=rows,agate=solo('agate','#1b1b1b'),olive=solo('olive','#6d4320'),reveal=reveal,close=close,key=key,head=head,end=end)
 f,sec=SC[name](); N=sec*24; out=f'/home/user/film/r/{name}-{fmt}'; os.makedirs(out,exist_ok=True)
 frames=[int(float(x)*(N-1)) for x in rest[1].split(',')] if still else list(range(0,N+1,int(os.environ.get("STEP",2))))
-if V and not still: frames=[x for x in frames if x<=dict(track=100,close=100,key=76,head=104).get(name,999)]
+if V and not still: frames=[x for x in frames if x<=dict(track=144,close=100,key=76,head=104).get(name,999)]
 if not still and PH:   # the screen's corners for every one of the 24 frames, for the live picture laid on later
     M_=[]
     for fr in range(N+1): f(fr/N,fr); M_.append(dict(c=corners(PH[1]),**{k:float(v) for k,v in META.items()}))
     json.dump(M_,open(out+'/track.json','w'))
 if still and PH: json.dump([(f(fr/N,fr),dict(c=corners(PH[1]),**{k:float(v) for k,v in META.items()}))[1] for fr in frames],open(out+'/strack.json','w'))
+frames=[x for x in frames if x>=int(os.environ.get('FROM',0))]
 for fr in frames:
     p=f'{out}/{"s" if still else ""}{fr:04d}.png'
     if not still and os.path.exists(p): continue
