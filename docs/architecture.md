@@ -31,7 +31,7 @@ The order of screens: language, path, deity, how it works. Then four tabs: Today
 
 ## The build
 
-`scripts/build.mjs` checks the data and stops on a fault: a repeated id, an unknown bead, a prayer whose parts do not add up, or a CC BY picture without a maker. It leaves out mantras marked `diksha` and pictures without a licence record. TypeScript becomes ES5, because an old phone may still have the web engine of 2014. Beads were rendered in 3D once (`scripts/bake-beads.mjs`), so the phone only draws small pictures.
+`scripts/build.mjs` checks the data and stops on a fault: a repeated id, an unknown bead, a prayer whose parts do not add up, or a CC BY picture without a maker. It leaves out pictures without a licence record. TypeScript becomes ES5, because an old phone may still have the web engine of 2014. Beads were rendered in 3D once (`scripts/bake-beads.mjs`), so the phone only draws small pictures.
 
 ## Counting rules
 

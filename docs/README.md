@@ -46,5 +46,7 @@ Each file gives its sources and its doubts.
 | [design-2.md](research/design-2.md) | The look of 1.3.0: light and dark colours with their contrast, spacing, words, movement, and what was taken from the design guides |
 | [ux.md](research/ux.md) | Other counters, and the design rules taken from them |
 | [voice.md](research/voice.md) | Spoken help and voice search: what each phone allows |
+| [counting-by-voice.md](research/counting-by-voice.md) | How the app hears a mantra: what others do, what was built, how well it counts |
+| [sounds.md](research/sounds.md) | Which sound and which voice fits which deity, and where the recordings come from |
 | [platform.md](research/platform.md) | Volume keys, locked phones, old phones, stores |
 | [real-phones.md](research/real-phones.md) | Why makers stop apps in the background |

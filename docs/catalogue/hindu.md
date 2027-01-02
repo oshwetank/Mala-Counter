@@ -1,5 +1,5 @@
 <!-- Made by scripts/catalogue.mjs from data/. Do not edit: change the data and run "npm run catalogue". -->
-# Hindu: 215 entries, 349 mantras and prayers
+# Hindu: 215 entries, 372 mantras and prayers
 
 [All traditions](README.md) · data: [`data/deities/hindu.json`](../../data/deities/hindu.json)
 
@@ -53,20 +53,24 @@
 |  |  |  | ॐ गिरिजायै च विद्महे शिवप्रियायै च धीमहि तन्नो दुर्गा प्रचोदयात् | Om Girijayai Cha Vidmahe Shivapriyayai Cha Dhimahi Tanno Durga Prachodayat | 108 | [drikpanchang.com](https://www.drikpanchang.com/vedic-mantra/goddesses/durga/durga-mantras.html) |
 |  |  |  | सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके शरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते | Sarvamangalamangalye Shive Sarvarthasadhike Sharanye Tryambake Gauri Narayani Namo'stu Te | 108 | [astrobhava.com](https://astrobhava.com/mantra/sarva-mangala/) |
 |  |  |  | या देवी सर्वभूतेषु शक्तिरूपेण संस्थिता नमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः | Ya Devi Sarvabhuteshu Shaktirupena Samsthita Namastasyai Namastasyai Namastasyai Namo Namah | 108 | [astrobhava.com](https://astrobhava.com/mantra/chandi/) |
+|  |  |  | ॐ दुर्गायै नमः | Om Durgayai Namah | 108 | none found |
 | **Lakshmi** | लक्ष्मी | `lakshmi` | ॐ श्रीं महालक्ष्म्यै नमः | Om Shreem Mahalakshmyai Namah | 108 | [astrobhava.com](https://astrobhava.com/mantra/mahalakshmi/) |
 |  |  |  | ॐ श्रीं लक्ष्म्यै नमः | Om Shreem Lakshmyai Namah | 108 | [astrobhava.com](https://astrobhava.com/mantra/lakshmi/) |
 |  |  |  | ॐ ह्रीं श्रीं क्लीं महालक्ष्म्यै नमः | Om Hreem Shreem Kleem Mahalakshmyai Namah | 108 | [vedikmarg.in](https://vedikmarg.in/bhakti/mantra/mahalakshmi-beej-mantra) |
 |  |  |  | ॐ महादेव्यै च विद्महे विष्णुपत्न्यै च धीमहि तन्नो लक्ष्मीः प्रचोदयात् | Om Mahadevyai Cha Vidmahe Vishnupatnyai Cha Dhimahi Tanno Lakshmih Prachodayat | 108 | [astrobhava.com](https://astrobhava.com/mantra/lakshmi/) |
 |  |  |  | ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद ॐ श्रीं ह्रीं श्रीं महालक्ष्म्यै नमः | Om Shreem Hreem Shreem Kamale Kamalalaye Prasida Prasida Om Shreem Hreem Shreem Mahalakshmyai Namah | 108 | [drikpanchang.com](https://www.drikpanchang.com/vedic-mantra/goddesses/lakshmi/lakshmi-mantras.html) |
+|  |  |  | ॐ लक्ष्म्यै नमः | Om Lakshmyai Namah | 108 | none found |
 | **Saraswati** | सरस्वती | `saraswati` | ॐ ऐं सरस्वत्यै नमः | Om Aim Saraswatyai Namah | 108 | [vedikmarg.in](https://vedikmarg.in/bhakti/mantra/saraswati-mantra) |
 |  |  |  | ॐ ऐं महासरस्वत्यै नमः | Om Aim Mahasaraswatyai Namah | 108 | [drikpanchang.com](https://www.drikpanchang.com/vedic-mantra/goddesses/saraswati/saraswati-mantras.html) |
 |  |  |  | वद वद वाग्वादिनी स्वाहा | Vada Vada Vagvadini Swaha | 108 | [drikpanchang.com](https://www.drikpanchang.com/vedic-mantra/goddesses/saraswati/saraswati-mantras.html) |
 |  |  |  | ॐ वाग्देव्यै च विद्महे विरिञ्चिपत्न्यै च धीमहि तन्नो वाणी प्रचोदयात् | Om Vagdevyai Cha Vidmahe Virinchipatnyai Cha Dhimahi Tanno Vani Prachodayat | 108 | [astrobhava.com](https://astrobhava.com/mantra/saraswathi/) |
 |  |  |  | सरस्वति नमस्तुभ्यं वरदे कामरूपिणि विद्यारम्भं करिष्यामि सिद्धिर्भवतु मे सदा | Sarasvati Namastubhyam Varade Kamarupini Vidyarambham Karishyami Siddhirbhavatu Me Sada | 108 | [astrobhava.com](https://astrobhava.com/mantra/saraswathi/) |
 |  |  |  | या देवी सर्वभूतेषु विद्यारूपेण संस्थिता नमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः | Ya Devi Sarvabhuteshu Vidyarupena Samsthita Namastasyai Namastasyai Namastasyai Namo Namah | 108 | [drikpanchang.com](https://www.drikpanchang.com/vedic-mantra/goddesses/saraswati/saraswati-mantras.html) |
+|  |  |  | ॐ सरस्वत्यै नमः | Om Saraswatyai Namah | 108 | none found |
 | **Kali** | काली | `kali` | ॐ क्रीं कालिकायै नमः | Om Kreem Kalikayai Namah | 108 | [vedikmarg.in](https://vedikmarg.in/bhakti/mantra/kali-mantra) |
 |  |  |  | ॐ क्रीं कालिके स्वाहा | Om Kreem Kalike Swaha | 108 | [drikpanchang.com](https://www.drikpanchang.com/vedic-mantra/goddesses/parvati/mahavidya/kali/goddess-kali-mantras.html) |
 |  |  |  | ॐ क्रीं क्रीं क्रीं हूँ हूँ ह्रीं ह्रीं दक्षिणे कालिके क्रीं क्रीं क्रीं हूँ हूँ ह्रीं ह्रीं स्वाहा | Om Kreem Kreem Kreem Hum Hum Hreem Hreem Dakshine Kalike Kreem Kreem Kreem Hum Hum Hreem Hreem Swaha | 108 | [drikpanchang.com](https://www.drikpanchang.com/vedic-mantra/goddesses/parvati/mahavidya/kali/goddess-kali-mantras.html) |
+|  |  |  | ॐ काल्यै नमः | Om Kalyai Namah | 108 | none found |
 | **Surya** | सूर्य | `surya` | ॐ घृणिः सूर्याय नमः | Om Ghrinih Suryaya Namah | 108 | [vedikmarg.in](https://vedikmarg.in/bhakti/mantra/om-ghrini-suryaya-namah) |
 |  |  |  | ॐ सूर्याय नमः | Om Suryaya Namah | 108 | [astrobhava.com](https://astrobhava.com/mantra/surya/) |
 |  |  |  | ॐ ह्रां ह्रीं ह्रौं सः सूर्याय नमः | Om Hraam Hreem Hraum Sah Suryaya Namah | 108 | [vedikmarg.in](https://vedikmarg.in/bhakti/mantra/surya-beej-mantra) |
@@ -180,25 +184,32 @@
 |  |  |  | ॐ अं अङ्गारकाय नमः | Om Am Angarakaya Namah | 108 | [drikpanchang.com](https://www.drikpanchang.com/vedic-mantra/gods/navagraha/lord-mangala/mangala-mantras.html) |
 |  |  |  | ॐ अङ्गारकाय विद्महे शक्तिहस्ताय धीमहि तन्नः भौमः प्रचोदयात् | Om Angarakaya Vidmahe Shaktihastaya Dhimahi Tannah Bhaumah Prachodayat | 108 | [drikpanchang.com](https://www.drikpanchang.com/vedic-mantra/gods/navagraha/lord-mangala/mangala-mantras.html) |
 |  |  |  | धरणीगर्भसम्भूतं विद्युत्कान्तिसमप्रभम् कुमारं शक्तिहस्तं तं मङ्गलं प्रणमाम्यहम् | Dharanigarbhasambhutam Vidyutkantisamaprabham Kumaram Shaktihastam Tam Mangalam Pranamamyaham | 108 | [astrobhava.com](https://astrobhava.com/mantra/mangal/) |
+|  |  |  | ॐ मङ्गलाय नमः | Om Mangalaya Namah | 108 | none found |
 | **Budha (Mercury)** | बुध | `budha` | ॐ ब्रां ब्रीं ब्रौं सः बुधाय नमः | Om Braam Breem Braum Sah Budhaya Namah | 108 | [vedikmarg.in](https://vedikmarg.in/bhakti/mantra/budh-beej-mantra) |
 |  |  |  | ॐ बुं बुधाय नमः | Om Bum Budhaya Namah | 108 | [drikpanchang.com](https://www.drikpanchang.com/vedic-mantra/gods/navagraha/lord-budha/budha-mantras.html) |
 |  |  |  | ॐ सौम्यरूपाय विद्महे वाणेशाय धीमहि तन्नः सौम्यः प्रचोदयात् | Om Saumyarupaya Vidmahe Vaneshaya Dhimahi Tannah Saumyah Prachodayat | 108 | [drikpanchang.com](https://www.drikpanchang.com/vedic-mantra/gods/navagraha/lord-budha/budha-mantras.html) |
+|  |  |  | ॐ बुधाय नमः | Om Budhaya Namah | 108 | none found |
 | **Brihaspati (Jupiter)** | बृहस्पति | `brihaspati` | ॐ ग्रां ग्रीं ग्रौं सः गुरवे नमः | Om Graam Greem Graum Sah Gurave Namah | 108 | [vedikmarg.in](https://vedikmarg.in/bhakti/mantra/guru-beej-mantra) |
 |  |  |  | ॐ बृं बृहस्पतये नमः | Om Brim Brihaspataye Namah | 108 | [drikpanchang.com](https://www.drikpanchang.com/vedic-mantra/gods/navagraha/lord-brihaspati/brihaspati-mantras.html) |
 |  |  |  | ॐ सुराचार्याय विद्महे सुरश्रेष्ठाय धीमहि तन्नो गुरुः प्रचोदयात् | Om Suracharyaya Vidmahe Surashreshthaya Dhimahi Tanno Guruh Prachodayat | 108 | [astrobhava.com](https://astrobhava.com/mantra/brihaspati/) |
+|  |  |  | ॐ बृहस्पतये नमः | Om Brihaspataye Namah | 108 | none found |
 | **Shukra (Venus)** | शुक्र | `shukra` | ॐ द्रां द्रीं द्रौं सः शुक्राय नमः | Om Draam Dreem Draum Sah Shukraya Namah | 108 | [vedikmarg.in](https://vedikmarg.in/bhakti/mantra/shukra-beej-mantra) |
 |  |  |  | ॐ शुं शुक्राय नमः | Om Shum Shukraya Namah | 108 | [drikpanchang.com](https://www.drikpanchang.com/vedic-mantra/gods/navagraha/lord-shukra/shukra-mantras.html) |
 |  |  |  | ॐ अश्वध्वजाय विद्महे धनुर्हस्ताय धीमहि तन्नः शुक्रः प्रचोदयात् | Om Ashvadhvajaya Vidmahe Dhanurhastaya Dhimahi Tannah Shukrah Prachodayat | 108 | [astrobhava.com](https://astrobhava.com/mantra/shukra/) |
+|  |  |  | ॐ शुक्राय नमः | Om Shukraya Namah | 108 | none found |
 | **Rahu** | राहु | `rahu` | ॐ भ्रां भ्रीं भ्रौं सः राहवे नमः | Om Bhraam Bhreem Bhraum Sah Rahave Namah | 108 | [vedikmarg.in](https://vedikmarg.in/bhakti/mantra/rahu-beej-mantra) |
 |  |  |  | ॐ रां राहवे नमः | Om Ram Rahave Namah | 108 | [drikpanchang.com](https://www.drikpanchang.com/vedic-mantra/gods/navagraha/rahu/rahu-mantras.html) |
 |  |  |  | ॐ नाकध्वजाय विद्महे पद्महस्ताय धीमहि तन्नो राहुः प्रचोदयात् | Om Nakadhvajaya Vidmahe Padmahastaya Dhimahi Tanno Rahuh Prachodayat | 108 | [astrobhava.com](https://astrobhava.com/mantra/rahu/) |
+|  |  |  | ॐ राहवे नमः | Om Rahave Namah | 108 | none found |
 | **Ketu** | केतु | `ketu` | ॐ स्रां स्रीं स्रौं सः केतवे नमः | Om Sraam Sreem Sraum Sah Ketave Namah | 108 | [vedikmarg.in](https://vedikmarg.in/bhakti/mantra/ketu-beej-mantra) |
 |  |  |  | ॐ कें केतवे नमः | Om Kem Ketave Namah | 108 | [drikpanchang.com](https://www.drikpanchang.com/vedic-mantra/gods/navagraha/ketu/ketu-mantras.html) |
 |  |  |  | ॐ अश्वध्वजाय विद्महे शूलहस्ताय धीमहि तन्नः केतुः प्रचोदयात् | Om Ashvadhvajaya Vidmahe Shulahastaya Dhimahi Tannah Ketuh Prachodayat | 108 | [astrobhava.com](https://astrobhava.com/mantra/ketu/) |
+|  |  |  | ॐ केतवे नमः | Om Ketave Namah | 108 | none found |
 | **Shani (Saturn)** | शनि | `shani` | ॐ शं शनैश्चराय नमः | Om Sham Shanaishcharaya Namah | 108 | [vedikmarg.in](https://vedikmarg.in/bhakti/mantra/shani-mantra) |
 |  |  |  | ॐ प्रां प्रीं प्रौं सः शनैश्चराय नमः | Om Praam Preem Praum Sah Shanaishcharaya Namah | 108 | [astrobhava.com](https://astrobhava.com/mantra/navagraha-beej-mantra/) |
 |  |  |  | ॐ काकध्वजाय विद्महे खड्गहस्ताय धीमहि तन्नो मन्दः प्रचोदयात् | Om Kakadhvajaya Vidmahe Khadgahastaya Dhimahi Tanno Mandah Prachodayat | 108 | [astrobhava.com](https://astrobhava.com/mantra/shani/) |
 |  |  |  | नीलाञ्जनसमाभासं रविपुत्रं यमाग्रजम् छायामार्तण्डसम्भूतं तं नमामि शनैश्चरम् | Nilanjanasamabhasam Raviputram Yamagrajam Chhayamartandasambhutam Tam Namami Shanaishcharam | 108 | [drikpanchang.com](https://www.drikpanchang.com/vedic-mantra/gods/navagraha/lord-shani/shani-mantras.html) |
+|  |  |  | ॐ शनैश्चराय नमः | Om Shanaishcharaya Namah | 108 | none found |
 | **Navagraha** | नवग्रह | `navagraha` | ॐ नवग्रहेभ्यो नमः | Om Navagrahebhyo Namah | 108 | none found |
 | **Shailaputri** | शैलपुत्री | `shailaputri` | ॐ देवी शैलपुत्र्यै नमः | Om Devi Shailaputryai Namah | 108 | [astrobhava.com](https://astrobhava.com/mantra/shailaputri-mantra/) |
 | **Brahmacharini** | ब्रह्मचारिणी | `brahmacharini` | ॐ देवी ब्रह्मचारिण्यै नमः | Om Devi Brahmacharinyai Namah | 108 | [astrobhava.com](https://astrobhava.com/mantra/brahmacharini-mantra/) |
@@ -219,6 +230,7 @@
 | **Bhuvaneshwari** | भुवनेश्वरी | `bhuvaneshwari` | ॐ ह्रीं भुवनेश्वर्यै नमः | Om Hreem Bhuvaneshvaryai Namah | 108 | [astrobhava.com](https://astrobhava.com/mantra/bhuvaneshwari/) |
 |  |  |  | ॐ श्रीं क्लीं भुवनेश्वर्यै नमः | Om Shreem Kleem Bhuvaneshvaryai Namah | 108 | [drikpanchang.com](https://www.drikpanchang.com/vedic-mantra/goddesses/parvati/mahavidya/bhuvaneshvari/goddess-bhuvaneshvari-mantras.html) |
 |  |  |  | ॐ नारायण्यै च विद्महे भुवनेश्वर्यै धीमहि तन्नो देवी प्रचोदयात् | Om Narayanyai Cha Vidmahe Bhuvaneshvaryai Dhimahi Tanno Devi Prachodayat | 108 | [astrobhava.com](https://astrobhava.com/mantra/bhuvaneshwari/) |
+|  |  |  | ॐ भुवनेश्वर्यै नमः | Om Bhuvaneshwaryai Namah | 108 | none found |
 | **Chhinnamasta** | छिन्नमस्ता | `chhinnamasta` | ॐ छिन्नमस्तायै नमः | Om Chhinnamastayai Namah | 108 | [drikpanchang.com](https://www.drikpanchang.com/deities-namavali/goddesses/parvati/mahavidya/chhinnamasta/108-chhinnamasta-names.html) |
 |  |  |  | ॐ वैरोचन्ये विद्महे छिन्नमस्तायै धीमहि तन्नो देवी प्रचोदयात् | Om Vairochanye Vidmahe Chhinnamastayai Dhimahi Tanno Devi Prachodayat | 108 | [drikpanchang.com](https://www.drikpanchang.com/vedic-mantra/goddesses/parvati/mahavidya/chhinnamasta/goddess-chhinnamasta-mantras.html) |
 | **Tripura Bhairavi** | त्रिपुरभैरवी | `tripura-bhairavi` | ॐ त्रिपुरभैरव्यै नमः | Om Tripurabhairavyai Namah | 108 | [drikpanchang.com](https://www.drikpanchang.com/deities-namavali/goddesses/durga/1000-durga-names.html), in the list of `durga` |
@@ -231,6 +243,7 @@
 |  |  |  | नमः कमलवासिन्यै स्वाहा | Namah Kamalavasinyai Swaha | 108 | [drikpanchang.com](https://www.drikpanchang.com/vedic-mantra/goddesses/parvati/mahavidya/kamala/goddess-kamala-mantras.html) |
 | **Bagalamukhi** | बगलामुखी | `bagalamukhi` | ॐ ह्लीं बगलामुखि सर्वदुष्टानां वाचं मुखं पदं स्तम्भय जिह्वां कीलय बुद्धिं विनाशय ह्लीं ॐ स्वाहा | Om Hleem Bagalamukhi Sarvadushtanam Vacham Mukham Padam Stambhaya Jihvam Kilaya Buddhim Vinashaya Hleem Om Swaha | 108 | [astrobhava.com](https://astrobhava.com/mantra/bagalamukhi/) |
 |  |  |  | ॐ बगलामुख्यै च विद्महे स्तम्भिन्यै च धीमहि तन्नो देवी प्रचोदयात् | Om Bagalamukhyai Cha Vidmahe Stambhinyai Cha Dhimahi Tanno Devi Prachodayat | 108 | [astrobhava.com](https://astrobhava.com/mantra/bagalamukhi/) |
+|  |  |  | ॐ बगलामुख्यै नमः | Om Bagalamukhyai Namah | 108 | none found |
 | **Adi Lakshmi** | आदिलक्ष्मी | `adi-lakshmi` | ॐ आदिलक्ष्म्यै नमः | Om Adilakshmyai Namah | 108 | [astrobhava.com](https://astrobhava.com/mantra/ashtalakshmi-mantra/) |
 | **Dhanya Lakshmi** | धान्यलक्ष्मी | `dhanya-lakshmi` | ॐ धान्यलक्ष्म्यै नमः | Om Dhanyalakshmyai Namah | 108 | [astrobhava.com](https://astrobhava.com/mantra/ashtalakshmi-mantra/) |
 | **Dhairya Lakshmi** | धैर्यलक्ष्मी | `dhairya-lakshmi` | ॐ धैर्यलक्ष्म्यै नमः | Om Dhairyalakshmyai Namah | 108 | [drikpanchang.com](https://www.drikpanchang.com/deities-namavali/goddesses/lakshmi/ashta-lakshmi-names.html) |
@@ -248,6 +261,7 @@
 | **Pratyangira** | प्रत्यङ्गिरा | `pratyangira` | ॐ प्रत्यङ्गिरायै नमः | Om Pratyangirayai Namah | 108 | [stotranidhi.com](https://stotranidhi.com/hi/sri-pratyangira-ashtottara-shatanamavali-in-sanskrit/) |
 | **Bala Tripura Sundari** | बालात्रिपुरसुन्दरी | `bala-tripura-sundari` | ॐ बालात्रिपुरसुन्दर्यै नमः | Om Balatripurasundaryai Namah | 108 | [stotranidhi.com](https://stotranidhi.com/hi/sri-rajarajeshwari-ashtottara-satanamavali-in-sanskrit/), in the list of `tripura-sundari` |
 | **Sheetala Mata** | शीतला माता | `sheetala` | ॐ ह्रीं श्रीं शीतलायै नमः | Om Hreem Shreem Shitalayai Namah | 108 | [tirth.com](https://www.tirth.com/mantra/sheetla-beej-mantra) |
+|  |  |  | ॐ शीतलायै नमः | Om Shitalayai Namah | 108 | none found |
 | **Manasa Devi** | मनसा देवी | `manasa` | ॐ नमो मनसायै | Om Namo Manasayai | 108 | [astrobhava.com](https://astrobhava.com/mantra/manasa-devi-mantra/) |
 | **Shashthi / Chhathi Maiya** | षष्ठी | `shashthi` | ॐ षष्ठीदेव्यै नमः | Om Shashthidevyai Namah | 108 | none found |
 | **Jagaddhatri** | जगद्धात्री | `jagaddhatri` | ॐ जगद्धात्र्यै नमः | Om Jagaddhatryai Namah | 108 | [drikpanchang.com](https://www.drikpanchang.com/deities-namavali/goddesses/durga/1000-durga-names.html), in the list of `durga` |
@@ -259,11 +273,14 @@
 | **Kamakhya** | कामाख्या | `kamakhya` | कामाख्ये वरदे देवि नीलपर्वतवासिनि त्वं देवि जगतां मातर्योनिमुद्रे नमोऽस्तु ते | Kamakhye Varade Devi Nilaparvatavasini Tvam Devi Jagatam Matar Yonimudre Namostu Te | 108 | [tirth.com](https://www.tirth.com/mantra/kamakhya-mantra) |
 |  |  |  | क्लीं क्लीं कामाख्या क्लीं क्लीं नमः | Kleem Kleem Kamakhya Kleem Kleem Namah | 108 | [astrobhava.com](https://astrobhava.com/mantra/kamakhya-mantra/) |
 | **Meenakshi** | मीनाक्षी | `meenakshi` | ॐ ह्रीं श्रीं मीनाक्ष्यै नमः | Om Hreem Shreem Minakshyai Namah | 108 | [astrobhava.com](https://astrobhava.com/mantra/meenakshi/) |
+|  |  |  | ॐ मीनाक्ष्यै नमः | Om Minakshyai Namah | 108 | none found |
 | **Kamakshi** | कामाक्षी | `kamakshi` | ॐ कामाक्ष्यै नमः | Om Kamakshyai Namah | 108 | [astrobhava.com](https://astrobhava.com/mantra/kamakshi/) |
 | **Vishalakshi** | विशालाक्षी | `vishalakshi` | ॐ ऐं ह्रीं श्रीं विशालाक्ष्यै नमः | Om Aim Hreem Shreem Vishalakshyai Namah | 108 | [tirth.com](https://www.tirth.com/mantra/vishalakshi-beej-mantra) |
+|  |  |  | ॐ विशालाक्ष्यै नमः | Om Vishalakshyai Namah | 108 | none found |
 | **Vaishno Devi** | वैष्णो देवी | `vaishno-devi` | ॐ वैष्णव्यै नमः | Om Vaishnavyai Namah | 108 | [drikpanchang.com](https://www.drikpanchang.com/deities-namavali/goddesses/durga/108-durga-names.html), in the list of `durga` |
 |  |  |  | शङ्खचक्रगदाशार्ङ्गगृहीतपरमायुधे प्रसीद वैष्णवीरूपे नारायणि नमोऽस्तु ते | Shankhachakragadasharngagrihitaparamayudhe Prasida Vaishnavirupe Narayani Namo'stu Te | 108 | [astrobhava.com](https://astrobhava.com/mantra/vaishno-devi-mantra/) |
 | **Naina Devi** | नैना देवी | `naina-devi` | ॐ ह्रीं श्रीं नैना देव्यै नमः | Om Hreem Shreem Naina Devyai Namah | 108 | [tirth.com](https://www.tirth.com/mantra/naina-devi-mantra) |
+|  |  |  | जय माँ नैना देवी | Jai Maa Naina Devi | 108 | none found |
 | **Jwala Devi** | ज्वालामुखी | `jwala-devi` | ॐ ज्वालामुख्यै नमः | Om Jvalamukhyai Namah | 108 | [drikpanchang.com](https://www.drikpanchang.com/deities-namavali/goddesses/durga/1000-durga-names.html), in the list of `durga` |
 | **Chintpurni** | चिन्तपूर्णी | `chintpurni` | जय माता चिन्तपूर्णी | Jay Mata Chintpurni | 108 | none found |
 | **Kheer Bhavani** | राज्ञी | `kheer-bhavani` | ॐ श्री राज्ञी देव्यै नमः | Om Shri Ragnya Devyai Namah | 108 | [hindu-blog.com](https://www.hindu-blog.com/2019/06/how-to-worship-goddess-ragnya-mata-in.html) |
@@ -275,6 +292,7 @@
 | **Danteshwari** | दन्तेश्वरी | `danteshwari` | ॐ दन्तेश्वर्यै नमः | Om Danteshvaryai Namah | 108 | none found |
 | **Bamleshwari** | बम्लेश्वरी | `bamleshwari` | जय माँ बम्लेश्वरी | Jay Maa Bamleshwari | 108 | none found |
 | **Karni Mata** | करणी माता | `karni-mata` | ॐ ऐं ह्रीं क्लीं करण्यै नमः | Om Aim Hreem Kleem Karanyai Namah | 108 | [pavitragranth.com](https://pavitragranth.com/chalisa/shree-karni-mata-chalisa) |
+|  |  |  | जय करणी माता | Jai Karni Mata | 108 | none found |
 | **Kaila Devi** | कैला देवी | `kaila-devi` | जय कैला देवी | Jay Kaila Devi | 108 | none found |
 | **Hinglaj Mata** | हिङ्गलाज | `hinglaj` | ॐ हिङ्गुलायै नमः | Om Hingulayai Namah | 108 | [drikpanchang.com](https://www.drikpanchang.com/deities-namavali/goddesses/durga/1000-durga-names.html), in the list of `durga` |
 | **Sachiya Mata** | सच्चियाय माता | `sachiya-mata` | जय सच्चियाय माता | Jay Sachchiyay Mata | 108 | none found |
@@ -286,16 +304,20 @@
 | **Bahuchara Mata** | बहुचरा माता | `bahuchara` | ॐ बहुचरायै नमः | Om Bahucharayai Namah | 108 | [bharatmetrolocator.com](https://bharatmetrolocator.com/aarti/bahuchar-mata-ki-aarti) |
 | **Khodiyar Maa** | खोडियार माँ | `khodiyar` | ॐ खोडियारायै नमः | Om Khodiyarayai Namah | 108 | [hindu-blog.com](https://www.hindu-blog.com/2010/01/sri-khodiyar-mata-jayanti-goddess.html) |
 | **Ashapura Mata** | आशापुरा माता | `ashapura` | ॐ ह्रीं आशापूरायै नमः | Om Hreem Ashapurayai Namah | 108 | [tirth.com](https://www.tirth.com/mantra/ashapura-maa-mantra) |
+|  |  |  | जय आशापुरा माँ | Jai Ashapura Maa | 108 | none found |
 | **Meldi Maa** | मेलडी माँ | `meldi` | જય મેલડી મા | Jay Meldi Maa | 108 | none found |
 | **Umiya Mata** | उमिया माता | `umiya` | જય ઉમિયા મા | Jay Umiya Maa | 108 | none found |
 | **Jhulelal** | झूलेलाल | `jhulelal` | ॐ वं वरुणाय नमः | Om Vam Varunaya Namah | 108 | [en.wikipedia.org](https://en.wikipedia.org/wiki/Jhulelal_%28Hinduism%29) |
+|  |  |  | जय झूलेलाल | Jai Jhulelal | 108 | none found |
 | **Khandoba** | खण्डोबा | `khandoba` | ॐ श्री मार्तण्ड भैरवाय नमः | Om Shri Martanda Bhairavaya Namah | 108 | [tirth.com](https://www.tirth.com/mantra/khandoba-mantra) |
 | **Tulja Bhavani** | तुळजाभवानी | `tulja-bhavani` | श्री तुळजाभवान्यै नमः | Shri Tuljabhavanyai Namah | 108 | [marathiglobalvillage.com](https://marathiglobalvillage.com/kuldevata-dhyanmantra) |
 | **Renuka / Yellamma** | रेणुका | `renuka` | श्री रेणुकादेव्यै नमः | Shri Renukadevyai Namah | 108 | [marathiglobalvillage.com](https://marathiglobalvillage.com/kuldevata-dhyanmantra) |
 | **Ekvira** | एकवीरा | `ekvira` | श्री एकवीरा देव्यै नमः | Shri Ekavira Devyai Namah | 108 | [marathiglobalvillage.com](https://marathiglobalvillage.com/kuldevata-dhyanmantra) |
 | **Yogeshwari** | योगेश्वरी | `yogeshwari` | श्री योगेश्वर्यै नमः | Shri Yogeshvaryai Namah | 108 | [marathiglobalvillage.com](https://marathiglobalvillage.com/kuldevata-dhyanmantra) |
 | **Ambabai (Kolhapur Mahalakshmi)** | महालक्ष्मी | `kolhapur-mahalakshmi` | ॐ श्रीं महालक्ष्म्यै नमः | Om Shreem Mahalakshmyai Namah | 108 | [astrobhava.com](https://astrobhava.com/mantra/mahalakshmi/) |
+|  |  |  | ॐ महालक्ष्म्यै नमः | Om Mahalakshmyai Namah | 108 | none found |
 | **Saptashrungi** | सप्तशृङ्गी | `saptashrungi` | ॐ ह्रीं श्रीं सप्तशृङ्ग्यै नमः | Om Hreem Shreem Saptashringyai Namah | 108 | [tirth.com](https://www.tirth.com/mantra/saptashrungi-mantra) |
+|  |  |  | जय सप्तशृंगी माता | Jai Saptashrungi Mata | 108 | none found |
 | **Jyotiba** | ज्योतिबा | `jyotiba` | ज्योतिबाच्या नावानं चांगभलं | Jyotibachya Navana Changbhala | 108 | none found |
 | **Mumbadevi** | मुम्बादेवी | `mumbadevi` | ॐ मुम्बादेव्यै नमः | Om Mumbadevyai Namah | 108 | none found |
 | **Shantadurga** | शान्तादुर्गा | `shantadurga` | ॐ शान्तादुर्गायै नमः | Om Shantadurgayai Namah | 108 | none found |
@@ -310,6 +332,7 @@
 | **Vasavi Kanyaka Parameshwari** | वासवी | `vasavi` | ॐ श्रीवासवाम्बायै नमः | Om Shri Vasavambayai Namah | 108 | [shlokam.org](https://shlokam.org/shloka/sri-vasavi-kanyaka-paramesvari-ashtottara-sata-naamaavali.htm) |
 | **Kanaka Durga** | कनकदुर्गा | `kanaka-durga` | ॐ कनकदुर्गायै नमः | Om Kanakadurgayai Namah | 108 | none found |
 | **Mariamman** | मारियम्मन् | `mariamman` | ॐ पिशाचध्वजायै विद्महे खड्गहस्तायै धीमहि तन्नो मारी प्रचोदयात् | Om Pishachadhvajayai Vidmahe Khadgahastayai Dhimahi Tanno Mari Prachodayat | 108 | [tirth.com](https://www.tirth.com/mantra/mariamman-mantra) |
+|  |  |  | ஓம் சக்தி பராசக்தி | Om Sakthi Parasakthi | 108 | none found |
 | **Angalamman** | अङ्गालम्मन् | `angalamman` | ॐ अङ्गालपरमेश्वर्यै नमः | Om Angalaparameshvaryai Namah | 108 | none found |
 | **Akhilandeshwari** | अखिलाण्डेश्वरी | `akhilandeshwari` | ॐ अखिलाण्डेश्वर्यै नमः | Om Akhilandeshvaryai Namah | 108 | none found |
 | **Abirami** | अभिरामी | `abirami` | ॐ अभिराम्यै नमः | Om Abhiramyai Namah | 108 | none found |

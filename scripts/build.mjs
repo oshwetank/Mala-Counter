@@ -49,6 +49,7 @@ for (const i of XP) cp(`assets/deity/w/${i}.webp`, `dist/deity/${i}.webp`), cp(`
 for (const e of E) if (e.art && !e.p) { cp(`assets/deity/w/${e.i}.webp`, `dist/deity/${e.i}.webp`); cp(`assets/deity/s/${e.i}.webp`, `dist/deity/s/${e.i}.webp`); }
 for (const p of PL) cp(`assets/places/${p.id}.webp`, `dist/places/${p.id}.webp`);
 for (const y of YAN) cp(`assets/yantra/${y.id}.svg`, `dist/yantra/${y.id}.svg`);
+fs.appendFileSync(at('dist/credits.js'), ';window.__SOUNDS__=' + JSON.stringify(read('data/sounds.json').map(s => [s.id, s.frm.map(x => [x.title, x.by, x.page])])));
 for (const f of ['icon-192.png', 'icon-512.png', 'manifest.webmanifest', 'og.jpg', 'grain.png']) cp('web/' + f, 'dist/' + f);
 // ---- the recorded voice of the guide: web/voice/<language>/<hash of the sentence>.ogg (and .m4a for Apple)
 const VO = {}; if (fs.existsSync(at('web/voice'))) for (const l of fs.readdirSync(at('web/voice'))) { if (!/^([a-z]{2}|m)$/.test(l)) continue; VO[l] = fs.readdirSync(at('web/voice', l)).filter(f => /\.ogg$/.test(f)).map(f => f.slice(0, -4)).sort().join(' '); } cp('web/voice', 'dist/voice');

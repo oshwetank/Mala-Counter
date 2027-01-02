@@ -459,7 +459,7 @@ const guruNote = () => '<small class="gu">' + IC.person + '<span>' + t('gurun') 
 /** One mantra in a list: the text, how to read it, whose it is, and how long a mala of it takes. */
 function mline(e: Entity, i: number, act: string, whose: boolean, on?: boolean, good1?: boolean): string {
   const m = e.m[i], ph = m[4], n = m[2] || 108, sec = pl.pace({ t: m[0] } as Practice) * n;
-  const say1 = (ph ? [ph[0].t] : [m[0]]).some(x => rc.can(x)) || on; return '<div class="mw' + (say1 ? ' sp' : '') + '">' + btn(act, 'm' + (on ? ' on' : '') + (/[\u0600-\u06ff]/.test(m[0]) ? ' ar' : ''), (good1 ? '<em>' + t('reco') + '</em>' : '') + (m[5] ? '<em class="kd">' + t(KIND[m[5]]) + '</em>' : '') + (!m[5] && find.titled(m[0]) ? '<em>' + esc(nameOf(find.titled(m[0]))) + '</em>' : '') + (ph ? ph.filter((x, j, a) => !a.slice(0, j).some(y => y.t === x.t)).map(x => esc(clip(script(x.t), 34)) + ' <i>' + num(ph.reduce((s, y) => s + (y.t === x.t ? y.n : 0), 0)) + '</i>').join('<br>') : esc(whose ? clip(script(m[0]), 120) : script(m[0]))) +
+  const say1 = (ph ? [ph[0].t] : [m[0]]).some(x => rc.can(x)) || on; return '<div class="mw' + (say1 ? ' sp' : '') + '">' + btn(act, 'm' + (on ? ' on' : '') + (/[\u0600-\u06ff]/.test(m[0]) ? ' ar' : ''), (good1 ? '<em>' + t('reco') + '</em>' : '') + (find.titled(m[0]) ? '<em class="kd">' + esc(nameOf(find.titled(m[0]))) + '</em>' : m[5] ? '<em class="kd">' + t(KIND[m[5]]) + '</em>' : '') + (ph ? ph.filter((x, j, a) => !a.slice(0, j).some(y => y.t === x.t)).map(x => esc(clip(script(x.t), 34)) + ' <i>' + num(ph.reduce((s, y) => s + (y.t === x.t ? y.n : 0), 0)) + '</i>').join('<br>') : esc(whose ? clip(script(m[0]), 120) : script(m[0]))) +
     (lang() === 'en' || !/[\u0900-\u097f]/.test(m[0]) ? '<small dir="ltr">' + esc(whose ? clip(m[1] || '', 90) : m[1] || '') + '</small>' : '') + '<small>' + (whose ? esc(nameOf(e)) + ' · ' : '') + (ph ? '' : num(n) + ' · ' + mins(sec)) + '</small>' + (m[6] ? guruNote() : '')) + (say1 ? btn('lis:' + e.i + ':' + i, 'lsb', IC.sound, t('listen')) : '') + '</div>';
 }
 /** Every mantra of the faith, the deity's own first. Opened from the mala that is being made. */
@@ -575,12 +575,12 @@ function vSrc(): string {
   if (!creds) { const s = document.createElement('script'); s.src = 'credits.js'; s.onload = () => { creds = (window as any).__CREDITS__; if (view === 'src') render(true); }; document.body.appendChild(s); }
   const a = (u: string, l: string) => u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(l) + '</a>' : esc(l), C = creds;
   const by = '<p class="note">' + t('voicen') + '<br><span dir="ltr">' + a('https://huggingface.co/maya-research/maya2-native', 'Maya 2 Native') + ' · Apache 2.0 · ' + a('https://huggingface.co/kyutai/mimi', 'Kyutai Mimi') + ' · ' + a('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0') + '</span></p>';
-  return top(t('pics')) + by + '<p class="note">' + t('picn') + '</p>' + (C ? '<div class="card">' + PLACES.filter(x => x.T === T() && !!C['places/' + x.i]).map(x => { const c = C['places/' + x.i]; return '<div class="li cr"><span class="arch" style="background-image:url(places/' + x.i + '.webp)"></span><span><b>' + esc(nameOf(x)) + '</b><small dir="ltr">' + a(c[3], c[0]) + (c[1] ? ' · ' + esc(c[1]) : '') + ' · ' + a(c[4], c[2]) + '</small></span></div>'; }).concat(T() === 'hindu' ? Object.keys(C).filter(k => k.indexOf('x/') === 0).map(k => { const c = C[k]; return '<div class="li cr"><span class="arch" style="background-image:url(deity/s/' + k.slice(2) + '.webp)"></span><span><b>' + esc(nameOf(ent(k.slice(2).replace(/-\d$/, '')))) + '</b><small dir="ltr">' + (c[5] ? esc(c[5]) + '<br>' : '') + a(c[3], c[0]) + (c[1] ? ' · ' + esc(c[1]) : '') + ' · ' + a(c[4], c[2]) + '</small></span></div>'; }) : []).concat(ENT.filter(e => e.T === T() && !!C[e.i]).map(e => { const c = C[e.i]; return '<div class="li cr">' + arch(e.i) + '<span><b>' + esc(nameOf(e)) + '</b><small dir="ltr">' + (c[5] ? esc(c[5]) + '<br>' : '') + a(c[3], c[0]) + (c[1] ? ' · ' + esc(c[1]) : '') + ' · ' + a(c[4], c[2]) + '</small></span></div>'; })).join('') + '</div>' : '');
+  return top(t('pics')) + by + ((window as any).__SOUNDS__ ? '<p class="note">' + t('sndn') + '<br>' + (window as any).__SOUNDS__.map((s: any) => t(s[0]) + ': <span dir="ltr">' + s[1].map((x: string[]) => a(x[2], x[1])).filter((x: string, i: number, l: string[]) => l.indexOf(x) === i || i === 0).join(', ') + '</span>').join(' · ') + '</p>' : '') + '<p class="note">' + t('picn') + '</p>' + (C ? '<div class="card">' + PLACES.filter(x => x.T === T() && !!C['places/' + x.i]).map(x => { const c = C['places/' + x.i]; return '<div class="li cr"><span class="arch" style="background-image:url(places/' + x.i + '.webp)"></span><span><b>' + esc(nameOf(x)) + '</b><small dir="ltr">' + a(c[3], c[0]) + (c[1] ? ' · ' + esc(c[1]) : '') + ' · ' + a(c[4], c[2]) + '</small></span></div>'; }).concat(T() === 'hindu' ? Object.keys(C).filter(k => k.indexOf('x/') === 0).map(k => { const c = C[k]; return '<div class="li cr"><span class="arch" style="background-image:url(deity/s/' + k.slice(2) + '.webp)"></span><span><b>' + esc(nameOf(ent(k.slice(2).replace(/-\d$/, '')))) + '</b><small dir="ltr">' + (c[5] ? esc(c[5]) + '<br>' : '') + a(c[3], c[0]) + (c[1] ? ' · ' + esc(c[1]) : '') + ' · ' + a(c[4], c[2]) + '</small></span></div>'; }) : []).concat(ENT.filter(e => e.T === T() && !!C[e.i]).map(e => { const c = C[e.i]; return '<div class="li cr">' + arch(e.i) + '<span><b>' + esc(nameOf(e)) + '</b><small dir="ltr">' + (c[5] ? esc(c[5]) + '<br>' : '') + a(c[3], c[0]) + (c[1] ? ' · ' + esc(c[1]) : '') + ' · ' + a(c[4], c[2]) + '</small></span></div>'; })).join('') + '</div>' : '');
 }
 
 /** Google Play wants the policy in the app as well as on the web. PRIVACY.md is the page behind the link. */
 function vPriv(): string {
-  return top(t('priv')) + '<div class="card pad"><p>' + t('privn') + '</p><p><a href="https://github.com/oshwetank/mala-counter/blob/HEAD/PRIVACY.md" target="_blank" rel="noopener">' + t('privf') + '</a></p>' + (nat.hears() ? '<p>' + t('privs') + '</p>' : '') + (nat.canLocate() ? '<p>' + t('locn') + '</p>' : '') + '</div>';
+  return top(t('priv')) + '<div class="card pad"><p>' + t('privn') + '</p><p><a href="https://github.com/oshwetank/mala-counter/blob/HEAD/PRIVACY.md" target="_blank" rel="noopener">' + t('privf') + '</a></p>' + (ear0.able() || rc.able() ? '<p>' + t('privm') + '</p>' : '') + (nat.hears() ? '<p>' + t('privs') + '</p>' : '') + (nat.canLocate() ? '<p>' + t('locn') + '</p>' : '') + '</div>';
 }
 
 /* ---------- welcome ---------- */
@@ -630,7 +630,7 @@ function render(keep?: boolean): void {
   const p = st.cur();
   if (v !== 'japa') { paint(T()); o.innerHTML = '<div class="in">' + VIEWS[v]() + '</div>'; o.scrollTop = keep ? y : 0; look(); if (v === 'today') ring(); if (!keep && !still()) enter(o); }
   else if (p) { $('title').innerHTML = esc(pname(p)) + (st.U.l.length > 1 ? '<small>' + esc(called(st.me())) + '</small>' : ''); say('pics', t('picts'), IC.pics); $('amb').innerHTML = st.S.amb ? IC.tune : IC.untune; $('ear').setAttribute('aria-label', t('help')); gkey = ''; lastM = ''; showCount(); }
-  if (toChosen && v === 'edit') { toChosen = false; const c = o.querySelector('.m.on') as HTMLElement; if (c) o.scrollTop = Math.max(0, c.offsetTop - 90); }
+  if (toChosen && v === 'edit') { toChosen = false; const c = o.querySelector('.m.on') as HTMLElement; if (c) o.scrollTop = Math.max(0, c.getBoundingClientRect().top + o.scrollTop - 90); }
   session(); if (v === 'today') tour.did('home'); if (tour.on()) tour.again(); else if (((v === 'japa' && st.S.tour < 2 && !dark) || (v === 'today' && st.S.tour === 2)) && p && !ask) guide1(); else if (/^(path|sect|who)$/.test(v) && first && !st.S.mute && !keep) voice(t(v === 'path' ? 'path' : v === 'sect' ? 'sectq' : 'choose'));
 }
 
@@ -902,7 +902,7 @@ let padT = 0;
  */
 const inHole = (x: number, y: number) => { const o = mala.hole(), r0 = $('stage').getBoundingClientRect(), a = (x - r0.left - o.x) / (o.a || 1), b = (y - r0.top - o.y) / (o.b || 1); return a * a + b * b < 1; };
 function pad(el: HTMLElement, kind: number): void {
-  let way = false, x0 = 0, y0 = 0, t0 = 0, live = false, moved = false, side = false, dx0 = 0, touch = 0;
+  let way = '', x0 = 0, y0 = 0, t0 = 0, live = false, moved = false, side = false, dx0 = 0, touch = 0;
   const isBtn = (n: any) => { while (n && n !== el) { if (n.tagName === 'BUTTON') return true; n = n.parentNode; } return false; };
   const off = (n: any) => kind === 3 && (view !== 'japa' || (n !== document.body && n !== document.documentElement));
   const press = (on: boolean) => { if (kind === 1) el.className = on ? 'dn' : ''; };
@@ -917,14 +917,14 @@ function pad(el: HTMLElement, kind: number): void {
   const up = (at: number) => {
     press(false); if (!live) return; live = false;
     if (at - t0 > 700 && lastTap > t0) { const p = st.cur(); if (p && moved) mala.go(p.p); return; }        // a resting hand, while the other one counted
-    if (!moved) { padT = Date.now(); if (way) compass(); else count(1, at); } else { const p = st.cur(); if (p && kind === 0) mala.go(p.p); }
+    if (!moved) { const padT0 = padT; padT = Date.now(); if (way === 'way') compass(); else if (way && Date.now() - padT0 > 900) { padT = padT0; ACT[way === 'vc' ? 'vc' : 'say'](''); } else count(1, at); } else { const p = st.cur(); if (p && kind === 0) mala.go(p.p); }
   };
   const stop = () => { live = false; press(false); };
-  el.addEventListener('touchstart', e => { touch = Date.now(); way = $('way').contains(e.target as Node); if (!way && isBtn(e.target) || off(e.target)) return; if (e.targetTouches.length > 1) { stop(); return; } const f = e.targetTouches[0]; down(f.clientX, f.clientY, e.timeStamp); });
+  el.addEventListener('touchstart', e => { touch = Date.now(); way = ['way', 'lis', 'vc'].filter(i => $(i).contains(e.target as Node))[0] || ''; if (!way && isBtn(e.target) || off(e.target)) return; if (e.targetTouches.length > 1) { stop(); return; } const f = e.targetTouches[0]; down(f.clientX, f.clientY, e.timeStamp); });
   el.addEventListener('touchmove', e => { if (off(e.target)) return; if (way || !isBtn(e.target)) e.preventDefault(); if (live) move(e.targetTouches[0].clientX, e.targetTouches[0].clientY); }, { passive: false } as any);
   el.addEventListener('touchend', e => { touch = Date.now(); if (live) { e.preventDefault(); up(e.timeStamp); } });
   el.addEventListener('touchcancel', stop);
-  el.addEventListener('mousedown', e => { way = false; if (Date.now() - touch > 800 && !isBtn(e.target) && !off(e.target) && e.button === 0) down(e.clientX, e.clientY, e.timeStamp); });
+  el.addEventListener('mousedown', e => { way = ''; if (Date.now() - touch > 800 && !isBtn(e.target) && !off(e.target) && e.button === 0) down(e.clientX, e.clientY, e.timeStamp); });
   el.addEventListener('mousemove', e => { if (Date.now() - touch > 800) { if (live && (e as any).buttons === 0) stop(); else move(e.clientX, e.clientY); } });
   el.addEventListener('mouseup', e => { if (Date.now() - touch > 800) up(e.timeStamp); });
 }

@@ -104,7 +104,7 @@ python3 scripts/device/lock_test.py
 
 - Calendars are calculated and checked against printed almanacs of 2024 to 2027. Local almanacs may differ by a day, and Islamic months begin when the Moon is seen.
 - Customs (direction, colours, fasts) are named as custom, never as a promise. Sikh entries have no lucky days, colours or directions.
-- Most mantras name the page they were read on. The [catalogue](docs/catalogue/README.md) lists every text with its source, and says so where none was found. Mantras that need initiation (diksha) are not offered.
+- Most mantras name the page they were read on. The [catalogue](docs/catalogue/README.md) lists every text with its source, and says so where none was found. Where a mantra is by custom received from a Guru, the app says so beside it.
 - Islamic entries never show a being: only the holy places Makkah and Madinah, or plain words.
 - Names and prayers were researched, not certified. Have a native reader check each language before a public launch.
 
