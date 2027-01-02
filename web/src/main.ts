@@ -968,7 +968,7 @@ $('amb').onclick = () => ACT.sounds('');
 const nv: any = navigator; let shown = '', hid = 0;
 /** After the first drawing, which brings the style sheet and with it the letters. The first page waits for the letters of its language, half a second at most: a page that is drawn twice jumps under the finger. */
 function steady(): void {
-  const F = (document as any).fonts, a = $('app').style; if (!F || !F.load || !w.Promise) return; const x = t('today') + t('cancel') + 'A1', go = () => { a.visibility = ''; }; if (F.check('400 16px Anek', x) && F.check('600 16px Anek', x)) return;
+  const F = (document as any).fonts, a = $('app').style; if (view !== 'today' || !st.S.lang || !F || !F.load || !w.Promise) return; const x = t('today') + t('cancel') + 'A1', go = () => { a.visibility = ''; }; if (F.check('400 16px Anek', x) && F.check('600 16px Anek', x)) return;
   a.visibility = 'hidden'; setTimeout(go, 500); w.Promise.all([F.load('400 16px Anek', x), F.load('600 16px Anek', x)]).then(go, go);
 }
 st.recover(() => {
