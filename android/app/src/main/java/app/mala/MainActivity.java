@@ -36,6 +36,8 @@ public class MainActivity extends Activity {
     private Sense sense; private WebView web; private ValueCallback<Uri[]> picker; private String saving; private boolean volume, lock, loaded, here, pocket, left; private PowerManager.WakeLock near;
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
+    /** The page was lost behind a locked screen in the middle of counting: the new one opens there again. */
+    private static boolean counting;
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b); self = this; sense = new Sense(this, this::js);
         web = new WebView(this); web.setBackgroundColor(getResources().getColor(R.color.ground)); web.setOverScrollMode(View.OVER_SCROLL_NEVER); setContentView(web);
@@ -47,7 +49,7 @@ public class MainActivity extends Activity {
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) { return serve(r.getUrl()); }
             /** The system may take the page's process away to free memory, most likely while the phone is locked. Unanswered, that would kill the count as well. */
             @android.annotation.TargetApi(26) @Override public boolean onRenderProcessGone(WebView v, android.webkit.RenderProcessGoneDetail d) {
-                if (v != web) return true; web = null; loaded = false; android.view.ViewGroup g = (android.view.ViewGroup) v.getParent(); if (g != null) g.removeView(v); v.destroy();
+                if (v != web) return true; String at = visible ? null : v.getUrl(); counting = at != null && at.endsWith("#japa"); web = null; loaded = false; android.view.ViewGroup g = (android.view.ViewGroup) v.getParent(); if (g != null) g.removeView(v); v.destroy();
                 if (visible) recreate(); return true;                          // otherwise onResume builds a new page
             }
             @Override public boolean shouldOverrideUrlLoading(WebView v, String u) {
@@ -64,7 +66,7 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
-        web.loadUrl("https://" + HOST + "/index.html");
+        web.loadUrl("https://" + HOST + "/index.html" + (counting ? "#japa" : "")); counting = false;
     }
 
     /* ---- the microphone: counting by voice and one's own recordings ---- docs/research/counting-by-voice.md. Asked for only after a touch that needs it. */
