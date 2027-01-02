@@ -258,15 +258,18 @@ function voiceShow(p: Practice): void {
 /** The ring around the microphone swells with the voice: the person sees at once that they are heard. */
 const swell = (level: number) => { const i = ($(learning ? 'lring' : 'vc') || $('vc')).firstChild as HTMLElement; if (i && i.style) { const k = 'scale(' + (1 + Math.max(0, Math.min(1, (level + 8.5) / 6)) * .55).toFixed(2) + ')'; i.style.transform = k; (i.style as any).webkitTransform = k; } };
 function noEar(calm?: number): void { const p = st.cur(); if (learning) ACT.dno(''); else if (p) voiceShow(p); if (!calm) toast(t('nomic')); }
+/** The first time a mantra is counted by voice, the person says it three times: that halves the mistakes, and more (docs/research/counting-by-voice.md). It can be skipped where the app knows the sounds from the letters. */
 function hearOn(): void {
-  const p = st.cur(); if (!p || view !== 'japa') return; const ph = phases(p), all = ph ? ph.map(x => [x.t, x.la || '']) : [[p.t, p.la || '']], need = all.filter((x, i) => !ear0.saying(x[0], x[1], taught(x[0])).length && all.map(y => y[0]).indexOf(x[0]) === i).map(x => x[0]);
+  const p = st.cur(); if (!p || view !== 'japa') return; const ph = phases(p), all = ph ? ph.map(x => [x.t, x.la || '']) : [[p.t, p.la || '']], few = all.filter((x, i) => all.map(y => y[0]).indexOf(x[0]) === i).length < 4, need = all.filter((x, i) => (!ear0.saying(x[0], x[1], taught(x[0])).length || few && !taught(x[0])) && all.map(y => y[0]).indexOf(x[0]) === i).map(x => x[0]);
   if (need.length) { learn(need, hearOn); return; } vo.hush(); heardP = p.id + p.t + p.ph;
   ear0.listen(partsOf(p), n => { const q1 = st.cur(); if (q1 && view === 'japa') while (n-- > 0) count(1); }, swell, noEar); voiceShow(p); toast(t('vcon') + ' …');
 }
 /** A mantra whose sounds the app does not know from its letters, or that this person says in their own way: said three times. */
+const laOf = (m: string): string => { const p = st.cur(), x = p && phases(p); return !p ? '' : x ? x.filter(y => y.t === m).map(y => y.la || '')[0] || '' : p.la || ''; };
 function learn(a: string[], done: () => void): void {
   const m = a[0]; if (!m) { done(); return; } if (ear0.active()) ear0.stop(); learning = true;
-  dialog('<div class="bigic" id="lring"><i></i>' + IC.mic + '</div><p class="mid">' + t('vcl') + '</p><p class="mt mid">' + esc(script(m)) + '</p><div class="steps l3"><u></u><u></u><u></u></div>', null);
+  dialog('<div class="bigic" id="lring"><i></i>' + IC.mic + '</div><p class="mid">' + t('vcl') + '</p><p class="mt mid">' + esc(script(m)) + '</p><div class="steps l3"><u></u><u></u><u></u></div>', ear0.saying(m, laOf(m)).length ? () => { st.S.er[vo.nameFor('m', m)] = []; st.saveS(); learn(a.slice(1), done); } : null, t('skip'));
+  { const B = $('dlg').querySelectorAll('.end .chip'); if (B.length > 1) B[B.length - 1].className = 'chip'; }      // to go on teaching is the main thing here, not to skip
   const l = ear0.learner(n => { const u = $('dlg').querySelectorAll('.l3 u'); for (let i = 0; i < u.length; i++) u[i].className = i < n ? 'on' : ''; if (st.S.vib) nat.buzz([22]); });
   ear0.listen([], () => { }, (v, s) => { swell(v); const r = learning ? l(v, s) : null; if (!r) return; st.S.er[vo.nameFor('m', m)] = r; st.saveS(); ACT.dno(''); setTimeout(() => learn(a.slice(1), done), 250); }, noEar);
 }
