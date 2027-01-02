@@ -1,6 +1,6 @@
 # subtitles from the same clock as the film: out/*.hi.srt and out/*.en.srt
 import json
-T=json.load(open('tl.json')); L=json.load(open('words.json'))['lines']; K=sorted(L); f=lambda t:'%02d:%02d:%02d,%03d'%(t//3600,t//60%60,t%60,round(t%1*1000)%1000)
+T=json.load(open('tl.json')); L=json.load(open('words.json'))['lines']; K=sorted(L,key=T['v'].get); f=lambda t:'%02d:%02d:%02d,%03d'%(t//3600,t//60%60,t%60,round(t%1*1000)%1000)
 for l in('hi','en'):
     o=[]
     for i,k in enumerate(K):

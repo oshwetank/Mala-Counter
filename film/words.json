@@ -1,4 +1,4 @@
-{"_":"The narration: one take by one narrator (n1.wav) and the woman who loses count (hook.wav). Seconds inside those files, measured word by word. Everything in the film takes its moments from here.",
+{"_":"The narration: one narrator, sentences 03 to 16 from one take (n1.wav), 17 to 19 from a second (n2.wav), and the woman who loses count (hook.wav). Seconds inside those files, measured word by word. Everything in the film takes its moments from here.",
 "lines":{
 "01":{"f":"hook.wav","a":16.42,"b":21.80,"w":{"104":16.46,"105":18.64,"10":21.04},"hi":"एक सौ चार… एक सौ पाँच… एक सौ…","en":"One hundred and four… one hundred and five… one hundred and…"},
 "02":{"f":"hook.wav","a":22.58,"b":24.00,"w":{"0":22.63},"hi":"अरे… कितना हुआ था?","en":"Oh… how many was that?"},
@@ -15,6 +15,7 @@
 "14":{"f":"n1.wav","a":41.94,"b":43.70,"w":{"0":42.04},"hi":"आँखें खोलने की ज़रूरत ही नहीं।","en":"No need even to open your eyes."},
 "15":{"f":"n1.wav","a":44.50,"b":48.98,"w":{"0":44.62,"1":45.20,"2":47.22},"hi":"संकल्प सवा लाख का हो, तो भी… बस एक-एक मनका करके।","en":"Even a vow of one hundred and twenty-five thousand… just bead by bead."},
 "16":{"f":"n1.wav","a":49.78,"b":52.99,"w":{"0":49.88,"1":51.18,"2":52.56},"hi":"पंद्रह भाषाएँ। और जहाँ अटकें, वहाँ मदद।","en":"Fifteen languages. And help wherever you are stuck."},
-"17":{"f":"n1.wav","a":53.66,"b":56.43,"w":{"0":53.76,"1":54.78,"2":55.68},"hi":"न विज्ञापन, न लॉगिन, न इंटरनेट।","en":"No ads, no login, no internet."},
-"18":{"f":"n1.wav","a":56.78,"b":58.95,"w":{"बस":56.88,"आप,":57.16,"और":57.91,"आपकी":58.08,"प्रार्थना":58.35},"hi":"बस आप, और आपकी प्रार्थना।","en":"Only you, and your prayer."},
-"19":{"f":"n1.wav","a":59.67,"b":63.14,"w":{"0":59.77,"एक":61.19,"मनका":61.42,"एक2":62.32,"नाम":62.60},"hi":"माला काउंटर। एक मनका, एक नाम।","en":"Mala Counter. One bead, one name."}}}
+"17":{"f":"n2.wav","a":4.6,"b":7.85,"w":{"0":4.7,"1":5.9,"2":6.93},"hi":"न विज्ञापन, न लॉगिन, न इंटरनेट।","en":"No ads, no login, no internet."},
+"20":{"f":"n2.wav","a":8.13,"b":10.25,"w":{"और":8.21,"पूरी":8.53,"तरह":8.87,"मुफ़्त":9.6},"hi":"और पूरी तरह मुफ़्त।","en":"And completely free."},
+"18":{"f":"n2.wav","a":10.97,"b":13.3,"w":{"बस":11.05,"आप,":11.42,"और":12.13,"आपकी":12.33,"प्रार्थना":12.65},"hi":"बस आप, और आपकी प्रार्थना।","en":"Only you, and your prayer."},
+"19":{"f":"n2.wav","a":14.1,"b":17.34,"w":{"0":14.18,"एक":15.48,"मनका":15.77,"एक2":16.6,"नाम":16.86},"hi":"माला काउंटर। एक मनका, एक नाम।","en":"Mala Counter. One bead, one name."}}}

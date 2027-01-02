@@ -12,3 +12,5 @@ ios/*.xcodeproj/
 ios/App/Info.plist
 out-preview/
 __pycache__/
+film/tl.js
+film/tl.json
