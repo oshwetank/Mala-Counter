@@ -49,7 +49,7 @@ public class MainActivity extends Activity {
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) { return serve(r.getUrl()); }
             /** The system may take the page's process away to free memory, most likely while the phone is locked. Unanswered, that would kill the count as well. */
             @android.annotation.TargetApi(26) @Override public boolean onRenderProcessGone(WebView v, android.webkit.RenderProcessGoneDetail d) {
-                if (v != web) return true; String at = visible ? null : v.getUrl(); counting = at != null && at.endsWith("#japa"); web = null; loaded = false; android.view.ViewGroup g = (android.view.ViewGroup) v.getParent(); if (g != null) g.removeView(v); v.destroy();
+                if (v != web) return true; counting = !visible && here; web = null; loaded = false; android.view.ViewGroup g = (android.view.ViewGroup) v.getParent(); if (g != null) g.removeView(v); v.destroy();
                 if (visible) recreate(); return true;                          // otherwise onResume builds a new page
             }
             @Override public boolean shouldOverrideUrlLoading(WebView v, String u) {

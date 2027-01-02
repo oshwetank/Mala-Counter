@@ -125,7 +125,7 @@ page = [l.split()[1] for l in shell('ps -A').splitlines() if 'sandboxed_process'
 for _ in range(3): key('VOLUMEUP')
 time.sleep(1); print('app process', pid, '->', shell('pidof app.mala').strip()); assert shell('pidof app.mala').strip() == pid, 'the app died with its page'
 shell('input keyevent KEYCODE_WAKEUP'); shell('wm dismiss-keyguard'); time.sleep(10); n = look(); shot('page-lost'); print('page lost while locked, 6 up ->', n); assert n == 23, n
-# The whole app is killed right after a tap, as some makers do. A page rebuilt behind the locked screen opens on the counting screen again (MainActivity.counting); if not, go back to the mala.
+# The whole app is killed right after a tap, as some makers do. A page rebuilt behind the locked screen opens on the counting screen again (MainActivity.counting); where it did not, the log says so.
 home = 'आगे बढ़ें' in screen(); print('the rebuilt page opened on', 'the first page' if home else 'the counting screen')
 if home: tap(find('[^"]*आगे बढ़ें[^"]*')); time.sleep(3)
 for _ in range(4): tap((w // 2, int(h * .45))); time.sleep(.3)
