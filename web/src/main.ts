@@ -247,7 +247,7 @@ function setDark(on: boolean): void {
 const btn = (a: string, cls: string, html: string, label?: string) => '<button class="' + cls + '" data-a="' + a + '"' + (label ? ' aria-label="' + esc(label) + '"' : '') + '>' + html + '</button>';
 const top = (title: string, right?: string, noBack?: boolean) => '<div class="top">' + (noBack ? '' : btn('back', 'tb flip', IC.back, t('cancel'))) + '<h1' + (noBack ? ' class="big"' : '') + '>' + title + '</h1>' + (right || '') + ear() + '</div>';
 /** The speaker stands at the same place on every page: it shows and says what can be done here. */
-const ear = () => btn('help:here', 'tb ear', IC.sound, t('help'));
+const ear = () => btn('help:here', 'tb flip ear', IC.help, t('help'));
 const chips = (a: number[], v: number, act: string, g?: (n: number) => string) => a.map(n => btn(act + ':' + n, 'chip' + (n === v ? ' on' : ''), g ? g(n) : num(n))).join('');
 const bar = (x: number) => '<span class="bar"><i style="width:' + Math.round(Math.max(0, Math.min(1, x)) * 100) + '%"></i></span>';
 function tile(e: Entity, cls: string): string { return btn('deity:' + e.i, 'tile ' + cls, arch(e.i, '', sharp && !cls) + '<span' + (nameOf(e).replace(/[\u0300-\u036f\u093a-\u094f\u0981-\u0983\u09bc-\u09cd\u0abc-\u0acd\u0b3c-\u0b4d\u0bbe-\u0bcd\u0c3e-\u0c4d\u0cbc-\u0ccd\u0d3e-\u0d4d]/g, '').split(' ').some(x => x.length > 10) ? ' class="ln"' : '') + '>' + esc(nameOf(e)) + '</span>'); }
@@ -891,7 +891,7 @@ w.MalaTest = (n: number, facts: string) => { dialog('<h2>' + t('test') + '</h2><
 /** Android back button. Returns false when the app should close. */
 w.MalaBack = () => { if (dark) { setDark(false); return true; } if ($('dlg').style.display === 'block') { ACT.dno(''); return true; } if (location.hash && view !== 'today') { goBack(); return true; } return false; };
 
-$('pocket').innerHTML = IC.black; $('close').innerHTML = IC.back; $('ear').innerHTML = IC.sound;
+$('pocket').innerHTML = IC.black; $('close').innerHTML = IC.back; $('ear').innerHTML = IC.help;
 $('amb').onclick = () => { if (st.S.amb) ambLast = st.S.amb; if (T() === 'islam') ambLast = 'rain'; ACT.amb(st.S.amb ? '' : ambLast); };
 const nv: any = navigator; let shown = '', hid = 0;
 st.recover(() => {
