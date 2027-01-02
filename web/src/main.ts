@@ -966,12 +966,17 @@ w.MalaBack = () => { if (dark) { setDark(false); return true; } if ($('dlg').sty
 $('pocket').innerHTML = IC.black; $('lis').innerHTML = IC.sound; $('vc').innerHTML = '<i></i>' + IC.mic; $('close').innerHTML = IC.back; $('ear').innerHTML = IC.help;
 $('amb').onclick = () => ACT.sounds('');
 const nv: any = navigator; let shown = '', hid = 0;
+/** After the first drawing, which brings the style sheet and with it the letters. The first page waits for the letters of its language, half a second at most: a page that is drawn twice jumps under the finger. */
+function steady(): void {
+  const F = (document as any).fonts, a = $('app').style; if (!F || !F.load || !w.Promise) return; const x = t('today') + t('cancel') + 'A1', go = () => { a.visibility = ''; }; if (F.check('400 16px Anek', x) && F.check('600 16px Anek', x)) return;
+  a.visibility = 'hidden'; setTimeout(go, 500); w.Promise.all([F.load('400 16px Anek', x), F.load('600 16px Anek', x)]).then(go, go);
+}
 st.recover(() => {
   st.begin(); chooseNight(st.S.th || 0); onNight(() => { if (st.S.lang && !st.S.th) { if (view === 'japa') paint(T(), ground(st.cur())); else render(true); } }); if (st.S.seen && !st.S.tour) { st.S.tour = 9; st.saveS(); } setLang(st.S.lang || guess((navigator as any).languages || [navigator.language || 'en']), st.S.dig);
   if (!st.S.trad && st.shelf().length) { const p = st.cur() || st.shelf()[0]; st.S.trad = p.d[0] ? ent(p.d[0]).T : 'other'; st.saveS(); }        // came from 0.2, which had no home faith
   ask = st.U.l.length > 1 && !st.P.some(p => Date.now() - p.u < 180000);       // the page may have been rebuilt in the middle of counting: then nobody is asked
   if (st.S.amb) { st.S.amb = ''; st.saveS(); }             // a fresh start is silent; the icon must say so
-  nat.ambient(''); shown = sel = today(); mon = sel.slice(0, 6); if (/^#(edit|mants|who|path|sect|person)$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); trail[0] = location.hash.slice(1); unit(); render(); nat.ready();
+  nat.ambient(''); shown = sel = today(); mon = sel.slice(0, 6); if (/^#(edit|mants|who|path|sect|person)$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); trail[0] = location.hash.slice(1); unit(); render(); steady(); nat.ready();
   if (nv.storage && nv.storage.persist && st.P.length) nv.storage.persist();
 });
 /** Back on screen: a new day may have begun, and browsers drop the "stay awake" lock whenever the page is hidden. */
