@@ -36,7 +36,7 @@ Sources read or excerpted in the first round: 336 pages on 96 sites (table at th
 - Bagalamukhi's 36-syllable mantra is a stambhana (restraining) mantra; the app does not suggest it by default.
 - Before, these were left out because sources describe them as initiation-only or tantric: 22-syllable Dakshina Kali, Panchadashi, Tara and Chhinnamasta mool mantras, 12-syllable Manasa. astrobhava.com also says the full mantras of Matangi, Bhairavi, Dhumavati, Kamalatmika, Varahi, Pratyangira and Bala are given at initiation. These deities carry a plain naam mantra.
 - Gayatri: astrobhava.com says no initiation is needed. Orthodox practice ties it to upanayana. It is not flagged.
-- Navarna is widely printed for public japa, and is not flagged. Some lineages treat it as a diksha mantra.
+- Navarna is widely printed for public japa, but some lineages treat it as a diksha mantra, so it carries the note (since 1.4.0). The note is a custom told, not a lock: nothing is hidden.
 - Dattatreya: astrobhava.com says the longer seed forms belong to an initiated rite. Only the public short form is used.
 - Varkaris receive a tulsi mala in a small initiation, but राम कृष्ण हरी is open to all (anantasatsang.org, vishwakosh.marathi.gov.in).
 

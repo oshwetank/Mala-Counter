@@ -33,7 +33,7 @@ void *memmove(void *d, const void *s, unsigned long n) { unsigned char *a = d; c
 #define NF 512
 #define NB 40
 #define FIRST 30                       /* the mean starts as that of the first 0.3 s */
-#define MAXC 224
+#define MAXC 320
 #define MAXL 12
 #define MAXK 11
 #define MAXP 32
@@ -51,7 +51,7 @@ static void row(float *w, int n) { float s = rf(); for (int i = 0; i < n; i++) w
 
 int ear_load(const unsigned char *b, int n) {
   ready = 0; if (n < 12 || b[0] != 'E' || b[1] != 'A' || b[2] != 'R' || b[3] != '1') return 0;
-  C = b[4]; L = b[5]; K = b[6]; R = b[7]; P = b[8]; if (C > MAXC || L > MAXL || K > MAXK || P > MAXP) return 0;
+  C = b[4] | b[9] << 8; L = b[5]; K = b[6]; R = b[7]; P = b[8]; if (C > MAXC || L > MAXL || K > MAXK || P > MAXP) return 0;
   if (n != 12 + C * (8 + NB * 5) + L * C * (8 + K) + L * C * (8 + C) + P * (8 + C)) return 0;
   rd = b + 12;
   for (int c = 0; c < C; c++) { row(stem[c], NB * 5); stemb[c] = rf(); }
@@ -72,7 +72,7 @@ static float hist[MAXL][MAXK][MAXC]; static int hn[MAXL];                  /* wh
 static float lev[RING], lnow; static int T;                              /* T = 20 ms steps so far */
 
 /* ---------- the mantra and the path ---------- */
-typedef struct { float c; int n, at, from; } Tok;                        /* cost, mantras so far, where the last one ended and began */
+typedef struct { float c; int n, at, beg, from; } Tok;                   /* cost, mantras so far, where the last one ended and began, where the one under way began */
 typedef struct { int N; unsigned char s[EAR_MAX], o[EAR_MAX]; Tok G[EAR_MAX], S[EAR_MAX]; } Way;
 static Way way[EAR_WAYS]; static int nw; static Tok F; static int shown;
 static float LAM = 1.f, usual; static int heard;
@@ -87,7 +87,7 @@ void ear_reset(void) {
   np = nfr = pre = sn = T = 0; last = 0; lnow = 0; spn = 0; lastp = 0; spel[0] = 0; heard = 0; usual = 0;
   memset(sx, 0, sizeof sx); memset(hist, 0, sizeof hist); memset(hn, 0, sizeof hn); memset(lev, 0, sizeof lev); ear_again();
 }
-void ear_again(void) { Tok z = { INF, 0, -999, T }; F = z; F.c = 0; shown = 0; for (int w = 0; w < EAR_WAYS; w++) for (int k = 0; k < EAR_MAX; k++) way[w].G[k] = way[w].S[k] = z; }
+void ear_again(void) { Tok z = { INF, 0, -999, T, T }; F = z; F.c = 0; shown = 0; for (int w = 0; w < EAR_WAYS; w++) for (int k = 0; k < EAR_MAX; k++) way[w].G[k] = way[w].S[k] = z; }
 void ear_strict(float x) { LAM = x; }
 void ear_clear(void) { nw = 0; ear_again(); }
 int ear_add(const unsigned char *s, const unsigned char *o, int n) {
@@ -97,10 +97,10 @@ int ear_add(const unsigned char *s, const unsigned char *o, int n) {
 static int path(const float *lp) {
   float best = -INF, nb = -INF; for (int p = 0; p < P; p++) { if (lp[p] > best) best = lp[p]; if (p && lp[p] > nb) nb = lp[p]; }
   float blank = best - lp[0], pb = lp[0] < 0 ? expo(lp[0]) : 1, gap = blank < INS ? blank : INS, fl = LAM * (1 - pb), miss = (best - nb > 0 ? best - nb : 0) + SUB, lg = fl < gap ? fl : gap;
-  Tok nF = F; nF.c += fl; float m = INF; Tok top = { INF, 0, 0, 0 };
+  Tok nF = F; nF.c += fl; float m = INF; Tok top = { INF, 0, 0, 0, 0 };
   for (int w = 0; w < nw; w++) {
-    Way *y = &way[w]; int N = y->N; Tok src = F, ps = { INF, 0, 0, 0 }, pg, *S = y->S, *G = y->G; src.from = T; float v = 0;
-    for (int k = N - 1; k >= 0 && k > N - 4; k--) { if (k < N - 1) v += y->o[k + 1] ? .25f * DEL : DEL; if (S[k].c + v + lg < nF.c) { nF = S[k]; nF.c += v + lg; nF.n++; nF.at = T; } }
+    Way *y = &way[w]; int N = y->N; Tok src = F, ps = { INF, 0, 0, 0, 0 }, pg, *S = y->S, *G = y->G; src.from = T; float v = 0;
+    for (int k = N - 1; k >= 0 && k > N - 4; k--) { if (k < N - 1) v += y->o[k + 1] ? .25f * DEL : DEL; if (S[k].c + v + lg < nF.c) { nF = S[k]; nF.c += v + lg; nF.n++; nF.at = T; nF.beg = nF.from; } }
     for (int k = 0; k < N; k++) {
       Tok s0 = S[k], g0 = G[k]; float e = best - lp[y->s[k]]; if (e > miss) e = miss;
       if (k) { /* from the silence before it, from the sound before it, or over a missing sound */
@@ -115,7 +115,7 @@ static int path(const float *lp) {
   F = nF; if (F.c <= top.c) top = F; m = top.c; F.c -= m;
   for (int w = 0; w < nw; w++) for (int k = 0; k < way[w].N; k++) { way[w].S[k].c -= m; way[w].G[k].c -= m; if (way[w].S[k].c > INF) way[w].S[k].c = INF; if (way[w].G[k].c > INF) way[w].G[k].c = INF; }
   int r = 0; if (top.n > shown && T - top.at >= HOLD) {
-    float a = -INF; for (int t = top.from > T - RING + 1 ? top.from : T - RING + 1; t <= top.at; t++) if (lev[t & (RING - 1)] > a) a = lev[t & (RING - 1)];
+    float a = -INF; for (int t = top.beg > T - RING + 1 ? top.beg : T - RING + 1; t <= top.at; t++) if (lev[t & (RING - 1)] > a) a = lev[t & (RING - 1)];
     if (heard < 4 || a > usual - DOWN) { r = top.n - shown; heard++; usual += (a - usual) / (heard < 8 ? heard : 8); took[0][0] = top.at; } shown = top.n;
   }
   return r;
@@ -163,5 +163,5 @@ int ear_sounds(unsigned char *o, int max) { int n = spn < max ? spn : max; for (
 int ear_ended(void) { return took[0][0]; }
 int ear_time(void) { return T; }
 #ifdef EAR_BARE
-static unsigned char room_[1 << 20]; unsigned char *ear_room(void) { return room_; }        /* where the page puts the file, the sounds and the sound */
+static unsigned char room_[3 << 19]; unsigned char *ear_room(void) { return room_; }        /* where the page puts the file, the sounds and the sound */
 #endif

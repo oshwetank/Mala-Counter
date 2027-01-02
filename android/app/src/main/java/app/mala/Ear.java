@@ -19,7 +19,7 @@ final class Ear {
 
     boolean load(byte[] file) {
         ready = false; if (file.length < 12 || file[0] != 'E' || file[1] != 'A' || file[2] != 'R' || file[3] != '1') return false;
-        C = file[4] & 255; L = file[5]; K = file[6]; R = file[7]; P = file[8];
+        C = file[4] & 255 | (file[9] & 255) << 8; L = file[5]; K = file[6]; R = file[7]; P = file[8];
         if (file.length != 12 + C * (8 + NB * 5) + L * C * (8 + K) + L * C * (8 + C) + P * (8 + C)) return false;
         ByteBuffer b = ByteBuffer.wrap(file).order(ByteOrder.LITTLE_ENDIAN); b.position(12);
         stem = new float[C][NB * 5]; stemb = new float[C]; for (int c = 0; c < C; c++) { row(b, stem[c], 0, NB * 5); stemb[c] = b.getFloat(); }
@@ -44,9 +44,9 @@ final class Ear {
 
     /* ---------- the mantra and the path ---------- */
     private static final class Toks {                                                    // what one place on the path has cost, how many mantras lie behind it, when the last ended and began
-        final float[] c; final int[] n, at, from; Toks(int k) { c = new float[k]; n = new int[k]; at = new int[k]; from = new int[k]; }
-        void put(int i, Toks o, int j) { c[i] = o.c[j]; n[i] = o.n[j]; at[i] = o.at[j]; from[i] = o.from[j]; }
-        void set(int i, float x, int t) { c[i] = x; n[i] = 0; at[i] = -999; from[i] = t; }
+        final float[] c; final int[] n, at, beg, from; Toks(int k) { c = new float[k]; n = new int[k]; at = new int[k]; beg = new int[k]; from = new int[k]; }
+        void put(int i, Toks o, int j) { c[i] = o.c[j]; n[i] = o.n[j]; at[i] = o.at[j]; beg[i] = o.beg[j]; from[i] = o.from[j]; }
+        void set(int i, float x, int t) { c[i] = x; n[i] = 0; at[i] = -999; beg[i] = from[i] = t; }
     }
     private static final class Way { final int n; final byte[] s, o; final Toks G, S; Way(byte[] s, byte[] o) { n = s.length; this.s = s; this.o = o; G = new Toks(n); S = new Toks(n); } }
     private final java.util.ArrayList<Way> way = new java.util.ArrayList<>(); private final Toks F = new Toks(1), z = new Toks(8);   // z: nF, top, src, ps, pg, s0, g0
@@ -65,7 +65,7 @@ final class Ear {
         final int nF = 0, top = 1, src = 2, ps = 3, pg = 4, s0 = 5, g0 = 6; z.put(nF, F, 0); z.c[nF] += fl; z.set(top, INF, 0);
         for (Way y : way) {
             int N = y.n; Toks S = y.S, G = y.G; z.put(src, F, 0); z.from[src] = T; z.set(ps, INF, 0); float v = 0;
-            for (int k = N - 1; k >= 0 && k > N - 4; k--) { if (k < N - 1) v += y.o[k + 1] != 0 ? .25f * DEL : DEL; if (S.c[k] + v + lg < z.c[nF]) { z.put(nF, S, k); z.c[nF] += v + lg; z.n[nF]++; z.at[nF] = T; } }
+            for (int k = N - 1; k >= 0 && k > N - 4; k--) { if (k < N - 1) v += y.o[k + 1] != 0 ? .25f * DEL : DEL; if (S.c[k] + v + lg < z.c[nF]) { z.put(nF, S, k); z.c[nF] += v + lg; z.n[nF]++; z.at[nF] = T; z.beg[nF] = z.from[nF]; } }
             for (int k = 0; k < N; k++) {
                 z.put(s0, S, k); z.put(g0, G, k); float e = best - lp[y.s[k]]; if (e > miss) e = miss;
                 if (k > 0) {
@@ -80,7 +80,7 @@ final class Ear {
         F.put(0, z, nF); if (F.c[0] <= z.c[top]) z.put(top, F, 0); float m = z.c[top]; F.c[0] -= m;
         for (Way y : way) for (int k = 0; k < y.n; k++) { y.S.c[k] = Math.min(y.S.c[k] - m, INF); y.G.c[k] = Math.min(y.G.c[k] - m, INF); }
         int r = 0; if (z.n[top] > shown && T - z.at[top] >= HOLD) {
-            float l = -INF; for (int t = Math.max(z.from[top], T - RING + 1); t <= z.at[top]; t++) if (lev[t & (RING - 1)] > l) l = lev[t & (RING - 1)];
+            float l = -INF; for (int t = Math.max(z.beg[top], T - RING + 1); t <= z.at[top]; t++) if (lev[t & (RING - 1)] > l) l = lev[t & (RING - 1)];
             if (heard < 4 || l > usual - DOWN) { r = z.n[top] - shown; heard++; usual += (l - usual) / Math.min(heard, 8); } shown = z.n[top];
         }
         return r;

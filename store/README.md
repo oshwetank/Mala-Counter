@@ -33,7 +33,7 @@ A **personal** account made after 13 November 2023 must first run a [closed test
 - **Privacy policy:** `https://github.com/oshwetank/mala-counter/blob/claude/trusting-davinci-ulvjs1/PRIVACY.md`. The same text is linked in the app, under Settings, Privacy. A page of your own is better in the long run: Google wants a page that visitors cannot edit, and this address breaks if the branch is renamed.
 - **Ads:** no.
 - **App access:** everything is open, no login.
-- **Data safety:** "Does your app collect or share any of the required user data types?" No. The app has no internet permission. Voice search opens the phone's own speech app; our app gets back words only, never a recording, and keeps nothing (our reading of Google's text, `docs/research/voice.md` section 7). Location: the app asks for the rough place only after a tap on "Use my location" and uses it on the phone alone. Google counts data as collected only when it is sent off the device, so the answer stays No. A backup made by Android to the user's own Google account is not collection by you.
+- **Data safety:** "Does your app collect or share any of the required user data types?" No. The app has no internet permission. Voice search opens the phone's own speech app; our app gets back words only, never a recording, and keeps nothing (our reading of Google's text, `docs/research/voice.md` section 7). Microphone: counting by voice and the person's own recording work on the phone alone, so no audio is collected; the permission is asked for only after a tap. Location: the app asks for the rough place only after a tap on "Use my location" and uses it on the phone alone. Google counts data as collected only when it is sent off the device, so the answer stays No. A backup made by Android to the user's own Google account is not collection by you.
 - **Target audience:** 13 and over. Do not add younger groups: they bring the Families rules.
 - **Content rating:** category "All other app types". Violence: some traditional religious pictures show weapons, and a few (Chhinnamasta, Tara) show blood or severed heads. Say so where the form asks about violence or blood. No sexual content, language, drugs, gambling, purchases, chat or location sharing.
 - **News, health, finance, government, COVID:** none of these.
@@ -51,7 +51,17 @@ If it is delayed or interrupted:
 
 > The sound stops in the middle of the prayer, and beads counted with the keys while the phone is locked are missed.
 
-**Video** (30 seconds, a phone recording on YouTube as Unlisted): open the app; Settings; choose tanpura; go back and press Continue; the sound plays; lock the phone; the sound goes on; press volume up a few times; unlock; the count has moved; pull down the notification and stop it.
+**`FOREGROUND_SERVICE_MICROPHONE`** (new in 1.4.0). Choose the closest use for the microphone (voice input). Description:
+
+> The user taps "Count by voice" and says a mantra again and again; the app counts each one on the phone itself. Prayer is often done with the phone locked or laid aside, so the service goes on listening until the user stops it, leaves the mala or opens another app. A notification with a stop button is shown the whole time. No sound is stored or sent: the app has no internet permission.
+
+If it is delayed or interrupted:
+
+> Mantras that the user has said are not counted, and the count of the prayer is wrong.
+
+**Second video:** open the app; open a mala; touch the microphone; allow it; say the mantra three times and the beads move; lock the phone; say it three times more; unlock: the count is six; stop it from the notification.
+
+**Video for media playback** (30 seconds, a phone recording on YouTube as Unlisted): open the app; Settings; choose tanpura; go back and press Continue; the sound plays; lock the phone; the sound goes on; press volume up a few times; unlock; the count has moved; pull down the notification and stop it.
 
 **The risk, plainly.** Google accepts this service type for playback that the user starts. The app also counts on a locked phone when no sound is chosen, and then it plays a silent track. A reviewer may object. If so, the change to make is: count while locked only when a sound is on. Do not hide this if Google asks.
 

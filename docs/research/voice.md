@@ -1,5 +1,7 @@
 # Voice: speaking and listening
 
+> **Since version 1.4.0** the app does ask for the microphone, but only for counting by voice and for a recording of one's own, both on the phone alone: [counting-by-voice.md](counting-by-voice.md). What stands here about "no microphone permission" is still true of voice **search**, which opens the phone's own speech app. Recorded mantras: [sounds.md](sounds.md).
+
 What the platforms allow, checked on 1 January 2027, and what follows for this app. **Read** = the page or source code was opened. **Excerpt** = only a search extract. **Opinion** = our inference. **Nothing here has been run on a phone yet.** How people use voice: [ux.md](ux.md), 5.1.
 
 ## 1. Decisions

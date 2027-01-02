@@ -295,7 +295,7 @@ function setDark(on: boolean): void {
 
 /* ---------- parts ---------- */
 const btn = (a: string, cls: string, html: string, label?: string) => '<button class="' + cls + '" data-a="' + a + '"' + (label ? ' aria-label="' + esc(label) + '"' : '') + '>' + html + '</button>';
-const top = (title: string, right?: string, noBack?: boolean) => '<div class="top">' + (noBack ? '' : btn('back', 'tb flip', IC.back, t('cancel'))) + '<h1' + (noBack ? ' class="big"' : '') + '>' + title + '</h1>' + (right || '') + ear() + '</div>';
+const top = (title: string, right?: string, noBack?: boolean) => '<div class="top">' + (noBack ? '' : btn('back', 'tb flip', IC.back, t('cancel')) + (right ? '<i class="tb"></i>' : '')) + '<h1' + (noBack ? ' class="big"' : '') + '>' + title + '</h1>' + (right || '') + ear() + '</div>';
 /** The speaker stands at the same place on every page: it shows and says what can be done here. */
 const ear = () => btn('help:here', 'tb flip ear', IC.help, t('help'));
 const chips = (a: number[], v: number, act: string, g?: (n: number) => string) => a.map(n => btn(act + ':' + n, 'chip' + (n === v ? ' on' : ''), g ? g(n) : num(n))).join('');
@@ -676,7 +676,7 @@ function goBack(): void { adding = false; if (Date.now() - backT < 500) return; 
 const swap = (h: string) => { trail[Math.max(0, trail.length - 1)] = h; history.replaceState(null, '', location.pathname + location.search + (h ? '#' + h : '')); render(); };
 let undoAdd = () => { };
 function toast(s: string, un?: string): void { const e = $('toast'); e.innerHTML = esc(s) + (un ? ' <button data-a="unadd">' + IC.undo + un + '</button>' : ''); e.className = un ? 'on un' : 'on'; $('japa').className = 'toasting'; clearTimeout(toastT); toastT = window.setTimeout(() => { e.className = $('japa').className = ''; }, un ? 12000 : 3200); }
-function dialog(html: string, yes: (() => void) | null, verb?: string): void { const d = $('dlg'); d.innerHTML = '<div class="p1">' + html + '<div class="row end">' + (yes ? btn('dno', 'chip', t('cancel')) : '') + btn('dyes', 'chip on', verb ? esc(verb) : IC.check, verb ? '' : 'OK') + '</div></div>'; d.style.display = 'block'; look(); dyes = yes || (() => { }); const i = d.querySelector('input'); if (i && i.id === 'fn') i.focus(); }
+function dialog(html: string, yes: (() => void) | null, verb?: string): void { const d = $('dlg'); d.innerHTML = '<div class="p1">' + html + '<div class="row end">' + (yes ? btn('dno', 'chip', t('cancel')) : '') + btn('dyes', 'chip on', verb ? esc(verb) : IC.check, verb ? '' : 'OK') + '</div></div>'; d.style.display = 'block'; look(); { const b = d.firstChild as HTMLElement, r = innerHeight - b.offsetHeight; b.style.marginTop = Math.max(16, Math.min(r / 2, innerHeight * .3)) + 'px'; } dyes = yes || (() => { }); const i = d.querySelector('input'); if (i && i.id === 'fn') i.focus(); }
 let dyes: () => void = () => { }, ficon = 0, p0 = 0;
 /** The person's own words stay in their field when another mantra is tried. */
 let ownT = '', ownFor = '';
