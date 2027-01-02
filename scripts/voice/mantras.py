@@ -64,11 +64,15 @@ def finish(w):
     import numpy as np; from scipy.signal import butter,sosfiltfilt
     w=sosfiltfilt(butter(2,60,'high',fs=24000,output='sos'),np.asarray(w,np.float64)); h=240; e=np.sqrt(np.convolve(w**2,np.ones(h)/h,'same')); on=np.where(e>e.max()*.02)[0]; w=w[max(0,on[0]-1200):on[-1]+2400]
     e=np.convolve(w**2,np.ones(2400)/2400,'same'); w*=10**(-20/20)/np.sqrt(e[e>e.max()*.02].mean()); w[:480]*=np.sin(np.linspace(0,np.pi/2,480))**2; w[-1200:]*=np.cos(np.linspace(0,np.pi/2,1200))**2; return w
+def soften(x):
+    """a vowel that starts hard is heard as 'pom' instead of 'om': it opens over 60 ms"""
+    import numpy as np; e=np.sqrt(np.convolve(x**2,np.ones(240)/240,'same')); a=max(0,int(np.argmax(e>.05*e.max()))-120); y=x[a:].copy(); y[:1440]*=np.sin(np.linspace(0,np.pi/2,1440))**2; return np.concatenate([np.zeros(600),y])
 def encode(wav):
     b=wav[:-4]; q=['ffmpeg','-v','error','-y','-i',wav,'-map_metadata','-1','-ac','1']
     subprocess.run(q+['-c:a','libopus','-b:a','20k','-vbr','on','-application','audio','-frame_duration','40',b+'.ogg'],check=True); subprocess.run(q+['-ar','24000','-c:a','aac','-b:a','28k','-movflags','+faststart',b+'.m4a'],check=True)
 if __name__=='__main__':
     out=sys.argv[1]; tries=int(sys.argv[2]) if len(sys.argv)>2 and sys.argv[2].isdigit() else 4; st=sys.argv[3] if len(sys.argv)>3 else ''; cap=float(os.environ.get('SECS','1e9')); raw=out+'/raw'; os.makedirs(raw,exist_ok=True); rp=out+'/report.json'; R=json.load(open(rp)) if os.path.exists(rp) else {}; J=jobs(); ONLY=os.environ.get('ONLY','').split()
+    if os.environ.get('KEYS'): J=[j for j in J if j['k'] in os.environ['KEYS'].split()]
     if ONLY: J=[j for j in J if j['id'] in ONLY]
     good=lambda j:R.get(j['k'],{}).get('sim',0)>=.93 and R[j['k']]['stop']=='eos'
     if not st:
@@ -96,7 +100,7 @@ if __name__=='__main__':
             for f,x,m in zip(B,X,M):
                 h=ear(x,24000); k,n=f[:-5].split('-'); j=K[k]; s=near(expect(j),heard(h,j)); q=s-(.3 if m[0]!='eos' else 0); o=R.get(k); T1=max(int(n)+1,o['tries'] if o else 0)
                 if not o or q>o['score']:
-                    y=finish(x); os.makedirs(out+'/m',exist_ok=True); g=f'{out}/m/{k}.wav'; sf.write(g,y,24000)
+                    y=finish(x); y=soften(y) if expect(j)[:2]==['o','m'] else y; os.makedirs(out+'/m',exist_ok=True); g=f'{out}/m/{k}.wav'; sf.write(g,y,24000)
                     wet=(.10 if j['v'] in('Vasant','Satvik') else .06); nn=int(24000*1.3); r=rng.standard_normal(nn)*10**(-3*np.arange(nn)/nn); r[:300]=0; r=sg.sosfilt(sg.butter(1,3200,'lp',fs=24000,output='sos'),r); r/=np.sqrt((r**2).sum()); y=np.concatenate([y,np.zeros(14000)]); y=y+wet*2*sg.fftconvolve(y,r)[:len(y)]; y[-7000:]*=np.cos(np.linspace(0,np.pi/2,7000))**2; sf.write(g,y*min(1,.84/abs(y).max()),24000)
                     subprocess.run(['ffmpeg','-v','error','-y','-i',g,'-af',f"atempo={j['p']}",g[:-4]+'.t.wav'],check=True); os.replace(g[:-4]+'.t.wav',g); encode(g); R[k]=dict(id=j['id'],t=j['t'],heard=h,sim=round(s,3),score=round(q,3),stop=m[0],form=m[1],voice=m[2],sec=round(len(y)/24000/j['p'],1))
                 R[k]['tries']=T1
