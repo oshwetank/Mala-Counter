@@ -51,13 +51,14 @@ def near(a,b):
         p,D[0]=D[0],D[0]+(.3 if x=='h' else 1)
         for k,y in enumerate(b): p,D[k+1]=D[k+1],min(p+(0 if x==y else W.get(x+y,1)),D[k+1]+(.3 if x in'ha' else 1),D[k]+(.3 if y in'ha' else 1))
     return 1-D[-1]/max(1,len(a))
+deva=lambda t:''.join(chr(ord(c)-(0x80 if c<'\u0a00' else 0x280)) if '\u0980'<=c<='\u09ff' or '\u0b80'<=c<='\u0bff' else c for c in t)      # Bengali and Tamil letters by their place in the table
 def expect(j):
-    import ph
+    import ph; j=dict(j,w=deva(j['w']))
     return [x for x in ph.sounds(j['w'].replace(',',' '),'sa' if j['sa'] else j['l'])] if j['l']!='en' else list(re.sub('[^a-z]','',j['w'].lower()))
 def heard(h,j):
     import ph
     if j['l']=='en': return list(re.sub('[^a-z]','',h.lower()))
-    return ph.sounds(h,'hi' if re.search('[\u0900-\u097f]',h) and not j['sa'] else 'sa')
+    h=deva(h); return ph.sounds(h,'hi' if re.search('[\u0900-\u097f]',h) and not j['sa'] else 'sa')
 def finish(w):
     """rumble out, silence trimmed, the same loudness for all (spoken parts at -20 dB), no click at either end"""
     import numpy as np; from scipy.signal import butter,sosfiltfilt
