@@ -6,10 +6,11 @@ const dist = at('dist'); fs.rmSync(dist, { recursive: true, force: true }); fs.m
 const credits = fs.existsSync(at('assets/deity/CREDITS.json')) ? read('assets/deity/CREDITS.json') : {};
 // ---- data
 const YAN = fs.existsSync(at('data/yantra.json')) ? read('data/yantra.json').filter(y => fs.existsSync(at('assets/yantra', y.id + '.svg'))) : [], BLUR = read('data/blur.json'), FOCUS = read('data/focus.json'), MORE = read('data/pictures-more.json'), T = read('data/traditions.json'), E = [], ids = new Set(), art = JSON.parse(fs.existsSync(at('data/art-map.json')) ? fs.readFileSync(at('data/art-map.json')) : '{}');
+const KIND = { nama: 1, jap: 2, mool: 3, gayatri: 4, stuti: 5 }, SPEECH = read('data/speech.json');      // how a text is spoken where the letters alone do not say it
 for (const tr of T) for (const e of read(`data/deities/${tr.id}.json`)) {
   if (ids.has(e.id)) throw Error('duplicate id ' + e.id); ids.add(e.id);
   for (const b of e.malas || []) if (!MAT[b]) throw Error(e.id + ': unknown bead ' + b);
-  const o = { i: e.id, T: tr.id, s: e.sa, e: e.en, u: e.ur, a: e.alt || '', k: e.rank, g: e.group || '', c: e.color, b: e.malas || [], m: (e.mantras || []).filter(m => m.note !== 'diksha').map(m => [m.t, m.la || '', m.n || 108, m.lang || '', ...(m.phases ? [m.phases.map(p => ({ t: p.t, la: p.la || '', n: p.n }))] : [])]) };
+  const o = { i: e.id, T: tr.id, s: e.sa, e: e.en, u: e.ur, a: e.alt || '', k: e.rank, g: e.group || '', c: e.color, b: e.malas || [], m: (e.mantras || []).map(m => { const a = [m.t, m.la || '', m.n || 108, m.lang || '', m.phases ? m.phases.map(p => ({ t: p.t, la: p.la || '', n: p.n })) : 0, KIND[m.k] || 0, m.guru ? 1 : 0]; while (!a[a.length - 1]) a.pop(); return a; }) };
   if (e.names && Object.keys(e.names).length) o.N = e.names; if (e.aniconic || tr.aniconic) o.A = 1; if (e.mean) o.mean = e.mean;
   for (const m of o.m) if (m[4] && m[4].reduce((a, p) => a + p.n, 0) !== m[2]) throw Error(e.id + ': phases do not add up');
   const same = credits[e.id] && credits[e.id].same_as; if (same) { o.p = same; o.art = credits[same].focus || [.5, .3]; } else
@@ -27,7 +28,7 @@ for (const p of paths) for (const i of p.m.concat(p.o, p.p, ...p.d.map(d => d.d)
 // the main temples of a deity, and the photos of holy places that stand behind the words of a whole faith
 const shr = fs.existsSync(at('data/temples.json')) ? read('data/temples.json') : {}, G = {}; for (const k in shr) { if (!ids.has(k)) throw Error('temples.json: no such deity ' + k); G[k] = shr[k].map(x => ({ s: x.s, e: x.e, u: x.u || x.e, p: { s: x.ps || x.p, e: x.p, u: x.pu || x.p }, la: x.la, lo: x.lo })); }
 const PL = fs.existsSync(at('data/places.json')) ? read('data/places.json') : []; for (const p of PL) if (!p.source_url || !p.license || !fs.existsSync(at('assets/places', p.id + '.webp'))) throw Error(p.id + ': no picture or no licence record');
-fs.writeFileSync(at('dist/data.js'), 'var __DATA__=' + JSON.stringify({ E, T: trads, B: beads, H: paths, W: NAMES, G, L: PL.map(p => ({ i: p.id, T: p.T, s: p.sa, e: p.en, u: p.ur, N: p.names || {}, y: p.y, ...(p.x ? { x: p.x } : {}), ...(p.for ? { f: p.for } : {}), ...(p.only ? { o: p.only } : {}) })) }) + ';');
+fs.writeFileSync(at('dist/data.js'), 'var __DATA__=' + JSON.stringify({ E, T: trads, B: beads, H: paths, W: NAMES, G, S: Object.fromEntries(Object.entries(SPEECH).filter(([, v]) => v.ear || v.full).map(([k, v]) => [k, v.ear || v.full])), L: PL.map(p => ({ i: p.id, T: p.T, s: p.sa, e: p.en, u: p.ur, N: p.names || {}, y: p.y, ...(p.x ? { x: p.x } : {}), ...(p.for ? { f: p.for } : {}), ...(p.only ? { o: p.only } : {}) })) }) + ';');
 // ---- who made each picture: [title, maker, licence, page, licence text, place]
 const cc = l => { const m = /^CC (BY(?:-SA)?) (\d\.\d)( \w\w)?$/.exec(l); return m ? `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/${m[3] ? m[3].trim().toLowerCase() + '/' : ''}` : /^GODL/.test(l) ? 'https://data.gov.in/government-open-data-license-india' : /^CC0/.test(l) ? 'https://creativecommons.org/publicdomain/zero/1.0/' : ''; };
 const XP = [...new Set(E.flatMap(e => (e.x || []).map(x => x[0])))].filter(i => !ids.has(i));
@@ -43,14 +44,14 @@ const ic = await build({ entryPoints: [at('web/src/icons.ts')], bundle: true, wr
 fs.writeFileSync(at('dist/index.html'), fs.readFileSync(at('web/index.html'), 'utf8').replace('/*CSS*/', () => css.outputFiles[0].text.trim()).replace('<!--SPLASH-->', () => logoSvg).replace('<!--SITE-->', site ? `<link rel="canonical" href="${site}"><meta property="og:url" content="${site}"><meta property="og:image" content="${site}og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Mala Counter: one touch, one bead"><meta name="twitter:card" content="summary_large_image">` : ''));
 // ---- pictures
 const cp = (a, b) => fs.existsSync(at(a)) && fs.cpSync(at(a), at(b), { recursive: true, filter: f => !/\.(json|md)$/.test(f) });
-cp('web/beads', 'dist/beads'); cp('web/fonts', 'dist/fonts'); cp('web/audio', 'dist/audio');
+cp('web/beads', 'dist/beads'); cp('web/fonts', 'dist/fonts'); cp('web/audio', 'dist/audio'); cp("web/ear", "dist/ear");
 for (const i of XP) cp(`assets/deity/w/${i}.webp`, `dist/deity/${i}.webp`), cp(`assets/deity/s/${i}.webp`, `dist/deity/s/${i}.webp`);
 for (const e of E) if (e.art && !e.p) { cp(`assets/deity/w/${e.i}.webp`, `dist/deity/${e.i}.webp`); cp(`assets/deity/s/${e.i}.webp`, `dist/deity/s/${e.i}.webp`); }
 for (const p of PL) cp(`assets/places/${p.id}.webp`, `dist/places/${p.id}.webp`);
 for (const y of YAN) cp(`assets/yantra/${y.id}.svg`, `dist/yantra/${y.id}.svg`);
 for (const f of ['icon-192.png', 'icon-512.png', 'manifest.webmanifest', 'og.jpg', 'grain.png']) cp('web/' + f, 'dist/' + f);
 // ---- the recorded voice of the guide: web/voice/<language>/<hash of the sentence>.ogg (and .m4a for Apple)
-const VO = {}; if (fs.existsSync(at('web/voice'))) for (const l of fs.readdirSync(at('web/voice'))) { if (!/^[a-z]{2}$/.test(l)) continue; VO[l] = fs.readdirSync(at('web/voice', l)).filter(f => /\.ogg$/.test(f)).map(f => f.slice(0, -4)).sort().join(' '); } cp('web/voice', 'dist/voice');
+const VO = {}; if (fs.existsSync(at('web/voice'))) for (const l of fs.readdirSync(at('web/voice'))) { if (!/^([a-z]{2}|m)$/.test(l)) continue; VO[l] = fs.readdirSync(at('web/voice', l)).filter(f => /\.ogg$/.test(f)).map(f => f.slice(0, -4)).sort().join(' '); } cp('web/voice', 'dist/voice');
 fs.appendFileSync(at('dist/data.js'), 'var __VOICE__=' + JSON.stringify(VO) + ';');
 // ---- offline copy: everything is cached on first visit, except the large pictures, which are kept once seen
 const files = []; (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); fs.statSync(p).isDirectory() ? walk(p) : files.push(path.relative(dist, p)); } })(dist);

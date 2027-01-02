@@ -6,12 +6,13 @@ targets:
   Mala:
     type: application
     platform: iOS
-    sources: [App, { path: www, type: folder, buildPhase: resources }]
+    sources: [App, { path: ../ear, name: ear, includes: ["*.c", "*.h"] }, { path: www, type: folder, buildPhase: resources }]
     info:
       path: App/Info.plist
       properties:
         CFBundleDisplayName: Mala Counter
         # The photo picker of a mala offers the camera; without this text iOS ends the app there.
+        NSMicrophoneUsageDescription: To count the mantra as you say it, and to record it in your own voice. The phone listens by itself; nothing is sent.
         NSCameraUsageDescription: To take a picture for your mala. It stays on your phone.
         # Asked only after a touch on "use my location"; the other languages are in <lang>.lproj. Rough is enough.
         NSLocationWhenInUseUsageDescription: The direction and the times become exact. Your place stays on this device.
@@ -27,7 +28,7 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight, UIInterfaceOrientationPortraitUpsideDown]
         ITSAppUsesNonExemptEncryption: false
-    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: app.mala, ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon } }
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: app.mala, SWIFT_OBJC_BRIDGING_HEADER: App/Bridge.h, HEADER_SEARCH_PATHS: $(SRCROOT)/../ear, ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon } }
   MalaTests:
     type: bundle.unit-test
     platform: iOS

@@ -1,2 +1,3 @@
 CFBundleDisplayName = "మాలా కౌంటర్";
 NSLocationWhenInUseUsageDescription = "దిశ, సమయాలు కచ్చితంగా ఉంటాయి. మీ స్థానం ఈ ఫోన్‌లోనే ఉంటుంది.";
+NSMicrophoneUsageDescription = "మీరు పలికినప్పుడు మంత్రాన్ని లెక్కించడానికి, మీ స్వరంలో రికార్డు చేయడానికి. ఫోన్ తానే వింటుంది, ఏదీ పంపబడదు.";

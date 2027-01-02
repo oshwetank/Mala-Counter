@@ -6,6 +6,6 @@ const holes = s => (s.match(/\{\d\}/g) || []).sort().join(), EN = m.STRINGS.en.s
 for (const [l] of m.LANGS) {
   const a = m.STRINGS[l].split('|'); if (a.length !== m.COUNT_OF_STRINGS) { bad++; console.log(l, 'has', a.length, 'of', m.COUNT_OF_STRINGS); }
   a.forEach((x, i) => { if (holes(x) !== holes(EN[i] || '')) { bad++; console.log(l, 'needs', holes(EN[i] || '') || 'no number', 'in', x); } });
-  if (R[l]) for (const s of a) { const x = s.replace(/\{\d\}/g, '').replace(new RegExp(`[${R[l]}\u0964\u0965\u200c\u200d\\s+−?.,:/3’،؟۔]`, 'g'), ''); if (x) { bad++; console.log(l, 'stray', JSON.stringify(x), 'in', s); } }
+  if (R[l]) for (const s of a) { const x = s.replace(/\{\d\}|\(CC0\)/g, '').replace(new RegExp(`[${R[l]}\u0964\u0965\u200c\u200d\\s+−?.,:/3’،؟۔]`, 'g'), ''); if (x) { bad++; console.log(l, 'stray', JSON.stringify(x), 'in', s); } }
 }
 console.log(bad ? bad + ' problems' : 'i18n ok: ' + m.LANGS.length + ' languages x ' + m.COUNT_OF_STRINGS); process.exit(bad ? 1 : 0);

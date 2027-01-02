@@ -1,2 +1,3 @@
 CFBundleDisplayName = "Mala Counter";
 NSLocationWhenInUseUsageDescription = "The direction and the times become exact. Your place stays on this device.";
+NSMicrophoneUsageDescription = "To count the mantra as you say it, and to record it in your own voice. The phone listens by itself; nothing is sent.";

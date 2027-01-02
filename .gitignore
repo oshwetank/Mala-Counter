@@ -11,3 +11,4 @@ ios/*.xcodeproj/
 .DS_Store
 ios/App/Info.plist
 out-preview/
+__pycache__/
