@@ -1,23 +1,10 @@
-import json,re; D='/tmp/claude-0/s/435574292696/scratchpad/videos/'
-H={}; src=open('lines.py').read(); ns={}; exec(src[src.index('A=['):src.index('spk=')],ns)
-for d,k in(('a','A'),('p','P'),('y','Y')): H.update({f'{d}/{i}':t for i,t in ns[k]})
-src=open('retake.py').read(); ns={}; exec(src[src.index('L={'):src.index('\ndef t')],ns); H.update(ns['L']); H.update({'y/10':'मनके अलग-अलग हैं। लेकिन भाव, एक ही है।','p/9b':'स्क्रीन देखे बिना भी, वॉल्यूम के बटन से गिनती कीजिए।','p/9c':'तिथि, व्रत, त्योहार, और आपके जप का हर दिन, एक ही जगह।'})
-E={'a/1':'Lose count in the middle of your japa?','a/2':'Keep your mind on the Name. We will keep the count.','a/3':'One touch, one bead.','a/4':'No need to even look at the screen.','a/5':'When 108 are done, the phone tells you.','a/6':'No ads. No login. No internet.','a/7':'Mala Counter. Begin your japa today.',
-'p/1':'One bead. One Name.','p/3':'For centuries, fingers have walked this same path.','p/4':'But the mind keeps getting caught in the counting.','p/5':'So leave the counting to us.','p/6':'Mala Counter.','p/7':'One touch, one bead. That is all.','p/8':'Rudraksha, tulsi, sandalwood, pearl. Twenty-five kinds of beads, just like the real ones.','p/9b':'Count with the volume button too, without looking at the screen.','p/9':'When 108 are done, one long vibration tells you. Keep your eyes closed.','p/9c':'Tithi, fasts, festivals, and every day of your japa, in one place.','p/10':'No ads. No login. No internet.','p/11':'Now it is only you, and your japa.','p/12':'Mala Counter.',
-'y/1':'There is one bead in a mala that is never counted.','y/2':'And in Hindu tradition, it is not crossed either. So why is it in the mala at all?','y/3':'A japa mala usually has 108 beads. Smaller malas of 54 and 27 are used too.','y/4':'And where the two ends of the mala meet, there is a separate, larger bead: the Sumeru.','y/5':'Hindu tradition says: when you reach the Sumeru, do not cross it. Turn the mala, and go back the way you came.','y/6':'So after every 108 Names, there is a pause.','y/7':'Counting sacred names on beads does not belong to one religion alone.','y/8':'On the tasbih: 33 times SubhanAllah, 33 times Alhamdulillah, and 34 times Allahu Akbar.','y/9':'And on the 59 beads of the rosary, prayer.','y/10':'The beads differ. The devotion is the same.','y/11':'But in the rush of today, a mala is not always in your hand. A phone is.','y/12':'That is why we made Mala Counter.','y/13':'One touch on the screen, and one bead moves on. When the Sumeru comes, the mala stops, the phone gives a long vibration, and the mala goes back the other way. Just as it does in the hand.','y/14':'It has 25 kinds of beads: rudraksha, tulsi, sandalwood, pearl, and many more.','y/15':"Today's tithi, fasts and festivals, all in one place. And your whole journey, day by day.",'y/16':'Even with the screen off, the volume buttons can keep the count. Do test it once on your own phone, in the settings.','y/17':'It has no ads and no login. And it works without internet.','y/18':'Which Name do you chant? Tell us in the comments.','y/19':'Mala Counter. Every bead, one Name.'}
-from film import FILMS
-ts=lambda t:'%02d:%02d:%02d,%03d'%(t//3600,t//60%60,t%60,round(t%1*1000)%1000)
-for n,o in(('product','product-film'),('ad','ad'),('youtube','youtube')):
-    V=json.load(open(f'out/{n}.json'))['vo']; K=[f for f,_ in FILMS[n]()['vo']]
-    for l,T in(('hi',H),('en',E)):
-        out=[];i=1
-        for k,(a,b) in zip(K,V):
-            ps=re.findall(r'[^।?.:]+[।?.:]+\s*',T[k]) or [T[k]]; g=[]
-            for p in ps:
-                if g and len(g[-1]+p)<62: g[-1]+=p
-                else: g.append(p)
-            tot=sum(map(len,g)); t=a
-            for p in g: e=t+(b-a)*len(p)/tot; out.append(f'{i}\n{ts(t)} --> {ts(min(e+.15,e if p is not g[-1] else e+.3))}\n{p.strip()}\n'); i+=1; t=e
-        open(f'{D}mala-counter-{o}.{l}.srt','w').write('\n'.join(out))
-t=FILMS['youtube']()['T']; f=lambda i:'%d:%02d'%divmod(int(t[i][0]-.25),60); ch=f"0:00 वो मनका जो गिना नहीं जाता\n{f(3)} 108 मनके\n{f(5)} सुमेरु को लाँघा क्यों नहीं जाता\n{f(7)} तस्बीह और रोज़री\n{f(11)} माला, फ़ोन पर\n{f(18)} आपका नाम-जप"
-p=D+'upload-texts-and-credits.txt'; s=open(p).read(); s=s.replace('[CHAPTERS]',ch).replace('[YTMUSIC]','Music: "Meditation Impromptu 02" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/').replace('[GANESHA]','"Ganesh idol in Dagdusheth Halwai Ganapati Temple, Pune" by Siddheshnampurkar, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Ganesh_idol_in_Dagdusheth_Halwai_Ganapati_Temple,_Pune.jpg (cropped)').replace('Vadodara Chill','Vadodora Chill'); open(p,'w').write(s); print(ch)
+# subtitles from the same clock as the film: out/*.hi.srt and out/*.en.srt
+import json,re
+T=json.load(open('tl.json')); src=open('vo.py').read(); HI=dict(re.findall(r"\('(\d\d)',[MF],'([^']+)'\)",src))
+EN={'01':'One hundred and four… one hundred and five… one hundred and…','02':'Oh… how many was that?','03':'Let your mind stay with the name. We will keep the count.','04':'Mala Counter.','05':'One touch… one bead.','06':'That is all?','07':'That is all.','08':'And before me… the one I pray to.','09':'Shiva or Ram, Mother Lakshmi or Ganapati.','10':'Mantra, simran, tasbih or rosary… every faith has its own colour, its own way.','11':'Rudraksha, tulsi, sandalwood, pearl… twenty-five kinds of beads.','12':"Today's tithi, fasts and festivals… all before you.",'13':'And when one hundred and eight are complete, the phone tells you with one long vibration.','14':'No need to open your eyes at all.','15':'Even if the vow is a lakh and a quarter… one bead at a time.','16':'Fifteen languages. And help wherever you are stuck.','17':'No ads. No login. No internet.','18':'Only you… and your prayer.','19':'Mala Counter. One bead… one name.'}
+f=lambda t:'%02d:%02d:%02d,%03d'%(t//3600,t//60%60,t%60,round(t%1*1000)%1000); K=sorted(HI)
+for l,D in(('hi',HI),('en',EN)):
+    o=[]
+    for i,k in enumerate(K):
+        a=T['v'][k]; e=a+T['d'][k]+.25; e=min(e,T['v'][K[i+1]]-.04) if i+1<len(K) else e; o.append(f'{i+1}\n{f(a)} --> {f(e)}\n{D[k]}\n')
+    open(f'out/mala-counter-film.{l}.srt','w').write('\n'.join(o))

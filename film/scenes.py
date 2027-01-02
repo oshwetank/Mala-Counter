@@ -2,7 +2,7 @@
 import sys,time,math,os,random,json; sys.path.insert(0,'/home/user/film')
 from set import *
 name,fmt,*rest=sys.argv[1:]; still=rest[0]=='still'
-W,H=((1600,900) if fmt=='ls' else (864,1536)); 
+W,H=((1920,1080) if fmt=='ls' else (864,1536)); 
 if still: W,H=W*6//10,H*6//10
 s=reset(W,H,6); quick(s,int(os.environ.get('SPP',6))); R=random.Random(7); V=fmt=='vt'
 WARM=(1,.72,.46); COOL=(.55,.68,1); GOLD=(1,.55,.25)
@@ -183,7 +183,7 @@ def end():        # from above: the round closes and leaves room for the name
     return f,7
 SC=dict(bead=bead_,track=track,crane=crane,rows=rows,agate=solo('agate','#1b1b1b'),olive=solo('olive','#6d4320'),reveal=reveal,close=close,key=key,head=head,end=end)
 f,sec=SC[name](); N=sec*24; out=f'/home/user/film/r/{name}-{fmt}'; os.makedirs(out,exist_ok=True)
-frames=[int(float(x)*(N-1)) for x in rest[1].split(',')] if still else list(range(0,N+1,2))
+frames=[int(float(x)*(N-1)) for x in rest[1].split(',')] if still else list(range(0,N+1,int(os.environ.get("STEP",2))))
 if V and not still: frames=[x for x in frames if x<=dict(track=100,close=100,key=76,head=104).get(name,999)]
 if not still and PH:   # the screen's corners for every one of the 24 frames, for the live picture laid on later
     M_=[]
