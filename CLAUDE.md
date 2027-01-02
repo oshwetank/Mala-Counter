@@ -46,13 +46,13 @@ Multi-faith japa / tasbih / rosary counter. `README.md` = what it is and how to 
 | Real phones | The owner reported that 0.2.0 did not count while locked; model and maker unknown. 0.3.0 and later were changed for this but are NOT tested on a real phone. Settings has a locked test that shows the facts of the phone: ask for that screenshot. Compass, location, spoken help and voice search: NOT tested on any real phone |
 | iPhone | 1.3.0 builds, passes its unit tests and opens in the simulator. Locked counting, compass and location NOT tested |
 | Data | 411 entries, 274 with a picture, 68 photos of places, 25 beads, 21 traditions. The web build is 14 MB |
-| Voice | Recorded clips (`web/voice`) for hi, en, mr, kn, te; the other languages use the phone's voice until their set is complete. Checked by speech recognition only, NOBODY has listened |
+| Voice | Recorded clips (`web/voice`) for 11 languages; as, ur, ne, sa use the phone's voice (no voice with a clean licence that says them properly). Checked by speech recognition only, NOBODY has listened |
 | Words | The new sentences and the names in 12 scripts were NOT read by native readers |
 
 CI runs on every push (`[skip ci]` in the message skips it; a new push cancels a running one). On API 33 and 34 the emulator program often dies ("EMULATOR DIED") and the job passes on a later try; a red mark there may be that, so read the log. A wrong count is never retried.
 
 ## Open work
-0. The owner looks at 1.3.0 (private preview: `scripts/dev/artifact-page.mjs`). After approval: the videos (`film/README.md`), and a bundle signed with the owner's upload key. The owner should listen to the recorded voice; missing languages: `node scripts/voice/list.mjs`.
+0. The owner looks at 1.3.0 (private preview: `scripts/dev/artifact-page.mjs`). After approval: the videos (`film/README.md`), and a bundle signed with the owner's upload key. The owner and native speakers should listen to the recorded voice (`scripts/voice/README.md`); a good reader could record as, ur, ne, sa.
 1. Owner's real-phone result with 1.3.0: the locked test in the settings, then the compass against another compass. If a maker freezes the app, the row "allow in background" opens that maker's page; pocket mode (moon button) works on every phone.
 2. Signing: every CI build has a different debug key, so a new APK will not install over an old one, and uninstalling erases counts (save a backup first). CI is ready for one permanent key (`scripts/ci-sign.sh`); the owner must make it and add the repository secrets: `docs/signing.md`.
 3. Pictures: the owner will look through the 1.0.0 set and ask for changes. Some shrines share the picture of their parent form (`same_as`), five have none, and gayatri has weak rights: lists in `docs/research/art.md`. Islamic entries and Sikh aniconic ones never get a picture. Chhinnamasta is shown as in her temple.

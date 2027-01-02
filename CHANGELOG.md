@@ -10,7 +10,7 @@ The [third list of wishes](docs/handoff/owner-request-3.md), after the owner had
 - **One mala, one button** on the first page. Your other malas are round pictures below it. The date stays small at the top.
 - **Dark mode**: as the phone is set, or always light, or always dark. New colours, a fine paper grain and an ornament of its own for each faith, by day and by night ([why these](docs/research/design-2.md)).
 - **The guide goes where you go.** Touching something else no longer cuts it off: it explains the page you went to, and takes up the old one when you come back. A speaker button stands on every page.
-- **A natural voice** for the guide, recorded inside the app, so it speaks without internet ([how](docs/research/voice.md)). Languages that are not recorded yet use the phone's own voice.
+- **A natural voice** for the guide, recorded inside the app, so it speaks without internet ([how](docs/research/voice.md)). Eleven languages are recorded; Assamese, Urdu, Nepali and Sanskrit use the phone's own voice.
 - **New pictures**: 29 better or first pictures of murtis, lingas and old prints, second murtis to choose from (Siddhivinayak, Ram Lalla), and 31 real temples, from Somnath to Kedarnath, one swipe behind the murti ([sources and doubts](docs/research/art.md)).
 - **34 more holy places of the other faiths**: every dhikr and simran has pictures of its own (Makkah, Madinah, al-Quds and great mosques; Sri Harmandir Sahib from dawn to day, Hemkund Sahib, Hazur Sahib, Nankana Sahib, Anandpur Sahib), and Jain, Buddhist and Christian places stand behind the pictures there were.
 - **Gentle movement**: pages slide in, the ring of beads fills up, a soft light answers each bead. None of it for those who have switched movement off in their phone.
