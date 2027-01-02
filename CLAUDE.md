@@ -46,7 +46,7 @@ Multi-faith japa / tasbih / rosary counter. `README.md` = what it is and how to 
 | Real phones | The owner reported that 0.2.0 did not count while locked; model and maker unknown. 0.3.0 and later were changed for this but are NOT tested on a real phone. Settings has a locked test that shows the facts of the phone: ask for that screenshot. Compass, location, spoken help and voice search: NOT tested on any real phone |
 | iPhone | 1.3.0 builds, passes its unit tests and opens in the simulator. Locked counting, compass and location NOT tested |
 | Data | 411 entries, 274 with a picture, 68 photos of places, 25 beads, 21 traditions. The web build is 14 MB |
-| Voice | Recorded clips (`web/voice`) for hi, en, kn; the other languages use the phone's voice until their set is complete. Checked by speech recognition only, NOBODY has listened |
+| Voice | Recorded clips (`web/voice`) for hi, en, kn, te; the other languages use the phone's voice until their set is complete. Checked by speech recognition only, NOBODY has listened |
 | Words | The new sentences and the names in 12 scripts were NOT read by native readers |
 
 CI runs on every push (`[skip ci]` in the message skips it; a new push cancels a running one). On API 33 and 34 the emulator program often dies ("EMULATOR DIED") and the job passes on a later try; a red mark there may be that, so read the log. A wrong count is never retried.
