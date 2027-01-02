@@ -17,17 +17,36 @@ Pictures: `assets/deity/<id>.jpg`, 480x640, progressive JPEG, about 32 KB each a
 On 28 December 2026 the owner asked for the murti or idol itself and no pictures of temple buildings, and asked for the rest to be added without another round of choices. All 38 building photos are gone. The owner will look through them afterwards.
 
 - **No free photograph of the shrine's own murti was found** for these; they share the picture of the parent form (`same_as` in the record), and `place` never claims that it is that temple:
-  - a decorated linga, temple not named: mahakal, bhimashankar, grishneshwar, kedarnath, trimbakeshwar, vaidyanath, rameshwaram, mangeshi, manjunatha;
-  - Durga of Adi Chitteswari temple, Kolkata: kamakhya, mumbadevi, saptashrungi, biraja, chintpurni, yogeshwari;
-  - Devi Parashakti at Navaratri: abirami, akhilandeshwari, vishalakshi, mookambika, kanyakumari;
+  - a decorated linga, temple not named: mahakal, kedarnath;
+  - Durga of Adi Chitteswari temple, Kolkata: kamakhya, mumbadevi, saptashrungi, yogeshwari;
+  - Devi Parashakti at Navaratri: abirami, akhilandeshwari, mookambika, kanyakumari;
   - sharadamba for sharda-maihar; krishna (Mathura) for dwarkadhish.
-- **From another temple or festival of the same deity:** pashupatinath (Mandsaur, not Kathmandu), chamundeshwari (a village festival, not Mysuru), sharadamba (Mangaluru Dasara, not Sringeri), vindhyavasini (Tumen, not Vindhyachal), ashapura (Bengaluru, not Kutch), banashankari (Shakambhari at Nagewadi, not Badami).
+- **From another temple or festival of the same deity:** pashupatinath (Mandsaur, not Kathmandu), chamundeshwari (a village festival, not Mysuru), sharadamba (Mangaluru Dasara, not Sringeri), ashapura (Bengaluru, not Kutch), banashankari (Shakambhari at Nagewadi, not Badami).
 - **Named by the photographer only:** mallikarjuna, badrinath, nanda-devi, bala-tripura-sundari, danteshwari.
 - **Without a picture:** batuk-bhairav (the photos found were turned down twice), nakoda-bhairav, narmada, mahalasa, meldi. They show the lettered tile.
 - shiva is Shiva alone in meditation (Parmarth Niketan, Rishikesh), as the owner asked in words; the linga chosen on the page now serves the jyotirlingas.
 - shashthi shows Surya, who is worshipped with her at Chhath, not Chhathi Maiya herself.
 - **Weak rights: gayatri.** Commons tags the bazaar print (about 1950) as public domain; its source is a dealer's page and it is signed. In India a work of a named artist is protected for 60 years after the artist's death. The owner chose it knowing this. The safe step is another picture.
-- padmanabha is an 18th century painting of Vishnu on Ananta, not the murti in Thiruvananthapuram.
+
+### Shrines: what changed on 1 January 2027 (1.3.0)
+
+The owner asked for pictures of Somnath, Kedarnath and the other shrines instead of one Shiva everywhere.
+
+- **The temples' own web sites give no free pictures.** Somnath: personal, non-commercial use only. Tirumala and Vaishno Devi: written permission or consent. Kashi Vishwanath: all rights reserved. Badrinath-Kedarnath and Mahakaleshwar: no licence found. Puri, Siddhivinayak, Shirdi and Uttarakhand Tourism: the terms could not be read. Nothing was taken from them; all new pictures come from Wikimedia Commons and The Met.
+- **The murti or the linga stands first, as the owner asked on 28 December 2026; the real temple is a further choice, one swipe away** (31 in `data/places.json`, `for` = whose). Somnath, Kedarnath, Badrinath, Kashi, Puri, Tirumala and the others are there.
+- Each jyotirlinga without a free picture of its own linga now has a different linga instead of one for all. **They were taken at other places, and the credits say where** (Elephanta for Omkareshwar, Hampi for Grishneshwar, Kolanupaka for Trimbakeshwar and so on). A natural rock from Churdhar was found for Kedarnath but not used: it looks so much like Kedarnath's own that it would mislead. Kedarnath keeps the decorated linga shared with Mahakal.
+- Second murtis and prints, also a swipe away (`data/pictures-more.json`): Siddhivinayak's own murti, Ram Lalla of Ayodhya, prints of Ganesha, Lakshmi and Kartikeya, Vitthal with Rukmini.
+- Not the main shrine's murti, and said so in the credits: Vaishno Devi, Vishalakshi, Vitthal, Padmanabha, Banke Bihari, Chintpurni.
+- Open: Satyanarayan and Vishnu show the same print. No better free picture yet for Yamuna, Kaveri, Umiya, Karni Mata, Ghantakarna, Banashankari, Kaila Devi, Sachiya Mata, Naga Devata, Kheer Bhavani. Batuk Bhairav: the only one found is fierce, and the owner asked for calm, so none is shown. Commons often refused searches, so better ones may exist.
+
+### Places of the other faiths (1.3.0)
+
+- The owner (third list) wants Muslim pictures to differ from one dhikr to another, and more pictures for Waheguru. `for` in `data/places.json` says which entry a place belongs to, the first named first; a place without `for` belongs to all entries of Islam or of the Sikh faith. **No being is shown in any Islamic picture**; crowds are far below and tiny.
+- `only` = the traditions a place is shown to. Karbala and Najaf: Shia, or whoever chose all. Jain temples: Murtipujak (Girnar also Digambar), because Sthanakvasi and Terapanth do not worship in temples. St Peter's and Velankanni: Catholic.
+- **Waheguru: gurdwaras only, never a picture of a Guru.** The [Sikh Rehat Maryada](https://sgpc.net) calls bowing before pictures of the Gurus contrary to gurmat (read by our helper, not by a Sikh scholar).
+- Left out on purpose: the Potala (a flag on its roof), a close view of Harmandir Sahib whose maker sets conditions beyond the licence, a dim old photo of Bethlehem, Lourdes (patients can be recognised), a dome with Quranic text cut by the frame, the door of the Kaaba (hands, cut text).
+- Doubts: Makkah from above is of 2010 and by night of 2012, before the mosque was enlarged; Girnar names no maker, so the uploader is credited. Not found or not reached: Ajmer Sharif, Patna Sahib, Bangla Sahib, Shikharji, Shravanabelagola, Sanchi, Deekshabhoomi, Santhome.
+- The names of the places in all scripts are written by hand and wait for native readers.
 
 ### Turned down for their rights
 - Scans of posters or cards uploaded as "own work": `Shri_Mangesh.jpg`, `Devi_Kanyakumari_-_Laminated_Poster.jpg`, `Khodiyaar_Ji.jpg`, `Abirami_Ma.jpg`, `Lord_Shiv_Shanker_-_panoramio.jpg`, `Shri.Rameshwar-01.jpg`.

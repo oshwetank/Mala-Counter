@@ -223,9 +223,84 @@ Web.
 
 **Do (opinion):** no ads, no login, no network permission. This also makes the app smaller and is the clearest way to stand out.
 
-## 5. Not verified
+## 5. Second round, 1 January 2027
+
+For the counting screen, black screen, profiles, guide and voice. **Read** = the page or paper was opened and the passages used were read. **Excerpt** = only a search extract was seen. **Opinion** = our own inference. Voice on the phone itself: [voice.md](voice.md).
+
+### 5.1 People who read little
+
+- **A long picture list beats a hierarchy, also on a phone.** 20 non-literate people in Bangalore, no touch-screen experience, 10 per design, looked for 5 of 40 items. Seven pages of 6 pictures: 100% correct, 25 s. Four levels of pictures: 80%, 65.5 s (p = 0.0077 and p < 0.001). People did not see that one picture stood for a group, and forgot the back button once inside. Paging was by **tapped arrows, side by side**, understood without hesitation ([Medhi 2013](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/Medhi-INTERACT2013-ListVsHierachyOnMobiles.pdf), read). A later Indian study with 24 people agrees when there are pictures, with or without sound; with sound alone the hierarchy was faster ([2018](https://dl.acm.org/doi/10.1145/3297121.3297125), abstract read).
+- **Pictures reach everyone, speech is quicker for those who manage it.** 58 people, one banking task: text 0%; spoken dialogue 72%, 5.2 min, 4 prompts; pictures with voice 100%, 13 min, 14 prompts. So even the best design needed much help the first time ([Medhi 2011](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/ToCHI2711_Medhi.pdf), read).
+- **Voice added to a picture helps; drawings with voice did best.** 200 illiterate people, ten forms. Drawing with voice led animation with voice by only 1%. Without voice, animation was best (7.35 of 13 right, against 5.95 for drawings and 5.45 for photos). Picture and voice at once confused some ([Medhi 2007](https://www.microsoft.com/en-us/research/publication/optimal-audio-visual-representations-for-illiterate-users), abstract read, figures from an excerpt of the paper). It tested symptoms, not gods: a known murti is itself what people look for.
+- **Swiping was the least liked way to move.** 13 low-literate people in the UK, four designs: 8 of 13 liked the swipe menu least, nobody liked it most, and they were seen struggling with one-finger swipes. Success: 8.4 for swiping, 10.7 for all pictures at once. Small study ([UCL](https://dl.eusset.eu/server/api/core/bitstreams/42a282f5-e5a9-4d77-9051-1b813c18614a/content), read). Google Design also names swipe, drag and **long press** as things new users do not know; it says to teach them with an animation and to pair icons with words ([Google Design](https://medium.com/google-design/improving-comprehension-through-intuitive-actions-f7e6336e12e6), read).
+- **A microphone is not understood by many.** In India and Indonesia people said "for singing" or "for recording"; a picture of someone **speaking** was understood at once. People also hold a microphone button down, as in WhatsApp; they blame themselves for a failed result; who cannot read cannot see that the words came out wrong. Advice: voice in plain sight, equal to typing, short spoken answers, results read aloud ([Google voice playbook, 2021](https://static.googleusercontent.com/media/nextbillionusers.google/en//tools/voice-playbook.pdf), read; no sample sizes given).
+- **Keep help within reach for good.** Google Go put short lessons on its home screen for ever, instead of a tour at the start ([Google](https://kstatic.googleusercontent.com/files/595f5129811057b9fdc780a1e67daf8a161046e88819fafd323ffbcff63a8fbdbdfe3c6c3448b12b9e4d925d337cbd8cb7f382c7ad51603b941ec3fb8e2b9718), excerpt).
+
+**Do (opinion):** one long picture list of deities, own tradition first, with headings but no folders to open. Pictures and yantra change by visible arrows or thumbnails; the swipe is an extra. Voice search shows a speaking face with a word, answers with large pictures, says the first name aloud, and starts on a tap as well as on a hold.
+
+### 5.2 Older hands
+
+- Tap and swipe are the gestures older people manage; tap-and-hold, drag and pinch are called too complex in earlier work ([2019, 10 people](https://dl.acm.org/doi/10.1007/978-3-030-34032-2_60), abstract). In a test with 100 people of 61 to 92, double tap was hardest and long press was also among the difficult ones ([Madrid](https://oa.upm.es/46181/1/INVE_MEM_2016_244416.pdf), read; its rates per gesture were not seen).
+- A slow, firm tap is easily taken for a "hold", or drifts into a drag ([Kobayashi 2011](http://dl.ifip.org/db/conf/interact/interact2011-1/KobayashiHMAHI11.pdf), excerpt). Against the above, its older users found dragging easier than tapping, and a week's practice cut drag times by about a fifth.
+- Taps land too far to the **right** and **low**, with right-handed people ([2022](https://link.springer.com/article/10.1007/s12652-022-04502-8) and [2017](https://mural.maynoothuniversity.ie/id/eprint/11919/1/daSilva_Investigating_EPCGI_2017.pdf), excerpts). Horizontal swipes work best in the lower half of the screen (2017).
+- Some tap two or three times by accident, or hit things unintentionally ([JMIR review 2023](https://mhealth.jmir.org/2023/1/e43186), excerpt).
+
+**Do (opinion):** nothing important behind a hold or a double tap. "One bead back" stands left of the bead button, with a clear gap, never right of it or below it, and stays left in Urdu. Side by side it can still be hit: a counter app was told "too easy to accidentally hit the reverse button … then you discover you've been counting backwards" ([review](https://play.google.com/store/apps/details?hl=en&id=com.phantom.apps.click_counter), excerpt). Its different buzz matters for closed eyes.
+
+### 5.3 Sizes, dragging, icons, hints
+
+| Rule | Source (read) |
+|---|---|
+| Touch targets at least 48 x 48 dp, about 9 mm, 8 dp apart | [Material 3](https://m3.material.io/foundations/designing/structure), [Android](https://developer.android.com/design/ui/mobile/guides/foundations/accessibility) |
+| WCAG 2.2: 24 CSS px at level AA (2.5.8), 44 at AAA (2.5.5) | [2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html), [2.5.5](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html) |
+| Whatever a drag does must also work without dragging (AA); a swipe does not count as the other way | [2.5.7](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html) |
+| Do not rely on gestures for any action | [Android](https://developer.android.com/design/ui/mobile/guides/foundations/accessibility) |
+| Back = arrow at the start of the top bar, "returns to the previous screen". The bar mirrors in Urdu | [Material 3](https://m3.material.io/components/app-bars/guidelines) |
+| One hint at a time, where it is needed; short, a picture, and clearly not a button (people tapped the drawn icons) | [NN/g](https://www.nngroup.com/articles/mobile-instructional-overlay/) |
+| Help must be easy to close **and to find again**; skip the obvious, such as the gear | [NN/g](https://www.nngroup.com/articles/onboarding-tutorials/) |
+| One swipe, one meaning in the whole app | [NN/g](https://www.nngroup.com/articles/contextual-swipe/) |
+| The last item of a carousel within 3 or 4 steps | [NN/g](https://www.nngroup.com/articles/mobile-carousels/) |
+
+48 dp is the floor. Our 14 mm for main buttons (4.4) rests on older people and stays. The swipe rule argues against changing pictures in the upper half by the same movement that moves beads in the lower half: if both stay, each needs its own visible sign, and dots alone are not one.
+
+Icons. The [Apple table](https://developer.apple.com/design/human-interface-guidelines/icons) (read) pairs undo with a U-turn arrow, search with a magnifier and account with a person in a circle; the [Material set](https://fonts.google.com/icons) (read) has the same plus a straight arrow for back and a gear for settings. Question mark for help, loudspeaker for sound, bars for the journey: common practice, no written rule found. So back (straight arrow, top) and undo (U-turn with "1") must not look alike.
+
+NN/g's page on older adults gave only general complaints (small text, tiny targets, sudden sounds); its 87 rules are in a paid report, not read.
+
+### 5.4 Leaving the black screen
+
+| App | While dark or locked | Way out |
+|---|---|---|
+| [JaapMitra](https://jaapmitra.codivolabs.com/) | every touch counts | one visible "exit" button |
+| [JapMala](https://play.google.com/store/apps/details?id=in.garoono.japmala) | every touch counts | long press; one user praises it |
+| [Misbaha](https://play.google.com/store/apps/details?id=com.musabmjafri.tasbih) | every touch counts | double tap with two fingers |
+| [Japa Mala Counter](https://charyxlabs.tech/apps/mala-japa-counter) | touches ignored, volume keys count | not stated |
+| [Netflix](https://help.netflix.com/en/node/115018), [YouTube](https://support.google.com/youtube/answer/14001626) | touches ignored | tap, then tap "unlock" |
+| [Zen Labs running](https://zenlabsfitness.com/knowledge-base/putting-our-app-in-the-background) | touches ignored | hold 1.5 s |
+| [FITIV](https://support.fitiv.com/hc/en-us/articles/47421577071380-Guide-How-do-I-lock-workout-controls-and-manage-workout-settings-in-FITIV) | buttons locked | swipe |
+
+From store pages, help pages and, for JapMala and Japa Mala Counter, excerpts. Nothing was installed. No study or official rule on this was found.
+
+- **For one visible button and one tap:** holds and double taps are what older and new users fail at (5.1, 5.2). Being trapped is a known, heavily upvoted complaint (4.8).
+- **Against:** apps for a pocket use a hold or two steps, because a stray touch there ends something. Ours takes touches all the time, with closed eyes, so the button will now and then be hit.
+- **Verdict (opinion):** keep the plan, and make a wrong exit harmless. It loses nothing, and counting goes on at the same place in the lit screen. The button acts when the finger lifts, and only if it also went down there. It sits in a top corner, apart from the counting area. Entering and leaving have their own buzz, so closed eyes notice. The phone's back button leaves too. For a phone really in a pocket the locked mode is the answer, not the black screen.
+
+### 5.5 Several people on one phone
+
+- Netflix: up to 5 profiles, each with a name and picture; asks "Who's watching?"; a PIN is optional ([create](https://help.netflix.com/en/node/10421), [switch](https://help.netflix.com/en/node/322532375336036), [lock](https://help.netflix.com/en/node/114277); excerpts of the help pages). Prime Video: up to 6 including the first; switched through the picture of the active one; PIN optional ([Amazon](https://www.amazon.com/gp/help/customer/display.html?nodeId=GCRF77WDARQP7DXU), excerpt). Neither page says when the question is skipped.
+- 199 women in India, Pakistan and Bangladesh: sharing within the household was reported by 83 of 103, 31 of 52 and 11 of 44. Phone locks "almost never" kept family out; app locks led to "what are you hiding?"; children soon learnt the PIN. Deleting single things quietly was the most useful tool, and an × was understood by those who read little ([Sambasivan 2018](https://www.usenix.org/system/files/conference/soups2018/soups2018-sambasivan.pdf), read).
+
+**Do (opinion):** no lock in the first version. Six people fit. A practice can be removed with an ×, with undo. Nobody's name or picture of a deity appears on another person's pages.
+
+### 5.6 Counting apps again
+
+Ten store pages were read on 1 January 2027, with only the few reviews shown there. They confirm section 2: [no pop-up ads](https://apps.apple.com/in/app/id6748852392) and [working without internet](https://apps.apple.com/in/app/id1341100401) are praised; disliked are [taps missed in quick counting, and volume keys wanted](https://play.google.com/store/apps/details?id=com.hindustories.hindustories), [rating pop-ups that stop the count unseen, a menu that closes by itself after a second](https://apps.apple.com/in/app/id6748852392), [too many steps to one's own name](https://play.google.com/store/apps/details?id=com.radha.radhe_krishna) and [automatic counting](https://play.google.com/store/apps/details?id=just.nnkhire.justcounter). So: nothing closes by a timer, nothing pops up during japa, and the last mala is one tap from the start.
+
+## 6. Not verified
 
 - Whether locked volume counting works on any given phone. It needs a device test on at least Xiaomi, Vivo, Oppo, Realme and Samsung.
 - Download sizes on Google Play, and any app's real behaviour.
 - Whether Hindi-speaking elders prefer Devanagari digits. The sources describe common use, not age groups. Test it.
 - Touch studies were mostly outside India.
+- None of the new screens has been tried with a person who cannot read, or with anyone over 60. The studies in section 5 are mostly small and older than today's phones.
+- No study of swiping by non-literate people in India was found.

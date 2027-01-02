@@ -7,7 +7,7 @@ import { SEASON } from './days';
 import { IC } from './icons';
 export interface Guide { color: string; who: string; do: string[]; no: string[]; care: boolean }
 const NAVA = ['orange', 'white', 'red', 'blue', 'yellow', 'green', 'grey'];
-export function guide(T: string, noon: number, _s?: any): Guide {
+export function guide(T: string, noon: number, sects?: string[]): Guide {
   const g: Guide = { color: '', who: '', do: [], no: [], care: false }, day = new Date(noon).getDay(), D = (...a: string[]) => { a.forEach(x => { if (g.do.indexOf(x) < 0) g.do.push(x); }); }, N = (...a: string[]) => { a.forEach(x => { if (g.no.indexOf(x) < 0) g.no.push(x); }); };
   if (T === 'hindu') {
     const p = cal.pan(noon), i = p.tithi[0].i, t = i % 15 + 1, w = cal.week(T, day), f = cal.fests(T, noon)[0]; g.color = w ? w.c : ''; g.who = w ? w.d[0] : '';
@@ -15,14 +15,15 @@ export function guide(T: string, noon: number, _s?: any): Guide {
     if (t === 11) { D('fast', 'mjapa'); N('grain'); g.who = 'vishnu'; }
     else if (i === 18) { D('fast', 'moonv'); g.who = 'ganesha'; } else if (i === 3) g.who = 'ganesha'; else if (i === 5) g.who = 'kartikeya';
     else if (t === 13) { D('psun'); g.who = 'shiva'; } else if (i === 28) { D('mjapa'); g.who = 'shiva'; }
-    else if (i === 14) { D('bath', 'give'); g.who = 'satyanarayan'; } else if (i === 29) { D('anc', 'give'); N('newb'); g.who = ''; }
+    else if (i === 14) { D('bath', 'give'); g.who = 'satyanarayan'; } else if (i === 29) { D('anc', 'give'); if (p.m !== 6) N('newb'); g.who = ''; }
     if (p.m === 5 && i >= 15 && !p.adhik) { D('anc'); N('newb'); }                                                     // the fortnight of the ancestors
     if (f && f.d && f.big > 1) g.who = f.d;
   } else if (T === 'jain') {
     const t = cal.pan(noon).tithi[0].i % 15 + 1; if (t === 5 || t === 8 || t === 14) { D('fast', 'mjapa'); N('green'); }
   } else if (T === 'buddhist') { const i = cal.pan(noon).tithi[0].i; if (i === 14 || i === 29) { D('prec', 'mjapa'); } }
   else if (T === 'islam') {
-    const h = cal.hijri(noon); if (day === 5) D('durood'); if (h.m === 8 || (h.m === 11 && h.d === 9) || (h.m === 0 && (h.d === 9 || h.d === 10))) D('fast'); if ((h.m === 9 && h.d === 1) || (h.m === 11 && h.d >= 10 && h.d <= 13)) N('fast');
+    const h = cal.hijri(noon); if (day === 5) D('durood'); if (h.m === 8 || (h.m === 11 && h.d === 9) || (h.m === 0 && (h.d === 9 || h.d === 10) && !!sects && sects.join() === 'sunni')) D('fast');            // Ashura is a fast for many Sunnis and a day of mourning for Shias: said only to whoever chose the first alone
+    if ((h.m === 9 && h.d === 1) || (h.m === 11 && h.d >= 10 && h.d <= 13)) N('fast');
   } else if (T === 'christian') {
     const e = Math.round((noon - cal.easter(new Date(noon).getFullYear())) / sky.DAY); g.color = SEASON[cal.season(noon)][3]; if (e === -46 || e === -2) { D('fast'); N('meat'); } else if (e > -46 && e < 0 && day === 5) N('meat');
   }

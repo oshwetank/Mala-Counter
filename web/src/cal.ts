@@ -1,9 +1,9 @@
 // The day as each faith counts it: its date, its observances, and what custom connects with it. Rules and sources: docs/research/calendars.md and practice.md
 import * as sky from './sky';
-import { Named, lang } from './i18n';
+import { Named, lang, t } from './i18n';
 import { dayKey } from './engine';
 import { TITHI, MASA, HIJRI, NANAK, CITY, City, SOLAR } from './names';
-import { FEST, Lunar, GREG, HFEST, NFEST, WEEK, EASTER } from './days';
+import { FEST, Lunar, STAR, GREG, HFEST, NFEST, WEEK, EASTER, ONLY } from './days';
 import { S } from './store';
 
 const hit: { [k: string]: any } = {}; let hits = 0;
@@ -12,11 +12,12 @@ function memo<T>(k: string, f: () => T): T { if (hit[k] === undefined) { if (++h
 /** Until a city is chosen, an Indian clock and the language say where the day is most likely reckoned. */
 const HOME: { [l: string]: string } = { mr: 'mumbai', gu: 'ahmedabad', bn: 'kolkata', ta: 'chennai', te: 'hyderabad', kn: 'bengaluru', ml: 'kochi', or: 'bhubaneswar', as: 'guwahati', pa: 'amritsar' };
 export function city(): City {
+  if (S.city === 'here' && isFinite(S.la) && isFinite(S.lo)) { const n = t('myloc'); return { i: 'here', s: n, e: n, u: n, la: S.la, lo: S.lo, z: -new Date().getTimezoneOffset() / 60 } as City; }
   for (let i = 0; i < CITY.length; i++) if (CITY[i].i === S.city) return CITY[i];
   const home = HOME[lang()], z = -new Date(new Date().getFullYear(), 0, 1).getTimezoneOffset() / 60; for (let i = 0; i < CITY.length; i++) if (CITY[i].z === z && (z !== 5.5 || !home || CITY[i].i === home)) return CITY[i];
   return { i: '', s: '', e: '', la: 28.61, lo: z * 15, z };
 }
-const tag = (noon: number) => dayKey(noon) + city().i;
+const tag = (noon: number) => dayKey(noon) + city().i + city().la;
 export const pan = (noon: number): sky.Panchang => memo('p' + tag(noon), () => sky.panchang(noon, city()));
 export interface Fest extends Named { d: string; big: number }
 
@@ -61,7 +62,23 @@ function lunar(noon: number, T: string): Fest[] {
         const mo = sky.month((q.a + q.b) / 2); if (f.m >= 0 ? mo[0] === f.m && !mo[1] : f.adh || !mo[1]) o.push(f);
       });
     });
-    return o.filter(f => !f.low || !o.some(g => !g.low && g.t === f.t && !g.next));
+    return o.filter(f => !f.low || !o.some(g => !g.low && g.t === f.t && !g.next && (!f.its || g.d === f.d)));
+  });
+}
+
+/* ---- days of the Moon's star, for Murugan ---- */
+/** The day of one passage of the Moon through a star. */
+function starDay(a: number, b: number, rule: string): number {
+  const x = new Date(a), d0 = sky.noonOf(x.getFullYear(), x.getMonth(), x.getDate()), days = [-1, 0, 1, 2].map(k => plus(d0, k)), has = (at: number) => at >= a && at < b, first = (ok: (d: number) => boolean) => days.filter(ok)[0];
+  const began = first(d => pan(d).rise <= a && a < pan(d).next);
+  if (rule === 's') return first(d => has(pan(d).set)) || began;
+  return first(d => { const p = pan(d); return p.tithi[0].i === 14 && a < p.set && b > p.rise; }) || first(d => has(pan(d).rise)) || began;
+}
+function stars(noon: number): Fest[] {
+  return memo('s' + tag(noon), () => {
+    const Q: Tithi[] = []; for (let k = -3; k < 3; k++) pan(plus(noon, k)).nak.forEach(q => { const l = Q[Q.length - 1]; if (!l || l.i !== q.i) Q.push({ i: q.i, a: l ? l.b : 0, b: q.end }); }); Q.shift(); const o: Fest[] = [];
+    const sign = (q: Tithi, turn: number) => Math.floor(sky.sunSid((q.a + q.b) / 2 + turn * 27.32 * DAY) / 30);
+    STAR.forEach(f => Q.forEach(q => { if (q.i === f.k && !o.some(x => x.d === f.d) && (f.z < 0 || (sign(q, 0) === f.z && sign(q, 1) !== f.z)) && starDay(q.a, q.b, f.r) === noon) o.push(f); })); return o;
   });
 }
 
@@ -118,14 +135,18 @@ export function season(noon: number): number {
 
 /** What is kept on this day, the greatest first. */
 export function fests(T: string, noon: number): Fest[] {
-  return memo('f' + T + S.hij + tag(noon), () => {
+  const ta = T === 'hindu' && (((S.ps && S.ps.hindu) || '').indexOf('kaumara') >= 0 || lang() === 'ta');
+  const mine = (S.ps && S.ps[T]) || 'all'; return memo('f' + T + mine + S.hij + (ta ? 'k' : '') + 'ml bn'.indexOf(lang()) + tag(noon), () => {
     let o: Fest[] = T === 'hindu' || T === 'jain' || T === 'buddhist' || T === 'sikh' ? lunar(noon, T.charAt(0)).slice() : []; const x = new Date(noon), md = (x.getMonth() + 1) * 100 + x.getDate();
     if (T === 'islam') { const h = hijri(noon); o = HFEST.filter(f => f.t === (h.m + 1) * 100 + h.d); }
     if (T === 'christian') { const g = gap(noon, easter(x.getFullYear())); o = EASTER.filter(f => f.t === g); }
     if (T === 'sikh') { const h = nanak(noon); o = o.concat(NFEST.filter(f => f.t === (h.m + 1) * 100 + h.d || (f.t === 0 && h.d === 1))); }
     o = o.concat(GREG.filter(f => f.T.indexOf(T.charAt(0)) >= 0 && f.t === md));
-    if (T === 'hindu') { const a = sky.solar(noon - DAY / 2), b = sky.solar(noon + DAY / 2); if (a[0] !== b[0]) GREG.forEach(f => { if (f.t === -1 - b[0]) o.push(f); }); }
-    return o.sort((a, b) => b.big - a.big);
+    if (ta) o = o.concat(stars(noon)); else o = o.map(f => f.e === 'Soorasamharam' ? FEST.filter(x => x.e === 'Skanda Shashthi')[0] : f);
+    if (T === 'hindu') { // The day of a sankranti: after sunset it is the next one (Makar Sankranti and Pongal 2027: 15 January); Kerala has its own hour; Bengal keeps the last day of the old month, and Vishwakarma's day stays with the date
+      const e = sky.solar(noon + DAY / 2), x1 = new Date(e[1]), civil = sky.noonOf(x1.getFullYear(), x1.getMonth(), x1.getDate()), l = lang(); GREG.forEach(f => { if (f.t === -1 - e[0] && (f.t === -6 || l === 'bn' ? civil : opens(l === 'ml' ? 'ml' : 'ta', e[1])) === noon) o.push(f); });
+    }
+    return o.filter(f => { const k = ONLY[f.e]; if (!k) return true; if (mine === 'all') return k.charAt(0) !== '!'; return k.replace('!', '').split(',').some(i => mine.split(',').indexOf(i) >= 0); }).sort((a, b) => b.big - a.big);
   });
 }
 /** The next few observances after this day; one that returns every fortnight is named once. */

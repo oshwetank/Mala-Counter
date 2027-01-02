@@ -5,7 +5,7 @@ SHORT (max 80)
 Japa, zikr, simran and rosary. No ads, no internet, no account. 15 languages.
 
 FULL (max 4000)
-Mala Counter is a prayer bead counter for japa, naam jap, zikr, simran and the rosary. You see your deity, you hold a mala that looks real, and each touch moves one bead.
+Mala Counter is a prayer bead counter for japa, naam jap, zikr, simran and the rosary. The one you remember is before you, you hold a mala that looks real, and each touch moves one bead.
 
 COUNT YOUR WAY
 • Tap, pull a bead, or press a volume key: up counts, down takes one back
@@ -14,16 +14,16 @@ COUNT YOUR WAY
 • One movement is always one bead
 
 YOUR OWN TRADITION
-• Choose your path once: Hindu, Muslim, Sikh, Jain, Buddhist, Christian or other
+• Choose one faith, several or all: Hindu, Muslim, Sikh, Jain, Buddhist, Christian and more, and your own tradition within it
 • After that you see only your own names, prayers, malas, colours and calendar
-• 411 deities, names and prayers, or type your own mantra or guru mantra
+• 411 names, deities and prayers, or type your own mantra or guru mantra
 • 25 bead materials, among them rudraksha, tulsi, sandalwood, crystal, lotus seed and olive wood
 • The mala turns at the meru (guru) bead; tasbih runs 33, 33, 34; the rosary follows its own prayers
 
 ANY GOAL
 • A few malas a day, or a large sankalp such as 1,50,000, cut into days and small steps
 • If you miss a day, the rest is spread over the days left
-• Keep many malas at once, in folders, with totals for each deity
+• Keep many malas at once, in folders, with totals for each name
 
 THE DAY
 • Tithi, nakshatra, festivals, fasts and sunrise; Hijri, Nanakshahi, Jain, Buddhist and Christian calendars
@@ -35,6 +35,13 @@ QUIET AND PRIVATE
 • The app has no internet permission: your counts stay on your phone
 • Save a backup file yourself whenever you like
 • Light, and made for old phones too
+
+WHERE YOU ARE (ONLY IF YOU LIKE)
+• A compass with the direction of Makkah, or of the main temple of your deity
+• Your place is asked for only when you tap the button, and it stays on your phone
+
+ANY SCREEN
+• Made for phones, sideways too, and for tablets
 
 15 LANGUAGES
 Hindi, English, Marathi, Gujarati, Bengali, Assamese, Punjabi, Urdu, Tamil, Telugu, Kannada, Malayalam, Odia, Sanskrit and Nepali.

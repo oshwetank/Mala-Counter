@@ -1,17 +1,35 @@
+import { PH, PHF } from './phosphor';
 const s = (d: string, x?: string) => '<svg class="ic" viewBox="0 0 24 24" ' + (x || 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"') + '>' + d + '</svg>';
 const ring = (() => { let o = ''; for (let i = 0; i < 11; i++) { const a = i / 11 * 6.283 + .285; o += '<circle cx="' + (12 + 7 * Math.sin(a)).toFixed(1) + '" cy="' + (10 - 7 * Math.cos(a)).toFixed(1) + '" r="1.7"/>'; } return o + '<path d="M11 17.5h2l.8 5h-3.6z"/>'; })();
+/** The cog everyone knows from other apps: eight teeth, worked out so that all are alike. */
+const cog = (() => { let p = ''; for (let i = 0; i < 8; i++) [[-.3, 6.600], [-.19, 9], [.19, 9], [.3, 6.600]].forEach(x => { const a = i * Math.PI / 4 + x[0]; p += (p ? 'L' : 'M') + (12 + x[1] * Math.sin(a)).toFixed(1) + ' ' + (12 - x[1] * Math.cos(a)).toFixed(1); }); return '<path d="' + p + 'z"/>'; })();
 export const IC: { [k: string]: string } = {
   mala: s(ring, 'fill="currentColor"'),
   shelf: s('<path d="M4 11V8a3.5 3.5 0 0 1 7 0v3zM13 11V8a3.5 3.5 0 0 1 7 0v3zM4 21v-3a3.5 3.5 0 0 1 7 0v3zM13 21v-3a3.5 3.5 0 0 1 7 0v3z"/>'),
-  days: s('<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/><circle cx="8.5" cy="14" r="1" fill="currentColor"/><circle cx="12" cy="14" r="1" fill="currentColor"/><circle cx="12" cy="17" r="1" fill="currentColor"/>'),
-  undo: s('<path d="M9 7 4 12l5 5M4 12h10a5 5 0 0 1 0 10h-2" transform="translate(0 -2)"/>'),
+  days: s('<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/><path d="M8 13.500h.1M12 13.500h.1M16 13.500h.1M8 17h.1M12 17h.1" stroke-width="2.200"/>'),
+  undo: s('<path d="M9 14 4 9l5-5M4 9h10.500a5.500 5.500 0 0 1 0 11H11"/>'),
   moon: s('<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/>'),
-  edit: s('<path d="M5 7h9M18 7h1M5 12h2M11 12h8M5 17h7M16 17h3"/><circle cx="16" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="14" cy="17" r="2"/>'),
+  edit: s('<path d="M4 20l1-4.500L16 4.500a2.100 2.100 0 0 1 3 0l.5.5a2.100 2.100 0 0 1 0 3L8.500 19zM14 6.500l3.500 3.500"/>'),
   sound: s('<path d="M4 10v4h4l5 4V6L8 10zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/>'),
   mute: s('<path d="M4 10v4h4l5 4V6L8 10zM17 10l4 4M21 10l-4 4"/>'),
+  speak: s('<path d="M9.500 21v-3.300H7.300a1.800 1.800 0 0 1-1.800-1.800v-2.400L3.300 12.300l2.200-3.200C5.500 5.500 8 3 11.300 3c1.900 0 3.400.7 4.500 1.900M15 21v-3"/><path d="M15 9.500a4 4 0 0 1 0 5M18 7.500a7 7 0 0 1 0 9"/><path d="M9.500 13.800h-3" stroke-width="1.500"/>'),
+  help: s('<circle cx="12" cy="12" r="9.500"/><path d="M9 9.300a3 3 0 1 1 4.300 2.700c-.9.500-1.300 1-1.300 2M12 17.300v.1"/>'),
+  play: s('<path d="M8 4.800v14.400a1 1 0 0 0 1.500.86l11.700-7.200a1 1 0 0 0 0-1.720L9.500 3.940A1 1 0 0 0 8 4.800z"/>', 'fill="currentColor"'),
+  tune: s('<path d="M9 18V5.500l10-2V16"/><ellipse cx="6.500" cy="18" rx="2.500" ry="2.200"/><ellipse cx="16.500" cy="16" rx="2.500" ry="2.200"/>'), untune: s('<path d="M9 18v-7M9 7V5.500l10-2V14M4 4l16 16"/><ellipse cx="6.500" cy="18" rx="2.500" ry="2.200"/>'),
+  sun: s('<circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400"/>'),
+  auto: s('<circle cx="12" cy="12" r="8.500"/><path d="M12 3.500a8.500 8.500 0 0 1 0 17z" fill="currentColor"/>'),
+  cross: s('<path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/>'),
   plus: s('<path d="M12 5v14M5 12h14"/>'), minus: s('<path d="M5 12h14"/>'),
-  back: s('<path d="M15 5l-7 7 7 7"/>'), next: s('<path d="M9 5l7 7-7 7"/>'),
-  gear: s('<circle cx="12" cy="12" r="3.200"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M18.400 5.600l-2.100 2.100M7.700 16.300l-2.100 2.100"/>'),
+  back: s('<path d="M20 12H5M11.500 5.500 5 12l6.500 6.500"/>'), prev: s('<path d="M15 5l-7 7 7 7"/>'), next: s('<path d="M9 5l7 7-7 7"/>'),
+  gear: s(cog + '<circle cx="12" cy="12" r="3"/>'),
+  // a phone with its screen black, and with its screen lit
+  black: s('<rect x="6.500" y="2.500" width="11" height="19" rx="2.500"/><path d="M8.700 5.500h6.600v11H8.700z" fill="#000" stroke-width="1"/><path d="M11.300 19h1.400"/>'),
+  lit: s('<rect x="7.500" y="4.500" width="9" height="15" rx="2"/><path d="M4 8 2.500 7M4 12H2M4 16l-1.500 1M20 8l1.500-1M20 12h2M20 16l1.500 1"/>'),
+  person: s('<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c0-4 3.300-6.500 7.500-6.500s7.500 2.500 7.500 6.500"/>'),
+  star: s('<path d="M12 3l2.700 5.900 6.300.7-4.700 4.300 1.300 6.300L12 17l-5.600 3.200 1.300-6.300L3 9.600l6.300-.7z"/>'),
+  bloom: s([0, 1, 2, 3, 4].map(i => '<ellipse cx="12" cy="6.500" rx="2.700" ry="3.500" transform="rotate(' + i * 72 + ' 12 12)"/>').join('') + '<circle cx="12" cy="12" r="1.800"/>'),
+  bird: s('<path d="M3 13.500c3 0 5-1.500 7-4.500 1-2 3-3 5-3a4 4 0 0 1 4 3.500l2 1.500-2 1c0 4-3 7-8 7H6.500l3-3c-3 0-5.500-.5-6.500-2.500zM15.500 9h.1"/>'),
+  pics: s('<path d="M7 7h13.500v11.500H7z"/><path d="M4 15.500V4h13M7.500 17l4-4.500 3 3 2-2 3.500 3.500"/><circle cx="16.300" cy="10.300" r="1.200"/>'),
   search: s('<circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5 5"/>'),
   bin: s('<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>'), check: s('<path d="M5 12.500l4.500 4.500L19 7.500"/>'),
   shield: s('<path d="M12 3.500l7 2.500v5.500c0 4.500-3 7.500-7 9-4-1.500-7-4.500-7-9V6z"/><path d="M9 12l2.200 2.200L15.500 10"/>'),
@@ -27,17 +45,30 @@ export const IC: { [k: string]: string } = {
   f6: s('<path d="M3 19c4 0 4-5 8-5s4-6 10-6M17 4l4 4-4 4"/>'), f7: s('<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 1-3-1-5 1-9zM6 21h12"/>')
 };
 /** Marks of the traditions, drawn rather than typed so every old phone shows the same shape. */
+/** Signs of the traditions within Hinduism: docs/research/traditions.md, section 5. The five dots and the elephant face are ours, not marks that people wear. */
+export const SIGN: { [k: string]: string } = {
+  shaiva: s('<path d="M4 8.500q8-2.600 16 0M4 13q8-2.600 16 0M4 17.500q8-2.600 16 0" stroke-width="2"/><circle cx="12" cy="11.700" r="2.300" fill="currentColor" stroke="none"/>'),
+  shakta: s('<circle cx="12" cy="12" r="10"/><path d="M12 4.500l6.300 11H5.700zM12 19.500l-6.300-11h12.600z" stroke-width="1.500"/><circle cx="12" cy="12" r="1.200" fill="currentColor" stroke="none"/>'),
+  vaishnava: s('<path d="M6.500 3v11.500c0 3 2 5 5.500 7 3.500-2 5.500-4 5.500-7V3" stroke-width="2.200"/><path d="M12 5v11.500" stroke-width="2"/>'),
+  smarta: s('<circle cx="12" cy="12" r="3.600"/><circle cx="5" cy="5" r="2.100"/><circle cx="19" cy="5" r="2.100"/><circle cx="5" cy="19" r="2.100"/><circle cx="19" cy="19" r="2.100"/>', 'fill="currentColor"'),
+  ganapatya: s('<path d="M7.500 7C4.500 4.500 2 6.500 2.300 10c.3 3.400 2.700 5.300 5.500 4.300M16.500 7c3-2.500 5.500-.5 5.200 3-.3 3.400-2.700 5.300-5.500 4.300M7.800 14.300C7 11 7 9 7.500 7c.8-2.300 2.500-3.500 4.500-3.500S15.700 4.700 16.500 7c.5 2 .5 4-.3 7.300-.7 2-1.400 2.500-1.400 4.200 0 1.300 1.700 1.500 2 .2M7.800 14.300c.9 1.700 2.200 2.300 2.500 4.400.3 2 1.700 2.800 3.200 2.800"/><path d="M9.700 9.800h.1M14.200 9.800h.1" stroke-width="2.200"/>'),
+  kaumara: s('<path d="M12 1.500c3 3.500 4.800 6 4.800 8.700 0 2.500-2 3.800-4.800 4.300-2.800-.5-4.800-1.800-4.800-4.300C7.200 7.500 9 5 12 1.500zM12 14.500v8M9.500 17h5"/><path d="M12 5v6.500" stroke-width="1.300"/>'),
+  all: '<span class="ic tx mk">ॐ</span>'
+};
 export const MARK: { [k: string]: string } = {
-  hindu: '<span class="ic tx mk">ॐ</span>', sikh: '<span class="ic tx mk">ੴ</span>',
+  hindu: '<span class="ic tx mk">ॐ</span>', 
+  // the Khanda: the two-edged sword, the ring, and two curved swords that cross below
+  sikh: s('<path d="M12 .8c1.700 1.800 2.100 3.900 1.300 6.200l-.3 7.800h-2l-.3-7.800C9.900 4.700 10.300 2.600 12 .8zM10.200 15.500h3.600v1.200h-3.600zM11.400 16.700h1.200v4h-1.200z"/><circle cx="12" cy="21.700" r="1.200"/><circle cx="12" cy="9.800" r="4.100" fill="none" stroke="currentColor" stroke-width="1.500"/><path d="M6.300 2.800C1.500 7 1.200 13.500 6.500 17c2.300 1.500 5 2 7.200 3.300l.8-1.300C12.500 17.600 9.500 17.300 7.600 15.500 4.300 12.400 4.200 7 6.300 2.800z"/><path d="M17.700 2.800c4.800 4.200 5.100 10.700-.2 14.200-2.300 1.500-5 2-7.200 3.300L9.500 19c2-1.400 5-1.700 6.900-3.500 3.300-3.100 3.400-8.500 1.300-12.700z"/>', 'fill="currentColor"'),
+ 
   islam: s('<path d="M15.500 4.500a8 8 0 1 0 0 15 6.500 6.500 0 1 1 0-15z"/><path d="M18 8.200l1 2.300 2.500.2-1.900 1.600.6 2.500-2.200-1.300-2.200 1.300.6-2.500-1.900-1.600 2.500-.2z"/>', 'fill="currentColor"'),
   jain: s('<path d="M7 21v-6l-2.500-4a1.200 1.200 0 0 1 2-1.200L8 12V5.500a1.200 1.200 0 0 1 2.400 0V4a1.200 1.200 0 0 1 2.400 0v1a1.200 1.200 0 0 1 2.400 0v1.500a1.200 1.200 0 0 1 2.300 0V16l-1.500 5z"/><circle cx="12.300" cy="15" r="2.300"/>'),
   buddhist: s('<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="2"/><path d="M12 3.500V10M12 14v6.500M3.500 12H10M14 12h6.500M6 6l4.600 4.600M13.400 13.400 18 18M18 6l-4.600 4.600M10.600 13.400 6 18"/>'),
   christian: s('<path d="M12 3v18M6.500 8.500h11"/>', 'fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="square"'),
   other: s('<circle cx="12" cy="12" r="7.500"/><circle cx="12" cy="12" r="2" fill="currentColor"/>')
 };
-IC.home = s('<path d="M4 20V11a8 8 0 0 1 16 0v9zM9.500 20v-6a2.500 2.500 0 0 1 5 0v6"/>');
+IC.home = IC.f3;
 IC.deity = s('<path d="M12 20c-5 0-9-3-9-7 2 0 4 .6 5 2-1-3.500.5-7.500 4-11 3.500 3.500 5 7.500 4 11 1-1.400 3-2 5-2 0 4-4 7-9 7z"/>');
-IC.path = s('<path d="M6 20c0-4 12-3 12-8S8 9 8 4"/><circle cx="6" cy="20" r="1.700" fill="currentColor"/><circle cx="8" cy="4" r="1.700" fill="currentColor"/>');
+IC.path = s('<path d="M6 20v-6M12 20V9M18 20V4" stroke-width="3.200"/>');
 IC.pin = s('<path d="M12 21s-7-6-7-11.500a7 7 0 0 1 14 0C19 15 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>');
 IC.chev = s('<path d="M5 9l7 7 7-7"/>');
 IC.arrow = s('<path d="M12 3l6 17-6-4-6 4z" fill="currentColor"/>');
@@ -84,3 +115,9 @@ export function moonDisc(e: number, size: number): string {
 export const MARK_ART = '<defs><radialGradient id="lA" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#fffbe6"/><stop offset=".22" stop-color="#ffe49a"/><stop offset=".55" stop-color="#f3b43f"/><stop offset="1" stop-color="#a55c12"/></radialGradient><radialGradient id="lB" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#ffd9bd"/><stop offset=".45" stop-color="#d07a4c"/><stop offset="1" stop-color="#6f3119"/></radialGradient><radialGradient id="lC"><stop offset=".45" stop-color="#ffcf6b" stop-opacity=".75"/><stop offset="1" stop-color="#ffcf6b" stop-opacity="0"/></radialGradient><linearGradient id="lD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a3376"/><stop offset="1" stop-color="#331538"/></linearGradient></defs>';
 export const MARK_BEADS = '<path d="M-40 148 148-40" stroke="#f6d9a0" stroke-width="3.500"/><circle cx="21" cy="87" r="15" fill="url(#lB)"/><circle cx="87" cy="21" r="15" fill="url(#lB)"/><circle cx="54" cy="54" r="42" fill="url(#lC)"/><circle cx="54" cy="54" r="24" fill="url(#lA)"/><ellipse cx="46" cy="43" rx="7" ry="4.500" transform="rotate(-38 46 43)" fill="#fff" opacity=".75"/>';
 export const logo = (): string => '<svg class="lgo" viewBox="0 0 108 108">' + MARK_ART + '<clipPath id="lE"><rect width="108" height="108" rx="30"/></clipPath><g clip-path="url(#lE)"><path fill="url(#lD)" d="M0 0h108v108H0z"/>' + MARK_BEADS + '</g></svg>';
+/* The pictograms of the buttons are Phosphor's, so that all have one weight and one hand. The beads, the volume key and the signs of the faiths stay our own. */
+const ph = (d: string) => '<svg class="ic" viewBox="0 0 256 256" fill="currentColor"><path d="' + d + '"/></svg>';
+for (const k in PH) IC[k] = ph(PH[k]);
+IC.home = IC.f3;
+/** Filled, for what is open now. */
+export const ICF: { [k: string]: string } = {}; for (const k in PHF) ICF[k] = ph(PHF[k]); ICF.home = ICF.f3;

@@ -1,1 +1,2 @@
-CFBundleDisplayName = "ಜಪಮಾಲೆ";
+CFBundleDisplayName = "ಮಾಲಾ ಕೌಂಟರ್";
+NSLocationWhenInUseUsageDescription = "ದಿಕ್ಕು ಮತ್ತು ಸಮಯ ನಿಖರವಾಗುತ್ತವೆ. ನಿಮ್ಮ ಸ್ಥಳ ಈ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತದೆ.";

@@ -1,1 +1,2 @@
-CFBundleDisplayName = "تسبیح";
+CFBundleDisplayName = "مالا کاؤنٹر";
+NSLocationWhenInUseUsageDescription = "سمت اور اوقات درست ملیں گے۔ آپ کا مقام اسی فون میں رہتا ہے۔";

@@ -31,7 +31,7 @@ public class PageTest {
         CountService.testing = CountService.asked = false;
     }
     @Test public void pocketModeDimsAndWakes() throws Exception {
-        MainActivity a = Robolectric.setupActivity(MainActivity.class); call(a, "awake", "1"); Shadows.shadowOf(android.os.Looper.getMainLooper()).idle(); assertEquals(.01f, a.getWindow().getAttributes().screenBrightness, 0f);
+        MainActivity a = Robolectric.setupActivity(MainActivity.class); call(a, "awake", "1"); Shadows.shadowOf(android.os.Looper.getMainLooper()).idle(); assertEquals(.2f, a.getWindow().getAttributes().screenBrightness, 0f);
         call(a, "awake", ""); call(a, "bar", "#fff6e6"); Shadows.shadowOf(android.os.Looper.getMainLooper()).idle(); assertEquals(-1f, a.getWindow().getAttributes().screenBrightness, 0f); assertEquals(0xfffff6e6, a.getWindow().getStatusBarColor());
     }
 }

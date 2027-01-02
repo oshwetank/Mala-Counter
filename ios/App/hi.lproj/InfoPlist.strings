@@ -1,3 +1,2 @@
 CFBundleDisplayName = "माला काउंटर";
-
-NSCameraUsageDescription = "अपनी माला के लिए चित्र लेने हेतु। चित्र केवल आपके फ़ोन में रहता है।";
+NSLocationWhenInUseUsageDescription = "दिशा और समय सही मिलेंगे। आपका स्थान इसी फ़ोन में रहता है।";

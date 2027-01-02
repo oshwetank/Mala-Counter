@@ -19,7 +19,7 @@ def shell(c): return sh('shell', c)
 def screen(): return shell('rm -f /sdcard/u.xml; uiautomator dump /sdcard/u.xml; cat /sdcard/u.xml')
 def blank(x): return len(re.findall(r'(?:text|content-desc)="([^"]+)"', x)) <= 1
 # The WebView of the Android 12 image (91) shows its page but gives uiautomator an empty tree after a few pages; the one of Android 10 (74) names a row but gives its place from before the scroll. Only then these places are touched, as parts of width and height, and the count is read from the phone's storage.
-SPOT = {'शिव': (.5, .26), 'आरंभ': (.5, .755), '/ 108': (.5, .617), 'सेटिंग': (.893, .07), 'लॉक में': (.4, .335)}   # the last one moves when a row is added to the settings below it: measure it on shot-scrolled.png
+SPOT = {'हिंदू': (.5, .36), 'सभी': (.5, .283), 'शिव': (.5, .274), 'छोड़ें': (.142, .778), 'आगे बढ़ें': (.5, .627), 'सेटिंग': (.919, .063), 'लॉक में': (.4, .428)}   # the last one moves when a row is added to the settings below it: measure it on shot-scrolled.png. All were measured in Chromium at 393 x 757, the page of these emulators
 def find(text, tries=20):
     """The smallest thing on screen that says `text`, once it has stood still for two looks: right after a change a page reports old places."""
     last = None
@@ -69,10 +69,11 @@ def look():
     for i in range(6):
         n = number()
         if n is not None: return n
-        print('nothing to read yet', i); time.sleep(3)
+        x = screen(); print('nothing to read yet', i, '| nodes', x.count('<node'), '| texts', re.findall(r'(?:text|content-desc)="([^"]+)"', x)[:6]); time.sleep(3)
+        if i == 2 and blank(x): print('EMPTY TREE for three looks: out of the app and back'); shell('input keyevent KEYCODE_HOME'); time.sleep(3); shell('am start -n app.mala/.MainActivity'); time.sleep(5)      # the picture on the screen was right all along (Android 15, 1 Jan 2027, run 53213452106); the count must still be exact
 DEV = find_keys(); sdk = shell('getprop ro.build.version.sdk').strip(); print('keys on', DEV); print('SDK', sdk, shell('dumpsys package com.google.android.webview | grep versionName').strip()[:60])
 shell('settings put global heads_up_notifications_enabled 0'); shell('settings put global hide_error_dialogs 1'); shell('am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS'); shell('am start -n app.mala/.MainActivity'); time.sleep(8)
-for i, word in enumerate(['हिन्दी', '[^"]*सनातन धर्म[^"]*', '[^"]*शिव[^"]*', '[^"]*आरंभ करें[^"]*']): shot('welcome%d' % i); tap(find(word)); time.sleep(2)
+for i, word in enumerate(['हिन्दी', '[^"]*हिंदू धर्म[^"]*', '[^"]*सभी रूप[^"]*', '[^"]*शिव[^"]*', '[^"]*छोड़ें[^"]*']): shot('welcome%d' % i); tap(find(word)); time.sleep(2)
 w, h = map(int, re.search(r'(\d+)x(\d+)', shell('wm size')).groups())
 for _ in range(5): tap((w // 2, int(h * .45))); time.sleep(.3)
 time.sleep(1); shot('count')
@@ -125,7 +126,7 @@ for _ in range(3): key('VOLUMEUP')
 time.sleep(1); print('app process', pid, '->', shell('pidof app.mala').strip()); assert shell('pidof app.mala').strip() == pid, 'the app died with its page'
 shell('input keyevent KEYCODE_WAKEUP'); shell('wm dismiss-keyguard'); time.sleep(10); n = look(); shot('page-lost'); print('page lost while locked, 6 up ->', n); assert n == 23, n
 # The whole app is killed right after a tap, as some makers do. A rebuilt page opens on the first screen, so go back to the mala.
-tap(find('[^"]* 23 / 108')); time.sleep(3)
+tap(find('[^"]*आगे बढ़ें[^"]*')); time.sleep(3)
 for _ in range(4): tap((w // 2, int(h * .45))); time.sleep(.3)
 print('before the kill', number()); shell('kill -9 ' + pid); time.sleep(2); kept = shell('cat /data/data/app.mala/app_keep/p.*'); shell('am start -n app.mala/.MainActivity'); time.sleep(8); n = None
 for i in range(6):                                     # a new process shows its page to uiautomator only from the second look on
@@ -140,19 +141,23 @@ assert n == 27, n
 def music(v): shell(('media volume' if int(sdk) < 31 else 'cmd media_session volume') + ' --stream 3 --set %d' % v); time.sleep(1)
 def level(): return int(re.search(r'volume is (\d+) in range \[(\d+)\.\.(\d+)', shell(('media volume' if int(sdk) < 31 else 'cmd media_session volume') + ' --stream 3 --get')).group(1))
 top = int(re.search(r'in range \[\d+\.\.(\d+)', shell(('media volume' if int(sdk) < 31 else 'cmd media_session volume') + ' --stream 3 --get')).group(1))
-tap(find('[^"]* 27 / 108')); time.sleep(3); want = 27; shell('dumpsys battery unplug')
+tap(find('[^"]*आगे बढ़ें[^"]*')); time.sleep(3); want = 27; shell('dumpsys battery unplug')
 for v in (0, top):
     music(v); at = level(); lock(); print('deep sleep:', shell('dumpsys deviceidle force-idle').strip()[:80]); time.sleep(40)
     for k in ['VOLUMEUP'] * 4 + ['VOLUMEDOWN']: key(k)
-    want += 3; time.sleep(1); shell('dumpsys deviceidle unforce'); unlock(); n = number(); print(f'volume {at}/{top}, unplugged, 40 s asleep, 4 up 1 down -> {n}, volume after {level()}'); assert n == want, (n, want); time.sleep(2); assert level() == at, 'the volume was not given back: %d' % level()
+    want += 3; time.sleep(1); shell('dumpsys deviceidle unforce'); unlock(); n = look(); print(f'volume {at}/{top}, unplugged, 40 s asleep, 4 up 1 down -> {n}, volume after {level()}'); assert n == want, (n, want); time.sleep(2); assert level() == at, 'the volume was not given back: %d' % level()
 lock()
 for _ in range(108 - want): key('VOLUMEUP')
 t = time.time(); key('VOLUMEUP'); key('VOLUMEUP'); time.sleep(1); buzz = shell('dumpsys vibrator_manager' if int(sdk) >= 31 else 'dumpsys vibrator'); lines = [l.strip()[:260] for l in buzz.splitlines() if 'app.mala' in l][-6:]; print('vibrations:', *lines, sep='\n  ')
-unlock(); n = number(); shot('round'); print('mala completed in the dark, 2 beads into the next ->', n); assert n == 2, n
+unlock(); n = look(); shot('round'); print('mala completed in the dark, 2 beads into the next ->', n); assert n == 2, n
 shell('dumpsys battery reset')
 # The locked test in the settings: it must number the presses and leave the count alone.
 shell('input keyevent KEYCODE_BACK'); time.sleep(2); tap(find('सेटिंग')); time.sleep(2); shot('settings')
-for _ in range(3): shell('input swipe %d %d %d %d 500' % (w // 50, int(h * .75), w // 50, int(h * .25))); time.sleep(1.5)   # to the end of the page: a row below the edge reports a place it does not have
+was = b''
+for i in range(8):                                     # to the very end of the page: a row below the edge reports a place it does not have, and three swipes once stopped 50 points short (Android 10)
+    shell('input swipe %d %d %d %d 500' % (w // 50, int(h * .75), w // 50, int(h * .25))); time.sleep(1.5); now = shell('screencap | tail -c +%d | md5sum' % (w * 4 * 120)).encode()
+    if now == was: break
+    was = now
 shot('scrolled'); tap(find('[^"]*लॉक में गिनती[^"]*')); time.sleep(2); shot('test-open'); lock(); time.sleep(8)
 for _ in range(3): key('VOLUMEUP')
 time.sleep(1); prefs = shell('cat /data/data/app.mala/shared_prefs/count.xml'); print('test, still locked:', re.findall(r'name="tested" value="(\d+)"', prefs)); assert re.findall(r'name="tested" value="(\d+)"', prefs) == ['3'], prefs[:1500]

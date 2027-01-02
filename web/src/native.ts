@@ -9,12 +9,37 @@ function send(fn: string, a: any[]): boolean {
 export interface Session { id: string; name: string; sub: string; n: number; p: number; today: number; marks: number[]; vol: number; swap: number; lock: number; vib: number; jr: number; at: number; here: number }
 /** What the native side needs to go on counting alone while the screen is locked. '' = nothing to count. */
 export const session = (s: Session | null) => { if (shell !== 'web') send('session', [s ? JSON.stringify(s) : '']); };
+export const heading = (on: boolean): boolean => shell !== 'web' && send('heading', [on ? '1' : '']);
+/** Where the phone is, asked only when the person touches the button. The shells answer through MalaPlace; nothing is sent anywhere. */
+export const canLocate = (): boolean => shell === 'web' ? !!(navigator as any).geolocation && (location.protocol === 'https:' || location.hostname === 'localhost') : !A || !!A.locate;
+export function locate(done: (la: number, lo: number) => void): void {
+  w.MalaPlace = (la: number, lo: number) => { done(la, lo); return true; }; if (shell !== 'web') { if (!send('locate', [])) done(NaN, NaN); return; }
+  (navigator as any).geolocation.getCurrentPosition((p: any) => done(p.coords.latitude, p.coords.longitude), () => done(NaN, NaN), { enableHighAccuracy: false, timeout: 20000, maximumAge: 6e5 });
+}
 export const ready = () => { send('ready', []); };
 export function buzz(pattern: number[]): void { if (!send('buzz', [pattern.join(',')]) && (navigator as any).vibrate) try { (navigator as any).vibrate(pattern); } catch (e) { /* blocked */ } }
 /** One mala done: long enough to be felt through a pocket. The same pattern is in CountService.java and Keys.swift. */
 export const ROUND = [600, 150, 600, 150, 900], ROUND_MS = 2400;
 /** Locked-count test: on = clear and start listening, off = stop. The answer comes to MalaTest in main.ts. */
 export const test = (on: boolean) => { send('test', [on ? '1' : '']); };
+/* ---- speaking and listening ---- docs/research/voice.md */
+const TAG: { [l: string]: string } = { ur: 'ur-IN', ne: 'ne-NP' }, tag = (l: string) => TAG[l] || l + '-IN', syn = w.speechSynthesis;
+/** Reads a sentence aloud with a voice of that very language, or stays silent: a Hindi voice never reads Tamil. '' = be quiet. */
+export function say(l: string, text: string): void {
+  if (shell !== 'web') { send('say', [tag(l), text]); return; } if (!syn || !w.SpeechSynthesisUtterance) return;
+  try { syn.cancel(); if (!text) return; const V = syn.getVoices(), v = V.filter((x: any) => x.lang.replace('_', '-').slice(0, 2).toLowerCase() === l)[0]; if (V.length && !v) return; const u = new w.SpeechSynthesisUtterance(text); u.lang = tag(l); if (v) u.voice = v; u.rate = .92; syn.speak(u); } catch (e) { /* no voice on this phone */ }
+}
+/** iPhone only: plays one file of the app, '' = stop. */
+export const clip = (file: string) => { if (shell === 'ios') send('clip', [file]); };
+/** The tanpura of the shell gives way while a recorded sentence is heard. */
+export const soften = (on: boolean) => { if (shell !== 'web') send('soften', [on ? '1' : '']); };
+/** Can this phone turn speech into words without a permission of ours? On the iPhone the keyboard has its own microphone key. */
+export const hears = (): boolean => { if (A) try { return !!A.hears && !!A.hears(); } catch (e) { return false; } return shell === 'web' && !!(w.webkitSpeechRecognition || w.SpeechRecognition); };
+/** Opens the phone's own speech window. The words come to MalaHeard in main.ts; null = nothing heard. */
+export function hear(l: string, ask: string): void {
+  const a = l === 'sa' ? 'hi' : l; if (shell !== 'web') { send('hear', [tag(a), ask]); return; } const R = w.webkitSpeechRecognition || w.SpeechRecognition; if (!R) { w.MalaHeard(null); return; }
+  try { const r = new R(); let out: string[] | null = null; r.lang = tag(a); r.maxAlternatives = 5; r.onresult = (e: any) => { out = []; for (let i = 0; i < e.results[0].length; i++) out.push(e.results[0][i].transcript); }; r.onend = () => w.MalaHeard(out); r.start(); } catch (e) { w.MalaHeard(null); }
+}
 export function ambient(name: string): boolean { return send('ambient', [name]); }
 /** Keeps the display on while the dark counting screen is open. false = the shell cannot. */
 export const awake = (on: boolean): boolean => shell !== 'web' && send('awake', [on ? '1' : '']);

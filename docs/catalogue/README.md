@@ -1,7 +1,7 @@
 <!-- Made by scripts/catalogue.mjs from data/. Do not edit: change the data and run "npm run catalogue". -->
 # Catalogue: everything the app holds
 
-**411 entries, 472 mantras and prayers (416 with a source), 245 pictures shown for 274 entries, 25 bead materials.**
+**411 entries, 472 mantras and prayers (416 with a source), 261 pictures shown for 274 entries, 25 bead materials.**
 
 | Tradition | Entries | Mantras and prayers | With a source | Entries with a picture |
 |---|---|---|---|---|
@@ -11,7 +11,7 @@
 | [Jain](jain.md) | 41 | 45 | 43 | 40 |
 | [Buddhist](buddhist.md) | 15 | 30 | 30 | 14 |
 | [Christian](christian.md) | 10 | 19 | 19 | 10 |
-| [Other](other.md) | 9 | 10 | 4 | 0 |
+| [Parsi, Bahá’í and personal](other.md) | 9 | 10 | 4 | 0 |
 
 ## Bead materials
 

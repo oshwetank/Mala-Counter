@@ -33,11 +33,11 @@ public class MainActivity extends Activity {
     static final String HOST = "mala.invalid";                                // reserved name: can never reach a real server
     static boolean visible; static long lastSeen; static String ambient = "";
     private static MainActivity self;
-    private WebView web; private ValueCallback<Uri[]> picker; private String saving; private boolean volume, lock, loaded, here, pocket, left; private PowerManager.WakeLock near;
+    private Sense sense; private WebView web; private ValueCallback<Uri[]> picker; private String saving; private boolean volume, lock, loaded, here, pocket, left; private PowerManager.WakeLock near;
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override protected void onCreate(Bundle b) {
-        super.onCreate(b); self = this;
+        super.onCreate(b); self = this; sense = new Sense(this, this::js);
         web = new WebView(this); web.setBackgroundColor(getResources().getColor(R.color.ground)); web.setOverScrollMode(View.OVER_SCROLL_NEVER); setContentView(web);
         if (Build.VERSION.SDK_INT >= 36) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::back);   // Android 16 no longer calls onBackPressed
         if (Build.VERSION.SDK_INT >= 30) web.setOnApplyWindowInsetsListener((v, in) -> { android.graphics.Insets s = in.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime()); v.setPadding(0, 0, 0, 0); android.view.ViewGroup.MarginLayoutParams p = (android.view.ViewGroup.MarginLayoutParams) v.getLayoutParams(); p.setMargins(s.left, s.top, s.right, s.bottom); v.setLayoutParams(p); return WindowInsets.CONSUMED; });
@@ -67,9 +67,36 @@ public class MainActivity extends Activity {
         web.loadUrl("https://" + HOST + "/index.html");
     }
 
+    /* ---- the voice of the guide ---- docs/research/voice.md. It speaks only while the page is in front, and only with a voice of the asked language that is on the phone. */
+    private android.speech.tts.TextToSpeech tts; private boolean ttsOk; private String[] ttsWait; private final android.media.AudioManager.OnAudioFocusChangeListener hush = f -> { };
+    private void say(String tag, String text) {
+        if (text.isEmpty()) { ttsWait = null; if (tts != null) { tts.stop(); hushed(); } return; } if (!visible) return;
+        if (tts == null) {                                                     // started only when the guide first speaks: a phone that counts has no use for it
+            ttsWait = new String[]{tag, text};
+            tts = new android.speech.tts.TextToSpeech(getApplicationContext(), s -> runOnUiThread(() -> { ttsOk = s == android.speech.tts.TextToSpeech.SUCCESS; String[] w = ttsWait; ttsWait = null; if (ttsOk && w != null && tts != null) say(w[0], w[1]); }));
+            tts.setOnUtteranceProgressListener(new android.speech.tts.UtteranceProgressListener() {
+                @Override public void onStart(String i) { } @Override public void onDone(String i) { runOnUiThread(() -> hushed()); } @SuppressWarnings("deprecation") @Override public void onError(String i) { runOnUiThread(() -> hushed()); }
+            });
+            return;
+        }
+        if (!ttsOk) { ttsWait = new String[]{tag, text}; return; } android.speech.tts.Voice v = voice(tag); if (v == null) return;
+        try {
+            tts.setVoice(v); tts.setSpeechRate(.92f); CountService.soften(true); android.media.AudioManager a = (android.media.AudioManager) getSystemService(AUDIO_SERVICE);
+            a.requestAudioFocus(hush, android.media.AudioManager.STREAM_MUSIC, android.media.AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK);
+            if (tts.speak(text, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "g") != android.speech.tts.TextToSpeech.SUCCESS) hushed();
+        } catch (RuntimeException e) { hushed(); /* a faulty engine: the guide goes on in silence */ }
+    }
+    private void hushed() { CountService.soften(false); ((android.media.AudioManager) getSystemService(AUDIO_SERVICE)).abandonAudioFocus(hush); }
+    private android.speech.tts.Voice voice(String tag) {
+        String l = java.util.Locale.forLanguageTag(tag).getLanguage();
+        try { for (android.speech.tts.Voice v : tts.getVoices()) { java.util.Set<String> f = v.getFeatures(); if (v.getLocale().getLanguage().equals(l) && !v.isNetworkConnectionRequired() && (f == null || !f.contains(android.speech.tts.TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED))) return v; } } catch (RuntimeException e) { /* none */ }
+        return null;
+    }
+    private Intent listen(String tag, String ask) { return new Intent(android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH).putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL, android.speech.RecognizerIntent.LANGUAGE_MODEL_WEB_SEARCH).putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE, tag).putExtra(android.speech.RecognizerIntent.EXTRA_PROMPT, ask).putExtra(android.speech.RecognizerIntent.EXTRA_MAX_RESULTS, 5); }
+
     private WebResourceResponse serve(Uri u) {
         String p = u.getPath() == null ? "" : u.getPath(); String e = p.substring(p.lastIndexOf('.') + 1);
-        String type = e.equals("html") ? "text/html" : e.equals("js") ? "text/javascript" : e.equals("webp") ? "image/webp" : e.equals("jpg") ? "image/jpeg" : e.equals("woff2") ? "font/woff2" : e.equals("mp3") ? "audio/mpeg" : "application/octet-stream";
+        String type = e.equals("html") ? "text/html" : e.equals("js") ? "text/javascript" : e.equals("webp") ? "image/webp" : e.equals("svg") ? "image/svg+xml" : e.equals("jpg") ? "image/jpeg" : e.equals("woff2") ? "font/woff2" : e.equals("mp3") ? "audio/mpeg" : e.equals("ogg") ? "audio/ogg" : e.equals("png") ? "image/png" : "application/octet-stream";
         if (HOST.equals(u.getHost()) && !p.contains("..")) try { return new WebResourceResponse(type, "utf-8", getAssets().open("www" + p)); } catch (IOException x) { /* 404 below */ }
         return new WebResourceResponse("text/plain", "utf-8", 404, "Not found", Collections.<String, String>emptyMap(), new ByteArrayInputStream(new byte[0]));
     }
@@ -87,15 +114,18 @@ public class MainActivity extends Activity {
     private void back() { if (web == null) moveTaskToBack(true); else web.evaluateJavascript("MalaBack()", r -> { if (!"true".equals(r)) moveTaskToBack(true); }); }
 
     @Override protected void onResume() {
-        super.onResume(); visible = true; if (web == null) { web = new WebView(this); recreate(); return; } web.onResume();
+        super.onResume(); visible = true; sense.front(true); if (web == null) { web = new WebView(this); recreate(); return; } web.onResume();
         if (CountService.running || !ambient.isEmpty()) { if (ambient.isEmpty()) CountService.tell(this, CountService.OFF); else CountService.start(this, CountService.AMBIENT); }
         pocket(pocket); hand(); left = false;
     }
+    static boolean dark(android.content.res.Configuration c) { return (c.uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES; }
+    @Override public void onConfigurationChanged(android.content.res.Configuration c) { super.onConfigurationChanged(c); js("window.MalaNight&&MalaNight()"); }
     @Override protected void onPause() {
+        sense.front(false);
         lastSeen = SystemClock.elapsedRealtime();
         // Must start while we still count as visible (Android 12+). The service listens only once the screen is really off.
         if ((CountService.testing || (lock && volume && CountService.counter != null)) && !isChangingConfigurations()) CountService.start(this, CountService.ON);
-        if (near != null && near.isHeld()) near.release();
+        sense(false); say("", "");
         super.onPause();
     }
     @Override protected void onStop() {
@@ -103,18 +133,33 @@ public class MainActivity extends Activity {
         CountService.tell(this, CountService.AWAY);                            // locked: it listens; another app: it ends
         super.onStop();
     }
-    @Override protected void onDestroy() { if (self == this) self = null; if (web != null) web.destroy(); super.onDestroy(); }
+    @Override protected void onDestroy() { if (self == this) self = null; if (tts != null) { tts.shutdown(); tts = null; } if (web != null) web.destroy(); super.onDestroy(); }
 
     /**
      * Pocket mode: the page stays in front, black and dim, so the keys reach it like in any open app, on every phone. In a pocket or face down the
-     * distance sensor also turns the display off; the phone itself stays awake.
+     * distance sensor also turns the display off; the phone itself stays awake. It does so only after something has been near for a while: the sensor
+     * sits at the top of the phone, next to the button that leaves this screen, and a finger on its way there must not switch the touch off.
      */
+    private static final int NEAR_MS = 1500; private boolean sensing; private final android.os.Handler clock = new android.os.Handler(android.os.Looper.getMainLooper());
+    private final Runnable cover = () -> { if (pocket && visible && near != null && !near.isHeld()) near.acquire(); };
+    private final android.hardware.SensorEventListener distance = new android.hardware.SensorEventListener() {
+        @Override public void onSensorChanged(android.hardware.SensorEvent e) { near(e.values[0] < Math.min(5f, e.sensor.getMaximumRange())); }
+        @Override public void onAccuracyChanged(android.hardware.Sensor s, int a) { }
+    };
+    private boolean close;
+    private void near(boolean yes) { if (yes == close) return; close = yes; clock.removeCallbacks(cover); if (yes) clock.postDelayed(cover, NEAR_MS); else if (near != null && near.isHeld()) near.release(); }
+    private void sense(boolean on) {
+        android.hardware.SensorManager m = (android.hardware.SensorManager) getSystemService(SENSOR_SERVICE); android.hardware.Sensor s = m == null ? null : m.getDefaultSensor(android.hardware.Sensor.TYPE_PROXIMITY);
+        if (on && !sensing && s != null) sensing = m.registerListener(distance, s, android.hardware.SensorManager.SENSOR_DELAY_NORMAL);
+        else if (!on) { if (sensing) m.unregisterListener(distance); sensing = false; near(false); }
+    }
     @SuppressLint("WakelockTimeout") private void pocket(boolean on) {
-        pocket = on; android.view.WindowManager.LayoutParams a = getWindow().getAttributes(); a.screenBrightness = on ? .01f : -1f; getWindow().setAttributes(a);
+        pocket = on; android.view.WindowManager.LayoutParams a = getWindow().getAttributes(); a.screenBrightness = on ? .2f : -1f;   // .01 could not be read at all
+        getWindow().setAttributes(a);
         int f = android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON; if (on) getWindow().addFlags(f); else getWindow().clearFlags(f);
         PowerManager p = (PowerManager) getSystemService(POWER_SERVICE); int k = PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK;
         if (on && near == null && p.isWakeLockLevelSupported(k)) { near = p.newWakeLock(k, "mala:pocket"); near.setReferenceCounted(false); }
-        if (near != null) { if (on && visible) near.acquire(); else if (near.isHeld()) near.release(); }
+        sense(on && visible && near != null);
     }
 
     /** The answer of the locked test, also after the phone killed the app during it. */
@@ -149,9 +194,11 @@ public class MainActivity extends Activity {
         if (c.length() > 0) web.evaluateJavascript(c.toString(), r -> { if ("true".equals(r) && j.equals(CountService.prefs(this).getString("j", ""))) { CountService.prefs(this).edit().remove("j").commit(); if (CountService.counter != null) CountService.counter.carry = ""; } });
     }
 
+    @Override public void onRequestPermissionsResult(int code, String[] p, int[] g) { if (code == Sense.ASKED) sense.allowed(g); }
     @Override protected void onActivityResult(int code, int res, Intent d) {
         Uri u = res == RESULT_OK && d != null ? d.getData() : null;
         if (code == 1 && picker != null) { picker.onReceiveValue(u == null ? null : new Uri[]{u}); picker = null; }
+        if (code == 3) { java.util.ArrayList<String> r = res == RESULT_OK && d != null ? d.getStringArrayListExtra(android.speech.RecognizerIntent.EXTRA_RESULTS) : null; js("MalaHeard(" + (r == null ? "null" : new JSONArray(r).toString()) + ")"); }
         if (code == 2 && u != null && saving != null) { try (OutputStream o = getContentResolver().openOutputStream(u)) { if (o != null) o.write(saving.getBytes("UTF-8")); } catch (IOException e) { android.widget.Toast.makeText(this, "✕", android.widget.Toast.LENGTH_SHORT).show(); } saving = null; }
     }
 
@@ -182,6 +229,15 @@ public class MainActivity extends Activity {
             } catch (IOException | JSONException | RuntimeException e) { /* a damaged file is left out; the page has its own copy */ }
             return all.toString();
         }
+        @JavascriptInterface public void say(String tag, String text) { runOnUiThread(() -> MainActivity.this.say(tag, text)); }
+        /** Is the phone set to dark? A page in a WebView is not told. */
+        @JavascriptInterface public boolean night() { return dark(getResources().getConfiguration()); }
+        /** A recorded sentence of the guide is heard in the page: our own tanpura gives way. */
+        @JavascriptInterface public void soften(String on) { runOnUiThread(() -> CountService.soften(!on.isEmpty())); }
+        @JavascriptInterface public boolean hears() { return listen("hi-IN", "").resolveActivity(getPackageManager()) != null; }
+        @JavascriptInterface public void hear(String tag, String ask) { runOnUiThread(() -> { try { startActivityForResult(listen(tag, ask), 3); } catch (RuntimeException e) { js("MalaHeard(null)"); } }); }
+        @JavascriptInterface public void heading(String on) { runOnUiThread(() -> sense.want(!on.isEmpty())); }
+        @JavascriptInterface public void locate() { runOnUiThread(sense::locate); }
         /** The bars above and below take the colour of the page; dark signs on light paper. */
         @JavascriptInterface public void bar(String hex) { runOnUiThread(() -> bars(Color.parseColor(hex))); }
         @JavascriptInterface public void awake(String on) { runOnUiThread(() -> pocket(!on.isEmpty())); }

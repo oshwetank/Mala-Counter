@@ -141,14 +141,14 @@
 | **Vidya Lakshmi** | विद्यालक्ष्मी | `vidya-lakshmi` | ॐ विद्यालक्ष्म्यै नमः | Om Vidyalakshmyai Namah | 108 | [drikpanchang.com](https://www.drikpanchang.com/deities-namavali/goddesses/lakshmi/ashta-lakshmi-names.html) |
 | **Dhana Lakshmi** | धनलक्ष्मी | `dhana-lakshmi` | ॐ धनलक्ष्म्यै नमः | Om Dhanalakshmyai Namah | 108 | [astrobhava.com](https://astrobhava.com/mantra/ashtalakshmi-mantra/) |
 | **Annapurna** | अन्नपूर्णा | `annapurna` | ॐ अन्नपूर्णायै नमः | Om Annapurnayai Namah | 108 | [drikpanchang.com](https://www.drikpanchang.com/deities-namavali/goddesses/annapurna/1000-annapurna-names.html) |
-| **Santoshi Mata** | सन्तोषी | `santoshi` | ॐ श्री सन्तोषी मात्रे नमः | Om Shri Santoshi Matre Namah | 108 | [astrobhava.com](https://astrobhava.com/mantra/santoshi-mata/) |
+| **Santoshi Mata** | संतोषी माता | `santoshi` | ॐ श्री सन्तोषी मात्रे नमः | Om Shri Santoshi Matre Namah | 108 | [astrobhava.com](https://astrobhava.com/mantra/santoshi-mata/) |
 | **Chamunda** | चामुण्डा | `chamunda` | ॐ श्रीचामुण्डायै नमः | Om Shri Chamundayai Namah | 108 | [astrobhava.com](https://astrobhava.com/mantra/chamundeshwari-ashtottara-shatanamavali/) |
 | **Bhadrakali** | भद्रकाली | `bhadrakali` | ॐ भद्रकाल्यै नमः | Om Bhadrakalyai Namah | 108 | [astrobhava.com](https://astrobhava.com/mantra/bhadrakali-mantra/) |
 | **Varahi** | वाराही | `varahi` | ॐ वाराह्यै नमः | Om Varahyai Namah | 108 | [stotranidhi.com](https://stotranidhi.com/hi/sri-maha-varahi-ashtottara-shatanamavali-in-sanskrit/) |
 | **Pratyangira** | प्रत्यङ्गिरा | `pratyangira` | ॐ प्रत्यङ्गिरायै नमः | Om Pratyangirayai Namah | 108 | [stotranidhi.com](https://stotranidhi.com/hi/sri-pratyangira-ashtottara-shatanamavali-in-sanskrit/) |
 | **Bala Tripura Sundari** | बालात्रिपुरसुन्दरी | `bala-tripura-sundari` | ॐ बालात्रिपुरसुन्दर्यै नमः | Om Balatripurasundaryai Namah | 108 | [stotranidhi.com](https://stotranidhi.com/hi/sri-rajarajeshwari-ashtottara-satanamavali-in-sanskrit/), in the list of `tripura-sundari` |
-| **Sheetala Mata** | शीतला | `sheetala` | ॐ ह्रीं श्रीं शीतलायै नमः | Om Hreem Shreem Shitalayai Namah | 108 | [tirth.com](https://www.tirth.com/mantra/sheetla-beej-mantra) |
-| **Manasa Devi** | मनसा | `manasa` | ॐ नमो मनसायै | Om Namo Manasayai | 108 | [astrobhava.com](https://astrobhava.com/mantra/manasa-devi-mantra/) |
+| **Sheetala Mata** | शीतला माता | `sheetala` | ॐ ह्रीं श्रीं शीतलायै नमः | Om Hreem Shreem Shitalayai Namah | 108 | [tirth.com](https://www.tirth.com/mantra/sheetla-beej-mantra) |
+| **Manasa Devi** | मनसा देवी | `manasa` | ॐ नमो मनसायै | Om Namo Manasayai | 108 | [astrobhava.com](https://astrobhava.com/mantra/manasa-devi-mantra/) |
 | **Shashthi / Chhathi Maiya** | षष्ठी | `shashthi` | ॐ षष्ठीदेव्यै नमः | Om Shashthidevyai Namah | 108 | none found |
 | **Jagaddhatri** | जगद्धात्री | `jagaddhatri` | ॐ जगद्धात्र्यै नमः | Om Jagaddhatryai Namah | 108 | [drikpanchang.com](https://www.drikpanchang.com/deities-namavali/goddesses/durga/1000-durga-names.html), in the list of `durga` |
 | **Amba / Ambaji** | अम्बिका | `ambika` | ॐ अम्बिकायै नमः | Om Ambikayai Namah | 108 | [drikpanchang.com](https://www.drikpanchang.com/deities-namavali/goddesses/durga/108-durga-names.html), in the list of `durga` |
@@ -169,7 +169,7 @@
 | **Golu Devta** | गोलू देवता | `golu-devta` | जय गोलू देवता | Jay Golu Devta | 108 | none found |
 | **Baba Balak Nath** | बाबा बालकनाथ | `baba-balak-nath` | ॐ श्री सिद्ध बाबा बालक नाथाय नमः | Om Shri Siddha Baba Balak Nathaya Namah | 108 | [tirth.com](https://www.tirth.com/mantra/baba-balak-nath-mantra) |
 | **Vindhyavasini** | विन्ध्यवासिनी | `vindhyavasini` | श्री विन्ध्यवासिन्यै नमः | Shri Vindhyavasinyai Namah | 108 | [marathiglobalvillage.com](https://marathiglobalvillage.com/kuldevata-dhyanmantra) |
-| **Sharda Mata (Maihar)** | शारदा | `sharda-maihar` | ॐ शारदायै नमः | Om Sharadayai Namah | 108 | [drikpanchang.com](https://www.drikpanchang.com/deities-namavali/goddesses/saraswati/12-saraswati-names.html), in the list of `saraswati` |
+| **Sharda Mata (Maihar)** | शारदा माता (मैहर) | `sharda-maihar` | ॐ शारदायै नमः | Om Sharadayai Namah | 108 | [drikpanchang.com](https://www.drikpanchang.com/deities-namavali/goddesses/saraswati/12-saraswati-names.html), in the list of `saraswati` |
 | **Danteshwari** | दन्तेश्वरी | `danteshwari` | ॐ दन्तेश्वर्यै नमः | Om Danteshvaryai Namah | 108 | none found |
 | **Bamleshwari** | बम्लेश्वरी | `bamleshwari` | जय माँ बम्लेश्वरी | Jay Maa Bamleshwari | 108 | none found |
 | **Karni Mata** | करणी माता | `karni-mata` | ॐ ऐं ह्रीं क्लीं करण्यै नमः | Om Aim Hreem Kleem Karanyai Namah | 108 | [pavitragranth.com](https://pavitragranth.com/chalisa/shree-karni-mata-chalisa) |
@@ -178,14 +178,14 @@
 | **Sachiya Mata** | सच्चियाय माता | `sachiya-mata` | जय सच्चियाय माता | Jay Sachchiyay Mata | 108 | none found |
 | **Jeen Mata** | जीण माता | `jeen-mata` | जय जीण माता | Jay Jeen Mata | 108 | [khatu.org](https://www.khatu.org/2026/03/jai-jai-jeen-mata-bhajan) |
 | **Tanot Mata** | तनोट माता | `tanot-mata` | जय तनोट माता | Jay Tanot Mata | 108 | none found |
-| **Ramdevji (Ramsa Pir)** | रामदेव | `ramdevji` | जय बाबा रामदेव | Jay Baba Ramdev | 108 | none found |
+| **Baba Ramdevji (Ramsa Pir)** | बाबा रामदेवजी | `ramdevji` | जय बाबा रामदेव | Jay Baba Ramdev | 108 | none found |
 | **Gogaji** | गोगाजी | `gogaji` | जय गोगाजी | Jay Gogaji | 108 | none found |
 | **Tejaji** | तेजाजी | `tejaji` | जय तेजाजी | Jay Tejaji | 108 | none found |
-| **Bahuchara Mata** | बहुचरा | `bahuchara` | ॐ बहुचरायै नमः | Om Bahucharayai Namah | 108 | [bharatmetrolocator.com](https://bharatmetrolocator.com/aarti/bahuchar-mata-ki-aarti) |
-| **Khodiyar Maa** | खोडियार | `khodiyar` | ॐ खोडियारायै नमः | Om Khodiyarayai Namah | 108 | [hindu-blog.com](https://www.hindu-blog.com/2010/01/sri-khodiyar-mata-jayanti-goddess.html) |
-| **Ashapura Mata** | आशापुरा | `ashapura` | ॐ ह्रीं आशापूरायै नमः | Om Hreem Ashapurayai Namah | 108 | [tirth.com](https://www.tirth.com/mantra/ashapura-maa-mantra) |
-| **Meldi Maa** | मेलडी | `meldi` | જય મેલડી મા | Jay Meldi Maa | 108 | none found |
-| **Umiya Mata** | उमिया | `umiya` | જય ઉમિયા મા | Jay Umiya Maa | 108 | none found |
+| **Bahuchara Mata** | बहुचरा माता | `bahuchara` | ॐ बहुचरायै नमः | Om Bahucharayai Namah | 108 | [bharatmetrolocator.com](https://bharatmetrolocator.com/aarti/bahuchar-mata-ki-aarti) |
+| **Khodiyar Maa** | खोडियार माँ | `khodiyar` | ॐ खोडियारायै नमः | Om Khodiyarayai Namah | 108 | [hindu-blog.com](https://www.hindu-blog.com/2010/01/sri-khodiyar-mata-jayanti-goddess.html) |
+| **Ashapura Mata** | आशापुरा माता | `ashapura` | ॐ ह्रीं आशापूरायै नमः | Om Hreem Ashapurayai Namah | 108 | [tirth.com](https://www.tirth.com/mantra/ashapura-maa-mantra) |
+| **Meldi Maa** | मेलडी माँ | `meldi` | જય મેલડી મા | Jay Meldi Maa | 108 | none found |
+| **Umiya Mata** | उमिया माता | `umiya` | જય ઉમિયા મા | Jay Umiya Maa | 108 | none found |
 | **Jhulelal** | झूलेलाल | `jhulelal` | ॐ वं वरुणाय नमः | Om Vam Varunaya Namah | 108 | [en.wikipedia.org](https://en.wikipedia.org/wiki/Jhulelal_%28Hinduism%29) |
 | **Khandoba** | खण्डोबा | `khandoba` | ॐ श्री मार्तण्ड भैरवाय नमः | Om Shri Martanda Bhairavaya Namah | 108 | [tirth.com](https://www.tirth.com/mantra/khandoba-mantra) |
 | **Tulja Bhavani** | तुळजाभवानी | `tulja-bhavani` | श्री तुळजाभवान्यै नमः | Shri Tuljabhavanyai Namah | 108 | [marathiglobalvillage.com](https://marathiglobalvillage.com/kuldevata-dhyanmantra) |
@@ -218,7 +218,7 @@
 | **Ayyappa** | अय्यप्प | `ayyappa` | சுவாமியே சரணம் ஐயப்பா | Swamiye Saranam Ayyappa | 108 | [astrobhava.com](https://astrobhava.com/mantra/swamiye-saranam-ayyappa/) |
 | **Muthappan** | मुत्तप्पन् | `muthappan` | ഓം മുത്തപ്പായ നമഃ | Om Muthappaya Namah | 108 | none found |
 | **Samaleswari** | समलेश्वरी | `samaleswari` | ॐ समलेश्वर्यै नमः | Om Samaleshvaryai Namah | 108 | none found |
-| **Maa Tarini** | तारिणी | `tarini` | जय माँ तारिणी | Jay Maa Tarini | 108 | none found |
+| **Maa Tarini** | माँ तारिणी | `tarini` | जय माँ तारिणी | Jay Maa Tarini | 108 | none found |
 | **Biraja** | विरजा | `biraja` | ॐ विरजायै नमः | Om Virajayai Namah | 108 | none found |
 | **Mangala** | मङ्गला | `mangala` | ॐ मङ्गलायै नमः | Om Mangalayai Namah | 108 | [drikpanchang.com](https://www.drikpanchang.com/deities-namavali/goddesses/durga/1000-durga-names.html), in the list of `durga` |
 | **Brahma** | ब्रह्मा | `brahma` | ॐ ब्रह्मणे नमः | Om Brahmane Namah | 108 | [drikpanchang.com](https://www.drikpanchang.com/deities-namavali/gods/lord-brahma/108-brahma-names.html) |
@@ -241,15 +241,15 @@
 | **Neem Karoli Baba** | नीम करौली बाबा | `neem-karoli-baba` | राम राम | Ram Ram | 108 | [nkbmeditation.org](https://nkbmeditation.org/blog/ram-ram-jaap-neem-karoli-baba-mantra) |
 | **Raghavendra Swamy** | राघवेन्द्र | `raghavendra` | ॐ श्री राघवेन्द्राय नमः | Om Shri Raghavendraya Namah | 108 | [mantra.tips](https://mantra.tips/en/mantras/sri-raghavendra-stotra) |
 | **Ramakrishna Paramahamsa** | रामकृष्ण परमहंस | `ramakrishna` | ॐ नमो भगवते रामकृष्णाय | Om Namo Bhagavate Ramakrishnaya | 108 | [srath.com](https://srath.com/spirituality/mantra/om-hrim-ritam-mantra) |
-| **Sarada Devi** | सारदा देवी | `sarada-devi` | ॐ श्रीसारदादेव्यै नमः | Om Shri Saradadevyai Namah | 108 | none found |
+| **Sri Ma Sarada Devi** | श्री माँ सारदा देवी | `sarada-devi` | ॐ श्रीसारदादेव्यै नमः | Om Shri Saradadevyai Namah | 108 | none found |
 | **Chaitanya Mahaprabhu** | चैतन्य महाप्रभु | `chaitanya` | हरे कृष्ण हरे कृष्ण कृष्ण कृष्ण हरे हरे हरे राम हरे राम राम राम हरे हरे | Hare Krishna Hare Krishna Krishna Krishna Hare Hare Hare Rama Hare Rama Rama Rama Hare Hare | 108 | [hinducalculator.com](https://hinducalculator.com/mantra/hare-krishna-maha-mantra) |
-| **Gorakhnath** | गोरखनाथ | `gorakhnath` | ॐ शिव गोरक्ष योगी | Om Shiva Goraksha Yogi | 108 | [tirth.com](https://www.tirth.com/mantra/guru-gorakhnath-mantra) |
+| **Guru Gorakhnath** | गुरु गोरखनाथ | `gorakhnath` | ॐ शिव गोरक्ष योगी | Om Shiva Goraksha Yogi | 108 | [tirth.com](https://www.tirth.com/mantra/guru-gorakhnath-mantra) |
 | **Ramana Maharshi** | रमण महर्षि | `ramana-maharshi` | ॐ नमो भगवते श्रीरमणाय | Om Namo Bhagavate Shri Ramanaya | 108 | none found |
 | **Baba Lokenath** | लोकनाथ ब्रह्मचारी | `lokenath` | জয় বাবা লোকনাথ | Jay Baba Lokenath | 108 | [babalokenath.org](https://babalokenath.org/) |
 | **Adi Shankaracharya** | आदि शङ्कराचार्य | `adi-shankaracharya` | ॐ शङ्कराचार्याय नमः | Om Shankaracharyaya Namah | 108 | none found |
-| **Ramanuja** | रामानुज | `ramanuja` | ॐ रामानुजाय नमः | Om Ramanujaya Namah | 108 | [stotranidhi.com](https://stotranidhi.com/hi/sri-ramanuja-ashtottara-shatanamavali-in-sanskrit/) |
-| **Dnyaneshwar** | ज्ञानेश्वर | `dnyaneshwar` | ॐ ज्ञानेश्वराय नमः | Om Jnaneshvaraya Namah | 108 | none found |
-| **Tukaram** | तुकाराम | `tukaram` | राम कृष्ण हरी | Ram Krishna Hari | 108 | [evivek.com](https://www.evivek.com/Encyc/2024/1/13/Saint-Tukaram-s-Ram-Bhakti-.html) |
+| **Sri Ramanujacharya** | श्री रामानुजाचार्य | `ramanuja` | ॐ रामानुजाय नमः | Om Ramanujaya Namah | 108 | [stotranidhi.com](https://stotranidhi.com/hi/sri-ramanuja-ashtottara-shatanamavali-in-sanskrit/) |
+| **Sant Dnyaneshwar Maharaj** | संत ज्ञानेश्वर महाराज | `dnyaneshwar` | ॐ ज्ञानेश्वराय नमः | Om Jnaneshvaraya Namah | 108 | none found |
+| **Sant Tukaram Maharaj** | संत तुकाराम महाराज | `tukaram` | राम कृष्ण हरी | Ram Krishna Hari | 108 | [evivek.com](https://www.evivek.com/Encyc/2024/1/13/Saint-Tukaram-s-Ram-Bhakti-.html) |
 | **Jalaram Bapa** | जलाराम बापा | `jalaram` | જય જલારામ | Jay Jalaram | 108 | [gujarati.webdunia.com](https://gujarati.webdunia.com/article/about-hinduism/jalaram-bavani-lyrics-in-gujara-121111000036_1.html) |
 
 ## Pictures
@@ -266,25 +266,25 @@ Full records: [`assets/deity/CREDITS.json`](../../assets/deity/CREDITS.json). Me
 | Hanuman | Kashtabhanjan Hanuman temple, Salangpur, Gujarat | Rahilarious | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Kashtabhanjan_dev,_Salangpur.jpg) |
 | Durga | Adi Chitteswari temple, Kolkata | DeepanjanGhosh | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Chitteswari_Temple_Durga_Idol.jpg) |
 | Lakshmi | Mahalaxmi temple, Pune | Pointn | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Mahalaxmi_temple_Pune.jpg) |
-| Saraswati | Saraswati Puja, Hindu School, Kolkata | সৌরদীপ | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Saraswati_idol_in_Hindu_School,_Kolkata,India.JPG) |
+| Saraswati | Saraswati, lithograph, Kolkata; The Met | Unknown artist, printed in Calcutta (The Met) | CC0 | [metmuseum.org](https://www.metmuseum.org/art/collection/search/849503) |
 | Kali | Kalighat, Kolkata | Sankarrukku at en.wikipedia | Public domain | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Kalighat1.jpg) |
 | Surya | Mandala of the Sun God Surya | Kitaharasa | CC0 | [metmuseum.org](https://www.metmuseum.org/art/collection/search/78197) |
 | Murugan / Kartikeya | Murugan with Valli and Deivanai | Surya Prakash.S.A. | CC BY-SA 3.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Murugan_Valli_Dheyvaanai_idols.JPG) |
 | Gayatri | Bazaar print, about 1950 | Bazaar Art | Public domain | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Another_view_of_Gayatri_Mantra;_bazaar_art,_mid-1900%27s.jpg) |
 | Radha | Radha murti | Kridha20 | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Goddess_Radha.jpg) |
-| Radha-Krishna | Krishna Balaram Mandir, Vrindavan | Sahadeva | CC BY-SA 3.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Radha_Syamasundar_Vrindavan_Radhastami_2004.jpg) |
+| Radha-Krishna | Krishna and Radha, murtis dressed for worship; place not named by the photographer | Santanulove | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:HDKrishna.jpg) |
 | Sita | Rama and Sita enthroned with Lakshmana and Hanuman attending, from a Kalighat album (detail: Sita) | Eastern India, Bengal, Kolkata, Kalighat | CC0 | [clevelandart.org](https://clevelandart.org/art/2003.152) |
-| Sita-Ram | Rama and Sita enthroned (recto), from a Kalighat album | Eastern India, Bengal, Kolkata, Kalighat | CC0 | [clevelandart.org](https://clevelandart.org/art/2003.134.a) |
+| Sita-Ram | Rama and Sita, detail of 'The assembly of Rama', print, Karla-Lonavala; The Met | Unknown artist, printed in Karla-Lonavala (The Met) | CC0 | [metmuseum.org](https://www.metmuseum.org/art/collection/search/688475) |
 | Lakshmi-Narayan | Shri Sheshanarayana's eternal rest (Vishnu with Lakshmi, Brahma above) | West Bengal, Kolkata | CC0 | [metmuseum.org](https://www.metmuseum.org/art/collection/search/849519) |
-| Satyanarayan | Double picture: Vishnu as Satyanarayan with worshipper, Lakshmi as Satya Lakshmi (left half) | Chitra Priya Prakash press, Bombay | Public domain | [wellcomecollection.org](https://wellcomecollection.org/works/xyck8anc) |
+| Satyanarayan | Vishnu on Shesha with two consorts (Shesh Narayana), print, Karla-Lonavala; The Met | Unknown artist, printed in Karla-Lonavala (The Met) | CC0 | [metmuseum.org](https://www.metmuseum.org/art/collection/search/849523) |
 | Venkateswara / Tirupati Balaji | Malayappa Swami, Tirumala, Kalpavriksha vahana | Vimalkalyan at English Wikipedia | CC BY-SA 3.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Malayappa_in_kalpavriksham_vahanam.jpg) |
 | Jagannath | Suna Besha (gold dress) | Satya Narayan Baral | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Suna_Besha_Edited_Image.jpg) |
-| Vitthal | Vitthal temple, Sion, Mumbai | Shreeram Ghaisas | CC BY 2.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Vitthal_-_Rakhumai.jpg) |
+| Vitthal | Vitthal, festival murti, Mumbai; not Pandharpur | Dr. Raju Kasambe | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Vithoba_Vitthala_Panduranga_IMG_20230629_081153_%289%29_02.jpg) |
 | Shrinathji | Sri Nathaji (Shrinathji) | Northwestern India, Rajasthan, Rajput Kingdom of Kota | CC0 | [clevelandart.org](https://clevelandart.org/art/2001.162) |
 | Khatu Shyam | Baba Shyam idol of the walk from Kota to Khatu, 2009 | Shyam | CC BY-SA 3.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Idol_Pad_Yatra_Kota_Khatushyamji_2009.JPG) |
 | Dwarkadhish | same as `krishna` |  |  |  |
 | Guruvayurappan | Oil painting by Rajasekharan Parameswaran | Rajasekharan Parameswaran | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:GURUVAYURAPPAN_-_OIL_PAINTING_BY_RAJASEKHARAN.jpg) |
-| Padmanabhaswamy | Vishnu on Ananta, 18th century painting | Painter not known, 18th century | Public domain | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Anantavishnu.jpg) |
+| Padmanabhaswamy | Vishnu resting on Shesha, detail of a print, Kolkata; The Met. Not the murti in Thiruvananthapuram | Unknown artist, printed in Calcutta (The Met) | CC0 | [metmuseum.org](https://www.metmuseum.org/art/collection/search/849519) |
 | Narasimha | Yoga Narasimha, Vishnu in his Man-Lion Avatar (Chola bronze) | South India, late Chola period (900–1200s) | CC0 | [clevelandart.org](https://clevelandart.org/art/1973.187) |
 | Matsya | Matsya Raja Ravi Varma Press | Raja Ravi Varma | Public domain | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File%3AMatsya_Raja_Ravi_Varma_Press.jpg) |
 | Kurma | Kurma Avatar by Raja Ravi Varma | Raja Ravi Varma | Public domain | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File%3AKurma_Avatar_by_Raja_Ravi_Varma.jpg) |
@@ -294,12 +294,12 @@ Full records: [`assets/deity/CREDITS.json`](../../assets/deity/CREDITS.json). Me
 | Balarama | Standing Balarama | India (Kolkata), Kalighat | Public domain | [collections.artsmia.org](https://collections.artsmia.org/art/70727) |
 | Kalki | Kalki Avatar by Ravi Varma | Raja Ravi Varma | Public domain | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File%3AKalki_Avatar_by_Ravi_Varma.jpg) |
 | Dhanvantari | Dhanvantari temple, Ayurved Sankul, Anand | Dhanwantari4u | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Dhanwantari_Bhagwan.jpg) |
-| Hayagriva | Hayagriva; stone; Nuggehalli (plate LXXVII) | T. A. Gopinatha Rao (d. 1919), Elements of Hindu Iconography, vol. I part 1, Law Printing House, Madras | Public domain | [archive.org](https://archive.org/details/b29002023_0001/page/n513) |
+| Hayagriva | Hayagriva, painted murti; place not named by the photographer | Aliva Sahoo | CC BY-SA 3.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Hayagriva_Avatar.jpg) |
 | Sudarshana | Sudarsana; Tirupati (fig. 43) | H. Krishna Sastri (d. 1928), South-Indian Images of Gods and Goddesses, Madras Government Press | Public domain | [archive.org](https://archive.org/details/southindianimage00krisuoft/page/n86) |
 | Ranganatha | Festival murti, chariot festival | ASG Balaji | CC BY-SA 3.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Sri_Ranganatha_Swamy_Utsava_Murthy_Panchaloha_Idols_,Bangalore.jpg) |
 | Badrinath | Badrinath, as the photographer names it | Sksumathy | CC BY-SA 3.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Lord_Badrinath.jpg) |
 | Bal Gopal / Laddu Gopal | Laddu Gopal, puja in Adhik Maas | आर्या जोशी | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:%E0%A4%B2%E0%A4%A1%E0%A5%8D%E0%A4%A1%E0%A5%82_%E0%A4%97%E0%A5%8B%E0%A4%AA%E0%A4%BE%E0%A4%B2.jpg) |
-| Banke Bihari | Banke Bihari, Vrindavan | Kridha20 | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Banke_Bihari_Vrindavan.jpg) |
+| Banke Bihari | Krishna with flute and cow, Vrindavan, filed by the photographer under Banke Bihari temple; not the murti of the inner shrine | Guptaele | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Banke_bihari_%281%29.JPG) |
 | Andal | Andal in festival dress | Harizen20 | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Aandaal_alangaram.jpg) |
 | Rukmini | Krishna and Rukmini; bronze; Shermadevi (plate LIX, detail: Rukmini) | T. A. Gopinatha Rao (d. 1919), Elements of Hindu Iconography, vol. I part 1, Law Printing House, Madras | Public domain | [archive.org](https://archive.org/details/b29002023_0001/page/n421) |
 | Lakshmana | Lakshmana with Hanuman and Angada, Srivaikuntam temple, Tamil Nadu | sowrirajan s | CC BY 2.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Lakshmana_at_Srivaikundam.jpg) |
@@ -319,15 +319,15 @@ Full records: [`assets/deity/CREDITS.json`](../../assets/deity/CREDITS.json). Me
 | Pashupatinath | Pashupatinath temple, Mandsaur, Madhya Pradesh | Rohit MDS | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Statue_of_Pashupatinath_Mandsaur.jpg) |
 | Somnath | Somnath jyotirlinga, Gujarat | B. SurajPatro1997 | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Somanatha_jyotirlingam.jpg) |
 | Mallikarjuna | Mallikarjuna, as the photographer names it | Jashwanthgorige | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Mallikarjuna_swamy.jpg) |
-| Omkareshwar | Omkareshwar temple, Mandhata, Madhya Pradesh | Ms Sarah Welch | CC0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:0102621_Omkareswar_Jyothirlinga_temple,_Mandhata_Madhya_Pradesh_099.jpg) |
+| Omkareshwar | A Shiva linga at another place; not the jyotirlinga itself: rock-cut linga, Elephanta caves | Kharmacher | CC0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:20.02a_Elephanta_lingam.tif) |
 | Kedarnath | same as `mahakal` |  |  |  |
-| Bhimashankar | same as `mahakal` |  |  |  |
+| Bhimashankar | A Shiva linga at another place; not the jyotirlinga itself: stone linga in the open near Baghdwar | Krishna k. sahh | CC0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Close-up_of_an_outdoor_stone_Shiva_Lingam_near_Baghdwar.jpg) |
 | Kashi Vishwanath | Shiva as Lord of the Universe in Benares (Kashi Vishvanatha) | India, Kolkata | CC0 | [metmuseum.org](https://www.metmuseum.org/art/collection/search/722761) |
-| Trimbakeshwar | same as `mahakal` |  |  |  |
-| Vaidyanath | same as `mahakal` |  |  |  |
-| Nageshwar | Shiva statue at the Nageshwar temple, near Dwarka | R.Natraj | CC BY 3.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Mahadev-Nageshwar.jpg) |
-| Rameshwaram | same as `mahakal` |  |  |  |
-| Grishneshwar | same as `mahakal` |  |  |  |
+| Trimbakeshwar | A Shiva linga at another place; not the jyotirlinga itself: Sahasra linga, 12th-13th century, Kolanupaka, Telangana | Ms Sarah Welch | CC0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:12th_to_13th_century_Sahasra_linga_in_a_matha,_Kolanupaka_village,_Telangana_India_-_7.jpg) |
+| Vaidyanath | A Shiva linga at another place; not the jyotirlinga itself: linga with offerings on Maha Shivaratri; temple not named by the photographer | Suvan Singh | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Decorated_Shivalinga_during_Maha_Shivaratri_Rituals.jpg) |
+| Nageshwar | The great Shiva statue at Nageshwar, near Dwarka | AmitUdeshi | CC BY-SA 3.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Nageshvara_Jyotirlinga.JPG) |
+| Rameshwaram | A Shiva linga at another place; not the jyotirlinga itself: white linga dressed with flowers; place not named by the photographer | DHORAGOLLA ASHWITH KUMAR | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Ashwith_kumar.jpg) |
+| Grishneshwar | A Shiva linga at another place; not the jyotirlinga itself: Badavilinga, Hampi | Rohit14400 | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Badavilinga_temple_%28Shiva_Linga%29,_Hampi.jpg) |
 | Chandra (Moon) | Mandala of Chandra, God of the Moon | Nepal, Kathmandu Valley | CC0 | [metmuseum.org](https://www.metmuseum.org/art/collection/search/38344) |
 | Mangal (Mars) | Ungaraka (Angaraka, Mars), plate 18 (E. A. Rodrigues, The Complete Hindoo Pantheon) | E. A. Rodrigues, Oriental Lithographic Press, Madras | Public domain | [archive.org](https://archive.org/details/completehindoop00rodrgoog/page/n82) |
 | Budha (Mercury) | Mercury (Budha), from a Mandi Astrology Series | Northern India, Pahari kingdoms | CC0 | [clevelandart.org](https://clevelandart.org/art/2020.433) |
@@ -336,7 +336,7 @@ Full records: [`assets/deity/CREDITS.json`](../../assets/deity/CREDITS.json). Me
 | Rahu | Rauhoo (Rahu), plate 23 (E. A. Rodrigues, The Complete Hindoo Pantheon) | E. A. Rodrigues, Oriental Lithographic Press, Madras | Public domain | [archive.org](https://archive.org/details/completehindoop00rodrgoog/page/n99) |
 | Ketu | Kathoo (Ketu), plate 24 (E. A. Rodrigues, The Complete Hindoo Pantheon) | E. A. Rodrigues, Oriental Lithographic Press, Madras | Public domain | [archive.org](https://archive.org/details/completehindoop00rodrgoog/page/n102) |
 | Shani (Saturn) | Shani Deva | Raja Ravi Varma | Public domain | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File%3AShani_Deva.jpg) |
-| Navagraha | Ruthra Kaliamman temple, Singapore | Thaejas | CC BY-SA 3.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Navagraha_RuthraKaliamman.jpg) |
+| Navagraha | Surya and the other grahas, print of the Ravi Varma Press | Anant Shivaji Desai, Ravi Varma Press | Public domain | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Navagraha.jpg) |
 | Shailaputri | Durga Puja, Kalighat, Kolkata, 2010 | Jonoikobangali | CC BY-SA 3.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Shailaputri_Sanghasri_2010_Arnab_Dutta.JPG) |
 | Brahmacharini | Metal relief, Jaipur | Adamina; derivative work: Redtigerxyz | CC BY 2.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Brahmacharini.jpg) |
 | Chandraghanta | Durga Puja, Kalighat, Kolkata, 2010 | Jonoikobangali | CC BY-SA 3.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Chandraghanta_Sanghasri_2010_Arnab_Dutta.JPG) |
@@ -381,16 +381,16 @@ Full records: [`assets/deity/CREDITS.json`](../../assets/deity/CREDITS.json). Me
 | Kamakhya | same as `durga` |  |  |  |
 | Meenakshi | Golden statue of Meenakshi, Madurai | கவிஸ்ரீ | CC0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Madurai_Meenakshi_Amman_Golden_Statue.jpg) |
 | Kamakshi | Kamakshi with Sri Chakra | S.v.madhav | CC BY-SA 3.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Kamakshi_with_sree_chakram.JPG) |
-| Vishalakshi | same as `abirami` |  |  |  |
-| Vaishno Devi | Labelled as the pindis at Katra | Narayan00 | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Vaishno_Devi_Pindi_Katra_Vaishno_Devi.jpg) |
+| Vishalakshi | Vishalakshi, Sivapuri temple, Hyderabad; not Varanasi | Mudigonda senapati | CC BY-SA 3.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:GodessVishalakshi.jpg) |
+| Vaishno Devi | Murti in the Vaishno Devi Mandir, Dhan; not the pindis at Katra | Anil Kumar Chowdhary | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Vaishno_Devi_Mandir,_Dhan.png) |
 | Naina Devi | Naina Devi, Satya Narayan temple | Iamharishjoshi | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Naina_Devi.jpg) |
 | Jwala Devi | Jwalamukhi temple, Himachal | Jwalamukhimaa | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Maa_jwalamukhi.big.jpg) |
-| Chintpurni | same as `durga` |  |  |  |
+| Chintpurni | Devi on the lion, silver relief in the Chintpurni temple; not the pindi of the inner shrine | Dvellakat | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Chinnamasta_chintpurni_01.jpg) |
 | Kheer Bhavani | Kheer Bhavani temple, Kashmir | Akshey25 | CC BY 3.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Kheer_Bhawani.jpg) |
 | Nanda Devi | Nanda and Sunanda Devi | Niskash | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Nanda_devi_2018.jpg) |
 | Golu Devta | Golu Devta, Kumour, Pithoragarh | Manoj.singh.mahar | CC BY-SA 3.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Golu_Devta_,Kumour,_Pithoragarh._Photo_by_Pankaj_Chauhan.JPG) |
 | Baba Balak Nath | Balak Nath temple, Prem Nagar | 9 nishant kumar | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Sidh_Bawa_Balak_Nath_Ji.jpg) |
-| Vindhyavasini | Vindhyavasini temple, Tumen, Madhya Pradesh | Rasvihari mishra | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:VINDYVASHNI.jpg) |
+| Vindhyavasini | Mata Vindhyavasini (the photographer names no temple) | Raj lakshya | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Vindhyavasini_mata.jpg) |
 | Sharda Mata (Maihar) | same as `sharadamba` |  |  |  |
 | Danteshwari | Danteshwari | Jitendranakka | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Jai_Maa_Danteshwari.jpg) |
 | Bamleshwari | Bamleshwari temple, Dongargarh | Amitkumar1706 | CC BY-SA 3.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Maa_bamleshwari.jpg) |
@@ -400,9 +400,9 @@ Full records: [`assets/deity/CREDITS.json`](../../assets/deity/CREDITS.json). Me
 | Sachiya Mata | Sachiya Mata temple, Osian | Its.lanos | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Sachchiya_Mata.jpg) |
 | Jeen Mata | Jeen Mata, Sikar | Beedsar | CC BY-SA 3.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Jeen_Mata.jpg) |
 | Tanot Mata | Tanot Mata temple, Jaisalmer | Lakshmikanta Manna | CC0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Tanot_Mata2024-02-06.jpg) |
-| Ramdevji (Ramsa Pir) | Ramdev Pir | Impact Designing Studio | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Ramdev_Pir_3.jpg) |
+| Baba Ramdevji (Ramsa Pir) | Ramdev Pir | Impact Designing Studio | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Ramdev_Pir_3.jpg) |
 | Gogaji | Gogaji, Dadrewa, Rajasthan | Ishant9 | CC BY 3.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Jaharveer_baba_idol_at_Dadrewa_Gogaji.jpg) |
-| Tejaji | Tejaji, Diggi, Rajasthan | Ashok Todawata | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Tejaji.jpg) |
+| Tejaji | Veer Tejaji, Jat Samaj Dharamshala, Diggi, Rajasthan | Ashok Todawata | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Tejaji.jpg) |
 | Bahuchara Mata | Old painting, Bahuchara on her rooster | anonymous | Public domain | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Bahuchara.jpg) |
 | Khodiyar Maa | A painting of Khodiyar Maa | Smitvasava | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Khodiyarmataji.jpg) |
 | Ashapura Mata | Ashapura Mata temple, Bengaluru | Chaitanya | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Ashapura_Mata_Bangalore.jpg) |
@@ -417,17 +417,17 @@ Full records: [`assets/deity/CREDITS.json`](../../assets/deity/CREDITS.json). Me
 | Saptashrungi | same as `durga` |  |  |  |
 | Jyotiba | Jyotiba, Kolhapur | SMBhagwat | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:DCP_0020_SVT_trustee_Mr_Shankar_Matkar_visiting_Mahalaxmi_Temple,_Kolhapur.jpg) |
 | Mumbadevi | same as `durga` |  |  |  |
-| Shantadurga | Shantadurga Kalangutkarin, Goa | Agawas | CC BY-SA 3.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Shantadurga_Kalangutkarin_Idol.JPG) |
-| Mangeshi | same as `mahakal` |  |  |  |
+| Shantadurga | Shantadurga Kalangutkarin, Goa; brightened | Agawas | CC BY-SA 3.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Shantadurga_Kalangutkarin_Idol.JPG) |
+| Mangeshi | A Shiva linga at another place; not the jyotirlinga itself: small ashtadhatu (eight-metal) linga | AstroSachindra | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Ashtadhatu_Shivlingam.jpg) |
 | Chamundeshwari | Chamundeshwari at a village festival | RASHMI M D | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Devi_Chamundeshwari.jpg) |
 | Banashankari / Shakambhari | Shakambhari Devi, Nagewadi | Sawantve | Public domain | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Shakambhari.jpg) |
 | Mookambika | same as `abirami` |  |  |  |
 | Sharadamba | Sharada at Mangaluru Dasara | GaganKumar2004 | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Devi_sharada.jpg) |
-| Manjunatha | same as `mahakal` |  |  |  |
+| Manjunatha | A Shiva linga at another place; not the jyotirlinga itself: linga with faces, Rani Pokhari, Kathmandu | Sanjib Chaudhary | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:A_Shivalinga_in_a_temple_inside_Rani_Pokhari,_Kathmandu.jpg) |
 | Padmavathi (Tiruchanur) | Rajalakshmi Padmavathi, ISKCON Bengaluru | Gpkp | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Goddess_Rajalakshmi_Padmavathi_idol_%28Decorated_on_the_eve_of_Varamahalakshmi_festival%29.jpg) |
 | Vasavi Kanyaka Parameshwari | Vasavi Kanyaka Parameshwari | SridharSetty at English Wikipedia | Public domain | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:VasaviMata.JPG) |
 | Kanaka Durga | Kanaka Durga, Vijayawada | Syrus995 | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Bezawada_Kanaka_Durga_Godess.jpg) |
-| Mariamman | Nanalthidal Mariamman, near Porayar | Ramamanivannan | CC BY-SA 3.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:The_Nanalthidal_Mariamman.JPG) |
+| Mariamman | Mariamman dressed with turmeric and flowers; village shrine, place not named by the photographer | Ramana6slr | CC BY-SA 3.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Iammanhy.JPG) |
 | Angalamman | Angala Parameshwari Amman | Advcravikumar | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Om_angalaparameshwari_amman.jpg) |
 | Akhilandeshwari | same as `abirami` |  |  |  |
 | Abirami | Devi Parashakti at Navaratri | Rashkesh | CC BY-SA 3.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Devi_Parashakthi_at_Temple.png) |
@@ -439,7 +439,7 @@ Full records: [`assets/deity/CREDITS.json`](../../assets/deity/CREDITS.json). Me
 | Muthappan | Muthappan theyyam, Kannur | Manojk | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Muthappan_Theyyam_Ramanthali_Kannur_09.jpg) |
 | Samaleswari | Samaleswari, Sambalpur | Argus News | CC BY 3.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:23s_%E0%AC%AD%E0%AC%BE%E0%AC%AC%E0%AC%B0_%E0%AC%A6%E0%AD%87%E0%AC%AC%E0%AD%80_%E0%AC%AE%E0%AC%BE%27_%E0%AC%B8%E0%AC%AE%E0%AC%B2%E0%AD%87%E0%AC%87_%28cropped%29.png) |
 | Maa Tarini | Tarini Pitha, Khankira | Pabitra kumar moharana | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Tarini_pitha_khankira.jpg) |
-| Biraja | same as `durga` |  |  |  |
+| Biraja | Maa Biraja, Jajpur, Odisha: the shrine's own murti | Krupasindhu Muduli | CC BY-SA 3.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Maa_Biraja_Jajpur.jpg) |
 | Mangala | Maa Mangala, Kakatpur | Shaktiprasadbarik | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Maa_Mangala.jpg) |
 | Brahma | Brahma | Eastern India, Bengal, Kolkata, Kalighat | CC0 | [clevelandart.org](https://clevelandart.org/art/2003.148) |
 | Kubera | Seated Kubera | Nepal, Kathmandu Valley | CC0 | [metmuseum.org](https://www.metmuseum.org/art/collection/search/39232) |
@@ -449,22 +449,22 @@ Full records: [`assets/deity/CREDITS.json`](../../assets/deity/CREDITS.json). Me
 | Agni | Agni, God of Fire | India, Uttar Pradesh | CC0 | [clevelandart.org](https://clevelandart.org/art/1955.51) |
 | Varuna | Varoona, the God of Water, plate 10 (E. A. Rodrigues, The Complete Hindoo Pantheon) | E. A. Rodrigues, Oriental Lithographic Press, Madras | Public domain | [archive.org](https://archive.org/details/completehindoop00rodrgoog/page/n51) |
 | Vayu | Vayoova (Vayu), the God of Wind, plate 11 (E. A. Rodrigues, The Complete Hindoo Pantheon) | E. A. Rodrigues, Oriental Lithographic Press, Madras | Public domain | [archive.org](https://archive.org/details/completehindoop00rodrgoog/page/n54) |
-| Kamadhenu / Gau Mata | Rajamariamman temple, Johor Bahru | Chainwit. | CC BY 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Arulmigu_Rajamariamman_Devasthanam,_JB_%282025%29_-_img_57_%28cropped%29.jpg) |
+| Kamadhenu / Gau Mata | Kamadhenu, detail of a painting with a rishi and the Parijata tree, about 1820 | Unknown artist | Public domain | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Kamadhenu_parijata.jpg) |
 | Dattatreya | Datta murti | Wind Hashira | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Gurudev_datta_murti.jpg) |
 | Shirdi Sai Baba | Samadhi Mandir, Shirdi | Sanskar RM Khatri | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Idol_of_sai_baba.jpg) |
 | Swami Samarth | Swami Samarth temple, Pune | Wind Hashira | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Swami_Samarth_madir_pune.jpg) |
 | Gajanan Maharaj | Gajanan Maharaj monument | Dhanu Krishna | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Gajanan_Maharaj_monument.jpg) |
 | Swaminarayan | Swaminarayan murti | Samrudra | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:God_swaminarayan.jpg) |
 | Neem Karoli Baba | Kainchi Dham, Uttarakhand | Kartik Paliwal | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Statue_and_Samadhi_of_Neem_Karoli_Baba_at_Kainchi_Dham.jpg) |
-| Raghavendra Swamy | Raghavendra Swami shrine | Mohan Krishnan ( talk ) | CC BY-SA 3.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Ragavendra2.jpg) |
+| Raghavendra Swamy | Statue of Sri Raghavendra Swamy, Mantralayam | Mohan Krishnan | CC BY-SA 3.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Ragavendra1.jpg) |
 | Ramakrishna Paramahamsa | Photograph of Ramakrishna seated at Dakshineswar | Photograph credited to Abinash Chandra Dna (Dan) | Public domain | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Ramakrishna.jpg) |
-| Sarada Devi | Photograph of Sarada Devi | not known | Public domain | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Holy_mother_sarada.jpg) |
+| Sri Ma Sarada Devi | Photograph of Sarada Devi | not known | Public domain | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Holy_mother_sarada.jpg) |
 | Chaitanya Mahaprabhu | Krishna (Shri Shri Guranga Avatara) | Chore Bagan Art Studio | CC0 | [metmuseum.org](https://www.metmuseum.org/art/collection/search/688471) |
-| Gorakhnath | Gorakshtila, Gogamedi | Gogajikabhakt | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Guru_Gorakhnath_at_Gorakshtila_Gogamedi_dham.jpg) |
+| Guru Gorakhnath | Gorakshtila, Gogamedi | Gogajikabhakt | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Guru_Gorakhnath_at_Gorakshtila_Gogamedi_dham.jpg) |
 | Ramana Maharshi | Portrait by G. G. Welling | G. G. Welling | Public domain | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Sri_Ramana_Maharshi_-_Portrait_-_G._G_Welling_-_1948.jpg) |
 | Baba Lokenath | Baba Lokenath samadhi temple | ব্যবহারকারী:Swarno rudra | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:%E0%A6%AC%E0%A6%BE%E0%A6%AC%E0%A6%BE_%E0%A6%B2%E0%A7%8B%E0%A6%95%E0%A6%A8%E0%A6%BE%E0%A6%A5_%E0%A6%B8%E0%A6%AE%E0%A6%BE%E0%A6%A7%E0%A6%BF_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0.jpg) |
 | Adi Shankaracharya | Temple in Mysuru | User:Sarvagnya | CC BY 2.5 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:AdiShankara1.jpg) |
-| Ramanuja | Statue of Equality, Hyderabad | BHARATHESHA ALASANDEMAJALU | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Statue_of_Sri_Ramanuja_named_as_statue_of_Equality_in_Telangana,_India_%282%29.jpg) |
-| Dnyaneshwar | Samadhi, Alandi | User:Swapniladitya | CC BY-SA 3.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Mauli.jpg) |
-| Tukaram | Gatha temple, Dehu | आर्या जोशी | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:%E0%A4%A6%E0%A5%87%E0%A4%B9%E0%A5%82_%E0%A4%AF%E0%A5%87%E0%A4%A5%E0%A5%80%E0%A4%B2_%E0%A4%97%E0%A4%BE%E0%A4%A5%E0%A4%BE_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0%E0%A4%BE%E0%A4%A4_%E0%A4%B8%E0%A4%82%E0%A4%A4_%E0%A4%A4%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%AE_%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%9C_%E0%A4%AF%E0%A4%BE%E0%A4%82%E0%A4%9A%E0%A5%80_%E0%A4%AE%E0%A5%82%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A5%80.jpg) |
+| Sri Ramanujacharya | Statue of Equality, Hyderabad | BHARATHESHA ALASANDEMAJALU | CC BY-SA 4.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Statue_of_Sri_Ramanuja_named_as_statue_of_Equality_in_Telangana,_India_%282%29.jpg) |
+| Sant Dnyaneshwar Maharaj | Samadhi, Alandi | User:Swapniladitya | CC BY-SA 3.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Mauli.jpg) |
+| Sant Tukaram Maharaj | Sant Tukaram, statue in the Bhakti Shakti garden, Pune | Swapniliscreative | CC BY-SA 3.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Bhakti_shakti_garden.JPG) |
 | Jalaram Bapa | Jalaram Bapa murti | Jethwarp | CC BY 3.0 | [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Jalaram_Bapa_Idol.JPG) |

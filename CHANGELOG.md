@@ -2,6 +2,49 @@
 
 Newest first. Dates are of the merge into the main branch.
 
+## 1.3.0 (not merged yet)
+
+The [third list of wishes](docs/handoff/owner-request-3.md), after the owner had seen 1.2.0.
+
+- **The deity stands exactly in the middle of the mala.** The picture, the yantra or the name fills the whole inside. Each face was measured by hand, so that it is the face that is centred and not the photo.
+- **One mala, one button** on the first page. Your other malas are round pictures below it. The date stays small at the top.
+- **Dark mode**: as the phone is set, or always light, or always dark. New colours, a fine paper grain and an ornament of its own for each faith, by day and by night ([why these](docs/research/design-2.md)).
+- **The guide goes where you go.** Touching something else no longer cuts it off: it explains the page you went to, and takes up the old one when you come back. A "?" button stands on every page.
+- **A natural voice** for the guide, recorded inside the app, so it speaks without internet ([how](docs/research/voice.md)). Eleven languages are recorded; Assamese, Urdu, Nepali and Sanskrit use the phone's own voice.
+- **New pictures**: 29 better or first pictures of murtis, lingas and old prints, second murtis to choose from (Siddhivinayak, Ram Lalla), and 31 real temples, from Somnath to Kedarnath, one swipe behind the murti ([sources and doubts](docs/research/art.md)).
+- **34 more holy places of the other faiths**: every dhikr and simran has pictures of its own (Makkah, Madinah, al-Quds and great mosques; Sri Harmandir Sahib from dawn to day, Hemkund Sahib, Hazur Sahib, Nankana Sahib, Anandpur Sahib), and Jain, Buddhist and Christian places stand behind the pictures there were.
+- **Gentle movement**: pages slide in, the ring of beads fills up, a soft light answers each bead. None of it for those who have switched movement off in their phone.
+- Repaired: on wide screens every second mala was drawn over the words; the buttons of a long window were below the edge.
+- New check `scripts/layout_test.mjs`: 231 pages in 8 sizes are measured for centre, size of touch, overflow and jumps.
+
+## 1.2.0 (not merged yet)
+
+A new design, and the two lists of wishes of 1 January 2027.
+
+**Who you are**
+- One faith, several or all. Inside each faith one tradition, several or all: six Hindu sampradayas; Sunni, Shia and Sufi; Theravada, Mahayana, Vajrayana and Dr Ambedkar's path; Digambar, Murtipujak, Sthanakvasi and Terapanth; Catholic, Orthodox and Protestant. Sikhs are not asked ([why](docs/research/sects.md)).
+- The days follow the tradition: Ghadir and Arbaeen, both dates of Milad and of Samvatsari, Kshamavani, Dr Ambedkar's days.
+- Several people on one phone, each with their own malas.
+- Every sentence reviewed in 15 languages, so that none offends ([wording](docs/research/wording.md)). Names of deities and days written properly in each script.
+
+**Counting**
+- A bead button, a clear "one back", a black screen, and the finished malas always in sight.
+- Choose the picture (deity, yantra, your own, or a photo of Makkah, Madinah or Sri Harmandir Sahib) and the colour behind the mala. The beads have a rim of light, so they stand out on any colour.
+- Yantras, drawn after the texts.
+
+**Direction**
+- A compass from the phone's own sensors, corrected to the true north, on the first page and while counting. The qibla, the direction of custom, or the main temples of your deity (104 deities so far). Your location only if you tap the button ([how exact](docs/research/compass.md)).
+
+**Look**
+- New design with one font family, one set of sizes and new icons. The date card is small; your mala comes first.
+- Built for each screen: small and large phones, sideways, tablets, desktop.
+- 10 MB instead of 14.
+
+**Help**
+- A first-time guide that can speak, voice search and a search for mantras that forgives spelling.
+
+Not tested: real phones (compass, location, voice, counting while locked), and no native reader has checked the new words.
+
 ## 1.1.0 (1 January 2027)
 
 The product is now called **Mala Counter**. Prepared for the App Store as well.

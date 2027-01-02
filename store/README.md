@@ -33,7 +33,7 @@ A **personal** account made after 13 November 2023 must first run a [closed test
 - **Privacy policy:** `https://github.com/oshwetank/mala-counter/blob/claude/trusting-davinci-ulvjs1/PRIVACY.md`. The same text is linked in the app, under Settings, Privacy. A page of your own is better in the long run: Google wants a page that visitors cannot edit, and this address breaks if the branch is renamed.
 - **Ads:** no.
 - **App access:** everything is open, no login.
-- **Data safety:** "Does your app collect or share any of the required user data types?" No. The app has no internet permission. A backup made by Android to the user's own Google account is not collection by you.
+- **Data safety:** "Does your app collect or share any of the required user data types?" No. The app has no internet permission. Voice search opens the phone's own speech app; our app gets back words only, never a recording, and keeps nothing (our reading of Google's text, `docs/research/voice.md` section 7). Location: the app asks for the rough place only after a tap on "Use my location" and uses it on the phone alone. Google counts data as collected only when it is sent off the device, so the answer stays No. A backup made by Android to the user's own Google account is not collection by you.
 - **Target audience:** 13 and over. Do not add younger groups: they bring the Families rules.
 - **Content rating:** category "All other app types". Violence: some traditional religious pictures show weapons, and a few (Chhinnamasta, Tara) show blood or severed heads. Say so where the form asks about violence or blood. No sexual content, language, drugs, gambling, purchases, chat or location sharing.
 - **News, health, finance, government, COVID:** none of these.

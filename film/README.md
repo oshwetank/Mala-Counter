@@ -1,14 +1,23 @@
-# The videos: state on 1 Jan 2027
+# The film of 1.3.0: state on 2 Jan 2027
 
-| Film | State |
+One film in Hindi, 83 seconds, in two shapes: 16:9 and 9:16. The owner's wishes stand under "Videos" in `docs/handoff/owner-request.md`: a better hook, voices that are not monotone, the whole app, things that step out of the screen. The finished files go to the owner; they are not in the repository (`upload-texts.md` holds titles, texts and the credits that must go with them).
+
+| Step | File |
 |---|---|
-| Ad, 9:16, 28 s | Finished, sent to the owner |
-| Product film, 16:9, 65 s | All scenes were rendered and checked as stills; the final file was never made |
-| YouTube, 16:9, 2:05 | The same |
+| The real app, recorded on a fake clock | `cap.mjs` |
+| Beads in large | `bake-big.mjs` (the same shader as the app) |
+| Two macro shots of real-looking rudraksha (Blender as a Python module, about 11 s a frame) | `set.py`, `scenes.py`, `blend.sh` |
+| Two voices, several readings of each line (Maya 2 Native: Ritvik and Ishwari) | `vo.py` |
+| Each reading checked by speech recognition; the chosen ones with the moments of their words | `pick.py`, `best.json` |
+| Where everything starts: scenes on the bars of the music (97 beats a minute), pictures on the words | `tl.py` |
+| The film itself: one function `draw(t)` in a web page, photographed 30 times a second | `film.html`, `film.js`, `shoot.mjs` |
+| Narration, music, and sounds made by code | `mix.py` |
+| All together, and the subtitles in Hindi and English | `build.sh`, `subs.py` |
 
-The rendered frames (1.6 GB) and the app recordings were on a temporary machine and are gone. The owner wants a different film anyway: read point "Videos" in `docs/handoff/owner-request.md` before reusing anything. Do the app first, because the screens will change.
+Paths point to `/home/user/film` and `/home/user/voice` (see `scripts/voice/README.md`). Music: Kevin MacLeod, "Vadodora Chill Mix", CC BY 4.0, from incompetech.com.
 
-Pipeline: `set.py` + `scenes.py` Blender as a Python module (Cycles, 4 samples + denoise, about 7 s a frame on 4 cores; `run.sh` is the queue) → `cap.mjs` records the real app on a fake clock → `film.py` lays it on the phone, grades, cuts (`comp.py` helpers) → `text.mjs` titles → `tts.py`, `lines.py`, `retake.py` narration (Sarvam `bulbul:v3`, speaker ashutosh), `stt.py` checks the words → `mix.py` sound → `fin.sh` joins → `qa.py`, `sheet.py` checks → `subs.py` subtitles. Paths in the scripts point to `/home/user/film`.
-
-What worked: real macro rudraksha, warm lamp light, the real app on the phone, cuts on the beat, bead clicks from a real rosary. Music: Kevin MacLeod, CC BY 4.0, credit required; sources in `upload-texts-and-credits.txt`. Facts come from `docs/research/malas.md`.
-What did not: one voice at one pitch, one mala as the only actor. Sarvam's licensing page allows commercial use: https://docs.sarvam.ai/api/getting-started/commercial-licensing
+- **Only pictures without a share-alike condition** are used (CC0, public domain, CC BY, GODL-India): a CC BY-SA photo in a film may put the whole film under that licence. The deities shown large are chosen for this.
+- Counting on a locked phone is left out: not confirmed on any real phone.
+- Words that end in "जप" are heard as "जब" with this voice, so the text avoids them.
+- In-between frames made by ffmpeg (`minterpolate`) tear the beads apart: render every frame.
+- `old/` holds the scripts and texts of the first films (December 2026).

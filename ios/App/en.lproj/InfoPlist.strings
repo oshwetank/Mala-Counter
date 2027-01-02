@@ -1,1 +1,2 @@
 CFBundleDisplayName = "Mala Counter";
+NSLocationWhenInUseUsageDescription = "The direction and the times become exact. Your place stays on this device.";

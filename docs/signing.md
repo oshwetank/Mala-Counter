@@ -35,3 +35,11 @@ A phone that has an older build must uninstall it one last time. **Save a backup
 ## Google Play
 
 Play signs the app for the phones with a key that Google keeps (Play App Signing). The key here is then only the **upload key**: if it is lost, the account owner can ask Google for a new one, and nobody loses the app. CI puts the bundle for Play in the artifact `play` of every run; with the three secrets set it is signed and can be uploaded as it is. An app from Play and an app from a CI APK carry different signatures: whoever changes from one to the other saves a backup first.
+
+### Signing one bundle by hand
+
+The bundle from CI carries a debug signature, which must go first (`zip -d app.aab 'META-INF/*.SF' 'META-INF/*.RSA' META-INF/MANIFEST.MF`). Then, with Java:
+
+```bash
+jarsigner -keystore mala-counter-upload-key.p12 -storetype PKCS12 app.aab mala
+```

@@ -1,1 +1,2 @@
-CFBundleDisplayName = "ஜபமாலை";
+CFBundleDisplayName = "மாலா கவுண்டர்";
+NSLocationWhenInUseUsageDescription = "திசையும் நேரமும் துல்லியமாகும். உங்கள் இருப்பிடம் இந்த ஃபோனிலேயே இருக்கும்.";

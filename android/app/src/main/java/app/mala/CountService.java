@@ -47,7 +47,9 @@ import android.os.Vibrator;
 public class CountService extends Service {
     static final String PREF = "count", ON = "on", OFF = "off", PLUS = "plus", MINUS = "minus", AMBIENT = "amb", AWAY = "away";
     private static final long IDLE_MS = 20 * 60 * 1000L;
-    static Counter counter; static boolean running;
+    static Counter counter; static boolean running; private static MediaPlayer playing; private static boolean soft;
+    /** Our own tanpura gives way while the guide speaks; the system does this only for the sound of other apps. Main thread only. */
+    static void soften(boolean on) { soft = on; try { if (playing != null) playing.setVolume(on ? .12f : .5f, on ? .12f : .5f); } catch (RuntimeException e) { /* released a moment ago */ } }
     /** The locked test of the settings screen: presses are only numbered, no practice is touched. */
     static boolean testing; static int tested;
 
@@ -273,12 +275,12 @@ public class CountService extends Service {
 
     @SuppressWarnings("deprecation") private void ambient(String name) {
         if (name.equals(ambientName)) { if (ambient != null && !ambient.isPlaying() && focus()) ambient.start(); return; } ambientName = name;
-        if (ambient != null) { ambient.release(); ambient = null; }
+        if (ambient != null) { playing = null; ambient.release(); ambient = null; }
         if (name.isEmpty()) { audio.abandonAudioFocus(focus); return; }
         try (AssetFileDescriptor f = getAssets().openFd("www/audio/" + name + ".mp3")) {
             ambient = new MediaPlayer(); ambient.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build());
-            ambient.setDataSource(f.getFileDescriptor(), f.getStartOffset(), f.getLength()); ambient.setLooping(true); ambient.setVolume(.5f, .5f); ambient.setWakeMode(this, PowerManager.PARTIAL_WAKE_LOCK); ambient.prepare(); if (focus()) ambient.start();
-        } catch (Exception e) { if (ambient != null) ambient.release(); ambient = null; ambientName = ""; }
+            ambient.setDataSource(f.getFileDescriptor(), f.getStartOffset(), f.getLength()); ambient.setLooping(true); ambient.setVolume(soft ? .12f : .5f, soft ? .12f : .5f); playing = ambient; ambient.setWakeMode(this, PowerManager.PARTIAL_WAKE_LOCK); ambient.prepare(); if (focus()) ambient.start();
+        } catch (Exception e) { playing = null; if (ambient != null) ambient.release(); ambient = null; ambientName = ""; }
     }
 
     private PendingIntent act(String a) { return PendingIntent.getService(this, a.hashCode(), new Intent(this, CountService.class).setAction(a), PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0)); }
