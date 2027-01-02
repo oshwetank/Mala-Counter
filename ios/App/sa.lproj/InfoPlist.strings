@@ -1,2 +1,3 @@
 CFBundleDisplayName = "मालागणकम्";
 NSLocationWhenInUseUsageDescription = "दिशा समयश्च शुद्धौ भवतः। भवतां स्थानम् अस्मिन्नेव यन्त्रे तिष्ठति।";
+NSMicrophoneUsageDescription = "भवतः वचनेन मन्त्रं गणयितुं भवतः ध्वनिं मुद्रयितुं च। दूरवाणी स्वयं शृणोति, न किमपि प्रेष्यते।";

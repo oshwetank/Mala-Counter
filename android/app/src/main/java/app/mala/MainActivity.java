@@ -36,6 +36,8 @@ public class MainActivity extends Activity {
     private Sense sense; private WebView web; private ValueCallback<Uri[]> picker; private String saving; private boolean volume, lock, loaded, here, pocket, left; private PowerManager.WakeLock near;
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
+    /** The page was lost behind a locked screen in the middle of counting: the new one opens there again. */
+    private static boolean counting;
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b); self = this; sense = new Sense(this, this::js);
         web = new WebView(this); web.setBackgroundColor(getResources().getColor(R.color.ground)); web.setOverScrollMode(View.OVER_SCROLL_NEVER); setContentView(web);
@@ -47,7 +49,7 @@ public class MainActivity extends Activity {
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) { return serve(r.getUrl()); }
             /** The system may take the page's process away to free memory, most likely while the phone is locked. Unanswered, that would kill the count as well. */
             @android.annotation.TargetApi(26) @Override public boolean onRenderProcessGone(WebView v, android.webkit.RenderProcessGoneDetail d) {
-                if (v != web) return true; web = null; loaded = false; android.view.ViewGroup g = (android.view.ViewGroup) v.getParent(); if (g != null) g.removeView(v); v.destroy();
+                if (v != web) return true; counting = !visible && here; web = null; loaded = false; android.view.ViewGroup g = (android.view.ViewGroup) v.getParent(); if (g != null) g.removeView(v); v.destroy();
                 if (visible) recreate(); return true;                          // otherwise onResume builds a new page
             }
             @Override public boolean shouldOverrideUrlLoading(WebView v, String u) {
@@ -64,7 +66,38 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
-        web.loadUrl("https://" + HOST + "/index.html");
+        web.loadUrl("https://" + HOST + "/index.html" + (counting ? "#japa" : "")); counting = false;
+    }
+
+    /* ---- the microphone: counting by voice and one's own recordings ---- docs/research/counting-by-voice.md. Asked for only after a touch that needs it. */
+    private static final int MIC = 8; private Runnable asking; private android.media.MediaRecorder rec; private java.io.File recTo;
+    private void withMic(Runnable go) {
+        if (Build.VERSION.SDK_INT < 23 || checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED) { go.run(); return; }
+        asking = go; requestPermissions(new String[]{android.Manifest.permission.RECORD_AUDIO}, MIC);
+    }
+    /** What the ear has heard. While the page is in sight the page counts; on a locked phone the service does. Static: the activity may have been rebuilt meanwhile. */
+    private static final Voice.Out EAR = new Voice.Out() {
+        @Override public void heard(int n, float level, String s) { if (visible && self != null && self.web != null && self.loaded) self.js("MalaEar(" + n + "," + level + "," + JSONObject.quote(s) + ")"); else if (n > 0 && self != null) CountService.spoken(self.getApplicationContext(), n); }
+        @Override public void failed() { if (self != null) { self.js("MalaEarBad()"); CountService.tell(self, CountService.AMBIENT); } }
+    };
+    private void ear(String x) {
+        if (x.isEmpty()) { Voice.stop(); CountService.soften(false); CountService.tell(this, CountService.AMBIENT); return; }
+        if (x.charAt(0) == '@') { Voice.place(Integer.parseInt(x.substring(1))); return; }
+        withMic(() -> { stopRec(false); Voice.start(this, x, CountService.counter == null ? 0 : CountService.counter.pos, EAR); if (Voice.now != null) { CountService.start(this, CountService.AMBIENT); CountService.soften(false); } });
+    }
+    private java.io.File own(String name) { if (!name.matches("[\\w-]{1,60}")) throw new IllegalArgumentException(); return new java.io.File(getDir("own", MODE_PRIVATE), name + ".m4a"); }
+    @SuppressWarnings("deprecation") private void rec(String x) {
+        if (x.startsWith("del:")) { own(x.substring(4)).delete(); return; } if (x.equals("off")) { stopRec(true); return; }
+        final java.io.File f = own(x.substring(3)); withMic(() -> {
+            stopRec(false); Voice.stop(); recTo = new java.io.File(f.getPath() + "~"); rec = new android.media.MediaRecorder();
+            try { rec.setAudioSource(android.media.MediaRecorder.AudioSource.MIC); rec.setOutputFormat(android.media.MediaRecorder.OutputFormat.MPEG_4); rec.setAudioEncoder(android.media.MediaRecorder.AudioEncoder.AAC); rec.setAudioSamplingRate(44100); rec.setAudioEncodingBitRate(64000); rec.setOutputFile(recTo.getPath()); rec.prepare(); rec.start(); }
+            catch (IOException | RuntimeException e) { Facts.put("recording", Facts.error(e)); rec.release(); rec = null; recTo.delete(); js("MalaRec(0)"); }
+        });
+    }
+    /** Kept only when it was finished by a touch; the old recording stays until the new one is whole. */
+    private void stopRec(boolean keep) {
+        if (rec == null) { if (keep) js("MalaRec(0)"); return; } boolean ok = true; try { rec.stop(); } catch (RuntimeException e) { ok = false; /* nothing was recorded */ } rec.release(); rec = null;
+        java.io.File to = new java.io.File(recTo.getPath().substring(0, recTo.getPath().length() - 1)); ok = ok && keep && recTo.length() > 500 && recTo.renameTo(to); if (!ok) recTo.delete(); js("MalaRec(" + (ok ? 1 : 0) + ")");
     }
 
     /* ---- the voice of the guide ---- docs/research/voice.md. It speaks only while the page is in front, and only with a voice of the asked language that is on the phone. */
@@ -97,6 +130,7 @@ public class MainActivity extends Activity {
     private WebResourceResponse serve(Uri u) {
         String p = u.getPath() == null ? "" : u.getPath(); String e = p.substring(p.lastIndexOf('.') + 1);
         String type = e.equals("html") ? "text/html" : e.equals("js") ? "text/javascript" : e.equals("webp") ? "image/webp" : e.equals("svg") ? "image/svg+xml" : e.equals("jpg") ? "image/jpeg" : e.equals("woff2") ? "font/woff2" : e.equals("mp3") ? "audio/mpeg" : e.equals("ogg") ? "audio/ogg" : e.equals("png") ? "image/png" : "application/octet-stream";
+        if (HOST.equals(u.getHost()) && p.matches("/own/[\\w-]{1,60}\\.m4a")) try { return new WebResourceResponse("audio/mp4", null, new java.io.FileInputStream(new java.io.File(getDir("own", MODE_PRIVATE), p.substring(5)))); } catch (IOException x) { /* 404 below */ }
         if (HOST.equals(u.getHost()) && !p.contains("..")) try { return new WebResourceResponse(type, "utf-8", getAssets().open("www" + p)); } catch (IOException x) { /* 404 below */ }
         return new WebResourceResponse("text/plain", "utf-8", 404, "Not found", Collections.<String, String>emptyMap(), new ByteArrayInputStream(new byte[0]));
     }
@@ -115,7 +149,8 @@ public class MainActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume(); visible = true; sense.front(true); if (web == null) { web = new WebView(this); recreate(); return; } web.onResume();
-        if (CountService.running || !ambient.isEmpty()) { if (ambient.isEmpty()) CountService.tell(this, CountService.OFF); else CountService.start(this, CountService.AMBIENT); }
+        if (CountService.running || !ambient.isEmpty()) { if (ambient.isEmpty() && Voice.now == null) CountService.tell(this, CountService.OFF); else CountService.start(this, CountService.AMBIENT); }
+        if (asking == null && Voice.now == null) js("window.MalaEarBad&&MalaEarBad(1)");      // it may have ended while the phone lay locked
         pocket(pocket); hand(); left = false;
     }
     static boolean dark(android.content.res.Configuration c) { return (c.uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES; }
@@ -125,7 +160,7 @@ public class MainActivity extends Activity {
         lastSeen = SystemClock.elapsedRealtime();
         // Must start while we still count as visible (Android 12+). The service listens only once the screen is really off.
         if ((CountService.testing || (lock && volume && CountService.counter != null)) && !isChangingConfigurations()) CountService.start(this, CountService.ON);
-        sense(false); say("", "");
+        sense(false); say("", ""); if (rec != null) stopRec(true);
         super.onPause();
     }
     @Override protected void onStop() {
@@ -194,7 +229,7 @@ public class MainActivity extends Activity {
         if (c.length() > 0) web.evaluateJavascript(c.toString(), r -> { if ("true".equals(r) && j.equals(CountService.prefs(this).getString("j", ""))) { CountService.prefs(this).edit().remove("j").commit(); if (CountService.counter != null) CountService.counter.carry = ""; } });
     }
 
-    @Override public void onRequestPermissionsResult(int code, String[] p, int[] g) { if (code == Sense.ASKED) sense.allowed(g); }
+    @Override public void onRequestPermissionsResult(int code, String[] p, int[] g) { if (code == Sense.ASKED) sense.allowed(g); if (code == MIC) { Runnable r = asking; asking = null; if (r == null) return; if (g.length > 0 && g[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) r.run(); else { js("MalaEarBad();MalaRec(0)"); } } }
     @Override protected void onActivityResult(int code, int res, Intent d) {
         Uri u = res == RESULT_OK && d != null ? d.getData() : null;
         if (code == 1 && picker != null) { picker.onReceiveValue(u == null ? null : new Uri[]{u}); picker = null; }
@@ -236,6 +271,8 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void soften(String on) { runOnUiThread(() -> CountService.soften(!on.isEmpty())); }
         @JavascriptInterface public boolean hears() { return listen("hi-IN", "").resolveActivity(getPackageManager()) != null; }
         @JavascriptInterface public void hear(String tag, String ask) { runOnUiThread(() -> { try { startActivityForResult(listen(tag, ask), 3); } catch (RuntimeException e) { js("MalaHeard(null)"); } }); }
+        @JavascriptInterface public void ear(String x) { runOnUiThread(() -> MainActivity.this.ear(x)); }
+        @JavascriptInterface public void rec(String x) { runOnUiThread(() -> MainActivity.this.rec(x)); }
         @JavascriptInterface public void heading(String on) { runOnUiThread(() -> sense.want(!on.isEmpty())); }
         @JavascriptInterface public void locate() { runOnUiThread(sense::locate); }
         /** The bars above and below take the colour of the page; dark signs on light paper. */

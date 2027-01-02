@@ -1,2 +1,3 @@
 CFBundleDisplayName = "ਮਾਲਾ ਕਾਊਂਟਰ";
 NSLocationWhenInUseUsageDescription = "ਦਿਸ਼ਾ ਅਤੇ ਸਮਾਂ ਸਹੀ ਮਿਲਣਗੇ। ਤੁਹਾਡੀ ਥਾਂ ਇਸੇ ਫ਼ੋਨ ਵਿੱਚ ਰਹਿੰਦੀ ਹੈ।";
+NSMicrophoneUsageDescription = "ਤੁਹਾਡੇ ਬੋਲਣ ਤੇ ਮੰਤਰ ਗਿਣਨ ਅਤੇ ਤੁਹਾਡੀ ਆਵਾਜ਼ ਵਿੱਚ ਭਰਨ ਲਈ। ਫ਼ੋਨ ਆਪ ਸੁਣਦਾ ਹੈ, ਕੁਝ ਭੇਜਿਆ ਨਹੀਂ ਜਾਂਦਾ।";

@@ -19,6 +19,10 @@ import * as find from './search';
 import * as tour from './tour';
 import * as comp from './compass';
 import * as vo from './voice';
+import * as ear0 from './ear';
+import * as rc from './own';
+import { mood, ambOf, AMBS } from './char';
+import { GROUND, HUES } from './shades';
 
 const $ = (id: string) => document.getElementById(id)!;
 const esc = (s: string) => ('' + s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -35,8 +39,6 @@ const pname = (p: Practice) => p.nm || p.d.map(i => nameOf(ent(i))).join(' · ')
 const clip = (s: string, n: number): string => s.length <= n ? s : s.slice(0, n - 2).replace(/[\s,،…]+\S*$/, '') + '…';
 const phases = (p: Practice): Phase[] | null => { const m = p.ph ? ent(p.d[0]).m[p.ph - 1] : null; return (m && m[4]) || null; };
 const tr = (p: Practice) => trad(p.d[0] ? ent(p.d[0]).T : T());
-/** Grounds on which every bead can be seen: the person may choose one for each mala. 0 = the deity's own colour. */
-const GROUND = ['', '#5e1420', '#6a300c', '#574208', '#143f2c', '#0d4249', '#15295c', '#2f2262', '#50194a', '#33302c', '#171514'];
 const light = (h: string) => { const v = [1, 3, 5].map(i => { const x = parseInt(h.substr(i, 2), 16) / 255; return x <= .04 ? x / 12.9 : Math.pow((x + .055) / 1.055, 2.4); }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
 /** A bright colour of a deity is kept in its hue and made deep enough for the beads to stand out. */
 const deep = (h: string): string => { let x = h; for (let i = 0; i < 24 && light(x) > .052; i++) x = '#' + [1, 3, 5].map(j => ('0' + Math.round(parseInt(x.substr(j, 2), 16) * .93).toString(16)).slice(-2)).join(''); return x; };
@@ -136,7 +138,7 @@ function showCount(): void {
     text(p); hang(p, x0, c);
   }
   if (shownFor !== p.id) { shownFor = p.id; mala.jump(p.p, dir(p)); }
-  text(p); faceOn();
+  text(p); faceOn(); voiceShow(p); if (st.S.amb) snd.setAmbient(amb());
 }
 /** Wider than high: the deity stands on one side, the mala hangs on the other. */
 const wide = () => $('app').clientWidth >= $('app').clientHeight;
@@ -210,16 +212,17 @@ function count(d: number, at?: number): void {
   if (!res) { if (st.S.vib) nat.buzz([12, 40, 12]); mala.go(p.p); return; }
   if (d > 0) { pl.learn(p, now - lastBead); lastBead = now; }
   st.saveCount(p, dayKey(now)); session();
-  const S = st.S, sec = ph && res === 1 && phaseAt(ph, p.p).i !== a && ph[a].n > 1;
+  const S = st.S, md = mood(ent(p.d[0])), sec = ph && res === 1 && phaseAt(ph, p.p).i !== a && ph[a].n > 1;
   if (res === 2) {
     mala.turn(dir(p)); quiet = now + nat.ROUND_MS;
-    if (S.vib) nat.buzz(nat.ROUND); if (S.snd) snd.bell();
+    if (S.vib) nat.buzz(nat.ROUND); if (S.snd) snd.bell(md);
     const x = share(p), v = pl.plan(p, st.LOG, today()); if (v && !v.left) { petals(p); toast(t('vdone')); } else if (x[1] && x[0] === x[1]) { petals(p); toast(num(x[0]) + ' ' + t('mala') + ' ✓ ' + t('done')); } else toast(num(x[0]) + (x[1] ? ' / ' + num(x[1]) : '') + ' ' + t('mala') + ' ✓');
   } else {
     if (res === -2) mala.jump(p.p, dir(p)); else mala.go(p.p);
-    if (S.vib && now > quiet) nat.buzz(d < 0 ? [10, 50, 10] : sec ? [60, 60, 60] : [22]); if (S.snd) { if (sec) snd.bell(); else snd.tick(); }     // the long buzz of a finished mala is not cut short by the next bead
+    if (S.vib && now > quiet) nat.buzz(d < 0 ? [10, 50, 10] : sec ? [60, 60, 60] : [22]); if (S.snd) { if (sec) snd.bell(md); else snd.tick(md); }     // the long buzz of a finished mala is not cut short by the next bead
   }
   const au = $('aura'); if (d > 0) au.className = res === 2 ? 'big' : au.className === 'a1' ? 'a2' : 'a1';
+  const nu = $('num'); nu.className = nu.className === 'k1' ? 'k2' : 'k1'; if (ear0.active()) ear0.place(p.p);
   tour.did(d < 0 ? 'undo' : how1); busyTill = now + 300; const B = document.body; B.className = B.className.replace(/ ?busy/, '') + ' busy';
   clearTimeout(busyT); busyT = window.setTimeout(() => { B.className = B.className.replace(/ ?busy/, ''); }, 2500);
   if (!S.seen) { S.seen = 1; st.saveS(); $('hint').style.display = 'none'; }
@@ -227,12 +230,62 @@ function count(d: number, at?: number): void {
 }
 let busyT = 0;
 const still = () => !!(window as any).matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
-/** The day's share is offered: marigold petals fall once. Not for traditions without imagery. */
+/** What falls when the day's share is offered: marigold for most, lotus, hibiscus, jasmine, bilva leaves, or quiet light, as is offered to that deity. */
+const FALL: { [m: string]: string[] } = { calm: ['#f7a41d', '#ffc23d', '#e9541f', '#ffd97a'], heavy: ['#5f9a4b', '#7fb567', '#f3efe2', '#3f7a3a'], light: ['#ffe9f0', '#ffc23d', '#6fc3d6', '#f7a8c0'], fierce: ['#d4202a', '#ef3b3b', '#b3121f', '#ff8a3c'], soft: ['#f8a9c4', '#fbd3df', '#f27ba5', '#fff2f6'], still: ['#fff3d6', '#f6d98f', '#ffe9b8', '#ffffff'], church: ['#ffffff', '#ffeeba', '#dfe9ff', '#fff6dc'], plain: ['#fff3d6', '#ffe9b8', '#f6d98f', '#ffffff'] };
+/** The day's share is offered: petals fall once. Not for traditions without imagery. */
 function petals(p: Practice): void {
   if (tr(p).A || still()) return;
-  const b = document.createElement('div'); b.className = 'petals'; let h = '';
-  for (let i = 0; i < 22; i++) h += '<i style="left:' + (i * 4.5 + Math.random() * 4) + '%;-webkit-animation-delay:' + (Math.random() * 1.4).toFixed(2) + 's;animation-delay:' + (Math.random() * 1.4).toFixed(2) + 's;background:' + ['#f7a41d', '#ffc23d', '#e9541f', '#ffd97a'][i % 4] + '"></i>';
+  const b = document.createElement('div'); b.className = 'petals'; let h = ''; const F = FALL[mood(ent(p.d[0]))];
+  for (let i = 0; i < 22; i++) h += '<i style="left:' + (i * 4.5 + Math.random() * 4) + '%;-webkit-animation-delay:' + (Math.random() * 1.4).toFixed(2) + 's;animation-delay:' + (Math.random() * 1.4).toFixed(2) + 's;background:' + F[i % 4] + '"></i>';
   b.innerHTML = h; $('stage').appendChild(b); setTimeout(() => $('stage').removeChild(b), 5200);
+}
+
+/* ---------- what sounds behind the japa ---------- */
+/** The sound that fits the deity in hand, and the one that plays now ('' = silence). */
+function auto(): string { const p = st.cur(), e = ent(p && mine(p) ? p.d[0] : ''), a = e.i ? ambOf(e) : '', L = AMBS(T()); return L.indexOf(a) >= 0 ? a : T() === 'sikh' ? 'harmonium' : T() === 'buddhist' || T() === 'jain' ? 'bowl' : L[0]; }
+const amb = (): string => { const a = st.S.amb; return !a ? '' : a !== 'auto' && AMBS(T()).indexOf(a) >= 0 ? a : auto(); };
+
+/* ---------- counting by voice ---------- */
+let learning = false, heardP = '';
+const taught = (x: string) => st.S.er[vo.nameFor('m', x)];
+function partsOf(p: Practice): ear0.Part[] { const ph = phases(p); let s = 0; return ph ? ph.map(x => ({ upto: s += x.n, w: ear0.saying(x.t, x.la || '', taught(x.t)) })) : [{ upto: 1e9, w: ear0.saying(p.t, p.la || '', taught(p.t)) }]; }
+/** The two round buttons beside the words: to listen to the mantra, and to count it by voice. */
+function voiceShow(p: Practice): void {
+  const on = ear0.active() && !learning, a = $('vc'), b = $('lis'), ph = phases(p), m = ph ? ph[phaseAt(ph, p.p).i].t : p.t; a.style.visibility = m && ear0.able() ? 'visible' : 'hidden'; b.style.visibility = m && (rc.can(m) || rc.able()) ? 'visible' : 'hidden';
+  if (a.className !== (on ? 'rb on' : 'rb')) a.className = on ? 'rb on' : 'rb'; a.setAttribute('aria-pressed', '' + on); a.setAttribute('aria-label', t(on ? 'vcon' : 'vc')); b.setAttribute('aria-label', t('listen'));
+  if (on && heardP !== p.id + p.t + p.ph) { heardP = p.id + p.t + p.ph; const w1 = partsOf(p); if (w1.some(x => !x.w.length)) { ear0.stop(); voiceShow(p); } else ear0.change(w1, p.p); } else if (on) ear0.place(p.p);
+}
+/** The ring around the microphone swells with the voice: the person sees at once that they are heard. */
+const swell = (level: number) => { const i = ($(learning ? 'lring' : 'vc') || $('vc')).firstChild as HTMLElement; if (i && i.style) { const k = 'scale(' + (1 + Math.max(0, Math.min(1, (level + 8.5) / 6)) * .55).toFixed(2) + ')'; i.style.transform = k; (i.style as any).webkitTransform = k; } };
+function noEar(calm?: number): void { const p = st.cur(); if (learning) ACT.dno(''); else if (p) voiceShow(p); if (!calm) toast(t('nomic')); }
+/** The first time a mantra is counted by voice, the person says it three times: that halves the mistakes, and more (docs/research/counting-by-voice.md). It can be skipped where the app knows the sounds from the letters. */
+function hearOn(): void {
+  const p = st.cur(); if (!p || view !== 'japa') return; const ph = phases(p), all = ph ? ph.map(x => [x.t, x.la || '']) : [[p.t, p.la || '']], few = all.filter((x, i) => all.map(y => y[0]).indexOf(x[0]) === i).length < 4, need = all.filter((x, i) => (!ear0.saying(x[0], x[1], taught(x[0])).length || few && !taught(x[0])) && all.map(y => y[0]).indexOf(x[0]) === i).map(x => x[0]);
+  if (need.length) { learn(need, hearOn); return; } vo.hush(); heardP = p.id + p.t + p.ph;
+  ear0.listen(partsOf(p), n => { const q1 = st.cur(); if (q1 && view === 'japa') while (n-- > 0) count(1); }, swell, noEar); voiceShow(p); toast(t('vcon') + ' …');
+}
+/** A mantra whose sounds the app does not know from its letters, or that this person says in their own way: said three times. */
+const laOf = (m: string): string => { const p = st.cur(), x = p && phases(p); return !p ? '' : x ? x.filter(y => y.t === m).map(y => y.la || '')[0] || '' : p.la || ''; };
+function learn(a: string[], done: () => void): void {
+  const m = a[0]; if (!m) { done(); return; } if (ear0.active()) ear0.stop(); learning = true;
+  dialog('<div class="bigic" id="lring"><i></i>' + IC.mic + '</div><p class="mid">' + t('vcl') + '</p><p class="mt mid">' + esc(script(m)) + '</p><div class="steps l3"><u></u><u></u><u></u></div>', ear0.saying(m, laOf(m)).length ? () => { st.S.er[vo.nameFor('m', m)] = []; st.saveS(); learn(a.slice(1), done); } : null, t('skip'));
+  { const B = $('dlg').querySelectorAll('.end .chip'); if (B.length > 1) B[B.length - 1].className = 'chip'; }      // to go on teaching is the main thing here, not to skip
+  const l = ear0.learner(n => { const u = $('dlg').querySelectorAll('.l3 u'); for (let i = 0; i < u.length; i++) u[i].className = i < n ? 'on' : ''; if (st.S.vib) nat.buzz([22]); });
+  ear0.listen([], () => { }, (v, s) => { swell(v); const r = learning ? l(v, s) : null; if (!r) return; st.S.er[vo.nameFor('m', m)] = r; st.saveS(); ACT.dno(''); setTimeout(() => learn(a.slice(1), done), 250); }, noEar);
+}
+/** Whatever a sheet had going ends with it. */
+function shut(): void { if (learning) { learning = false; ear0.stop(); const p = st.cur(); if (p && view === 'japa') voiceShow(p); } if (sheet) { if (sheet.rec >= 0) rc.stop(); sheet = null; vo.hush(); } }
+
+/* ---------- a mantra to listen to ---------- */
+let sheet: { a: [string, string][]; g: boolean; on: number; rec: number; tch: boolean } | null = null;
+function listenTo(a: [string, string][], g: boolean, tch?: boolean): void { shut(); sheet = { a, g, on: -1, rec: -1, tch: !!tch && ear0.able() }; if (rc.can(a[0][0])) playIt(0); else sheetDraw(); }
+function playIt(i: number): void { const me = sheet; if (!me) return; me.on = i; sheetDraw(); rc.play(me.a[i][0], () => { if (sheet === me && me.on === i) { me.on = -1; sheetDraw(); } }); }
+function sheetDraw(): void {
+  const x = sheet!, many1 = x.a.length > 1; dialog(x.a.map((m, i) => {
+    const s = script(m[0]), mine1 = rc.own(m[0]), busy = x.rec === i; return '<div class="lsn' + (many1 ? ' row1' : '') + '"><p class="mt' + (s.length > 60 ? ' sm' : '') + (/[\u0600-\u06ff]/.test(s) ? ' ar' : '') + '">' + esc(s) + (m[1] && m[1] !== m[0] ? '<small dir="ltr">' + esc(m[1]) + '</small>' : '') + '</p>' +
+      (busy ? btn('recoff', 'pl rec', IC.stop, t('recing')) + '<p class="mid">' + t('recing') + '</p>' : (rc.can(m[0]) ? btn('mplay:' + i, 'pl' + (x.on === i ? ' on' : ''), x.on === i ? IC.stop : IC.play, t('listen')) : '') + (mine1 ? '<div class="minr">' + IC.check + '<span>' + t('recmine') + '</span>' + btn('recx:' + i, 'tb', IC.bin, t('del')) + '</div>' : '') +
+        (rc.able() && !many1 ? btn('rec:' + i, 'set rc', IC.rec + '<span>' + t('recown') + '</span>') : '')) + '</div>';
+  }).join('') + (x.g ? guruNote() : '') + (x.tch && x.rec < 0 ? btn('teach', 'set rc', IC.mic + '<span>' + t('vcagain') + '</span>') : ''), null);
 }
 
 /* ---------- dark, touch-anywhere screen ---------- */
@@ -245,7 +298,7 @@ function setDark(on: boolean): void {
 
 /* ---------- parts ---------- */
 const btn = (a: string, cls: string, html: string, label?: string) => '<button class="' + cls + '" data-a="' + a + '"' + (label ? ' aria-label="' + esc(label) + '"' : '') + '>' + html + '</button>';
-const top = (title: string, right?: string, noBack?: boolean) => '<div class="top">' + (noBack ? '' : btn('back', 'tb flip', IC.back, t('cancel'))) + '<h1' + (noBack ? ' class="big"' : '') + '>' + title + '</h1>' + (right || '') + ear() + '</div>';
+const top = (title: string, right?: string, noBack?: boolean) => '<div class="top">' + (noBack ? '' : btn('back', 'tb flip', IC.back, t('cancel')) + (right ? '<i class="tb"></i>' : '')) + '<h1' + (noBack ? ' class="big"' : '') + '>' + title + '</h1>' + (right || '') + ear() + '</div>';
 /** The speaker stands at the same place on every page: it shows and says what can be done here. */
 const ear = () => btn('help:here', 'tb flip ear', IC.help, t('help'));
 const chips = (a: number[], v: number, act: string, g?: (n: number) => string) => a.map(n => btn(act + ':' + n, 'chip' + (n === v ? ' on' : ''), g ? g(n) : num(n))).join('');
@@ -288,7 +341,7 @@ function vPerson(): string {
 }
 const keepName = () => { const e = $('pn') as HTMLInputElement; if (e && PE) PE.nm = e.value.trim(); };
 /** Another person's malas, language and faith, from here on. */
-function fresh(): void { chooseNight(st.S.th || 0); shownFor = gkey = lastM = who = q = group = ''; E = null; isNew = adding = first = ask = false; PE = null; if (st.S.lang) setLang(st.S.lang, st.S.dig); if (st.S.amb) ambLast = st.S.amb; st.S.amb = ''; snd.setAmbient(''); }
+function fresh(): void { chooseNight(st.S.th || 0); shownFor = gkey = lastM = who = q = group = ''; E = null; isNew = adding = first = ask = false; PE = null; if (st.S.lang) setLang(st.S.lang, st.S.dig); st.S.amb = ''; snd.setAmbient(''); }
 
 /* ---------- today ---------- */
 /** The sky as it is outside now: its colour, and the Sun or Moon where it stands. */
@@ -402,24 +455,28 @@ function results(day: string[]): string {
 /** The mouth that speaks: a picture known without reading, and the word beside it. Hidden where the phone cannot listen. */
 const spk = () => nat.hears() ? btn('hear', 'wide spk', IC.speak + ' ' + t('speak')) : '';
 const mic = () => nat.hears() ? btn('hear', 'tb', IC.speak, t('speak')) : '';
+/** Name mantras first, then those for japa, the mool mantra, the gayatri, verses, and the rest. The places in the data never change: a mala remembers them. */
+const inOrder = (e: Entity): number[] => { const k = (i: number) => (e.m[i][5] || 6) * 100 + i; return e.m.map((_, i) => i).sort((a, b) => k(a) - k(b)); };
+const KIND = ['', 'k_nama', 'k_jap', 'k_mool', 'k_gayatri', 'k_stuti'];
+const guruNote = () => '<small class="gu">' + IC.person + '<span>' + t('gurun') + '</span></small>';
 /** One mantra in a list: the text, how to read it, whose it is, and how long a mala of it takes. */
 function mline(e: Entity, i: number, act: string, whose: boolean, on?: boolean, good1?: boolean): string {
   const m = e.m[i], ph = m[4], n = m[2] || 108, sec = pl.pace({ t: m[0] } as Practice) * n;
-  return btn(act, 'm' + (on ? ' on' : '') + (/[\u0600-\u06ff]/.test(m[0]) ? ' ar' : ''), (good1 ? '<em>' + t('reco') + '</em>' : '') + (find.titled(m[0]) ? '<em>' + esc(nameOf(find.titled(m[0]))) + '</em>' : '') + (ph ? ph.filter((x, j, a) => !a.slice(0, j).some(y => y.t === x.t)).map(x => esc(clip(script(x.t), 34)) + ' <i>' + num(ph.reduce((s, y) => s + (y.t === x.t ? y.n : 0), 0)) + '</i>').join('<br>') : esc(whose ? clip(script(m[0]), 120) : script(m[0]))) +
-    (lang() === 'en' || !/[\u0900-\u097f]/.test(m[0]) ? '<small dir="ltr">' + esc(whose ? clip(m[1] || '', 90) : m[1] || '') + '</small>' : '') + '<small>' + (whose ? esc(nameOf(e)) + ' · ' : '') + (ph ? '' : num(n) + ' · ' + mins(sec)) + '</small>');
+  const say1 = (ph ? [ph[0].t] : [m[0]]).some(x => rc.can(x)) || on; return '<div class="mw' + (say1 ? ' sp' : '') + '">' + btn(act, 'm' + (on ? ' on' : '') + (/[\u0600-\u06ff]/.test(m[0]) ? ' ar' : ''), (good1 ? '<em>' + t('reco') + '</em>' : '') + (find.titled(m[0]) ? '<em class="kd">' + esc(nameOf(find.titled(m[0]))) + '</em>' : m[5] ? '<em class="kd">' + t(KIND[m[5]]) + '</em>' : '') + (ph ? ph.filter((x, j, a) => !a.slice(0, j).some(y => y.t === x.t)).map(x => esc(clip(script(x.t), 34)) + ' <i>' + num(ph.reduce((s, y) => s + (y.t === x.t ? y.n : 0), 0)) + '</i>').join('<br>') : esc(whose ? clip(script(m[0]), 120) : script(m[0]))) +
+    (lang() === 'en' || !/[\u0900-\u097f]/.test(m[0]) ? '<small dir="ltr">' + esc(whose ? clip(m[1] || '', 90) : m[1] || '') + '</small>' : '') + '<small>' + (whose ? esc(nameOf(e)) + ' · ' : '') + (ph ? '' : num(n) + ' · ' + mins(sec)) + '</small>' + (m[6] ? guruNote() : '')) + (say1 ? btn('lis:' + e.i + ':' + i, 'lsb', IC.sound, t('listen')) : '') + '</div>';
 }
 /** Every mantra of the faith, the deity's own first. Opened from the mala that is being made. */
 let mq = '';
 function vMants(): string { return top(t('mantra')) + '<label class="find">' + IC.search + '<input id="mq" type="search" autocomplete="off" placeholder="' + t('search') + '" value="' + esc(mq) + '">' + mic() + '</label>' + '<div id="mres" class="ms">' + mlist() + '</div>'; }
 function mlist(): string {
   const e0 = ent(E!.d[0]), ok = (e: Entity, i: number) => !e.m[i][4] || e === e0; if (mq.trim()) { const M = find.mantras(mq, T(), 60).filter(x => ok(x.e, x.i)); return M.map(x => mline(x.e, x.i, 'mp:' + x.e.i + ':' + x.i, true)).join('') || '<p class="note">' + t('none') + '</p>'; }
-  const seen: { [t: string]: 1 } = {}; let h = ''; [e0].concat(ENT.filter(e => e.T === T() && e !== e0 && e.k < 3).sort((a, b) => a.k - b.k)).forEach(e => e.m.forEach((m, i) => { if (m[0] && !seen[m[0]] && ok(e, i)) { seen[m[0]] = 1; h += mline(e, i, 'mp:' + e.i + ':' + i, true); } })); return h;
+  const seen: { [t: string]: 1 } = {}; let h = ''; [e0].concat(ENT.filter(e => e.T === T() && e !== e0 && e.k < 3).sort((a, b) => a.k - b.k)).forEach(e => inOrder(e).forEach(i => { const m = e.m[i]; if (m[0] && !seen[m[0]] && ok(e, i)) { seen[m[0]] = 1; h += mline(e, i, 'mp:' + e.i + ':' + i, true); } })); return h;
 }
 const ownTile = () => adding ? '' : btn('deity:', 'tile sm', '<span class="arch add">' + IC.photo + '</span><span>' + t('own') + '</span>');
 
 /* ---------- one mala: whose, which mantra, which beads, how much ---------- */
 function draft(id: string): Practice {
-  const e = ent(id), R = trad(id ? e.T : T()), mn = e.m.filter(x => x[3] === lang())[0], m = (e.T !== 'hindu' && mn) || e.m[0] || ['', '', R.n], ph = m[4];
+  const e = ent(id), R = trad(id ? e.T : T()), mn = e.m.filter(x => x[3] === lang())[0], m = (e.T !== 'hindu' && mn) || e.m.filter(x => !x[6])[0] || e.m[0] || ['', '', R.n] as any, ph = m[4];
   const n = ph ? m[2] : R.ns.indexOf(m[2]) >= 0 || m[2] >= 27 ? m[2] : R.n;
   return { id: st.newId(), d: [id], t: m[0], la: m[1], ph: ph ? e.m.indexOf(m as any) + 1 : 0, ml: e.b[0] || R.b, n, f: '', g: 1, v: 0, p: 0, r: 0, c: 0, u: Date.now() };
 }
@@ -437,7 +494,7 @@ function vEdit(): string {
     '<div class="sum"><b>' + f('perd', num(per)) + '</b><span>' + mins(sec * per) + ' · ' + f('until', date(new Date().setHours(12) + (d - 1) * sky.DAY, { day: 'numeric', month: 'long', year: 'numeric' })) + '</span>' + ladder(p.v, p.v - left) + '</div>';
   return top(esc(pname(p)), isNew ? '' : btn('del', 'tb', IC.bin, t('del'))) +
     '<div class="two"><div class="a"><div class="who">' + p.d.map((x, i) => btn(i ? 'drop:' + i : 'photo', '', arch(x, i ? '' : p.im, true) + (i ? '<em>' + IC.minus + '</em>' : ''), i ? nameOf(ent(x)) + ' −' : t('photo'))).join('') + '</div>' +
-    '<h2 class="hd">' + (R.i === 'hindu' || R.i === 'jain' || R.i === 'buddhist' ? t('mantra') : term(R)) + '</h2><div class="ms">' + e.m.map((m, i) => m[0] ? mline(e, i, 'mantra:' + i, false, p.ph ? p.ph === i + 1 : !m[4] && m[0] === p.t, !i && e.m.length > 1) : '').join('') +
+    '<h2 class="hd">' + (R.i === 'hindu' || R.i === 'jain' || R.i === 'buddhist' ? t('mantra') : term(R)) + '</h2><div class="ms">' + inOrder(e).map(i => { const m = e.m[i]; return m[0] ? mline(e, i, 'mantra:' + i, false, p.ph ? p.ph === i + 1 : !m[4] && m[0] === p.t, i === 0 && e.m.length > 1 && !m[6]) : ''; }).join('') +
     '<textarea id="own" class="m' + (own1 ? ' on' : '') + '" rows="' + (ownT ? 2 : 1) + '" maxlength="600" placeholder="' + t('own') + ' ✎">' + esc(ownT) + '</textarea></div>' + btn('mants', 'wide', IC.search + ' ' + t('mans')) + '</div><div class="b">' +
     '<h2 class="hd">' + t('mala') + '</h2><div class="show">' + beadImg(p.ml, 'xl') + '<b>' + esc(nameOf(bead(p.ml))) + '</b></div><div class="sc beads">' + ids.map(b => btn('ml:' + b, 'bd' + (b === p.ml ? ' on' : ''), beadImg(b) + esc(nameOf(bead(b))))).join('') + (allBeads ? '' : btn('allb', 'bd', '<span class="bead more0">' + IC.plus + '</span>' + t('allb'))) + '</div>' +
     '<h2 class="hd">' + t('howm') + '</h2><div class="card pad">' + '<div class="seg">' + btn('mode:0', p.v ? '' : 'on', t('aday')) + btn('mode:1', p.v ? 'on' : '', t('vow')) + '</div>' + much + '</div>' +
@@ -506,10 +563,10 @@ function vJourney(): string {
 function vSet(): string {
   const S = st.S, sw = (k: string, ic: string, l: string, on: any) => '<button class="set" role="switch" aria-checked="' + !!on + '" data-a="tog:' + k + '">' + IC[ic] + '<span>' + l + '</span><i class="sw' + (on ? ' on' : '') + '"></i></button>', go1 = (a: string, ic: string, l: string, v?: string) => btn(a, 'set', ic + '<span>' + l + '</span>' + (v ? '<b>' + v + '</b>' : ''));
   const native = nat.shell !== 'web', C = cal.city();
-  const F0 = faiths(), pk = chosen(T()), am = (a: string) => a === 'rain' ? IC.f2 : a ? IC.sound : IC.mute;
+  const F0 = faiths(), pk = chosen(T());
   return top(t('settings')) + '<div class="two"><div class="a"><div class="card fam">' + st.U.l.map(x => '<div' + (x.id === st.me().id ? ' class="on"' : '') + '>' + btn(x.id === st.me().id ? 'pedit:' + x.id : 'as:' + x.id, 'pp', faceOf(x, st.face(x)) + '<b>' + esc(x.nm || (st.U.l.length > 1 ? called(x) : t('name') + ' ✎')) + '</b>', called(x)) + '</div>').join('') + (st.U.l.length < 8 ? '<div>' + btn('pnew', 'pp', '<span class="pf add">' + IC.plus + '</span><b>' + t('addp') + '</b>') + '</div>' : '') + '</div>' +
     '<div class="card">' + go1('how', IC.help, t('how')) + go1('go:path', MARK[T()], t('path0'), F0.length === TRAD.length ? t('allh') : esc(F0.map(x => nameOf(trad(x))).join(', '))) + (offers(T()).length ? go1('go:sect', pk.length === 1 && SIGN[pk[0]] ? SIGN[pk[0]] : IC.star, t('sect'), pk.length ? esc(nameOf(path(T())!)) : t('allh')) : '') + go1('go:lang', IC.lang, t('lang'), LANGS.filter(l => l[0] === lang())[0][1]) + go1('city', IC.pin, t('city'), esc(C.i ? nameOf(C) : '')) + (hasDigits() ? sw('dig', 'dig', t('dig'), digitsOn()).replace('१२', twelve()) : '') + '</div>' +
-    '<div class="card thm"><div class="seg">' + [['auto', 0, 'thA'], ['sun', 1, 'thL'], ['moon', 2, 'thD']].map(x => btn('th:' + x[1], (S.th || 0) === x[1] ? 'on' : '', IC[x[0] as string] + '<span>' + t(x[2] as string) + '</span>')).join('') + '</div></div><div class="card">' + sw('vib', 'vib', t('vib'), S.vib) + (S.vib ? go1('tryv', IC.mala, t('tryv')) : '') + sw('snd', 'sound', t('sound'), S.snd) + ['tanpura', 'rain'].filter(a => a !== 'tanpura' || T() !== 'islam').map(a => '<button class="set" role="switch" aria-checked="' + (S.amb === a) + '" data-a="amb:' + (S.amb === a ? '' : a) + '">' + am(a) + '<span>' + t(a) + '</span><i class="sw' + (S.amb === a ? ' on' : '') + '"></i></button>').join('') + sw('mute', 'speak', t('talk'), !S.mute) + '</div></div><div class="b">' +
+    '<div class="card thm"><div class="seg">' + [['auto', 0, 'thA'], ['sun', 1, 'thL'], ['moon', 2, 'thD']].map(x => btn('th:' + x[1], (S.th || 0) === x[1] ? 'on' : '', IC[x[0] as string] + '<span>' + t(x[2] as string) + '</span>')).join('') + '</div></div><div class="card">' + sw('vib', 'vib', t('vib'), S.vib) + (S.vib ? go1('tryv', IC.mala, t('tryv')) : '') + sw('snd', 'sound', t('sound'), S.snd) + go1('sounds', IC[amb() || 'mute'], t('sounds'), amb() ? t(amb()) : t('quiet')) + sw('mute', 'speak', t('talk'), !S.mute) + '</div></div><div class="b">' +
     '<div class="card">' + (facing(T(), Date.now(), C, noonNow()) ? sw('h3', 'compass', t('face'), !S.h3) : '') + sw('h1', 'f7', t('spec'), !S.h1) + (T() === 'hindu' && pk.length ? sw('h2', 'f1', t('spec2'), !S.h2) : '') + '</div>' +
     (native ? '<h2 class="hd">' + t('locked') + '</h2><div class="card">' + sw('vol', 'vol', t('vol'), S.vol) + (S.vol ? sw('swap', 'swap', t('swap'), S.swap) + sw('lock', 'lock', t('lock'), S.lock) + (S.lock ? go1('test', IC.check, t('test')) + (nat.shell === 'android' ? go1('bg', IC.gear, t('bg')) : '') : '') : '') + '</div>' : '<p class="note">' + t('webl') + '</p>') +
     '<div class="card">' + go1('export', IC.up, t('backup')) + go1('import', IC.down, t('restore')) + (ENT.some(e => e.T === T() && !!e.art) || PLACES.some(x => x.T === T()) ? go1('go:src', IC.photo, t('pics')) : '') + go1('go:priv', IC.shield, t('priv')) + '</div></div></div><input id="file" type="file" accept=".json,application/json,text/plain" hidden><p class="note">' + '__VERSION__' + '</p>';
@@ -520,13 +577,13 @@ type Credit = [string, string, string, string, string, string?]; let creds: { [i
 function vSrc(): string {
   if (!creds) { const s = document.createElement('script'); s.src = 'credits.js'; s.onload = () => { creds = (window as any).__CREDITS__; if (view === 'src') render(true); }; document.body.appendChild(s); }
   const a = (u: string, l: string) => u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(l) + '</a>' : esc(l), C = creds;
-  const by = '<p class="note">' + t('voicen') + '<br><span dir="ltr">' + a('https://huggingface.co/maya-research/maya2-native', 'Maya 2 Native') + ' · Apache 2.0 · ' + a('https://huggingface.co/kyutai/mimi', 'Kyutai Mimi') + ' · ' + a('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0') + '</span></p>';
-  return top(t('pics')) + by + '<p class="note">' + t('picn') + '</p>' + (C ? '<div class="card">' + PLACES.filter(x => x.T === T() && !!C['places/' + x.i]).map(x => { const c = C['places/' + x.i]; return '<div class="li cr"><span class="arch" style="background-image:url(places/' + x.i + '.webp)"></span><span><b>' + esc(nameOf(x)) + '</b><small dir="ltr">' + a(c[3], c[0]) + (c[1] ? ' · ' + esc(c[1]) : '') + ' · ' + a(c[4], c[2]) + '</small></span></div>'; }).concat(T() === 'hindu' ? Object.keys(C).filter(k => k.indexOf('x/') === 0).map(k => { const c = C[k]; return '<div class="li cr"><span class="arch" style="background-image:url(deity/s/' + k.slice(2) + '.webp)"></span><span><b>' + esc(nameOf(ent(k.slice(2).replace(/-\d$/, '')))) + '</b><small dir="ltr">' + (c[5] ? esc(c[5]) + '<br>' : '') + a(c[3], c[0]) + (c[1] ? ' · ' + esc(c[1]) : '') + ' · ' + a(c[4], c[2]) + '</small></span></div>'; }) : []).concat(ENT.filter(e => e.T === T() && !!C[e.i]).map(e => { const c = C[e.i]; return '<div class="li cr">' + arch(e.i) + '<span><b>' + esc(nameOf(e)) + '</b><small dir="ltr">' + (c[5] ? esc(c[5]) + '<br>' : '') + a(c[3], c[0]) + (c[1] ? ' · ' + esc(c[1]) : '') + ' · ' + a(c[4], c[2]) + '</small></span></div>'; })).join('') + '</div>' : '');
+  const by = '<p class="note">' + t('voicen') + '<br><span dir="ltr">' + a('https://huggingface.co/maya-research/maya2-native', 'Maya 2 Native') + ' · Apache 2.0 · ' + a('https://huggingface.co/kyutai/mimi', 'Kyutai Mimi') + ' · ' + a('https://huggingface.co/datasets/google/fleurs', 'FLEURS') + ' · ' + a('https://huggingface.co/datasets/prathoshap/sushrota-sanskrit-asr-data', 'Sushrota') + ' · ' + a('https://www.openslr.org/17/', 'MUSAN') + ' · ' + a('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0') + '</span></p>';
+  return top(t('pics')) + by + ((window as any).__SOUNDS__ ? '<p class="note">' + t('sndn') + '<br>' + (window as any).__SOUNDS__.map((s: any) => t(s[0]) + ': <span dir="ltr">' + s[1].map((x: string[]) => a(x[2], x[1])).filter((x: string, i: number, l: string[]) => l.indexOf(x) === i || i === 0).join(', ') + '</span>').join(' · ') + '</p>' : '') + '<p class="note">' + t('picn') + '</p>' + (C ? '<div class="card">' + PLACES.filter(x => x.T === T() && !!C['places/' + x.i]).map(x => { const c = C['places/' + x.i]; return '<div class="li cr"><span class="arch" style="background-image:url(places/' + x.i + '.webp)"></span><span><b>' + esc(nameOf(x)) + '</b><small dir="ltr">' + a(c[3], c[0]) + (c[1] ? ' · ' + esc(c[1]) : '') + ' · ' + a(c[4], c[2]) + '</small></span></div>'; }).concat(T() === 'hindu' ? Object.keys(C).filter(k => k.indexOf('x/') === 0).map(k => { const c = C[k]; return '<div class="li cr"><span class="arch" style="background-image:url(deity/s/' + k.slice(2) + '.webp)"></span><span><b>' + esc(nameOf(ent(k.slice(2).replace(/-\d$/, '')))) + '</b><small dir="ltr">' + (c[5] ? esc(c[5]) + '<br>' : '') + a(c[3], c[0]) + (c[1] ? ' · ' + esc(c[1]) : '') + ' · ' + a(c[4], c[2]) + '</small></span></div>'; }) : []).concat(ENT.filter(e => e.T === T() && !!C[e.i]).map(e => { const c = C[e.i]; return '<div class="li cr">' + arch(e.i) + '<span><b>' + esc(nameOf(e)) + '</b><small dir="ltr">' + (c[5] ? esc(c[5]) + '<br>' : '') + a(c[3], c[0]) + (c[1] ? ' · ' + esc(c[1]) : '') + ' · ' + a(c[4], c[2]) + '</small></span></div>'; })).join('') + '</div>' : '');
 }
 
 /** Google Play wants the policy in the app as well as on the web. PRIVACY.md is the page behind the link. */
 function vPriv(): string {
-  return top(t('priv')) + '<div class="card pad"><p>' + t('privn') + '</p><p><a href="https://github.com/oshwetank/mala-counter/blob/HEAD/PRIVACY.md" target="_blank" rel="noopener">' + t('privf') + '</a></p>' + (nat.hears() ? '<p>' + t('privs') + '</p>' : '') + (nat.canLocate() ? '<p>' + t('locn') + '</p>' : '') + '</div>';
+  return top(t('priv')) + '<div class="card pad"><p>' + t('privn') + '</p><p><a href="https://github.com/oshwetank/mala-counter/blob/HEAD/PRIVACY.md" target="_blank" rel="noopener">' + t('privf') + '</a></p>' + (ear0.able() || rc.able() ? '<p>' + t('privm') + '</p>' : '') + (nat.hears() ? '<p>' + t('privs') + '</p>' : '') + (nat.canLocate() ? '<p>' + t('locn') + '</p>' : '') + '</div>';
 }
 
 /* ---------- welcome ---------- */
@@ -566,7 +623,7 @@ function render(keep?: boolean): void {
   if ((v === 'edit' || v === 'mants') && !E) v = 'today'; if (v === 'japa' && !st.cur()) v = 'today';
   if (v !== 'explore') { q = ''; group = ''; if (v !== 'edit') adding = false; } if (v !== 'mants') mq = ''; if (v !== 'edit' && v !== 'mants') { allBeads = extra = false; }
   if (v === 'journey' && !keep) { sel = today(); mon = sel.slice(0, 6); } if (v === 'cal' && !keep) { csel = noonNow(); const d = new Date(csel); cmon = sky.noonOf(d.getFullYear(), d.getMonth(), 1); full = false; }
-  view = v; if (dark && v !== 'japa') setDark(false); if (v !== 'japa') faceOff(); const o = $('view'), y = o.scrollTop, tab = v === 'today' ? '' : v, nav = !first && TABS.some(x => x[0] === tab) && !adding;
+  view = v; if (v !== 'japa' && ear0.active() && !learning) ear0.stop(); if (dark && v !== 'japa') setDark(false); if (v !== 'japa') faceOff(); const o = $('view'), y = o.scrollTop, tab = v === 'today' ? '' : v, nav = !first && TABS.some(x => x[0] === tab) && !adding;
   const D = document.documentElement; D.lang = lang(); D.dir = lang() === 'ur' ? 'rtl' : 'ltr'; document.title = t('app');
   $('nav').innerHTML = logo() + TABS.map(n => btn('go:' + n[0], tab === n[0] ? 'on' : '', (n[0] === 'explore' && (T() === 'islam' || T() === 'sikh' || T() === 'christian') ? IC.mala : (tab === n[0] && ICF[n[1]]) || IC[n[1]]) + '<span>' + n[2]() + '</span>')).join('');
   document.body.className = (v === 'japa' ? 'injapa' + (keep ? '' : ' come') : 'inview v-' + v) + (nav ? '' : ' nonav');
@@ -576,7 +633,7 @@ function render(keep?: boolean): void {
   const p = st.cur();
   if (v !== 'japa') { paint(T()); o.innerHTML = '<div class="in">' + VIEWS[v]() + '</div>'; o.scrollTop = keep ? y : 0; look(); if (v === 'today') ring(); if (!keep && !still()) enter(o); }
   else if (p) { $('title').innerHTML = esc(pname(p)) + (st.U.l.length > 1 ? '<small>' + esc(called(st.me())) + '</small>' : ''); say('pics', t('picts'), IC.pics); $('amb').innerHTML = st.S.amb ? IC.tune : IC.untune; $('ear').setAttribute('aria-label', t('help')); gkey = ''; lastM = ''; showCount(); }
-  if (toChosen && v === 'edit') { toChosen = false; const c = o.querySelector('.m.on') as HTMLElement; if (c) o.scrollTop = Math.max(0, c.offsetTop - 90); }
+  if (toChosen && v === 'edit') { toChosen = false; const c = o.querySelector('.m.on') as HTMLElement; if (c) o.scrollTop = Math.max(0, c.getBoundingClientRect().top + o.scrollTop - 90); }
   session(); if (v === 'today') tour.did('home'); if (tour.on()) tour.again(); else if (((v === 'japa' && st.S.tour < 2 && !dark) || (v === 'today' && st.S.tour === 2)) && p && !ask) guide1(); else if (/^(path|sect|who)$/.test(v) && first && !st.S.mute && !keep) voice(t(v === 'path' ? 'path' : v === 'sect' ? 'sectq' : 'choose'));
 }
 
@@ -622,7 +679,7 @@ function goBack(): void { adding = false; if (Date.now() - backT < 500) return; 
 const swap = (h: string) => { trail[Math.max(0, trail.length - 1)] = h; history.replaceState(null, '', location.pathname + location.search + (h ? '#' + h : '')); render(); };
 let undoAdd = () => { };
 function toast(s: string, un?: string): void { const e = $('toast'); e.innerHTML = esc(s) + (un ? ' <button data-a="unadd">' + IC.undo + un + '</button>' : ''); e.className = un ? 'on un' : 'on'; $('japa').className = 'toasting'; clearTimeout(toastT); toastT = window.setTimeout(() => { e.className = $('japa').className = ''; }, un ? 12000 : 3200); }
-function dialog(html: string, yes: (() => void) | null, verb?: string): void { const d = $('dlg'); d.innerHTML = '<div class="p1">' + html + '<div class="row end">' + (yes ? btn('dno', 'chip', t('cancel')) : '') + btn('dyes', 'chip on', verb ? esc(verb) : IC.check, verb ? '' : 'OK') + '</div></div>'; d.style.display = 'block'; look(); dyes = yes || (() => { }); const i = d.querySelector('input'); if (i && i.id === 'fn') i.focus(); }
+function dialog(html: string, yes: (() => void) | null, verb?: string): void { const d = $('dlg'); d.innerHTML = '<div class="p1">' + html + '<div class="row end">' + (yes ? btn('dno', 'chip', t('cancel')) : '') + btn('dyes', 'chip on', verb ? esc(verb) : IC.check, verb ? '' : 'OK') + '</div></div>'; d.style.display = 'block'; look(); { const b = d.firstChild as HTMLElement, r = innerHeight - b.offsetHeight; b.style.marginTop = Math.max(16, Math.min(r / 2, innerHeight * .3)) + 'px'; } dyes = yes || (() => { }); const i = d.querySelector('input'); if (i && i.id === 'fn') i.focus(); }
 let dyes: () => void = () => { }, ficon = 0, p0 = 0;
 /** The person's own words stay in their field when another mantra is tried. */
 let ownT = '', ownFor = '';
@@ -685,6 +742,7 @@ function toFaith(a: string): void { if (st.S.trad !== a) { st.S.trad = a; const 
 function into(a: string): void { toFaith(a); const nx = offers(a).length && (first || !st.S.ps[a]) ? 'sect' : 'who'; if (first && !shelf().length) go(nx); else { first = !shelf().length; swap(shelf().length ? '' : nx); } }
 /** Whoever follows all begins with the faith whose script or language is theirs; the others are one touch away. */
 const guessFaith = () => lang() === 'ur' ? 'islam' : lang() === 'pa' ? 'sikh' : 'hindu';
+const swatch = (i: number, c: string, on: boolean) => '<button class="co' + (on ? ' on' : '') + '" data-a="col:' + i + '" aria-label="' + t('colr') + ' ' + (i + 1) + '" style="background-color:' + c + '">' + IC.check + '</button>';
 const ACT: { [k: string]: (a: string) => void } = {
   nop: () => { },
   back: () => goBack(),
@@ -717,7 +775,7 @@ const ACT: { [k: string]: (a: string) => void } = {
   pics: () => {
     const p = st.cur(); if (!p) return; const a = slides(p), n = slideAt(p, a), A1 = ent(p.d[0]).T === 'islam', own0 = deep(ent(p.d[0]).c);
     dialog('<h2>' + t('picts') + '</h2><div class="grid g3 pcs">' + a.map((x, i) => '<div class="pc' + (i === n ? ' on' : '') + '">' + btn('pic:' + x.k, 'tile', (x.own ? arch(p.d[0], x.k) : x.pl !== undefined ? '<span class="arch" style="background-image:url(' + x.u + ')"></span>' : x.y ? '<span class="arch yn" style="background-color:' + ground(p) + ';background-image:url(' + x.u + ')"></span>' : arch(x.e.i)) + '<span>' + (x.own ? '' : x.nm ? esc(x.nm) : x.y ? t('yantra') : esc(nameOf(x.e))) + '</span>') + (x.own ? btn('picx:' + x.k, 'px', IC.bin, t('del')) : '') + '</div>').join('') +
-      (A1 ? '' : '<div class="pc">' + btn('addpic', 'tile', '<span class="arch add">' + IC.photo + '</span><span>' + t('addph') + '</span>') + '</div>') + '</div><h3>' + t('colr') + '</h3><div class="cols0">' + GROUND.map((g, i) => '<button class="co' + ((p.col || 0) === i ? ' on' : '') + '" data-a="col:' + i + '" aria-label="' + t('colr') + ' ' + (i + 1) + '" style="background-color:' + (g || own0) + '">' + IC.check + '</button>').join('') + '</div><input id="pfile" type="file" accept="image/*" hidden>', null);
+      (A1 ? '' : '<div class="pc">' + btn('addpic', 'tile', '<span class="arch add">' + IC.photo + '</span><span>' + t('addph') + '</span>') + '</div>') + '</div><h3>' + t('colr') + '</h3><div class="cols0">' + swatch(0, own0, !p.col) + HUES.map(h => swatch(h[1], GROUND[h[1]], h.indexOf(p.col || -1) >= 0)).join('') + '</div>' + HUES.filter(h => h.indexOf(p.col || -1) >= 0).map(h => '<div class="shd">' + h.map(i => swatch(i, GROUND[i], p.col === i)).join('') + '</div>').join('') + '<input id="pfile" type="file" accept="image/*" hidden>', null);
   },
   pic: a => { const p = st.cur(); if (!p) return; const x = slides(p).filter(y => y.k === a)[0]; if (x) { choose(p, x); st.saveP(p); gkey = ''; showCount(); } ACT.dno(''); },
   picx: a => { const p = st.cur(); if (!p) return; dropOwn(p, a); st.saveP(p); st.tidy(); gkey = ''; showCount(); ACT.pics(''); },
@@ -748,7 +806,7 @@ const ACT: { [k: string]: (a: string) => void } = {
   },
   fi: a => { ficon = +a; const b = document.querySelectorAll('.fi .chip'); for (let i = 0; i < b.length; i++) b[i].className = 'chip' + (i === ficon ? ' on' : ''); },
   delf: () => { keepFields(); const x = E!.f; dialog('<p>' + t('folder') + ' · ' + t('del') + '?</p>', () => { st.S.fs = st.S.fs.filter(y => y.id !== x); st.P.forEach(p => { if (p.f === x) { p.f = ''; st.saveP(p); } }); E!.f = ''; st.saveS(); render(true); }, t('del')); },
-  dno: () => { stopC(); $('dlg').style.display = 'none'; }, dyes: () => { stopC(); $('dlg').style.display = 'none'; dyes(); },
+  dno: () => { shut(); stopC(); $('dlg').style.display = 'none'; }, dyes: () => { shut(); stopC(); $('dlg').style.display = 'none'; dyes(); },
   day: a => { sel = a; render(true); }, who: a => { who = a; render(true); },
   cday: a => { csel = +a; const d = new Date(csel); cmon = sky.noonOf(d.getFullYear(), d.getMonth(), 1); render(true); }, cmon: a => { const d = new Date(cmon); cmon = sky.noonOf(d.getFullYear(), d.getMonth() + +a, 1); const n = new Date(), here = n.getFullYear() === new Date(cmon).getFullYear() && n.getMonth() === new Date(cmon).getMonth(); csel = here ? noonNow() : cmon; render(true); },
   full: () => { full = true; render(true); }, hij: a => { st.S.hij = +a; st.saveS(); render(true); },
@@ -776,11 +834,29 @@ const ACT: { [k: string]: (a: string) => void } = {
     keepName(); const q1 = PE!; let x = q1.x; const neu = !x; if (x) { x.nm = q1.nm; x.s = q1.s; if (!q1.im) delete x.im; st.savePeople(); } else x = st.addPerson(q1.nm, q1.s);
     if (q1.im && q1.im !== st.face(x)) { st.saveFace(x, st.newId(), q1.im); if (st.failed) toast('✕ ' + t('photo')); } st.tidy(); if (neu) { fresh(); first = true; swap('lang'); } else { PE = null; goBack(); }
   },
-  pdel: () => { const x = PE!.x!; dialog('<p>' + f('delp', esc(called(x))) + '</p>', () => { const mine1 = x.id === st.me().id; st.dropPerson(x.id); if (mine1) fresh(); PE = null; if (st.U.l.length > 1) goBack(); else swap(''); }, t('del')); },
+  pdel: () => { const x = PE!.x!; dialog('<p>' + f('delp', esc(called(x))) + '</p>', () => { const mine1 = x.id === st.me().id; rc.wipe(x.id); st.dropPerson(x.id); if (mine1) fresh(); PE = null; if (st.U.l.length > 1) goBack(); else swap(''); }, t('del')); },
   unadd: () => { undoAdd(); undoAdd = () => { }; $('toast').className = ''; },
   mon: a => { const d = new Date(+mon.slice(0, 4), +mon.slice(4) - 1 + +a, 1); mon = dayKey(d.getTime()).slice(0, 6); render(true); },
   tog: a => { const S = st.S as any; S[a] = a === 'dig' ? (digitsOn() ? 0 : 1) : S[a] ? 0 : 1; if (a === 'dig') setLang(S.lang, S.dig); if (a === 'vib' && S.vib) nat.buzz([30]); if (a === 'snd' && S.snd) snd.bell(); st.saveS(); render(true); },
-  amb: a => { st.S.amb = a; st.saveS(); snd.setAmbient(a); render(true); },
+  amb: a => { st.S.amb = st.S.amb === a ? '' : a; st.saveS(); snd.setAmbient(amb()); render(true); if ($('dlg').style.display === 'block') ACT.sounds(''); },
+  bsnd: () => { st.S.snd = st.S.snd ? 0 : 1; st.saveS(); const p = st.cur(); if (st.S.snd) snd.bell(mood(ent(p ? p.d[0] : ''))); render(true); ACT.sounds(''); },
+  /** Everything that can be heard with the japa: what fits this deity first, then the others. */
+  sounds: () => {
+    const p = st.cur(), e = ent(p && mine(p) ? p.d[0] : ''), a = st.S.amb, au = auto(), now = amb(), one = (k: string, ic: string, l: string) => btn('amb:' + k, 'sn' + (k ? (a === k ? ' on' : '') : a ? '' : ' on'), ic + '<span>' + l + '</span>');
+    dialog('<h2>' + t('sounds') + '</h2>' + btn('amb:auto', 'sn au' + (a === 'auto' ? ' on' : ''), IC[au] + '<span><b>' + t(au) + '</b><small>' + f('auton', esc(e.i ? nameOf(e) : nameOf(trad(T())))) + '</small></span>') + '<div class="sns">' + AMBS(T()).filter(k => k !== au).map(k => one(k, IC[k], t(k))).join('') + one('', IC.mute, t('quiet')) + '</div><div class="card in0"><button class="set" role="switch" aria-checked="' + !!st.S.snd + '" data-a="bsnd:">' + IC.mala + '<span>' + t('sound') + '</span><i class="sw' + (st.S.snd ? ' on' : '') + '"></i></button></div>', null); void now;
+  },
+  /* counting by voice */
+  vc: () => {
+    const p = st.cur(); if (!p) return; if (ear0.active()) { ear0.stop(); voiceShow(p); return; }
+    if (!st.S.vc) { dialog('<div class="bigic">' + IC.mic + '</div><h2>' + t('vc') + '</h2><p class="mid">' + t('vcn') + '</p>', () => { st.S.vc = 1; st.saveS(); hearOn(); }, t('begin')); return; } hearOn();
+  },
+  teach: () => { const a = sheet; ACT.dno(''); if (a) learn(a.a.map(x => x[0]), hearOn); },
+  /* a mantra to listen to */
+  lis: a => { const x = a.split(':'), m = ent(x[0]).m[+x[1]], seen: { [k: string]: 1 } = {}; listenTo(m[4] ? m[4].filter(y => seen[y.t] ? false : !!(seen[y.t] = 1)).map(y => [y.t, y.la || ''] as [string, string]) : [[m[0], m[1]]], !!m[6]); },
+  say: () => { const p = st.cur(); if (!p) return; const ph = phases(p), y = ph ? ph[phaseAt(ph, p.p).i] : p, m = ent(p.d[0]).m.filter(z => z[0] === y.t)[0]; listenTo([[y.t, y.la || '']], !!(m && m[6]), true); },
+  mplay: a => { if (!sheet) return; if (sheet.on === +a) { vo.hush(); sheet.on = -1; sheetDraw(); } else playIt(+a); },
+  rec: a => { if (!sheet) return; if (ear0.active()) ear0.stop(); vo.hush(); const me = sheet, i = +a; me.on = -1; me.rec = i; sheetDraw(); rc.begin(me.a[i][0], ok => { me.rec = -1; if (sheet !== me) return; if (ok) playIt(i); else { toast(t('nomic')); sheetDraw(); } }); },
+  recoff: () => rc.stop(), recx: a => { if (!sheet) return; rc.drop(sheet.a[+a][0]); vo.hush(); sheet.on = -1; sheetDraw(); },
   bg: () => nat.background(), dusk: () => { ACT.dno(''); if (!st.cur()) return; go('japa'); setTimeout(() => setDark(true), 200); }, tryv: () => nat.buzz(nat.ROUND),
   test: () => dialog('<h2>' + t('test') + '</h2><p>' + t('test1') + '</p><p id="tst"></p>', () => nat.test(false)),
   export: () => nat.saveFile('mala-' + today() + '.json', st.exportAll()),
@@ -791,7 +867,6 @@ const ACT: { [k: string]: (a: string) => void } = {
   bead: () => { if (Date.now() - padT > 800) count(1); }
 };
 const later = ACT.test; ACT.test = a => { later(a); nat.test(true); };
-let ambLast = 'tanpura';
 
 /* ---------- input ---------- */
 let tapT = 0, tapX = 0, tapY = 0;
@@ -830,7 +905,7 @@ let padT = 0;
  */
 const inHole = (x: number, y: number) => { const o = mala.hole(), r0 = $('stage').getBoundingClientRect(), a = (x - r0.left - o.x) / (o.a || 1), b = (y - r0.top - o.y) / (o.b || 1); return a * a + b * b < 1; };
 function pad(el: HTMLElement, kind: number): void {
-  let way = false, x0 = 0, y0 = 0, t0 = 0, live = false, moved = false, side = false, dx0 = 0, touch = 0;
+  let way = '', x0 = 0, y0 = 0, t0 = 0, live = false, moved = false, side = false, dx0 = 0, touch = 0;
   const isBtn = (n: any) => { while (n && n !== el) { if (n.tagName === 'BUTTON') return true; n = n.parentNode; } return false; };
   const off = (n: any) => kind === 3 && (view !== 'japa' || (n !== document.body && n !== document.documentElement));
   const press = (on: boolean) => { if (kind === 1) el.className = on ? 'dn' : ''; };
@@ -845,14 +920,14 @@ function pad(el: HTMLElement, kind: number): void {
   const up = (at: number) => {
     press(false); if (!live) return; live = false;
     if (at - t0 > 700 && lastTap > t0) { const p = st.cur(); if (p && moved) mala.go(p.p); return; }        // a resting hand, while the other one counted
-    if (!moved) { padT = Date.now(); if (way) compass(); else count(1, at); } else { const p = st.cur(); if (p && kind === 0) mala.go(p.p); }
+    if (!moved) { const padT0 = padT; padT = Date.now(); if (way === 'way') compass(); else if (way && Date.now() - padT0 > 900) { padT = padT0; ACT[way === 'vc' ? 'vc' : 'say'](''); } else count(1, at); } else { const p = st.cur(); if (p && kind === 0) mala.go(p.p); }
   };
   const stop = () => { live = false; press(false); };
-  el.addEventListener('touchstart', e => { touch = Date.now(); way = $('way').contains(e.target as Node); if (!way && isBtn(e.target) || off(e.target)) return; if (e.targetTouches.length > 1) { stop(); return; } const f = e.targetTouches[0]; down(f.clientX, f.clientY, e.timeStamp); });
+  el.addEventListener('touchstart', e => { touch = Date.now(); way = ['way', 'lis', 'vc'].filter(i => $(i).contains(e.target as Node))[0] || ''; if (!way && isBtn(e.target) || off(e.target)) return; if (e.targetTouches.length > 1) { stop(); return; } const f = e.targetTouches[0]; down(f.clientX, f.clientY, e.timeStamp); });
   el.addEventListener('touchmove', e => { if (off(e.target)) return; if (way || !isBtn(e.target)) e.preventDefault(); if (live) move(e.targetTouches[0].clientX, e.targetTouches[0].clientY); }, { passive: false } as any);
   el.addEventListener('touchend', e => { touch = Date.now(); if (live) { e.preventDefault(); up(e.timeStamp); } });
   el.addEventListener('touchcancel', stop);
-  el.addEventListener('mousedown', e => { way = false; if (Date.now() - touch > 800 && !isBtn(e.target) && !off(e.target) && e.button === 0) down(e.clientX, e.clientY, e.timeStamp); });
+  el.addEventListener('mousedown', e => { way = ''; if (Date.now() - touch > 800 && !isBtn(e.target) && !off(e.target) && e.button === 0) down(e.clientX, e.clientY, e.timeStamp); });
   el.addEventListener('mousemove', e => { if (Date.now() - touch > 800) { if (live && (e as any).buttons === 0) stop(); else move(e.clientX, e.clientY); } });
   el.addEventListener('mouseup', e => { if (Date.now() - touch > 800) up(e.timeStamp); });
 }
@@ -868,7 +943,7 @@ window.addEventListener('hashchange', () => { backT = 0;
   const h = location.hash.slice(1), was = trail[trail.length - 1] || '';
   if (trail.length > 1 && trail[trail.length - 2] === h && ($('dlg').style.display === 'block' || dark)) { history.pushState(null, '', location.pathname + location.search + (was ? '#' + was : '')); if (dark) setDark(false); else ACT.dno(''); return; }      // "back" puts away what lies on top, nothing else
   if (view === 'edit' && h !== 'mants' && h !== 'edit' && !adding) keepEdits();
-  if (trail.length > 1 && trail[trail.length - 2] === h) trail.pop(); else trail.push(h); stopC(); $('dlg').style.display = 'none'; render(); });
+  if (trail.length > 1 && trail[trail.length - 2] === h) trail.pop(); else trail.push(h); stopC(); if ($('dlg').style.display === 'block') ACT.dno(''); render(); });
 let rz = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = window.setTimeout(() => { unit(); if (view === 'japa') { gkey = ''; showCount(); } }, 80); });
 window.addEventListener('storage', ev => { if (ev.key && ev.key.indexOf('m.')) return; st.load(); if (st.S.lang) setLang(st.S.lang, st.S.dig); shownFor = ''; if (view !== 'edit') render(true); });   // counted in another tab
 function unit(): void { document.documentElement.style.setProperty('--u', Math.min($('app').clientWidth, $('app').clientHeight) / 100 + 'px'); }
@@ -891,20 +966,25 @@ w.MalaTest = (n: number, facts: string) => { dialog('<h2>' + t('test') + '</h2><
 /** Android back button. Returns false when the app should close. */
 w.MalaBack = () => { if (dark) { setDark(false); return true; } if ($('dlg').style.display === 'block') { ACT.dno(''); return true; } if (location.hash && view !== 'today') { goBack(); return true; } return false; };
 
-$('pocket').innerHTML = IC.black; $('close').innerHTML = IC.back; $('ear').innerHTML = IC.help;
-$('amb').onclick = () => { if (st.S.amb) ambLast = st.S.amb; if (T() === 'islam') ambLast = 'rain'; ACT.amb(st.S.amb ? '' : ambLast); };
+$('pocket').innerHTML = IC.black; $('lis').innerHTML = IC.sound; $('vc').innerHTML = '<i></i>' + IC.mic; $('close').innerHTML = IC.back; $('ear').innerHTML = IC.help;
+$('amb').onclick = () => ACT.sounds('');
 const nv: any = navigator; let shown = '', hid = 0;
+/** After the first drawing, which brings the style sheet and with it the letters. The first page waits for the letters of its language, half a second at most: a page that is drawn twice jumps under the finger. */
+function steady(): void {
+  const F = (document as any).fonts, a = $('app').style; if (view !== 'today' || !st.S.lang || !F || !F.load || !w.Promise) return; const x = t('today') + t('cancel') + 'A1', go = () => { a.visibility = ''; }; if (F.check('400 16px Anek', x) && F.check('600 16px Anek', x)) return;
+  a.visibility = 'hidden'; setTimeout(go, 500); w.Promise.all([F.load('400 16px Anek', x), F.load('600 16px Anek', x)]).then(go, go);
+}
 st.recover(() => {
   st.begin(); chooseNight(st.S.th || 0); onNight(() => { if (st.S.lang && !st.S.th) { if (view === 'japa') paint(T(), ground(st.cur())); else render(true); } }); if (st.S.seen && !st.S.tour) { st.S.tour = 9; st.saveS(); } setLang(st.S.lang || guess((navigator as any).languages || [navigator.language || 'en']), st.S.dig);
   if (!st.S.trad && st.shelf().length) { const p = st.cur() || st.shelf()[0]; st.S.trad = p.d[0] ? ent(p.d[0]).T : 'other'; st.saveS(); }        // came from 0.2, which had no home faith
   ask = st.U.l.length > 1 && !st.P.some(p => Date.now() - p.u < 180000);       // the page may have been rebuilt in the middle of counting: then nobody is asked
-  if (st.S.amb) { ambLast = st.S.amb; st.S.amb = ''; st.saveS(); }             // a fresh start is silent; the icon must say so
-  nat.ambient(''); shown = sel = today(); mon = sel.slice(0, 6); if (/^#(edit|mants|who|path|sect|person)$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); trail[0] = location.hash.slice(1); unit(); render(); nat.ready();
+  if (st.S.amb) { st.S.amb = ''; st.saveS(); }             // a fresh start is silent; the icon must say so
+  nat.ambient(''); shown = sel = today(); mon = sel.slice(0, 6); if (/^#(edit|mants|who|path|sect|person)$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); trail[0] = location.hash.slice(1); unit(); render(); steady(); nat.ready();
   if (nv.storage && nv.storage.persist && st.P.length) nv.storage.persist();
 });
 /** Back on screen: a new day may have begun, and browsers drop the "stay awake" lock whenever the page is hidden. */
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { hid = Date.now(); faceOff(); vo.hush(); return; } if (view === 'japa' && !dark) faceOn(); if (!st.S.lang) return; if (dark) setDark(true);
+  if (document.hidden) { hid = Date.now(); faceOff(); vo.hush(); if (nat.shell === 'web' && ear0.active()) { ear0.stop(); const p = st.cur(); if (p) voiceShow(p); } return; } if (view === 'japa' && !dark) faceOn(); if (!st.S.lang) return; if (dark) setDark(true);
   if (st.U.l.length > 1 && hid && Date.now() - hid > 18e5 && view !== 'japa' && view !== 'edit' && view !== 'person') { ask = true; swap(''); return; }      // put away for half an hour: somebody else may have picked it up
   const k = today(); if (k !== shown) { shown = k; if (view !== 'edit') render(); else session(); } else if (view === 'today') render(true);
 });

@@ -49,7 +49,12 @@ public class CountService extends Service {
     private static final long IDLE_MS = 20 * 60 * 1000L;
     static Counter counter; static boolean running; private static MediaPlayer playing; private static boolean soft;
     /** Our own tanpura gives way while the guide speaks; the system does this only for the sound of other apps. Main thread only. */
-    static void soften(boolean on) { soft = on; try { if (playing != null) playing.setVolume(on ? .12f : .5f, on ? .12f : .5f); } catch (RuntimeException e) { /* released a moment ago */ } }
+    static void soften(boolean on) { soft = on; float v = on || Voice.now != null ? .12f : .5f; try { if (playing != null) playing.setVolume(v, v); } catch (RuntimeException e) { /* released a moment ago */ } }
+    private static CountService live;
+    /** Mantras that the ear heard while the page is not in sight. They are beads like any other: stored first, then felt. */
+    static void spoken(Context c, int n) {
+        for (; n > 0 && counter != null && !testing; n--) { int r = counter.count(1, System.currentTimeMillis()); if (live != null) live.after(r); else save(c); }
+    }
     /** The locked test of the settings screen: presses are only numbered, no practice is touched. */
     static boolean testing; static int tested;
 
@@ -64,7 +69,7 @@ public class CountService extends Service {
     private final BroadcastReceiver screen = new BroadcastReceiver() {
         @Override public void onReceive(Context c, Intent i) {
             if (Intent.ACTION_SCREEN_OFF.equals(i.getAction())) { log("heard: screen off"); if (MainActivity.lastSeen + 3000 > SystemClock.elapsedRealtime() || MainActivity.visible || listening) listen(true); }
-            else if (Intent.ACTION_USER_PRESENT.equals(i.getAction())) h.postDelayed(() -> { if (!MainActivity.visible) { if (ambient == null) stopSelf(); else listen(false); } }, 1500);
+            else if (Intent.ACTION_USER_PRESENT.equals(i.getAction())) h.postDelayed(() -> { if (!MainActivity.visible) { Voice.stop(); if (ambient == null) stopSelf(); else { listen(false); foreground(); } } }, 1500);
         }
     };
 
@@ -88,7 +93,7 @@ public class CountService extends Service {
 
     @SuppressLint("UnspecifiedRegisterReceiverFlag") // both are protected system broadcasts
     @Override public void onCreate() {
-        running = true; asked = false; Facts.put("service", "running, process " + android.os.Process.myPid()); keys.start(); timer = new Handler(keys.getLooper()); audio = (AudioManager) getSystemService(AUDIO_SERVICE);
+        running = true; live = this; asked = false; Facts.put("service", "running, process " + android.os.Process.myPid()); keys.start(); timer = new Handler(keys.getLooper()); audio = (AudioManager) getSystemService(AUDIO_SERVICE);
         wake = ((PowerManager) getSystemService(POWER_SERVICE)).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "mala:count"); wake.setReferenceCounted(false);
         MediaSession.Callback buttons = new MediaSession.Callback() {          // earphone buttons and zikr rings
             @Override public void onSkipToNext() { h.post(() -> button(1)); }
@@ -109,12 +114,12 @@ public class CountService extends Service {
     @Override public int onStartCommand(Intent i, int flags, int id) {
         String a = i == null ? "" : i.getAction(); log("command " + a);
         foreground();
-        if (PLUS.equals(a)) count(1); else if (MINUS.equals(a)) count(-1); else if (AMBIENT.equals(a)) { ambient(MainActivity.ambient); if (ambient == null && MainActivity.visible) { stopSelf(); return START_NOT_STICKY; } }
-        else if (OFF.equals(a) || (!wanted() && ambient == null)) { stopSelf(); return START_NOT_STICKY; }
+        if (PLUS.equals(a)) count(1); else if (MINUS.equals(a)) count(-1); else if (AMBIENT.equals(a)) { ambient(MainActivity.ambient); if (ambient == null && Voice.now == null && MainActivity.visible) { stopSelf(); return START_NOT_STICKY; } }
+        else if (OFF.equals(a) || (!wanted() && ambient == null && Voice.now == null)) { stopSelf(); return START_NOT_STICKY; }
         // A slow phone may turn the screen off before this service exists and hears about it, so look as well as listen.
         if (ON.equals(a)) { if (!listening) wake.acquire(10_000); look.run(); for (long t : new long[]{400, 1200, 3000, 6000}) h.postDelayed(look, t); }
         // The page is gone. Some phones still call the screen on for a moment after the power button, so the question is asked again a little later.
-        if (AWAY.equals(a)) h.postDelayed(() -> { if (MainActivity.visible) return; if (dark()) listen(true); else if (ambient == null) stopSelf(); }, 800);
+        if (AWAY.equals(a)) h.postDelayed(() -> { if (MainActivity.visible) return; if (dark()) { listen(true); return; } boolean spoke = Voice.now != null; Voice.stop(); if (ambient == null) stopSelf(); else if (spoke) { soften(false); foreground(); } }, 800);      // in another app nobody is listened to
         h.removeCallbacks(idle); h.postDelayed(idle, IDLE_MS);
         return START_NOT_STICKY;
     }
@@ -279,7 +284,7 @@ public class CountService extends Service {
         if (name.isEmpty()) { audio.abandonAudioFocus(focus); return; }
         try (AssetFileDescriptor f = getAssets().openFd("www/audio/" + name + ".mp3")) {
             ambient = new MediaPlayer(); ambient.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build());
-            ambient.setDataSource(f.getFileDescriptor(), f.getStartOffset(), f.getLength()); ambient.setLooping(true); ambient.setVolume(soft ? .12f : .5f, soft ? .12f : .5f); playing = ambient; ambient.setWakeMode(this, PowerManager.PARTIAL_WAKE_LOCK); ambient.prepare(); if (focus()) ambient.start();
+            ambient.setDataSource(f.getFileDescriptor(), f.getStartOffset(), f.getLength()); ambient.setLooping(true); playing = ambient; soften(soft); ambient.setWakeMode(this, PowerManager.PARTIAL_WAKE_LOCK); ambient.prepare(); if (focus()) ambient.start();
         } catch (Exception e) { playing = null; if (ambient != null) ambient.release(); ambient = null; ambientName = ""; }
     }
 
@@ -296,13 +301,13 @@ public class CountService extends Service {
         if (counter != null) { b.addAction(action(android.R.drawable.ic_media_previous, "−1", MINUS)); b.addAction(action(android.R.drawable.ic_media_next, "+1", PLUS)); shown = 2; }
         b.addAction(action(android.R.drawable.ic_menu_close_clear_cancel, "×", OFF));
         b.setStyle(new Notification.MediaStyle().setMediaSession(session.getSessionToken()).setShowActionsInCompactView(shown == 2 ? new int[]{0, 1, 2} : new int[]{0}));
-        try { if (Build.VERSION.SDK_INT >= 29) startForeground(1, b.build(), ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK); else startForeground(1, b.build()); } catch (RuntimeException e) { Facts.put("notification", Facts.error(e)); stopSelf(); }
+        try { if (Build.VERSION.SDK_INT >= 29) startForeground(1, b.build(), ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK | (Build.VERSION.SDK_INT >= 30 && Voice.now != null ? ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE : 0)); else startForeground(1, b.build()); } catch (RuntimeException e) { Facts.put("notification", Facts.error(e)); stopSelf(); }
     }
     @SuppressWarnings("deprecation") private Notification.Action action(int ic, String t, String a) { return Build.VERSION.SDK_INT >= 23 ? new Notification.Action.Builder(Icon.createWithResource(this, ic), t, act(a)).build() : new Notification.Action.Builder(ic, t, act(a)).build(); }
 
     @Override public void onTaskRemoved(Intent i) { stopSelf(); }
     @Override public void onDestroy() {
-        running = false; asked = false; h.removeCallbacksAndMessages(null); unregisterReceiver(screen); if (listening) { listening = false; release(); }
+        running = false; asked = false; if (live == this) live = null; if (!MainActivity.visible) Voice.stop(); h.removeCallbacksAndMessages(null); unregisterReceiver(screen); if (listening) { listening = false; release(); }
         note(); ambient(""); remote.release(); session.release(); keys.quitSafely(); if (wake.isHeld()) wake.release();
     }
     boolean isListening() { return listening; }

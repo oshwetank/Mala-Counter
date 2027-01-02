@@ -29,6 +29,7 @@ Rules checked on 1 January 2027. If a form differs, answer what is true of the a
 ## Answers
 
 - **App Privacy:** Data Not Collected. The rough location, asked only after a tap, is used on the phone alone; Apple counts data as collected only when it is sent off the device. Privacy policy: `https://github.com/oshwetank/mala-counter/blob/HEAD/PRIVACY.md`.
+- **Microphone:** used on the phone alone, for counting by voice and for the person's own recording. Nothing is sent, so nothing is "collected".
 - **Encryption:** none (already answered in the app's Info.plist).
 - **Age rating:** some traditional pictures show weapons, and a few (Chhinnamasta, Tara) show blood or severed heads. Say so where the form asks about violence. No for the rest: no web access, chat, gambling, purchases or user content that others see.
 - **Content rights:** the app contains third-party pictures, and you have the rights: each has a licence record in `assets/deity/CREDITS.json`. Settle the doubt about `gayatri` first (`docs/research/art.md`).
@@ -46,4 +47,5 @@ If Apple rejects it: `Keys.countWhenLocked = false` in `ios/App/Keys.swift` ends
 
 > Mala Counter counts prayers on a string of beads. No login. Choose English, Hindu, Shiva, Begin; each tap moves one bead.
 > Volume keys: while the counting screen is open, volume up counts a bead and volume down takes one back, so that people can pray with closed eyes. The volume is put back after each press. This can be switched off in Settings, "Volume buttons".
+> Microphone: touch the microphone on the counting screen, allow it, and say "Om Namah Shivaya" several times: each one moves a bead. The sound is worked on in memory on the phone and never stored or sent. It may go on with the phone locked, because people pray with closed eyes; the orange mark of iOS is shown all the time.
 > Background audio: Settings, choose Tanpura or Rain, return to the counting screen, lock the phone: the sound goes on, and the volume keys and earphone buttons go on moving the beads. If no sound is chosen, a silent track keeps the count alive while the phone is locked. This can be switched off in Settings, "Count when locked".

@@ -21,13 +21,19 @@ let away: ((ok: number) => void) | null = null; w.MalaClip = (ok: number) => { c
 export const left = () => endAt ? Math.max(0, endAt - Date.now()) : 0;
 /** Says the sentence; `end` comes when a recorded clip has been heard to its end (the phone's own voice does not tell). */
 export function speak(l: string, s: string, end?: () => void): void {
-  const was = !!src || !!away; hush(); if (!s) return; const me = turn, C = w.AudioContext || w.webkitAudioContext; if (!has(l, s) || (!C && shell !== 'ios')) { phone(l, s); return; }
-  if (shell === 'ios') { const play = () => { if (me !== turn) return; away = ok => { if (!ok) phone(l, s); else if (me === turn && end) end(); }; endAt = Date.now() + 800 + s.length * 75; soften(true); clip('voice/' + l + '/' + nameFor(l, s) + '.m4a'); }; if (was) setTimeout(play, 260); else play(); return; }
-  try { if (!ac) ac = new C(); if (ac.state === 'suspended' && ac.resume) ac.resume(); } catch (e) { phone(l, s); return; }
-  const go = () => load('voice/' + l + '/' + nameFor(l, s) + ext(), b => {
-    if (me !== turn) return; if (!b) { phone(l, s); return; }
+  const was = !!src || !!away; hush(); if (!s) return; if (!has(l, s) || (!(w.AudioContext || w.webkitAudioContext) && shell !== 'ios')) { phone(l, s); return; }
+  run('voice/' + l + '/' + nameFor(l, s), null, was, 800 + s.length * 75, () => phone(l, s), end);
+}
+/** A recorded mantra, by the name of its file (without the ending) or as it lies in the store. */
+export function sing(u: string, data: ArrayBuffer | null, end: () => void): void { const was = !!src || !!away; hush(); run(u, data, was, 6e4, end, end); }
+function run(u: string, data: ArrayBuffer | null, was: boolean, guess: number, fail: () => void, end?: () => void): void {
+  const me = turn, C = w.AudioContext || w.webkitAudioContext;
+  if (shell === 'ios') { const play = () => { if (me !== turn) return; away = ok => { if (!ok) fail(); else if (me === turn && end) end(); }; endAt = Date.now() + guess; soften(true); clip(u + '.m4a'); }; if (was) setTimeout(play, 260); else play(); return; }
+  try { if (!ac) ac = new C(); if (ac.state === 'suspended' && ac.resume) ac.resume(); } catch (e) { fail(); return; }
+  const on = (b: any) => {
+    if (me !== turn) return; if (!b) { fail(); return; }
     src = ac.createBufferSource(); gain = ac.createGain(); src.buffer = b; src.connect(gain); gain.connect(ac.destination); soften(true); const mine = src; endAt = Date.now() + b.duration * 1000;
     src.onended = () => { if (src !== mine) return; src = null; endAt = 0; soften(false); if (me === turn && end) end(); }; src.start(0);
-  });
+  }, go = () => { if (data) try { ac.decodeAudioData(data, on, () => on(null)); } catch (e) { on(null); } else load(u + (u.slice(0, 4) === 'own/' ? '.m4a?' + Date.now() : ext()), on); };
   if (was) setTimeout(() => { if (me === turn) go(); }, 260); else go();      // a breath between two sentences
 }

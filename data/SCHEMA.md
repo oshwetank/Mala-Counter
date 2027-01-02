@@ -21,8 +21,13 @@ The app shows little text and ships offline, so data is compact. All JSON is UTF
     // src = a page on which this very text was read; "" = none found yet. Optional "via": the page is the list of names of that other entry.
     // t = original script; optional "ar":true if Arabic script; optional "lang": "sa|ar|pa|pi|bo|la|en|ta|hi..."
     // n = customary count per round
+    // k = its kind: nama | jap | mool | gayatri | stuti (shown in this order; the order in the file never changes, because malas remember the place)
+    // guru: true = by custom received from a Guru; the app says so beside it. Only where a source says it (the value may be the page that says it)
   ]
 }
+## data/speech.json : how a text is said, where that differs from how it is written
+`{ "<mantra>": { "full": for the voice that records it, "ear": for counting by voice } }`, for example the numbers in "× 3" or a letter that stands for a seed syllable.
+
 ## data/paths.json : the traditions within each faith, array of
 `id`, `T` (the faith; missing = hindu), `names` (the 15 languages), `sa`, `en`, `ur`, `tile` (whose picture stands for it), `main` (shown first, best known first), `ids` (also belong to it), `days`. A day has `sa`, `en`, optional `ur`, `ids` (whose day), `src` (required) and exactly one of: `wd` weekday 0 = Sunday · `ti` lunar days 1..30 that rule at sunrise · `fest` the English name of a festival in `web/src/days.ts`. Why and from where: `docs/research/traditions.md`, `docs/research/sects.md`. Days of other faiths that only some keep: `ONLY` in `web/src/days.ts`.
 

@@ -10,7 +10,7 @@ for (const t of T) {
   const E = read(`data/deities/${t.id}.json`), s = sum[t.id] = { n: E.length, m: 0, src: 0, pic: 0 }, rows = [], pics = [];
   for (const e of E) {
     all.push(e.id); const same = credits[e.id] && credits[e.id].same_as, c = same ? credits[same] : credits[e.id]; if (c) s.pic++;
-    const M = (e.mantras || []).filter(m => m.note !== 'diksha');
+    const M = (e.mantras || []);
     M.forEach((m, i) => { s.m++; if (m.src) s.src++; rows.push(`| ${i ? '' : `**${cell(e.en)}**`} | ${i ? '' : cell(e.sa)} | ${i ? '' : '`' + e.id + '`'} | ${cell(m.t)} | ${cell(m.la)} | ${m.n || 108} | ${m.src ? link(host(m.src), m.src) + (m.via ? `, in the list of \`${m.via}\`` : '') : 'none found'} |`); });
     if (c) pics.push(`| ${cell(e.en)} | ${same ? `same as \`${same}\`` : cell(c.place || c.title)} | ${same ? '' : cell(c.artist || 'not known')} | ${same ? '' : cell(c.license)} | ${same ? '' : link(host(c.source_url), c.source_url)} |`);
   }

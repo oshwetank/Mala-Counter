@@ -1,2 +1,3 @@
 CFBundleDisplayName = "ಮಾಲಾ ಕೌಂಟರ್";
 NSLocationWhenInUseUsageDescription = "ದಿಕ್ಕು ಮತ್ತು ಸಮಯ ನಿಖರವಾಗುತ್ತವೆ. ನಿಮ್ಮ ಸ್ಥಳ ಈ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತದೆ.";
+NSMicrophoneUsageDescription = "ನೀವು ಹೇಳಿದಾಗ ಮಂತ್ರ ಎಣಿಸಲು ಮತ್ತು ನಿಮ್ಮ ಧ್ವನಿಯಲ್ಲಿ ರೆಕಾರ್ಡ್ ಮಾಡಲು. ಫೋನ್ ತಾನೇ ಕೇಳುತ್ತದೆ, ಏನನ್ನೂ ಕಳುಹಿಸುವುದಿಲ್ಲ.";

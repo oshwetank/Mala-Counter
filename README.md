@@ -4,7 +4,7 @@
 
 A japa, simran, zikr and rosary counter for phones. You see your deity, you hold a real-looking mala, and each touch moves one bead.
 
-Android 5 to 16 · iPhone with iOS 14 or later · web. Version 1.3.0. No account, no ads, no internet permission.
+Android 5 to 16 · iPhone with iOS 14 or later · web. Version 1.4.0. No account, no ads, no internet permission.
 
 | | | | |
 |---|---|---|---|
@@ -16,10 +16,12 @@ Android 5 to 16 · iPhone with iOS 14 or later · web. Version 1.3.0. No account
 
 - **Your faith, several, or all.** Short steps at the first start: language, faith, tradition within it, deity. "All" always comes first. Then you see your own names, malas, colours and calendar.
 - **Count** by tapping, by pulling one bead (one pull is always one bead), with the volume keys (up = forward, down = back), or with earphone buttons. On Android the volume keys also count while the phone is locked. A long buzz tells you that a mala is complete.
+- **Count by voice.** Say the mantra, softly or aloud; the app hears it on the phone itself and moves the bead. Nothing is stored or sent ([how](docs/research/counting-by-voice.md)).
+- **Hear each mantra**, or put your own master's voice in its place. Where a mantra is by custom received from a Guru, the app says so.
 - **Any goal.** So many malas a day, or a sankalp such as 1,50,000, cut into days and steps. A missed day is spread over the rest.
 - **The day.** Tithi, nakshatra, festivals and fasts, sunrise, the direction to face, and the customs of the day; Hijri, Nanakshahi, Jain, Buddhist and Christian calendars for the others. All worked out on the phone, without internet.
 - **Which way.** A compass on the first page and while counting: the qibla, the direction of custom, or one of the main temples of 104 deities. Your location is asked for only when you tap the button, and stays on the phone.
-- **Your picture, your colour.** The deity, the yantra, a photo of the holy place or your own picture, each with the colour you choose behind the mala.
+- **Your picture, your colour, your sound.** The deity, the yantra, a photo of the holy place or your own picture; 70 colours behind the mala; 12 sounds, those that fit the deity first.
 - **Several people, one phone.** Each with their own malas and counts.
 - **Help that speaks**, and a search by voice where the phone offers one.
 - **Made for each screen:** small phones, phones held sideways, tablets and the desktop.
@@ -104,7 +106,7 @@ python3 scripts/device/lock_test.py
 
 - Calendars are calculated and checked against printed almanacs of 2024 to 2027. Local almanacs may differ by a day, and Islamic months begin when the Moon is seen.
 - Customs (direction, colours, fasts) are named as custom, never as a promise. Sikh entries have no lucky days, colours or directions.
-- Most mantras name the page they were read on. The [catalogue](docs/catalogue/README.md) lists every text with its source, and says so where none was found. Mantras that need initiation (diksha) are not offered.
+- Most mantras name the page they were read on. The [catalogue](docs/catalogue/README.md) lists every text with its source, and says so where none was found. Where a mantra is by custom received from a Guru, the app says so beside it.
 - Islamic entries never show a being: only the holy places Makkah and Madinah, or plain words.
 - Names and prayers were researched, not certified. Have a native reader check each language before a public launch.
 

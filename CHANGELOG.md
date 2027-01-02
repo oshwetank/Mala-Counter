@@ -2,7 +2,20 @@
 
 Newest first. Dates are of the merge into the main branch.
 
-## 1.3.0 (not merged yet)
+## 1.4.0 (not merged yet)
+
+The [fourth list of wishes](docs/handoff/owner-request-4.md).
+
+- **Counting by voice.** Say the mantra, softly or aloud, and the app counts it. It listens inside the phone: nothing is stored, nothing is sent, and the app still has no internet permission. The first time, say the mantra three times, so that it knows your way of saying it. It starts only when you touch the microphone ([how it hears, and how well](docs/research/counting-by-voice.md)).
+- **Hear the mantra** before you say it: recordings inside the app, read in a voice that fits the deity. Arabic, Urdu, Tibetan and Chinese are not recorded; there you can record your own.
+- **Your own recording** in its place, for example your master's voice. It stays on the phone.
+- **More mantras**: 602 instead of 473. Name mantras first, then the mool mantra, then the others; each carries its kind.
+- **A note where a mantra is by custom received from a Guru** (20 mantras).
+- **Twelve sounds** for japa, and each deity is offered its own first: damaru and river for Shiva, flute for Krishna, veena for Saraswati. The tick of the bead and the bell change too ([why these](docs/research/sounds.md)).
+- **Seventy colours**: fourteen, in five shades each. White words are easy to read on all of them (measured: contrast 4.5 or more).
+- Quiet movement, small windows in the middle of the screen, titles exactly centred, and the first page no longer moves when its letters arrive.
+
+## 1.3.0 (merged on 2 Jan 2027)
 
 The [third list of wishes](docs/handoff/owner-request-3.md), after the owner had seen 1.2.0.
 

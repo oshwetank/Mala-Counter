@@ -1,2 +1,3 @@
 CFBundleDisplayName = "માળા કાઉન્ટર";
 NSLocationWhenInUseUsageDescription = "દિશા અને સમય ચોક્કસ મળશે. આપનું સ્થાન આ ફોનમાં જ રહે છે.";
+NSMicrophoneUsageDescription = "તમે બોલો તેમ મંત્ર ગણવા અને તમારા અવાજમાં રેકોર્ડ કરવા. ફોન પોતે સાંભળે છે, કંઈ મોકલાતું નથી.";

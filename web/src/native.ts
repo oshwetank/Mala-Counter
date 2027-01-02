@@ -29,7 +29,7 @@ export function say(l: string, text: string): void {
   if (shell !== 'web') { send('say', [tag(l), text]); return; } if (!syn || !w.SpeechSynthesisUtterance) return;
   try { syn.cancel(); if (!text) return; const V = syn.getVoices(), v = V.filter((x: any) => x.lang.replace('_', '-').slice(0, 2).toLowerCase() === l)[0]; if (V.length && !v) return; const u = new w.SpeechSynthesisUtterance(text); u.lang = tag(l); if (v) u.voice = v; u.rate = .92; syn.speak(u); } catch (e) { /* no voice on this phone */ }
 }
-/** iPhone only: plays one file of the app, '' = stop. */
+/** iPhone only: plays one file of the app or of one's own recordings, '' = stop. */
 export const clip = (file: string) => { if (shell === 'ios') send('clip', [file]); };
 /** The tanpura of the shell gives way while a recorded sentence is heard. */
 export const soften = (on: boolean) => { if (shell !== 'web') send('soften', [on ? '1' : '']); };
@@ -41,6 +41,11 @@ export function hear(l: string, ask: string): void {
   try { const r = new R(); let out: string[] | null = null; r.lang = tag(a); r.maxAlternatives = 5; r.onresult = (e: any) => { out = []; for (let i = 0; i < e.results[0].length; i++) out.push(e.results[0][i].transcript); }; r.onend = () => w.MalaHeard(out); r.start(); } catch (e) { w.MalaHeard(null); }
 }
 export function ambient(name: string): boolean { return send('ambient', [name]); }
+/** The ear of the shell: the parts of the sitting as text, '' = stop, '?' = is there one? It answers through MalaEar and MalaEarBad. */
+export const earTo = (x: string): boolean => x === '?' ? !!(A ? A.ear : I && w.MalaHasEar) : shell !== 'web' && send('ear', [x]);
+/** A recording of one's own, kept by the shell as a file: 'on:<name>', 'off', 'del:<name>'. The answer comes to MalaRec. */
+export const rec = (x: string): boolean => shell !== 'web' && send('rec', [x]);
+export const play = (file: string): boolean => shell === 'ios' && send('clip', [file]);
 /** Keeps the display on while the dark counting screen is open. false = the shell cannot. */
 export const awake = (on: boolean): boolean => shell !== 'web' && send('awake', [on ? '1' : '']);
 /** Colour of the phone's own bars above and below the page. */
@@ -68,7 +73,7 @@ export function kept(done: (k: Kept | null) => void): void {
     const r = w.indexedDB.open('mala', 1); r.onupgradeneeded = () => { r.result.createObjectStore('k'); }; r.onerror = () => end(null); r.onblocked = () => end(null);
     r.onsuccess = () => {
       const d = r.result, o: Kept = {}, q = d.transaction('k', 'readonly').objectStore('k').openCursor(); d.onversionchange = () => { d.close(); db = null; };
-      q.onerror = () => end(null); q.onsuccess = () => { const c = q.result; if (c) { o[c.key] = c.value; c['continue'](); } else { db = d; end(o); } };
+      q.onerror = () => end(null); q.onsuccess = () => { const c = q.result; if (c) { if (('' + c.key).slice(0, 2) !== 'r.') o[c.key] = c.value; c['continue'](); } else { db = d; end(o); } };
     };
   } catch (e) { end(null); }
 }
@@ -76,4 +81,9 @@ export function saveFile(name: string, text: string): void {
   if (send('save', [name, text])) return;
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); (a as any).download = name;
   document.body.appendChild(a); a.click(); setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(a.href); }, 500);
+}
+
+/* ---- a recording in the browser lies in the same store, as one block of sound ---- */
+export function blob(k: string, v: Blob | null | undefined, done: (b: Blob | null) => void): void {
+  if (!db) { done(null); return; } try { const o = db.transaction('k', v === undefined ? 'readonly' : 'readwrite').objectStore('k'); const q = v === undefined ? o.get('r.' + k) : v === null ? o['delete']('r.' + k) : o.put([0, v], 'r.' + k); q.onsuccess = () => done(v === undefined ? q.result ? q.result[1] : null : v); q.onerror = () => done(null); } catch (e) { done(null); }
 }

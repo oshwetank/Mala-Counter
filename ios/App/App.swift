@@ -21,13 +21,14 @@ final class Page: UIViewController, AVAudioPlayerDelegate, WKScriptMessageHandle
     private let voice: AVSpeechSynthesizer = { let v = AVSpeechSynthesizer(); v.usesApplicationAudioSession = false; return v }()
     /// A recorded sentence of the guide. Web Audio would fall silent with the ring switch.
     private var clip: AVAudioPlayer?
+    private lazy var hear = Hear(keys: keys)
     private lazy var sense = Sense(view: { [weak self] in self?.view }, js: { [weak self] s in self?.js(s) })
     private let light = UIImpactFeedbackGenerator(style: .medium), done = UINotificationFeedbackGenerator()
     private let ground = UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.118, green: 0.067, blue: 0.055, alpha: 1) : UIColor(red: 1, green: 0.965, blue: 0.902, alpha: 1) }
     private var darkBar = false, dimmed: CGFloat?, quiet: Int64 = 0, testing = false, tested = 0
 
     override func loadView() {
-        let c = WKWebViewConfiguration(); c.setURLSchemeHandler(self, forURLScheme: "mala"); c.userContentController.add(self, name: "mala")
+        let c = WKWebViewConfiguration(); c.setURLSchemeHandler(self, forURLScheme: "mala"); c.userContentController.add(self, name: "mala"); c.userContentController.addUserScript(WKUserScript(source: "window.MalaHasEar=1", injectionTime: .atDocumentStart, forMainFrameOnly: true))
         c.allowsInlineMediaPlayback = true; c.mediaTypesRequiringUserActionForPlayback = []
         web = WKWebView(frame: .zero, configuration: c); web.isOpaque = false; web.backgroundColor = ground; web.navigationDelegate = self
         web.scrollView.bounces = false; web.scrollView.contentInsetAdjustmentBehavior = .never; web.allowsBackForwardNavigationGestures = true; view = web
@@ -37,6 +38,8 @@ final class Page: UIViewController, AVAudioPlayerDelegate, WKScriptMessageHandle
         super.viewDidLoad(); keys.attach(to: web)
         keys.onKey = { [weak self] d, t in self?.key(d, t) }
         keys.remote { [weak self] d in self?.direct(d) }
+        hear.heard = { [weak self] n, v, s in guard let p = self else { return }; if !p.back { p.js("MalaEar(\(n),\(v),\(p.quote(s)))") } else if let c = p.counter { for _ in 0..<n { p.after(c.count(1, at: p.now)) } } }
+        hear.failed = { [weak self] in self?.js("MalaEarBad()") }; hear.recorded = { [weak self] ok in self?.js("MalaRec(\(ok ? 1 : 0))") }
         let n = NotificationCenter.default
         n.addObserver(self, selector: #selector(front), name: UIApplication.didBecomeActiveNotification, object: nil)
         n.addObserver(self, selector: #selector(gone), name: UIApplication.didEnterBackgroundNotification, object: nil)
@@ -46,14 +49,15 @@ final class Page: UIViewController, AVAudioPlayerDelegate, WKScriptMessageHandle
     }
 
     // MARK: life cycle. The volume keys are borrowed only while this app is on screen or the phone is locked.
-    @objc private func front() { back = false; sense.front(true); keys.keepAwake(false); keys.show(nil); if wantVolume && here && counter != nil { keys.start() } else { keys.stop() }; hand(); answer() }
+    @objc private func front() { back = false; sense.front(true); keys.keepAwake(false); keys.show(nil); if wantVolume && here && counter != nil { keys.start() } else { keys.stop() }; hand(); answer(); if loaded && !hear.on { js("window.MalaEarBad&&MalaEarBad(1)") } }
     @objc private func gone() {
         back = true; sense.front(false); voice.stopSpeaking(at: .immediate); clip?.stop(); clip = nil; pocket(false); let screenOff = UIScreen.main.brightness == 0 || !UIApplication.shared.isProtectedDataAvailable
+        hear.end(true); if !screenOff { let t = UIApplication.shared.beginBackgroundTask(); DispatchQueue.main.asyncAfter(deadline: .now() + 2) { if self.back && UIApplication.shared.isProtectedDataAvailable && UIScreen.main.brightness > 0 { self.hear.stop() }; UIApplication.shared.endBackgroundTask(t) } }      // in another app nobody is listened to
         guard Keys.countWhenLocked && (testing || (wantLock && wantVolume && counter != nil)) else { keys.stop(); return }
         if screenOff { locked() } else { keys.stop(); let t = UIApplication.shared.beginBackgroundTask(); DispatchQueue.main.asyncAfter(deadline: .now() + 14) { UIApplication.shared.endBackgroundTask(t) } } // time to learn that it was a lock
     }
     @objc private func locked() { guard Keys.countWhenLocked && (testing || (wantLock && wantVolume && counter != nil)) && back else { return }; keys.keepAwake(true); keys.start(); keys.show(counter) }
-    @objc private func unlocked() { DispatchQueue.main.asyncAfter(deadline: .now() + 2) { if self.back { self.keys.stop(); self.keys.keepAwake(false) } } }
+    @objc private func unlocked() { DispatchQueue.main.asyncAfter(deadline: .now() + 2) { if self.back { self.hear.stop(); self.keys.stop(); self.keys.keepAwake(false) } } }
 
     // MARK: counting
     private var now: Int64 { Keys.now }
@@ -119,9 +123,11 @@ final class Page: UIViewController, AVAudioPlayerDelegate, WKScriptMessageHandle
             let u = AVSpeechUtterance(string: t); u.voice = v; u.rate = AVSpeechUtteranceDefaultSpeechRate * 0.92; voice.speak(u)
         case "clip":
             clip?.setVolume(0, fadeDuration: 0.18); let old = clip; clip = nil; DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { old?.stop() }
-            guard !back, s.range(of: "^voice/[a-z]{2}/[0-9a-f]{8}\\.m4a$", options: .regularExpression) != nil else { return }
-            clip = try? AVAudioPlayer(contentsOf: Bundle.main.resourceURL!.appendingPathComponent("www").appendingPathComponent(s)); clip?.delegate = self
+            guard !back, s.range(of: "^(voice/[a-z]{1,2}/[0-9a-f]{8}|own/[A-Za-z0-9_-]{1,60})\\.m4a$", options: .regularExpression) != nil else { return }
+            clip = (s.hasPrefix("own/") ? Hear.file(String(s.dropFirst(4).dropLast(4))) : Bundle.main.resourceURL!.appendingPathComponent("www").appendingPathComponent(s)).flatMap { try? AVAudioPlayer(contentsOf: $0) }; clip?.delegate = self
             if clip?.play() != true { clip = nil; js("MalaClip(0)") }
+        case "ear": if s.isEmpty { hear.stop() } else if s.hasPrefix("@") { hear.place(Int(s.dropFirst()) ?? 0) } else { hear.end(false); hear.start(s, bead: counter?.pos ?? 0) }
+        case "rec": hear.rec(s)
         case "soften": keys.soften(!s.isEmpty)
         case "heading": sense.want(!s.isEmpty)
         case "locate": sense.locate()

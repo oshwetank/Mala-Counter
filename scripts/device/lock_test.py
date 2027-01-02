@@ -60,7 +60,7 @@ def journal(): return re.sub(r'.*\|', '', ''.join(re.findall(r'name="j">([^<]*)<
 def unlock(wait=5): shell('input keyevent KEYCODE_WAKEUP'); shell('wm dismiss-keyguard'); time.sleep(wait)
 def lock(): shell('input keyevent KEYCODE_SLEEP'); time.sleep(4)
 def number():
-    x = screen(); m = re.search(r'(\d+) / 108"', x); 
+    x = screen(); m = re.search(r'(\d+) / 108"', x) or re.search(r'माला, (\d+) / 108 ', x);      # the card of the first page is sometimes read as one text (Android 15, 2 Jan 2027, run 53303941239)
     if m: return int(m.group(1))
     kept = re.findall(r'"p":(\d+)', shell('cat /data/data/app.mala/app_keep/p.*')) if sdk == '31' and blank(x) else []
     if kept: print('EMPTY TREE, count read from storage'); return int(kept[0])
@@ -125,8 +125,9 @@ page = [l.split()[1] for l in shell('ps -A').splitlines() if 'sandboxed_process'
 for _ in range(3): key('VOLUMEUP')
 time.sleep(1); print('app process', pid, '->', shell('pidof app.mala').strip()); assert shell('pidof app.mala').strip() == pid, 'the app died with its page'
 shell('input keyevent KEYCODE_WAKEUP'); shell('wm dismiss-keyguard'); time.sleep(10); n = look(); shot('page-lost'); print('page lost while locked, 6 up ->', n); assert n == 23, n
-# The whole app is killed right after a tap, as some makers do. A rebuilt page opens on the first screen, so go back to the mala.
-tap(find('[^"]*आगे बढ़ें[^"]*')); time.sleep(3)
+# The whole app is killed right after a tap, as some makers do. A page rebuilt behind the locked screen opens on the counting screen again (MainActivity.counting); where it did not, the log says so.
+home = 'आगे बढ़ें' in screen(); print('the rebuilt page opened on', 'the first page' if home else 'the counting screen')
+if home: tap(find('[^"]*आगे बढ़ें[^"]*')); time.sleep(3)
 for _ in range(4): tap((w // 2, int(h * .45))); time.sleep(.3)
 print('before the kill', number()); shell('kill -9 ' + pid); time.sleep(2); kept = shell('cat /data/data/app.mala/app_keep/p.*'); shell('am start -n app.mala/.MainActivity'); time.sleep(8); n = None
 for i in range(6):                                     # a new process shows its page to uiautomator only from the second look on

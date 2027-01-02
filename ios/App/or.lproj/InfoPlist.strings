@@ -1,2 +1,3 @@
 CFBundleDisplayName = "ମାଳା କାଉଣ୍ଟର";
 NSLocationWhenInUseUsageDescription = "ଦିଗ ଓ ସମୟ ଠିକ୍ ହେବ। ଆପଣଙ୍କ ସ୍ଥାନ ଏହି ଫୋନରେ ହିଁ ରହେ।";
+NSMicrophoneUsageDescription = "ଆପଣ କହିଲେ ମନ୍ତ୍ର ଗଣିବା ଓ ଆପଣଙ୍କ ସ୍ୱରରେ ରେକର୍ଡ କରିବା ପାଇଁ। ଫୋନ ନିଜେ ଶୁଣେ, କିଛି ପଠାଯାଏ ନାହିଁ।";

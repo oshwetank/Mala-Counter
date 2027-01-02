@@ -1,2 +1,3 @@
 CFBundleDisplayName = "مالا کاؤنٹر";
 NSLocationWhenInUseUsageDescription = "سمت اور اوقات درست ملیں گے۔ آپ کا مقام اسی فون میں رہتا ہے۔";
+NSMicrophoneUsageDescription = "آپ کے پڑھنے پر گنتی کرنے اور آپ کی آواز میں بھرنے کے لیے۔ فون خود سنتا ہے، کچھ بھیجا نہیں جاتا۔";
