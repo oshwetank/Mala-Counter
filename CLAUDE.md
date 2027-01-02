@@ -43,10 +43,10 @@ Multi-faith japa / tasbih / rosary counter. `README.md` = what it is and how to 
 | Part | State |
 |---|---|
 | Web | Works. Seen in current Chromium from 320x480 to 1366x768, upright and sideways. About 60,000 random touches in 1,300 routes without a wrong count (`scripts/routes.mjs`). Script memory 2.5 MB, page process about 105 MB |
-| Android, emulators | 1.3.0 passed the whole locked test on API 29, 31, 33, 34 (two images), 35, 36, each at the first try (run 53216227141): 14 presses, first press after locking, sound server killed, page and app killed, deep sleep, a mala completed in the dark |
+| Android, emulators | 1.4.0 passed the whole locked test on API 29, 31, 33, 34 (two images), 35, 36 (run 53324923168): 14 presses, first press after locking, sound server killed, page and app killed, deep sleep, a mala completed in the dark |
 | Real phones | The owner reported that 0.2.0 did not count while locked; model and maker unknown. 0.3.0 and later were changed for this but are NOT tested on a real phone. Settings has a locked test that shows the facts of the phone: ask for that screenshot. Compass, location, spoken help and voice search: NOT tested on any real phone |
-| iPhone | 1.3.0 builds, passes its unit tests and opens in the simulator. Locked counting, compass and location NOT tested |
-| Data | 411 entries, 274 with a picture, 68 photos of places, 25 beads, 21 traditions. The web build is 14 MB |
+| iPhone | 1.4.0 builds, passes its unit tests and opens in the simulator. Locked counting, compass and location NOT tested |
+| Data | 411 entries, 274 with a picture, 68 photos of places, 25 beads, 21 traditions. The web build is 36 MB, the Android app 24 MB (15 MB of the web build are the recorded mantras in two formats) |
 | Counting by voice | `docs/research/counting-by-voice.md`: 2 % error with computer voices, 2 to 3 false counts in an hour of talk. NOT tried by any person or on a real phone |
 | Mantras to hear | 452 of 595 texts recorded (`web/voice/m`, `scripts/voice/mantras.py`); checked by a recogniser only, NOBODY has listened |
 | Voice | Recorded clips (`web/voice`) for 11 languages; as, ur, ne, sa use the phone's voice (no voice with a clean licence that says them properly). Checked by speech recognition only, NOBODY has listened |
@@ -56,7 +56,7 @@ CI runs on every push (`[skip ci]` in the message skips it; a new push cancels a
 
 ## Open work
 0. The owner approved 1.3.0 (2 Jan 2027) and has the bundle for Play without a signature; only they can sign it with their upload key (`docs/signing.md`). The film is in `film/README.md`. The owner and native speakers should listen to the recorded voice (`scripts/voice/README.md`); a good reader could record as, ur, ne, sa.
-1. Owner's real-phone result with 1.3.0: the locked test in the settings, then the compass against another compass. If a maker freezes the app, the row "allow in background" opens that maker's page; pocket mode (moon button) works on every phone.
+1. The owner has the 1.4.0 test file (2 Jan 2027). Wanted: counting by voice with real people, in a quiet and in a loud room, also locked. Then the locked test in the settings, then the compass against another compass. If a maker freezes the app, the row "allow in background" opens that maker's page; pocket mode (moon button) works on every phone.
 2. Signing: every CI build has a different debug key, so a new APK will not install over an old one, and uninstalling erases counts (save a backup first). CI is ready for one permanent key (`scripts/ci-sign.sh`); the owner must make it and add the repository secrets: `docs/signing.md`.
 3. Pictures: the owner will look through the 1.0.0 set and ask for changes. Some shrines share the picture of their parent form (`same_as`), five have none, and gayatri has weak rights: lists in `docs/research/art.md`. Islamic entries and Sikh aniconic ones never get a picture. Chhinnamasta is shown as in her temple.
 4. Native readers must check names, translations and mantras, Urdu first; a scholar of each faith should check `docs/research/practice.md`. Nepali readers get the lunar date but not Bikram Sambat day numbers (no simple rule). 48 lesser-known Hindu mantras have no source (`docs/research/hindu.md`).
