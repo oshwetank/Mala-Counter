@@ -6,7 +6,7 @@ Newest first. Dates are of the merge into the main branch.
 
 The [fourth list of wishes](docs/handoff/owner-request-4.md).
 
-- **Counting by voice.** Say the mantra, softly or aloud, and the app counts it. It listens inside the phone: nothing is stored, nothing is sent, and the app still has no internet permission. It starts only when you touch the microphone ([how it hears, and how well](docs/research/counting-by-voice.md)).
+- **Counting by voice.** Say the mantra, softly or aloud, and the app counts it. It listens inside the phone: nothing is stored, nothing is sent, and the app still has no internet permission. The first time, say the mantra three times, so that it knows your way of saying it. It starts only when you touch the microphone ([how it hears, and how well](docs/research/counting-by-voice.md)).
 - **Hear the mantra** before you say it: recordings inside the app, read in a voice that fits the deity. Arabic, Urdu, Tibetan and Chinese are not recorded; there you can record your own.
 - **Your own recording** in its place, for example your master's voice. It stays on the phone.
 - **More mantras**: 602 instead of 473. Name mantras first, then the mool mantra, then the others; each carries its kind.

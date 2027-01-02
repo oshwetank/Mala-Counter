@@ -26,6 +26,7 @@ Multi-faith japa / tasbih / rosary counter. `README.md` = what it is and how to 
 
 ## Map
 - `web/src/main.ts` screens and input · `engine.ts` counting · `mala.ts` bead drawing · `store.ts` saving and backup · `native.ts` bridge to the shells · `i18n.ts` and `words.ts` 15 languages, with `words3.ts` (guide, search) and `words4.ts` (by faith) · `theme.ts` colours per faith · `icons.ts` icons, ornaments, logo · `plan.ts` vows · `guide.ts` direction and customs (facts: `data/practice.json`) · `tour.ts` the spoken guide (one chapter per page, `BOOK` in `main.ts`) · `voice.ts` recorded clips, then the phone's voice. More pictures of one entry: `data/pictures-more.json`; places: `for` = whose, `only` = which traditions.
+- **The ear** (counting by voice): `ear/ear.c` (web as WASM by `sh ear/build.sh`, iPhone) and `Ear.java` must be changed together, `test/ear.test.mjs` compares them; `web/src/ear.ts` the page's side and the learning, `sounds.ts` letters to sounds (the same rules as `scripts/ear/ph.py`), `Voice.java`, `Hear.swift` the microphone, `web/ear/ear.bin` the network. `vo.nameFor('m', text)` is the key of a mantra for recordings (`web/voice/m`) and for the learned sayings (`st.S.er`). `char.ts` sounds per deity.
 - `web/src/compass.ts` heading, true north (World Magnetic Model 2025, **renew before 2030**), great circle; `Sense.java`, `Sense.swift` the sensors and the location. `paths.ts` traditions; `S.ps[faith]` holds the choice ('all' or ids with commas), `ONLY` in `days.ts` the days only some keep. Data: `data/paths.json`, `names.json`, `temples.json`, `places.json`.
 - Calendar: `sky.ts` Sun and Moon · `cal.ts` dates of each faith · `days.ts` festivals and the hour that decides each · `names.ts` names. Tests compare with `test/panchang-fixtures.json` (printed almanacs).
 - Flow: lang > path (faiths) > sect > who > how > today; then four tabs (today, explore, cal, journey), `edit`, `set`, and `japa` for counting.
@@ -38,7 +39,7 @@ Multi-faith japa / tasbih / rosary counter. `README.md` = what it is and how to 
 - `docs/catalogue/` is made from `data/` by `npm run catalogue`: run it after every change of data or pictures, or `npm test` fails. It also checks numbers and links in the documents. A new version needs `CHANGELOG.md`, `README.md` and `llms.txt`.
 - `scripts/`: `build.mjs`, `bake-beads.mjs [ids]` (renders beads from `bead.glsl`), `device/lock_test.py`, `icons.mjs` (all icon files from the mark in `icons.ts`), `store.mjs` (Google Play graphics), `dev/shots.mjs` (screenshots), `dev/ci-phones.sh <run>` (phone results), `dev/artifact-page.mjs <folder>` (private preview page).
 
-## State, 1 Jan 2027 (version 1.3.0: all three lists of wishes)
+## State, 2 Jan 2027 (version 1.4.0, the fourth list, in pull request 11; 1.3.0 is with the owner for Play)
 | Part | State |
 |---|---|
 | Web | Works. Seen in current Chromium from 320x480 to 1366x768, upright and sideways. About 60,000 random touches in 1,300 routes without a wrong count (`scripts/routes.mjs`). Script memory 2.5 MB, page process about 105 MB |
@@ -46,6 +47,8 @@ Multi-faith japa / tasbih / rosary counter. `README.md` = what it is and how to 
 | Real phones | The owner reported that 0.2.0 did not count while locked; model and maker unknown. 0.3.0 and later were changed for this but are NOT tested on a real phone. Settings has a locked test that shows the facts of the phone: ask for that screenshot. Compass, location, spoken help and voice search: NOT tested on any real phone |
 | iPhone | 1.3.0 builds, passes its unit tests and opens in the simulator. Locked counting, compass and location NOT tested |
 | Data | 411 entries, 274 with a picture, 68 photos of places, 25 beads, 21 traditions. The web build is 14 MB |
+| Counting by voice | `docs/research/counting-by-voice.md`: 2 % error with computer voices, 2 to 3 false counts in an hour of talk. NOT tried by any person or on a real phone |
+| Mantras to hear | 452 of 595 texts recorded (`web/voice/m`, `scripts/voice/mantras.py`); checked by a recogniser only, NOBODY has listened |
 | Voice | Recorded clips (`web/voice`) for 11 languages; as, ur, ne, sa use the phone's voice (no voice with a clean licence that says them properly). Checked by speech recognition only, NOBODY has listened |
 | Words | The new sentences and the names in 12 scripts were NOT read by native readers |
 
@@ -62,6 +65,8 @@ CI runs on every push (`[skip ci]` in the message skips it; a new push cancels a
 7. No licence file: the owner has not decided.
 
 ## Traps already paid for
+- The ear: never tune its rules on one mantra. Use `scripts/ear/lab.py` and `tune.py`, and look at false counts in talk and in noise too.
+- What a person taught is kept as the numbers of the sounds the network HEARD: a new `ear.bin` must keep the order in `ph.py`, or it is worthless.
 - Every picture needs a point in `data/focus.json` ([x, y of the face, half the head's width, top of the crown], parts of the picture): the face, not the photo, is centred in the mala. `scripts/layout_test.mjs` measures it on 231 pages.
 - A recorded clip is named by the hash of its sentence: change one word of a `g_*`, `path`, `sectq`, `choose` or `nohr` text and that language is incomplete, and `npm test` fails until the clip is made again or the language's folder is removed.
 - A linga or murti of another place under the name of a shrine must say so in `place`; one that could be mistaken for the shrine's own is not used (Kedarnath).

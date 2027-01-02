@@ -11,7 +11,7 @@ import java.nio.ByteOrder;
 final class Ear {
     static final int MAX = 400, WAYS = 4;
     private static final int W = 400, H = 160, NF = 512, NB = 40, FIRST = 30, RING = 2048, HOLD = 12;
-    private static final float INF = 1e9f, SUB = 3.2f, DEL = 2.6f, INS = 2f, DOWN = 1.73f;
+    private static final float INF = 1e9f, SUB = 4f, DEL = 1.5f, INS = 4f, WAIT = .05f, EASY = 2.2f, HARD = 1.2f, MORE = 1f, LOST = .4f, DOWN = 1.73f;
 
     private int C, L, K, R, P; private boolean ready;
     private float[][] stem, dw, pw, out; private float[] stemb, outb; private float[][] dwb, pwb;
@@ -39,20 +39,20 @@ final class Ear {
 
     /* ---------- state ---------- */
     private final float[] pcm = new float[W], mean = new float[NB], lev = new float[RING], re = new float[NF], im = new float[NF]; private final float[][] fb = new float[FIRST][NB], sx = new float[5][NB];
-    private float last, lnow, usual; private int np, nfr, pre, sn, T, heard, shown; private float[][][] hist; private int[] hn; private float[] a, d, lp;
+    private float last, lnow, usual, lasts; private int np, nfr, pre, sn, T, heard, until, shown; private float[][][] hist; private int[] hn; private float[] a, d, lp;
     private final StringBuilder spel = new StringBuilder(); private int lastp;
 
     /* ---------- the mantra and the path ---------- */
     private static final class Toks {                                                    // what one place on the path has cost, how many mantras lie behind it, when the last ended and began
-        final float[] c; final int[] n, at, beg, from; Toks(int k) { c = new float[k]; n = new int[k]; at = new int[k]; beg = new int[k]; from = new int[k]; }
-        void put(int i, Toks o, int j) { c[i] = o.c[j]; n[i] = o.n[j]; at[i] = o.at[j]; beg[i] = o.beg[j]; from[i] = o.from[j]; }
-        void set(int i, float x, int t) { c[i] = x; n[i] = 0; at[i] = -999; beg[i] = from[i] = t; }
+        final float[] c; final int[] n, at, beg, from, gone; Toks(int k) { c = new float[k]; n = new int[k]; at = new int[k]; beg = new int[k]; from = new int[k]; gone = new int[k]; }
+        void put(int i, Toks o, int j) { c[i] = o.c[j]; n[i] = o.n[j]; at[i] = o.at[j]; beg[i] = o.beg[j]; from[i] = o.from[j]; gone[i] = o.gone[j]; }
+        void set(int i, float x, int t) { c[i] = x; n[i] = 0; at[i] = -999; beg[i] = from[i] = t; gone[i] = 0; }
     }
     private static final class Way { final int n; final byte[] s, o; final Toks G, S; Way(byte[] s, byte[] o) { n = s.length; this.s = s; this.o = o; G = new Toks(n); S = new Toks(n); } }
     private final java.util.ArrayList<Way> way = new java.util.ArrayList<>(); private final Toks F = new Toks(1), z = new Toks(8);   // z: nF, top, src, ps, pg, s0, g0
 
     void reset() {
-        np = nfr = pre = sn = T = heard = lastp = 0; last = lnow = usual = 0; spel.setLength(0); for (float[] x : sx) java.util.Arrays.fill(x, 0); java.util.Arrays.fill(lev, 0); java.util.Arrays.fill(hn, 0);
+        np = nfr = pre = sn = T = heard = until = lastp = 0; last = lnow = usual = lasts = 0; spel.setLength(0); for (float[] x : sx) java.util.Arrays.fill(x, 0); java.util.Arrays.fill(lev, 0); java.util.Arrays.fill(hn, 0);
         for (float[][] x : hist) for (float[] y : x) java.util.Arrays.fill(y, 0); again();
     }
     void again() { F.set(0, 0, T); shown = 0; for (Way w : way) for (int k = 0; k < w.n; k++) { w.G.set(k, INF, T); w.S.set(k, INF, T); } }
@@ -61,17 +61,17 @@ final class Ear {
 
     private int path() {
         float best = -INF, nb = -INF; for (int p = 0; p < P; p++) { if (lp[p] > best) best = lp[p]; if (p > 0 && lp[p] > nb) nb = lp[p]; }
-        float blank = best - lp[0], pb = lp[0] < 0 ? (float) Math.exp(lp[0]) : 1, gap = Math.min(blank, INS), fl = 1 - pb, miss = Math.max(best - nb, 0) + SUB, lg = Math.min(fl, gap);
+        float blank = best - lp[0], pb = lp[0] < 0 ? (float) Math.exp(lp[0]) : 1, gap = blank <= 0 ? 0 : Math.min(blank + MORE, INS), fl = blank <= 0 ? 0 : (T < until ? EASY : HARD) * (1 - pb), miss = Math.max(best - nb, 0) + SUB, lg = Math.min(fl, gap);
         final int nF = 0, top = 1, src = 2, ps = 3, pg = 4, s0 = 5, g0 = 6; z.put(nF, F, 0); z.c[nF] += fl; z.set(top, INF, 0);
         for (Way y : way) {
-            int N = y.n; Toks S = y.S, G = y.G; z.put(src, F, 0); z.from[src] = T; z.set(ps, INF, 0); float v = 0;
-            for (int k = N - 1; k >= 0 && k > N - 4; k--) { if (k < N - 1) v += y.o[k + 1] != 0 ? .25f * DEL : DEL; if (S.c[k] + v + lg < z.c[nF]) { z.put(nF, S, k); z.c[nF] += v + lg; z.n[nF]++; z.at[nF] = T; z.beg[nF] = z.from[nF]; } }
+            int N = y.n; Toks S = y.S, G = y.G; z.put(src, F, 0); z.from[src] = T; z.gone[src] = 0; z.set(ps, INF, 0); float v = 0; int w = 0, most = (int) (LOST * N);
+            for (int k = N - 1; k >= 0 && k > N - 4; k--) { if (k < N - 1) { v += y.o[k + 1] != 0 ? .25f * DEL : DEL; if (y.o[k + 1] == 0) w++; } if (S.c[k] + v + lg < z.c[nF] && S.gone[k] + w <= most) { z.put(nF, S, k); z.c[nF] += v + lg; z.n[nF]++; z.at[nF] = T; z.beg[nF] = z.from[nF]; } }
             for (int k = 0; k < N; k++) {
                 z.put(s0, S, k); z.put(g0, G, k); float e = best - lp[y.s[k]]; if (e > miss) e = miss;
                 if (k > 0) {
                     float q = y.o[k - 1] != 0 ? .25f * DEL : DEL, jump = z.c[src] + q, u = z.c[g0], b = z.c[ps] + (y.s[k] == y.s[k - 1] ? 1 : 0);
-                    z.c[src] = jump; if (u <= b && u < jump) z.put(src, z, g0); else if (b < jump) { z.put(src, z, ps); z.c[src] = b; }
-                    z.put(pg, z, u <= z.c[ps] ? g0 : ps); z.c[pg] += gap; G.put(k, z, pg);
+                    z.c[src] = jump; if (y.o[k - 1] == 0) z.gone[src]++; if (u <= b && u < jump) z.put(src, z, g0); else if (b < jump) { z.put(src, z, ps); z.c[src] = b; }
+                    z.put(pg, z, u <= z.c[ps] ? g0 : ps); z.c[pg] += k > N - 4 ? gap + WAIT : gap; G.put(k, z, pg);
                 }
                 S.put(k, z, z.c[s0] <= z.c[src] ? s0 : src); S.c[k] += e; z.put(ps, z, s0);
                 if (S.c[k] < z.c[top]) z.put(top, S, k); if (G.c[k] < z.c[top]) z.put(top, G, k);
@@ -81,7 +81,7 @@ final class Ear {
         for (Way y : way) for (int k = 0; k < y.n; k++) { y.S.c[k] = Math.min(y.S.c[k] - m, INF); y.G.c[k] = Math.min(y.G.c[k] - m, INF); }
         int r = 0; if (z.n[top] > shown && T - z.at[top] >= HOLD) {
             float l = -INF; for (int t = Math.max(z.beg[top], T - RING + 1); t <= z.at[top]; t++) if (lev[t & (RING - 1)] > l) l = lev[t & (RING - 1)];
-            if (heard < 4 || l > usual - DOWN) { r = z.n[top] - shown; heard++; usual += (l - usual) / Math.min(heard, 8); } shown = z.n[top];
+            if (heard < 4 || l > usual - DOWN) { r = z.n[top] - shown; heard++; usual += (l - usual) / Math.min(heard, 8); lasts += (z.at[top] - z.beg[top] - lasts) / Math.min(heard, 8); until = z.at[top] + 100 + (int) (1.5f * lasts); } shown = z.n[top];
         }
         return r;
     }
